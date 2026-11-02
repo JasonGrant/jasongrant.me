@@ -28,6 +28,16 @@ variable leaves the code in place.
 Changing any value is an environment change plus a redeploy. No code change is ever needed
 to move between modes (FR-047).
 
+Build-time guards in `next.config.mjs` (a failed build keeps the previous deployment serving):
+
+| Mode | Fails the build when |
+|---|---|
+| `on` or `private` | `NEXT_PUBLIC_ASK_JASON_API` is missing (the client would otherwise call the site's own origin) |
+| `private` | `ASK_JASON_PREVIEW_SECRET` is missing or shorter than 32 characters |
+
+A missing `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is not a build failure: the widget shows the contact
+block instead of a check that can never pass (spec FR-050).
+
 ## Private mode key flow
 
 1. Build: `next.config.mjs` reads `ASK_JASON_PREVIEW_SECRET`; if the mode is `private` and the

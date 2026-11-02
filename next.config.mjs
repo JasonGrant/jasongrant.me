@@ -7,6 +7,18 @@ import { createHash } from "node:crypto";
 // committed, never logged and never put in the bundle. Rotating the variable and
 // redeploying makes every previously armed browser stop matching.
 const env = {};
+
+// With the widget on or private it must know where the chat API lives. Without this the client
+// would fall back to an empty base and call this site's own origin, which fails in a confusing
+// way. Failing the build is the loud version of the same rule as the secret below, and it keeps
+// the last good deployment serving (set it to https://api.jasongrant.me, or "standin" locally).
+const askMode = process.env.NEXT_PUBLIC_ASK_JASON;
+if ((askMode === "on" || askMode === "private") && !process.env.NEXT_PUBLIC_ASK_JASON_API) {
+  throw new Error(
+    "NEXT_PUBLIC_ASK_JASON_API is required when NEXT_PUBLIC_ASK_JASON is on or private (https://api.jasongrant.me)",
+  );
+}
+
 if (process.env.NEXT_PUBLIC_ASK_JASON === "private") {
   const secret = process.env.ASK_JASON_PREVIEW_SECRET ?? "";
   if (secret.length < 32) {
