@@ -1,7 +1,7 @@
 # Draft: Constitution amendment v1.5.0 to v1.6.0 (MINOR)
 
-For review before `010-configuration-bar` merges. Nothing here is in force until it is committed
-to `.specify/memory/constitution.md` with a Sync Impact Report prepended.
+Applied to `.specify/memory/constitution.md` on 2026-12-11 (task T001), with a Sync Impact Report
+prepended. This file is kept as the record of the draft; the constitution is the source of truth.
 
 **Bump**: MINOR. One new named exception in Principle IV, one widening of its color-mode rule,
 one addition to the Ask Jason exception, one addition to Principle V, and notes in Stack and

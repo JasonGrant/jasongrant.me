@@ -31,10 +31,10 @@ Single Next.js app. Source under `src/`, scripts under `scripts/`, CI in `.githu
 **Purpose**: Make the feature legal under the constitution and prove the routing before anything
 depends on it.
 
-- [ ] T001 Amend `.specify/memory/constitution.md` from v1.5.0 to v1.6.0 using `specs/010-configuration-bar/amendment-draft.md`; prepend its Sync Impact Report, update the version line and Last Amended date, and change the version cited in `CLAUDE.md`
-- [ ] T002 Route spike (research R1): move `src/app/layout.tsx` to `src/app/(en)/layout.tsx`, move `(main)`, `work` and `deck` under `src/app/(en)/`, add `src/app/[locale]/layout.tsx` with `generateStaticParams` (`fr de es pt it ko`), `dynamicParams = false` and `lang` from params, and one placeholder page at `src/app/[locale]/page.tsx`
-- [ ] T003 Check the spike on a Vercel preview and record the results at the top of `specs/010-configuration-bar/research.md` R1: `/experience` and `/deck/…` still resolve, `/xx/experience` returns 404, a URL matching neither tree gets a styled 404, the deck's `<html>` mutation still works. Stop here if any fails
-- [ ] T004 [P] Create `src/i18n/locales.ts` with the Locale fields in data-model.md (code, native name, prefix, fonts, quarter function, `noindex`, `ogLocale`), ordered `en fr de es pt it ko`
+- [X] T001 Amend `.specify/memory/constitution.md` from v1.5.0 to v1.6.0 using `specs/010-configuration-bar/amendment-draft.md`; prepend its Sync Impact Report, update the version line and Last Amended date, and change the version cited in `CLAUDE.md`
+- [X] T002 Route spike (research R1): move `src/app/layout.tsx` to `src/app/(en)/layout.tsx`, move `(main)`, `work` and `deck` under `src/app/(en)/`, add `src/app/[locale]/layout.tsx` with `generateStaticParams` (`fr de es pt it ko`), `dynamicParams = false` and `lang` from params, and one placeholder page at `src/app/[locale]/page.tsx`
+- [X] T003 Check the spike on a Vercel preview and record the results at the top of `specs/010-configuration-bar/research.md` R1: `/experience` and `/deck/…` still resolve, `/xx/experience` returns 404, a URL matching neither tree gets a styled 404 (client-rendered is accepted, R1 option A), the deck's `<html>` mutation still works. Stop here if any fails
+- [X] T004 [P] Create `src/i18n/locales.ts` with the Locale fields in data-model.md (code, native name, prefix, fonts, quarter function, `noindex`, `ogLocale`), ordered `en fr de es pt it ko`
 - [ ] T005 [P] Capture the pre-feature Lighthouse scores for the six English URLs, mobile and desktop, from a build of `main` (not this branch), into `specs/010-configuration-bar/baseline.md` (the "within one point" comparison in quickstart step 4)
 
 **Checkpoint**: Amendment committed. Routing proven. English site unchanged.

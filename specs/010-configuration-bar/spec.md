@@ -40,7 +40,8 @@ strategy tags `[not public yet]` does not ship until cleared (see Assumptions).
 - Q: Accessibility default? A: **Color vision first.** Turning Accessibility on starts the color
   vision simulation, which runs alongside Inspect. Keyboard and screen reader turn Inspect off.
 - Q: Gates content? A: **Live checks the visitor can run, plus release gates** that show the
-  pass rule for Lighthouse, axe and layout shift and the status of the latest CI run.
+  pass rule for the site's quality scores, accessibility scan and layout shift, and the status
+  of the latest automated run.
 - Q: Ask Jason? A: **Owned by spec 009.** This spec adds the switch, on by default, and a
   contract 009 reads. The floating input at the bottom centre and the chat panel are 009's.
 - Q: Phasing? A: **One release.** Bar, all controls and all seven languages ship together.
@@ -65,7 +66,8 @@ Two corrections of fact from the repo, then the answers from the clarify session
   bottom bar minimizes when the chat sheet opens (FR-031).
 - Q: How does the release reach production? → A: **Straight to production, no flag.** Merging
   makes the bar and every translated URL public at once, indexed wherever the English page is.
-  Automated gates run in CI and manual gates on a preview before the merge (FR-032).
+  Automated checks run on every change and manual checks on a preview before the merge
+  (FR-032).
 - Q: Planning defaults, confirmed the same day? → A: **All four stand.** Unlisted studies are
   named, not linked, in popovers (FR-003). The Ask Jason widget's own labels are translated and
   a line says its answers are written in English (FR-014). Social images stay in English in
@@ -112,7 +114,8 @@ one table comparing the same values across all seven languages, with the page's 
 it is the demonstration.
 
 **Independent Test**: Every listed page and study renders in all seven locales with no
-untranslated strings, correct formatting and correct `lang`, and passes every gate.
+untranslated strings, correct formatting and the right language declared to browsers and
+screen readers, and passes every quality gate.
 
 **Acceptance Scenarios**:
 
@@ -123,8 +126,9 @@ untranslated strings, correct formatting and correct `lang`, and passes every ga
    and focus returns to the Deutsch option.
 3. **Given** `/de/experience`, **When** the visitor turns Language off or follows "View the
    original", **Then** the browser navigates to `/experience`.
-4. **Given** any translated page, **Then** it declares `lang`, carries `hreflang` alternates for
-   all seven locales plus `x-default`, and shows the machine-translation note.
+4. **Given** any translated page, **Then** it declares its language, points search engines to
+   its equivalent in all seven languages and to English as the default, and shows the
+   machine-translation note.
 
 ### User Story 3 - Someone who has never thought about accessibility sees what it means (Priority: P2)
 
@@ -159,7 +163,7 @@ values. "Show the grid" draws the work-entry columns with their measurements.
 **Why this priority**: It shows the design system is code, with the evidence on screen.
 
 **Independent Test**: Every inspectable component shows a file path that exists in the repo and
-token names that exist in `tokens.css`.
+color, type and spacing names that exist in the site's design tokens.
 
 **Acceptance Scenarios**:
 
@@ -171,20 +175,20 @@ token names that exist in `tokens.css`.
 
 A VP of Engineering turns Gates on and presses "Run the gates". Six checks run one at a time with
 a progress bar: layout shift, lowest text contrast, smallest text, heading order, link names and
-declared language. Each shows its pass rule and the measured value. The release gates list
-Lighthouse, axe and layout shift with their thresholds and the result of the latest CI run on
-`main`, linked to the run.
+declared language. Each shows its pass rule and the measured value. The release gates list the
+quality score, accessibility scan and layout shift with their thresholds and the result of the
+latest automated run on the main branch, linked to the run.
 
 **Why this priority**: It backs the constitution's gates with evidence a visitor can trigger.
 
-**Independent Test**: The live checks return the same values as the CI axe run on the same page,
-and the release section shows the real latest run.
+**Independent Test**: The live checks agree with the automated accessibility scan on the same
+page, and the release section shows the real latest run.
 
 **Acceptance Scenarios**:
 
 1. **Given** Gates on, **When** the visitor presses Run, **Then** the checks step through with a
    counter and end with a total and the elapsed time.
-2. **Given** the CI status cannot be fetched, **Then** the release gates show their thresholds and
+2. **Given** the latest run's status cannot be fetched, **Then** the release gates show their thresholds and
    say the status is unavailable, with no error state.
 
 ### User Story 6 - Ask Jason can be turned off (Priority: P3)
@@ -194,7 +198,7 @@ turns it off hides spec 009's floating input and closes its chat panel. The choi
 remembered. Where the widget is not available, the row is absent.
 
 **Independent Test**: Toggling the switch shows and hides 009's entry point through the contract
-in `contracts/ask-jason-toggle.md`.
+in the feature's contracts folder.
 
 **Acceptance Scenarios**:
 
@@ -253,7 +257,9 @@ in `contracts/ask-jason-toggle.md`.
 
 - **FR-005**: Turning on Language, Accessibility, Inspect or Gates MUST open its tab in a shared
   bottom bar and bring it to the front. Turning the switch off, or the tab's X, closes the tab.
-- **FR-006**: Tabs MUST follow the ARIA tabs pattern with arrow-key movement and Delete to close.
+- **FR-006**: Tabs MUST follow the standard accessible tabs pattern: arrow keys move between
+  tabs and select them, Delete closes the focused tab, and each tab and its panel are announced
+  as such.
   The active tab is a filled shape with curved feet that slides between tabs. Inactive tabs have
   no fill.
 - **FR-007**: A floating Minimize/Expand control MUST collapse the bar to its tab row, with a
@@ -268,33 +274,37 @@ in `contracts/ask-jason-toggle.md`.
   and load with no layout shift.
 - **FR-010**: Closed blocks MUST be hidden from assistive tech and the tab order. Without
   scripting, all blocks show.
-- **FR-011**: A readout MUST give the visible word count and reading time, counted with
-  `Intl.Segmenter` in the page's locale.
+- **FR-011**: A readout MUST give the visible word count and reading time, counted by the
+  rules of the page's language.
 
 **Theme**
 
 - **FR-012**: Dark, Light and High contrast MUST come from one token set. With no saved choice
-  the theme follows `prefers-color-scheme` and `prefers-contrast: more`; a choice is saved and
-  applied before first paint.
-- **FR-013**: Light MUST be near white and neutral. Every theme MUST meet WCAG AA on every
-  surface.
+  the theme follows the visitor's system preferences for color scheme and more contrast; a
+  choice is saved and applied before the page first paints.
+- **FR-013**: Light MUST be near white and neutral. Every theme MUST meet the WCAG 2.1 AA
+  contrast ratios on every surface.
 
 **Language**
 
 - **FR-014**: Every user-facing string on in-scope routes MUST come from a typed message catalog
-  per locale. A missing key MUST fail the TypeScript build.
+  per locale. A string missing from any language MUST fail the build, so no page ships with an
+  untranslated string.
 - **FR-015**: Every number, percentage, date, date range, list, plural, unit, compact number and
-  currency MUST go through the shared formatter module built on `Intl`. No hand-formatted values.
+  currency MUST be formatted by one shared formatter following the page language's
+  conventions. No hand-formatted values.
 - **FR-016**: The Language tab MUST show a segmented control (English first) and one table, with
   locales as rows and formats as columns, marking the page's locale. Values not present on the
   page (compact numbers, currency) MUST be labelled as samples.
-- **FR-017**: Korean MUST use Noto Serif KR and Noto Sans KR, self-hosted via `next/font`, loaded
-  only on `/ko` routes, with `word-break: keep-all` and no synthetic italic.
-- **FR-018**: Every translated page MUST carry the machine-translation note, `lang`, `hreflang`
-  alternates and an `x-default`. Translations of listed pages MUST appear in the sitemap and be
-  indexable. Translations of unlisted studies MUST stay out of the sitemap and carry `noindex`,
-  as their English originals do. Essay titles and product names stay in English, marked
-  `lang="en"`.
+- **FR-017**: Korean pages MUST use a Korean serif and a Korean sans typeface, self-hosted and
+  loaded only on Korean pages, with Korean line breaking that keeps words whole and no faked
+  italic. A late-loading font MUST NOT move the page.
+- **FR-018**: Every translated page MUST carry the machine-translation note, declare its
+  language, and point search engines to its equivalent in all seven languages and to English as
+  the default. Translations of listed pages MUST be listed for search engines and indexable.
+  Translations of unlisted studies MUST stay unlisted and hidden from search, as their English
+  originals are. Essay titles and product names stay in English and are marked as English for
+  screen readers.
 
 **Accessibility simulator**
 
@@ -310,8 +320,8 @@ in `contracts/ask-jason-toggle.md`.
 **Inspect**
 
 - **FR-022**: Inspectable components MUST carry their component name, source path and public
-  props as data attributes. The overlay MUST read type, color and spacing from computed styles
-  and map colors back to token names.
+  public props in the page itself. The overlay MUST read type, color and spacing from what is
+  actually rendered and map colors back to the design token names.
 - **FR-023**: Inspect MUST show an empty state until a component is selected, and an optional
   grid of the work-entry columns with their widths.
 
@@ -327,7 +337,7 @@ in `contracts/ask-jason-toggle.md`.
 **Ask Jason**
 
 - **FR-027**: The Ask Jason switch MUST default to on and persist only an off choice. It drives
-  009 through the contract in `contracts/ask-jason-toggle.md`.
+  009 through the contract in the feature's contracts folder.
 - **FR-030**: The Ask Jason row MUST render only where 009's widget is available to the visitor.
   A build with 009's flag `off`, and a `private` build in a browser without the preview key,
   MUST carry no Ask Jason row and no text that reveals the widget exists.
@@ -339,11 +349,11 @@ in `contracts/ask-jason-toggle.md`.
 
 - **FR-032**: The feature MUST ship without a feature flag or private mode of its own. The bar,
   every control and every translated route go public in the same deploy, indexed wherever the
-  English page is indexed. Before the merge, in all seven locales: the automated gates (type
-  check, lint, axe, Lighthouse, layout shift, bundle check) MUST pass in CI on a production
-  build, and the manual gates (keyboard, screen reader, visual, routes and head tags) MUST pass
-  on a Vercel preview of the same commit, built with the Ask Jason widget on against its
-  stand-in API.
+  English page is indexed. Before the merge, in all seven languages: the automated gates (build,
+  code style, accessibility scan, quality scores, layout shift, widget-leak check) MUST pass on
+  a production build of the change, and the manual gates (keyboard, screen reader, visual,
+  routes and page metadata) MUST pass on a hosted preview of the same change, with the Ask
+  Jason widget on against its stand-in service.
 
 **Chrome rules**
 
@@ -366,13 +376,14 @@ in `contracts/ask-jason-toggle.md`.
 
 ### Measurable Outcomes
 
-- **SC-001**: Every listed page and study in all seven locales scores 95+ on Lighthouse mobile and
-  desktop (studies per their existing exception), with CLS 0.
-- **SC-002**: axe reports zero violations on every page in every locale and every theme, with the
-  bar closed, the bar open and each bottom-bar tab open.
-- **SC-003**: Zero untranslated strings on in-scope routes, enforced by the type check.
-- **SC-004**: The homepage cold-loads in under one second with the bar present: Largest
-  Contentful Paint under 1.0s in the Lighthouse desktop run, in every locale.
+- **SC-001**: Every listed page and study in all seven locales scores 95 or higher in every
+  quality category on mobile and desktop (studies per their existing exception), with zero
+  layout shift.
+- **SC-002**: The accessibility scan reports zero violations on every page in every language and
+  every theme, with the bar closed, the bar open and each bottom-bar tab open.
+- **SC-003**: Zero untranslated strings on in-scope routes, enforced by the build.
+- **SC-004**: The homepage's main content is visible in under one second on a desktop cold load
+  with the bar present, in every language.
 - **SC-005**: A visitor reaches any control, changes it and closes its tab using only the
   keyboard.
 
@@ -381,7 +392,7 @@ in `contracts/ask-jason-toggle.md`.
 - Copy comes from the content strategy's approved drafts. Items tagged `[not public yet]` ship
   only after clearance. Until then the shipped copy uses today's public wording.
 - Google judges translated pages by the value they provide. Translations of listed pages are
-  indexed and labelled; translations of unlisted studies are not indexed. If quality is a concern, a locale can be set to `noindex` without other changes.
+  indexed and labelled; translations of unlisted studies are not indexed. If quality is a concern, a language can be hidden from search without other changes.
 - Spec 009 is already in production in `private` mode. This feature does not change its flag.
   The Ask Jason row follows the widget's availability (FR-030).
 - The constitution needs a MINOR amendment, v1.5.0 to v1.6.0, before this merges: the bar as
@@ -395,7 +406,7 @@ in `contracts/ask-jason-toggle.md`.
 
 ## Non-Goals
 
-- Translating `/deck` or the recreated product UI inside `.replicaFrame`.
+- Translating `/deck` or the recreated product screens shown inside case studies.
 - Persisting depth or simulations across visits.
 - Right-to-left locales.
 - A human translation review step.

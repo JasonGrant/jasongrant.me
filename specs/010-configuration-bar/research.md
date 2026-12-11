@@ -19,7 +19,58 @@ the static HTML, so each tree has its own root layout: today's `src/app/layout.t
 setting `lang` from a client script (wrong in the HTML that crawlers and screen readers get
 first).
 
-**To prove in a spike before anything else is built** (I have not run these on Next 15.3.8):
+**Spike result, 2026-12-11 (task T002, local production build; the Vercel preview check in T003
+is still to do)**
+
+Works: `/`, `/experience`, `/writing`, `/colophon`, both studies and `/work/spike` serve with
+`lang="en"` and their own metadata; `/fr` to `/ko` serve with the right `lang`; the deck redirects
+to its first slide, keeps its `noindex` metadata and its `lang="en"`; `robots.txt`, `sitemap.xml`
+and `/api/og` are unchanged; every unknown URL returns 404.
+
+**Fails: the 404 page.** On `main` every 404 is server-rendered inside the root layout (full
+HTML, `<html lang="en">`, the styled headline). With two root layouts and no top-level
+`app/layout.tsx`, every 404 (`/nope`, `/work/nope`, `/deck/<wrong>`, `/xx/experience`) is Next's
+client-rendered error shell: `<html id="__next_error__">`, no `lang`, an empty body until
+scripts run, the styled text only inside the script payload. Status is still 404. Per-root
+`not-found.tsx` files do not change it, and `dynamicParams = false` makes it worse (it skips
+every `not-found.tsx` and shows Next's default text), so the spike replaced it with explicit
+`notFound()` calls and a `[locale]/[...missing]` catch-all. Next 15.3.8 has no
+`global-not-found`.
+
+**Decision, 2026-12-11: option A.** Jason chose to accept the client-rendered 404 shell. The
+translations are labelled machine output and English stays the default, so restructuring the
+English tree through rewrites (B) to benefit the translated tree is not worth its risk. The
+status code stays 404 and visitors with scripts see the styled page; the cost is that the 404
+page has no `lang`, no server HTML and no no-script rendering. **Exit route**: a Next upgrade that
+has `global-not-found` (C) restores server-rendered 404s without changing the route layout; it
+needs its own constitution amendment and is a later item. **Guard**: no automated check may load
+a 404 page (an accessibility scan would fail on the missing `lang`). **Open until T003**: the
+Vercel preview may render 404s differently from the local production server; record what it does.
+
+Options considered:
+
+- **A.** Accept the client-rendered 404 shell. It costs the 404 page its `lang`, its server HTML
+  and its no-script rendering. No other page changes.
+- **B.** Rewrites instead of a second root layout: a static `rewrites()` entry in
+  `next.config.mjs` maps `/experience` to `/en/experience`, with `[locale]` as the only root
+  layout, so there is one tree, one `not-found.tsx` and server-rendered 404s. English URLs stay
+  unchanged for visitors. Needs its own spike: the deck, `/api`, `robots.txt` and the sitemap
+  must be excluded from the rewrite, and `/en/...` must redirect or 404.
+- **C.** Upgrade Next to a version with `global-not-found` (15.4 or later, which I have not
+  checked). The constitution lists a framework change as an amendment.
+
+**T003 result, 2026-12-11 (preview deployment `jasongrant-94nn2waqq`, deployed with the Vercel CLI
+from the working tree, no push)**: `/`, `/experience` serve `lang="en"`; `/fr` serves `lang="fr"`;
+`/deck/<secret>` redirects (307) to `/deck/<secret>/intro/cover`, which is 200 with `lang="en"` and
+the deck's `noindex, nofollow, noarchive, nosnippet, noimageindex` robots meta; `/xx/experience`,
+`/nope`, `/work/nope` and `/deck/<wrong>` return 404 with the client-rendered error shell, the same
+as the local build (so option A's cost is unchanged on Vercel). The deck's `<html>` mutation was
+checked in the in-app browser against a local production server, not on the preview (the preview
+sits behind Deployment Protection and a shareable link was not created): `html.deck-js` and
+`--deck-scale` are set, `lang="en"`, no console errors. Still open: the same check on the preview
+itself, if wanted.
+
+**Still to prove** (earlier list; the first, second and fourth items are now covered above) (I have not run these on Next 15.3.8):
 
 - Static segments (`/experience`, `/work`, `/deck`, `/api`) win over `[locale]`, and an unknown
   prefix such as `/xx/experience` returns 404.

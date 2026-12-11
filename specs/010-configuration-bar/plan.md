@@ -88,6 +88,26 @@ The amendment is task one; nothing merges before it.
 carried (the fifth type size and the gradient-drawn tab feet) and found one it had missed (links
 to unlisted studies).
 
+## How the spec's requirements are checked
+
+The spec describes behavior and keeps tool names out (checklist, 2026-12-11). This table is where
+each requirement meets the tooling.
+
+| Spec wording | Tool or technique | Where |
+|--------------|-------------------|-------|
+| Right language declared; equivalents in all seven languages (User Story 2, FR-018) | `<html lang>`, `hreflang` alternates with `x-default`, canonical, `noindex` robots meta, sitemap entries | research R1, R11; contracts/routes-i18n.md |
+| A missing string fails the build (FR-014, SC-003) | Typed catalogs, `satisfies Messages`, `tsc` | research R2 |
+| One shared formatter; word counts by language rules (FR-011, FR-015) | `Intl` APIs, `Intl.Segmenter` | research R3 |
+| Korean typefaces, whole-word breaks, no faked italic, no movement (FR-017) | Noto Serif KR and Noto Sans KR through `next/font`, `display: "optional"`, `word-break: keep-all` | research R4 |
+| System preferences, saved choice, applied before first paint (FR-012) | `prefers-color-scheme`, `prefers-contrast: more`, a blocking inline script, `localStorage` | research R5 |
+| Contrast ratios (FR-013) | WCAG 2.1 AA, checked per token pair | tasks T022 |
+| Accessible tabs pattern (FR-006) | ARIA `tablist`, `tab`, `tabpanel` | contracts/bottom-bar.md |
+| Component names, files and props in the page (FR-022) | `data-c`, `data-file`, `data-props`; computed styles mapped to `tokens.css` names | research R7; tasks T048, T051 |
+| Quality scores, accessibility scan, layout shift (SC-001, SC-002, FR-024 to FR-026) | Lighthouse CI, axe through Playwright, the layout-shift observer; GitHub Actions status | research R9, R12; contracts/gates.md |
+| Main content visible in under one second (SC-004) | Largest Contentful Paint in the Lighthouse desktop run, under 1.0s | tasks T062 |
+| Automated and manual gates before merge (FR-032) | CI on a production build at `localhost:3000`; Vercel preview of the same commit with `NEXT_PUBLIC_ASK_JASON=on` and the stand-in API | quickstart.md |
+| The widget's availability and switch (FR-027, FR-030) | `useAskArmed()`, `useAskJasonEnabled()` | contracts/ask-jason-toggle.md |
+
 ## Decisions confirmed
 
 These were not in the spec or the clarify session. Jason confirmed all four on 2026-12-11.
@@ -140,7 +160,7 @@ src/
 │   │   └── deck/…               # unchanged, no bar
 │   ├── [locale]/                # fr de es pt it ko; generateStaticParams, dynamicParams = false
 │   │   ├── layout.tsx           # root layout, lang from params; Noto KR for ko only
-│   │   ├── not-found.tsx        # localized 404
+│   │   ├── not-found.tsx        # styled 404 text (shown client-side; see R1, option A)
 │   │   ├── (main)/…             # same page components as English
 │   │   └── work/[slug]/…
 │   ├── api/og/…                 # unchanged
@@ -199,9 +219,10 @@ sample; it is not the site formatter.
 One release, built in an order that keeps every step checkable:
 
 1. **Amendment v1.6.0** committed, with its Sync Impact Report.
-2. **Route spike** (research R1): two root layouts, one translated page, localized 404, deck
-   still working. Stop and rethink if route resolution or the 404s do not behave on a Vercel
-   preview.
+2. **Route spike** (research R1): two root layouts, one translated page, deck still working.
+   Built (T002). Known trade-off, accepted 2026-12-11: 404 pages are Next's client-rendered error
+   shell, with no `lang` and no server HTML (R1, option A). Stop and rethink if route resolution
+   does not behave on a Vercel preview.
 3. **Catalogs and formatter**: move English copy into `en.ts`, add `format.ts`, replace every
    hand-formatted value. English output must not change.
 4. **Themes**: light and high-contrast token sets, pre-paint script, per-mode axe.

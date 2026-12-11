@@ -4,8 +4,9 @@ import { getStudy, studies } from "@/content/studies";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-export const dynamicParams = false;
-
+// Not `dynamicParams = false`: a miss on that setting skips not-found.tsx and shows the
+// unstyled default now that the app has two root layouts (feature 010, spike T002). The
+// page already calls notFound() for an unknown slug.
 export function generateStaticParams() {
   return studies.map((study) => ({ slug: study.slug }));
 }
