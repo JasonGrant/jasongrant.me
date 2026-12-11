@@ -51,8 +51,11 @@ No shadows anywhere (constitution IV). Depth is tone and hairline only.
   no border of its own; the rotating overlay `<span aria-hidden="true">` sits over it while
   `BarMode = rotating`; the native `placeholder` attribute is set only while the overlay is
   inactive.
-- Button: `<button type="submit">` with visible text "Ask Jason" and the arrow glyph as
-  `aria-hidden`; mono 13 px uppercase; 44 × 44 px hit area (padding), 36 px visual height.
+- Button: `<button type="submit" aria-label="Ask Jason">`; visible text "Ask Jason" from 768px,
+  an `aria-hidden` arrow in a 36 px square below it; mono 13 px, sentence case; 44 × 44 px hit
+  area, 36 px visual height.
+- Halo: an `aria-hidden` sibling behind the bar, two feathered `backdrop-filter` layers reaching
+  28 px; `pointer-events: none`; hidden while the panel is open.
 - The whole bar is a `<form>` so Enter submits natively; submit handler reads `draft`.
 - On phones the field is `readonly` and `tabindex="-1"`, the form is wrapped in a single
   `<button>`-like control (the bar itself is the control) that opens the sheet; the sheet's

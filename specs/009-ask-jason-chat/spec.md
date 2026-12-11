@@ -2,7 +2,7 @@
 
 **Feature Branch**: `009-ask-jason-chat`
 **Created**: 2026-11-01
-**Status**: Draft
+**Status**: Built and deployed in `private` mode (2026-12-11). Open before launch: tasks T056, T058, T065
 **Input**: User description: "Ask Jason chat widget on jasongrant.me (feature 009). The site-side
 feature that embeds the live chat API at https://api.jasongrant.me, built in cortex 007-site-chat;
 its contracts widget.md and chat-api.md are the source of truth. The chat answers in first person
@@ -50,6 +50,16 @@ into the requirements below and into the notes in `sketches.md`; the planning ph
 sources in its own `research.md`.
 
 ## Clarifications
+
+### Session 2026-12-11 (after first live use)
+
+- The bar's button reads "Ask Jason" in sentence case on tablets and desktops and is an arrow on
+  phones, and the placeholder is "Ask about my work or writing", so the starter questions are
+  not cut off (FR-001, FR-017).
+- The bar sits in a soft blur that fades with distance, and its focus ring has no gap (FR-001;
+  constitution v1.5.0).
+- Live checks run on production in `private` mode, not on a preview alias. The API allows only
+  `https://jasongrant.me`; FR-051 still applies if a preview ever needs the live chat.
 
 ### Session 2026-11-01
 
@@ -379,8 +389,10 @@ confirm the layout-shift tooling records no shift.
   viewport: a flat, hairline-bordered bar on the elevated tone, 48 px tall, 440 px wide on
   tablets and desktops and full width minus the 16 px gutters on phones, 24 px above the bottom
   edge (16 px plus the safe-area inset on phones). It holds a single-line field with a
-  placeholder and a trailing "Ask Jason →" button in mono 13 px, which is the bar's visible
-  label. The deck route MUST NOT show it.
+  placeholder and a trailing button in mono 13 px, which is the bar's visible label: "Ask Jason"
+  on tablets and desktops, an arrow on phones, named "Ask Jason" to assistive technology either
+  way. A blur surrounds the bar, strongest against it and gone about 28 px out; it takes no
+  pointer input and is hidden while the panel is open. The deck route MUST NOT show any of it.
 - **FR-002**: The same action MUST be available as an "Ask Jason" item in the command palette.
   There is no top-bar control and no footer link.
 - **FR-003**: The floating input MUST be present in the server-rendered HTML at its final size,
@@ -392,7 +404,8 @@ confirm the layout-shift tooling records no shift.
 - **FR-004**: On tablets and desktops the visitor types in the floating input; Enter or the
   button sends the text, which opens the panel with that text as the first message. With no
   text, Enter or the button opens the panel to the empty state. On phones, tapping the input
-  opens the sheet at once with focus in the sheet's composer; the floating input itself never
+  opens the sheet at once with focus in the sheet's composer, and the on-screen keyboard rises
+  on that first tap even while the chat code is still loading; the floating input itself never
   takes the keyboard. While the panel is open the floating input is hidden (it has become the
   panel). When the panel closes it returns: with a live conversation its placeholder reads "Ask
   a follow-up" and sending from it continues that conversation; after an ended or
@@ -472,8 +485,8 @@ confirm the layout-shift tooling records no shift.
 **Composer and limits**
 
 - **FR-017**: The panel composer MUST be a text field labelled "Your question" that grows from
-  one to five lines and then scrolls, with a site-authored placeholder ("Ask about my work, how
-  I lead, or what I've written") and a font size of at least 16 px on touch devices. The
+  one to five lines and then scrolls, with a site-authored placeholder ("Ask about my work or
+  writing") and a font size of at least 16 px on touch devices. The
   floating input is a single-line field named "Ask Jason" with the same static placeholder; the
   two share one value, so text typed in one is the text sent from the other, and unsent text
   survives a close. FR-018 applies to both; in the floating input the counter, while shown,

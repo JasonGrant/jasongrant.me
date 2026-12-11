@@ -4,7 +4,7 @@ shell commands, and other important information, read the current plan:
 
 - Active feature plan: `specs/009-ask-jason-chat/plan.md`
 - Spec: `specs/009-ask-jason-chat/spec.md`
-- Constitution (gates): `.specify/memory/constitution.md` (v1.3.0; v1.4.0 amendment planned, research D19)
+- Constitution (gates): `.specify/memory/constitution.md` (v1.5.0)
 - Research: `specs/009-ask-jason-chat/research.md`
 - Data model: `specs/009-ask-jason-chat/data-model.md`
 - Contracts: `specs/009-ask-jason-chat/contracts/`
