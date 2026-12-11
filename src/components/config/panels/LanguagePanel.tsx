@@ -58,7 +58,8 @@ export function LanguagePanel() {
           </button>
         ))}
       </div>
-      <div className={styles.tableWrap}>
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be reachable by keyboard */}
+      <div className={styles.tableWrap} tabIndex={0} role="region" aria-label={c.tab}>
         <table className={styles.table}>
           <caption className={styles.srOnly}>{c.tab}</caption>
           <thead>

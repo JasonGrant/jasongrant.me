@@ -11,4 +11,7 @@
 
 .note a {
   color: var(--accent);
+  /* Distinguishable without colour, inside a block of text (WCAG 1.4.1). */
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
