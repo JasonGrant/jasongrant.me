@@ -24,6 +24,7 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
   const panel = useRef<HTMLDivElement>(null);
   const tabRefs = useRef(new Map<DockTabId, HTMLButtonElement>());
   const [shape, setShape] = useState<{ x: number; w: number } | null>(null);
+  const [rects, setRects] = useState<Record<string, { x: number; w: number }>>({});
   const prevFocus = useRef<DockTabId | null>(null);
 
   const label = (id: DockTabId) =>
@@ -38,11 +39,16 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
   // Slide the active shape under the front tab (transform and width, 220ms).
   // biome-ignore lint/correctness/useExhaustiveDependencies: dock.order re-measures when tabs change
   useLayoutEffect(() => {
-    const el = dock.front ? tabRefs.current.get(dock.front) : null;
-    if (!el || !strip.current) return setShape(null);
-    const s = strip.current.getBoundingClientRect();
-    const r = el.parentElement?.getBoundingClientRect() ?? el.getBoundingClientRect();
-    setShape({ x: r.left - s.left + strip.current.scrollLeft, w: r.width });
+    const host = strip.current;
+    if (!host) return;
+    const s = host.getBoundingClientRect();
+    const next: Record<string, { x: number; w: number }> = {};
+    for (const [id, el] of tabRefs.current) {
+      const r = el.getBoundingClientRect();
+      next[id] = { x: r.left - s.left + host.scrollLeft, w: r.width };
+    }
+    setRects(next);
+    setShape(dock.front ? (next[dock.front] ?? null) : null);
   }, [dock.front, dock.order]);
 
   // Keep the active tab in view when the row scrolls sideways on narrow screens.
@@ -144,7 +150,7 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
       data-dock
     >
       <div className={styles.tabRow}>
-        <div ref={strip} className={styles.strip} role="tablist" aria-label={config.dock.tablist}>
+        <div ref={strip} className={styles.strip}>
           {shape ? (
             <span
               className={styles.shape}
@@ -159,9 +165,12 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
               </svg>
             </span>
           ) : null}
-          {dock.order.map((id) => (
-            <span key={id} className={styles.tabWrap} data-active={dock.front === id}>
+          {/* Only tabs may sit inside the tablist; the close buttons are siblings laid over
+              each tab's reserved right edge (contracts/bottom-bar.md, aria-required-children). */}
+          <div className={styles.tablist} role="tablist" aria-label={config.dock.tablist}>
+            {dock.order.map((id) => (
               <button
+                key={id}
                 ref={(el) => {
                   if (el) tabRefs.current.set(id, el);
                   else tabRefs.current.delete(id);
@@ -173,21 +182,30 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
                 aria-controls={`${base}-panel-${id}`}
                 tabIndex={dock.front === id ? 0 : -1}
                 className={styles.tab}
+                data-active={dock.front === id}
                 onClick={() => cfg.frontTab(id)}
                 onKeyDown={(e) => onKey(e, id)}
               >
                 {label(id)}
               </button>
+            ))}
+          </div>
+          {dock.order.map((id) => {
+            const r = rects[id];
+            return r ? (
               <button
+                key={id}
                 type="button"
                 className={styles.x}
+                data-active={dock.front === id}
+                style={{ left: r.x + r.w - 30 }}
                 aria-label={fill(config.dock.closeTab, { name: label(id) })}
                 onClick={() => close(id)}
               >
                 <span aria-hidden="true">×</span>
               </button>
-            </span>
-          ))}
+            ) : null;
+          })}
         </div>
         <button
           type="button"

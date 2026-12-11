@@ -52,10 +52,22 @@ export type PaletteAction =
   | { kind: "open-external"; href: string }
   | { kind: "copy"; value: string }
   | { kind: "view-source" }
-  | { kind: "open-ask-jason" };
+  | { kind: "open-ask-jason" }
+  | {
+      kind: "config";
+      op:
+        | "theme:dark"
+        | "theme:light"
+        | "theme:contrast"
+        | "toggle:lang"
+        | "toggle:a11y"
+        | "toggle:inspect"
+        | "toggle:gates"
+        | "toggle:ask";
+    };
 
 export interface CommandPaletteItem {
-  group: "Navigate" | "Work" | "External" | "Meta";
+  group: "Navigate" | "Work" | "External" | "Meta" | "Theme" | "Bar";
   label: string;
   hint: string;
   action: PaletteAction;

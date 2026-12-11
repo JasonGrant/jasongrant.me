@@ -1,5 +1,23 @@
-// Interim catalog: English copy until the machine translation is generated (T020).
 import type { Messages } from "../en";
-import { messages as en } from "../en";
+import { type Wide, ask } from "./ask";
+import { chrome } from "./chrome";
+import { config } from "./config";
+import { colophon, experience, home, meta, site, work, writing, writingPage } from "./pages";
+import { glossary, studies, study } from "./studies";
 
-export const messages = en satisfies Messages;
+export const messages = {
+  chrome,
+  config,
+  ask,
+  site,
+  meta,
+  home,
+  work,
+  writing,
+  experience,
+  writingPage,
+  colophon,
+  studies,
+  glossary,
+  study,
+} satisfies Omit<Messages, "ask"> & { ask: Wide<Messages["ask"]> };

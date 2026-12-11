@@ -141,3 +141,9 @@ html[data-sim-zoom] [data-page-column] {
 html[data-sim-sr] [data-page-column] {
   opacity: 0.18;
 }
+
+/* Korean has no italic: the display face's italic emphasis must not be synthesised on Korean text
+   (FR-017). English passages on a Korean page keep theirs. */
+:lang(ko) :not([lang="en"], [lang="en"] *) {
+  font-style: normal;
+}

@@ -23,7 +23,8 @@ for (const file of walk("src")) {
   const text = readFileSync(file, "utf8");
   for (const m of text.matchAll(/inspectable\(\s*"([^"]+)"\s*,\s*"([^"]+)"/g)) {
     marked++;
-    if (!existsSync(m[2])) failures.push(`${file}: inspectable("${m[1]}") names a file that does not exist: ${m[2]}`);
+    if (!existsSync(m[2]))
+      failures.push(`${file}: inspectable("${m[1]}") names a file that does not exist: ${m[2]}`);
   }
 }
 
@@ -40,4 +41,6 @@ if (failures.length > 0) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-console.log(`check-inspect-data: ${marked} inspectable components and ${checked} token names are real.`);
+console.log(
+  `check-inspect-data: ${marked} inspectable components and ${checked} token names are real.`,
+);

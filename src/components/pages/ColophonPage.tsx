@@ -21,6 +21,8 @@ export function ColophonPage({ locale }: { locale: LocaleCode }) {
     code: (c: React.ReactNode) => <code className={styles.spec}>{c}</code>,
     codehead: (c: React.ReactNode) => <code className={styles.spec}>&lt;{c}&gt;</code>,
     workflow: ext(`${site.github}/blob/main/.github/workflows/quality.yml`),
+    petrona2: ext("https://fonts.google.com/noto/specimen/Noto+Serif+KR"),
+    funnel2: ext("https://fonts.google.com/noto/specimen/Noto+Sans+KR"),
     cloudflare: ext("https://www.cloudflare.com/"),
     substack: ext(site.socials.substack),
   };
@@ -36,6 +38,7 @@ export function ColophonPage({ locale }: { locale: LocaleCode }) {
         <p>{rich(m.p1, map)}</p>
         <p>{rich(m.p2, map)}</p>
         <p>{rich(m.p3, map)}</p>
+        <p>{rich(m.p4, map)}</p>
       </div>
       <dl className={styles.dl}>
         <dt>{m.framework}</dt>
@@ -46,6 +49,12 @@ export function ColophonPage({ locale }: { locale: LocaleCode }) {
         <dd>{m.stylingValue}</dd>
         <dt>{m.type}</dt>
         <dd>{m.typeValue}</dd>
+        <dt>{m.bar}</dt>
+        <dd>{m.barValue}</dd>
+        <dt>{m.themes}</dt>
+        <dd>{m.themesValue}</dd>
+        <dt>{m.languages}</dt>
+        <dd>{m.languagesValue}</dd>
         <dt>{m.colors}</dt>
         <dd>
           <div className={styles.swatchRow}>

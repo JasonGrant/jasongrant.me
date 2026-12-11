@@ -213,5 +213,13 @@ export const colophon = {
     "jasongrant.me · DNS via <cloudflare>Cloudflare</cloudflare> · TLS via <vercel>Vercel</vercel> (Let’s Encrypt)",
   newsletter: "Newsletter",
   newsletterValue: "<substack>Designing Forward</substack> on Substack",
+  p4: "Korean pages add <petrona2>Noto Serif KR</petrona2> and <funnel2>Noto Sans KR</funnel2>, loaded only on those pages.",
+  bar: "Configuration bar",
+  barValue: "Depth, theme, language, accessibility, inspect, gates and Ask Jason, on every page",
+  themes: "Themes",
+  themesValue: "Dark, light and high contrast, each checked against WCAG 2.1 AA",
+  languages: "Languages",
+  languagesValue:
+    "English, French, German, Spanish, Portuguese, Italian and Korean. All but English are machine translated and labelled as such.",
   repo: "Repo",
 };

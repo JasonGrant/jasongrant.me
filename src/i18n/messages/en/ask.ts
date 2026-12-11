@@ -3,7 +3,17 @@ import { ask as base } from "@/content/ask";
 // The Ask Jason widget's own words (spec 009). Everything the chat API sends back is shown
 // unchanged, so on non-English pages the answers stay in English; `englishOnly` says so
 // (research R15). Client-safe: strings only, with {name} placeholders.
-export const ask = {
+// Widened on purpose: the source in src/content/ask.ts is `as const`, and a translation must
+// be able to satisfy this type with different strings.
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? Widen<U>[]
+    : T extends object
+      ? { -readonly [K in keyof T]: Widen<T[K]> }
+      : T;
+
+const source = {
   greeting: base.greeting,
   placeholder: base.placeholder,
   followUpPlaceholder: base.followUpPlaceholder,
@@ -51,3 +61,5 @@ export const ask = {
     answerReadyMany: "Answer ready, {n} paragraphs",
   },
 };
+
+export const ask: Widen<typeof source> = source;

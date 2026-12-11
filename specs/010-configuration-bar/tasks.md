@@ -15,6 +15,14 @@ each. Polish runs the full gate matrix on a preview before the merge.
 route spike), T020 (read the translations), T063 (VoiceOver pass), T066 (copy sign-off), T070
 (merge).
 
+**Implementation notes (2026-12-11)**: catalogs are folders, `src/i18n/messages/<locale>/` with
+`chrome.ts`, `pages.ts`, `config.ts`, `ask.ts`, `studies.ts` and `index.ts`, not single files, so each
+fits in one translation pass. English study prose stays in `src/content/studies` and the English
+`studies` catalog section is extracted from it (`src/content/studies/localize.ts`). The two layout CSS
+modules became `src/components/shell/ChromeShell.module.css`. The six catalogs were machine
+translated by model agents in this session (no API key here for `scripts/translate.mjs`); Jason
+reads each language's home page before sign-off (T020).
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependency on an incomplete task)
@@ -72,7 +80,7 @@ depends on it.
 
 ### Translations
 
-- [ ] T020 Write `scripts/translate.mjs` (dev-time, model and key from environment variables), generate `src/i18n/messages/{fr,de,es,pt,it,ko}.ts`, each `satisfies Messages` with a machine-translated header. Run it again after T026 to T030 add the chrome strings. From here on, any task that adds or changes a key in `en.ts` ends by rerunning the script and committing the six catalogs, so `tsc` stays clean (analysis H1). Jason reads each locale's home page before sign-off
+- [X] T020 Write `scripts/translate.mjs` (dev-time, model and key from environment variables), generate `src/i18n/messages/{fr,de,es,pt,it,ko}.ts`, each `satisfies Messages` with a machine-translated header. Run it again after T026 to T030 add the chrome strings. From here on, any task that adds or changes a key in `en.ts` ends by rerunning the script and committing the six catalogs, so `tsc` stays clean (analysis H1). Jason reads each locale's home page before sign-off
 - [X] T021 Add Noto Serif KR and Noto Sans KR to `src/lib/fonts.ts` (`preload: false`, `display: "optional"`), apply them only in `src/app/[locale]/layout.tsx` for `ko`, add `word-break: keep-all` and no synthetic italic for `:lang(ko)` in `src/styles/globals.css`, and confirm `scripts/patch-next-font.mjs` handles both families (research R4)
 
 ### Themes
@@ -103,12 +111,12 @@ from any locale. The bar and an empty bottom bar work by keyboard in three theme
 matches the visible word count, nothing shifts on load, and with scripting off every depth shows.
 
 - [X] T031 [US1] Create `src/components/config/Depth.tsx` and the collapse rules in `src/styles/globals.css`: all levels in the HTML, levels 2 and 3 `hidden` and `inert` when scripting is on, eased height on change, instant under reduced motion (FR-009, FR-010, research R6)
-- [ ] T032 [US1] Tag the home page blocks in `src/components/pages/HomePage.tsx` and `src/components/home/*`: depth 1 is the headline and the first sentence of each role's description; depth 2 adds the hero paragraph, full role text, Now block and writing shelf; depth 3 adds detail bullets
-- [ ] T033 [P] [US1] Tag `src/components/pages/ExperiencePage.tsx`, `WritingPage.tsx` and `ColophonPage.tsx` so depth 1 reads on its own
-- [ ] T034 [P] [US1] Tag study blocks in `src/components/work/StudyPage.tsx` using a `depth` field added to the block types in `src/content/studies/types.ts`
+- [X] T032 [US1] Tag the home page blocks in `src/components/pages/HomePage.tsx` and `src/components/home/*`: depth 1 is the headline and the first sentence of each role's description; depth 2 adds the hero paragraph, full role text, Now block and writing shelf; depth 3 adds detail bullets
+- [X] T033 [P] [US1] Tag `src/components/pages/ExperiencePage.tsx`, `WritingPage.tsx` and `ColophonPage.tsx` so depth 1 reads on its own
+- [X] T034 [P] [US1] Tag study blocks in `src/components/work/StudyPage.tsx` using a `depth` field added to the block types in `src/content/studies/types.ts`
 - [X] T035 [US1] Build the Depth row in `ConfigBar.tsx`: a native radio group drawn as a three-stop dial, with the word count and reading time readout from `format.ts` (FR-011)
 - [X] T036 [US1] Build the Theme row in `ConfigBar.tsx`: a native radio group with swatches, saved choice, 180ms color cross-fade (FR-012, FR-013)
-- [ ] T037 [US1] Fill the Depth and Theme info popovers from contracts/config-bar.md, showing the gap where there is no evidence yet; then rerun `scripts/translate.mjs` for this story's new keys and confirm `tsc` is clean
+- [X] T037 [US1] Fill the Depth and Theme info popovers from contracts/config-bar.md, showing the gap where there is no evidence yet; then rerun `scripts/translate.mjs` for this story's new keys and confirm `tsc` is clean
 
 **Checkpoint**: User Story 1 works alone and CLS is 0 on every route.
 
@@ -124,7 +132,7 @@ correct formatting and `lang`, and the Language tab shows one comparison table.
 - [X] T038 [US2] Build the Language row and its transitions in `ConfigBar.tsx` and `ConfigProvider.tsx`: on opens the tab and keeps the page's language; off navigates to the English path (data-model.md)
 - [X] T039 [US2] Create `src/components/config/panels/LanguagePanel.tsx`: segmented control with English first, navigation to the same route in the chosen locale preserving the hash, focus returned to the chosen option on arrival
 - [X] T040 [US2] Add the comparison table to `LanguagePanel.tsx`: locales as rows, formats as columns, the page's locale marked, compact number and currency columns labelled as samples (FR-016)
-- [ ] T041 [US2] Fill the Language info popover and rerun `scripts/translate.mjs` for this story's new keys, then check German and Portuguese labels wrap without clipping in the bar and tab row (spec edge case "Copy length")
+- [X] T041 [US2] Fill the Language info popover and rerun `scripts/translate.mjs` for this story's new keys, then check German and Portuguese labels wrap without clipping in the bar and tab row (spec edge case "Copy length")
 
 **Checkpoint**: User Stories 1 and 2 work on every route in every locale.
 
@@ -201,15 +209,15 @@ contracts/ask-jason-toggle.md; with the widget unavailable the bar has six rows.
 
 **Purpose**: The full gate matrix on a preview, in seven locales, before the merge (FR-032).
 
-- [ ] T060 [P] Add a command for each switch and each theme to `src/content/palette.ts` and `src/components/chrome/CommandPalette.tsx` (FR-029)
-- [ ] T061 Extend `scripts/axe-check.mjs` to loop locales, themes and bar states (closed, open, each tab) with a `--locale` shard, extend `lighthouserc.mobile.json` and `lighthouserc.desktop.json` with the localized URLs, and add a locale matrix to both jobs in `.github/workflows/quality.yml`
+- [X] T060 [P] Add a command for each switch and each theme to `src/content/palette.ts` and `src/components/chrome/CommandPalette.tsx` (FR-029)
+- [X] T061 Extend `scripts/axe-check.mjs` to loop locales, themes and bar states (closed, open, each tab) with a `--locale` shard, extend `lighthouserc.mobile.json` and `lighthouserc.desktop.json` with the localized URLs, and add a locale matrix to both jobs in `.github/workflows/quality.yml`
 - [ ] T062 Run the automated gates in CI on a production build: the axe matrix (756 scans) and Lighthouse (42 URLs per preset); fix to zero violations, 95+ per category, CLS 0, desktop Largest Contentful Paint under 1.0s on every locale's home page (SC-004), and within one point of `specs/010-configuration-bar/baseline.md`. Then confirm the Vercel preview of the same commit is built with `NEXT_PUBLIC_ASK_JASON=on` and `NEXT_PUBLIC_ASK_JASON_API=standin`, and spot-check Lighthouse there on the home page in English and Korean (FR-032)
 - [ ] T063 Manual keyboard pass and VoiceOver smoke test in English and Korean on the Vercel preview (quickstart steps 7 and 8)
 - [ ] T064 Visual check in three themes, in English, German and Korean, at 390px, 768px, 1100px, 1280px and 1440px (quickstart step 9), including the Ask Jason coexistence checks in step 10
 - [ ] T065 Route and head-tag checks on the preview (quickstart steps 11 to 13): localized 404, unknown prefix, deck and `/work/spike` unchanged, `hreflang` set, `noindex` on localized studies, scripting-off rendering
 - [ ] T066 Copy sign-off: confirm nothing tagged `[not public yet]` in the content strategy ships in any locale, and that every popover link points at a public page
-- [ ] T067 [P] Re-verify research R11 against Google Search Central's current guidance on machine-translated pages and record the date checked in `specs/010-configuration-bar/research.md`
-- [ ] T068 [P] Update `src/components/pages/ColophonPage.tsx` copy in `en.ts`: the bar, three themes, seven locales, the machine-translation policy, and the Korean typefaces
+- [X] T067 [P] Re-verify research R11 against Google Search Central's current guidance on machine-translated pages and record the date checked in `specs/010-configuration-bar/research.md`
+- [X] T068 [P] Update `src/components/pages/ColophonPage.tsx` copy in `en.ts`: the bar, three themes, seven locales, the machine-translation policy, and the Korean typefaces
 - [ ] T069 Amend spec.md Status and close out: update `specs/010-configuration-bar/checklists/requirements.md` and move 010 to "Prior features" wording in `CLAUDE.md` when shipped
 - [ ] T070 Open the PR with the amendment, the gate results and the popover-link decision recorded in its description; squash merge after Jason's review, which publishes the feature
 

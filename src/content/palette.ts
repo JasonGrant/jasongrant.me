@@ -29,6 +29,12 @@ export function buildPaletteItems(
     hint: p.hints.external,
     action: { kind: "open-external", href },
   });
+  const cfg = (
+    group: "Theme" | "Bar",
+    label: string,
+    hint: string,
+    op: Extract<CommandPaletteItem["action"], { kind: "config" }>["op"],
+  ): CommandPaletteItem => ({ group, label, hint, action: { kind: "config", op } });
   const askItem: CommandPaletteItem[] = ASK_BUILT
     ? [
         {
@@ -72,5 +78,14 @@ export function buildPaletteItems(
       action: { kind: "view-source" },
     },
     ext(p.items.repo, site.github),
+    // The configuration bar, from the keyboard (FR-029).
+    cfg("Theme", p.items.themeDark, p.hints.theme, "theme:dark"),
+    cfg("Theme", p.items.themeLight, p.hints.theme, "theme:light"),
+    cfg("Theme", p.items.themeContrast, p.hints.theme, "theme:contrast"),
+    cfg("Bar", p.items.toggleLanguage, p.hints.switch, "toggle:lang"),
+    cfg("Bar", p.items.toggleAccessibility, p.hints.switch, "toggle:a11y"),
+    cfg("Bar", p.items.toggleInspect, p.hints.switch, "toggle:inspect"),
+    cfg("Bar", p.items.toggleGates, p.hints.switch, "toggle:gates"),
+    ...(ASK_BUILT ? [cfg("Bar", p.items.toggleAsk, p.hints.switch, "toggle:ask")] : []),
   ];
 }

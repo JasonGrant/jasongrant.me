@@ -227,6 +227,15 @@ and shared.
 
 **Fallback**: a per-locale `noindex` flag in `locales.ts`.
 
+**Re-checked 2026-12-11 (T067)**: Google has dropped its old advice to block auto-translated pages
+with robots.txt, and its spam policy on scaled content abuse lists automated translation only
+where the result adds little or no value; it does not call AI translation spam as such
+([Search Engine Journal](https://www.searchenginejournal.com/google-removes-robots-txt-guidance-for-blocking-auto-translated-pages/548870),
+[Search Engine Roundtable](https://www.seroundtable.com/google-softens-automated-translation-stance-39579.html)).
+The decision stands: index the listed pages, label them as machine translations, link to the
+English original, keep `hreflang`. The exact current text on developers.google.com was not
+retrievable in this check, so read the spam-policies page once before merge.
+
 **Numbers**: 24 new indexed URLs (4 listed pages x 6 locales) and 12 new unlisted ones.
 
 ## R12. Layout-shift check

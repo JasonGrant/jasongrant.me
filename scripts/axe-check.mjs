@@ -7,16 +7,9 @@ import { chromium } from "playwright";
 
 const ASK = "http://localhost:3000";
 
-const URLS = [
-  "http://localhost:3000/",
-  "http://localhost:3000/experience",
-  "http://localhost:3000/writing",
-  "http://localhost:3000/colophon",
-  // Unlisted case-study routes (constitution: unlisted routes are shipped
-  // pages for every gate). See specs/002-interactive-case-studies/ and
-  // specs/007-app-shell-case-study/.
-  "http://localhost:3000/work/internationalization",
-  "http://localhost:3000/work/app-shell",
+// English also runs these fixed pages: the deck and Ask Jason states have no other language
+// (the deck is untranslated, and the widget's states are played from one scripted stand-in).
+const STATIC_URLS = [
   // Unlisted presentation deck (constitution v1.3.0). "ci" is the CI
   // placeholder for the secret segment (DECK_SLUG=ci at build); the real
   // value never appears in this repo. See specs/008-presentation-deck/.
@@ -65,33 +58,43 @@ const URLS = [
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
+// Feature 010: every listed page and the two unlisted studies, in every language, in all three
+// themes, in six states of the configuration bar. 7 x 6 x 3 x 6 = 756 scans. `--locale fr`
+// runs one language's 108 (CI shards by language); with no flag every language runs.
+const LOCALES = ["en", "fr", "de", "es", "pt", "it", "ko"];
+const PAGES = [
+  "",
+  "/experience",
+  "/writing",
+  "/colophon",
+  "/work/internationalization",
+  "/work/app-shell",
+];
+const THEMES = ["dark", "light", "contrast"];
+// closed: the docked bar hidden; open: the bar showing; then each tab opened from its switch,
+// which are the first four switches in the bar (Language, Accessibility, Inspect, Gates).
+const TABS = ["lang", "a11y", "inspect", "gates"];
+
+const flag = process.argv.indexOf("--locale");
+const only = flag > -1 ? process.argv[flag + 1] : null;
+const locales = only ? LOCALES.filter((l) => l === only) : LOCALES;
+if (locales.length === 0) {
+  console.error(`Unknown --locale ${only}`);
+  process.exit(2);
+}
+
 const browser = await chromium.launch();
-const context = await browser.newContext();
-const page = await context.newPage();
-
 let totalViolations = 0;
+let scans = 0;
 
-for (const url of URLS) {
-  console.log(`\nTesting ${url}`);
-  await page.goto(url, { waitUntil: "networkidle" });
-  if (url.includes("ask=slow-health")) {
-    // Loading state: the panel is open and shows "Connecting…" while health is slow.
-    // innerText follows text-transform, and this line is set in capitals, so match any case.
-    await page.waitForFunction(() => /connecting/i.test(document.body.innerText), null, {
-      timeout: 15000,
-    });
-  } else if (url.includes("?ask=")) {
-    // Ask Jason: wait for the scenario to play out and the panel to stop moving.
-    await page.waitForSelector('[data-ask-settled="true"]', { timeout: 20000 });
-  }
+async function scan(page, label) {
   // Give intersection observers a beat to settle reveal animations.
   await page.waitForTimeout(400);
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-  if (results.violations.length === 0) {
-    console.log("  ✓ 0 violations");
-    continue;
-  }
+  scans++;
+  if (results.violations.length === 0) return;
   totalViolations += results.violations.length;
+  console.log(`\n${label}`);
   for (const v of results.violations) {
     console.log(`  ✗ ${v.id} (${v.impact}) — ${v.help}`);
     for (const n of v.nodes) {
@@ -102,10 +105,68 @@ for (const url of URLS) {
   }
 }
 
+for (const locale of locales) {
+  const prefix = locale === "en" ? "" : `/${locale}`;
+  for (const theme of THEMES) {
+    for (const closed of [true, false]) {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await context.addInitScript(
+        ([t, c]) => {
+          localStorage.setItem("jg.theme", t);
+          if (c) localStorage.setItem("jg.bar", "hidden");
+        },
+        [theme, closed],
+      );
+      const page = await context.newPage();
+      for (const path of PAGES) {
+        const url = `${ASK}${prefix}${path}`;
+        await page.goto(url, { waitUntil: "networkidle" });
+        if (closed) {
+          await scan(page, `${url} [${locale}, ${theme}, bar closed]`);
+          continue;
+        }
+        await scan(page, `${url} [${locale}, ${theme}, bar open]`);
+        // Each tab, opened from its switch, scanned, then closed again.
+        const switches = page.getByRole("switch");
+        for (const [i, tab] of TABS.entries()) {
+          await switches.nth(i).click();
+          await scan(page, `${url} [${locale}, ${theme}, ${tab} tab]`);
+          await switches.nth(i).click();
+        }
+      }
+      await context.close();
+    }
+    console.log(`${locale} ${theme}: done (${scans} scans so far)`);
+  }
+}
+
+// English also covers the deck and the Ask Jason states, once, in the default theme.
+if (locales.includes("en")) {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  for (const url of STATIC_URLS) {
+    console.log(`\nTesting ${url}`);
+    await page.goto(url, { waitUntil: "networkidle" });
+    if (url.includes("ask=slow-health")) {
+      // Loading state: the panel is open and shows "Connecting…" while health is slow.
+      // innerText follows text-transform, and this line is set in capitals, so match any case.
+      await page.waitForFunction(() => /connecting/i.test(document.body.innerText), null, {
+        timeout: 15000,
+      });
+    } else if (url.includes("?ask=")) {
+      // Ask Jason: wait for the scenario to play out and the panel to stop moving.
+      await page.waitForSelector('[data-ask-settled="true"]', { timeout: 20000 });
+    }
+    await scan(page, url);
+  }
+  await context.close();
+}
+
 await browser.close();
 
+console.log(`\n${scans} scans.`);
 if (totalViolations > 0) {
-  console.log(`\n${totalViolations} total violations. Failing.`);
+  console.log(`${totalViolations} total violations. Failing.`);
   process.exit(1);
 }
-console.log("\nAll routes pass WCAG 2.1 AA.");
+console.log("All routes pass WCAG 2.1 AA.");

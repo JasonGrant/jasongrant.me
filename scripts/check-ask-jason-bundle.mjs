@@ -63,7 +63,8 @@ const pages = walk(pagesDir).filter((f) => f.endsWith(".html"));
 const isDeck = (f) => relative(pagesDir, f).split(sep)[0] === "deck";
 // A page "has the site chrome" when it renders the top bar's home link. Pages without
 // it (the deck, the not-found page, standalone design spikes) never get the widget.
-const HOME_LINK = 'aria-label="jasongrant.me — home"';
+// The label is translated, so match any language: aria-label="jasongrant.me — <word>".
+const HOME_LINK = /aria-label="jasongrant\.me — [^"]+"/;
 
 /** The scripts a page loads on first load, as paths under the build directory. */
 function firstLoadScripts(html) {
@@ -123,10 +124,10 @@ if (mode === "private") {
 if (mode === "on") {
   for (const f of pages) {
     const html = pageText.get(f);
-    if (html.includes(HOME_LINK) && !html.includes("data-ask-jason")) {
+    if (HOME_LINK.test(html) && !html.includes("data-ask-jason")) {
       failures.push(`${relative(next, f)} has the site chrome but no entry bar`);
     }
-    if (html.includes(HOME_LINK) && !html.includes(ROW_MARKER)) {
+    if (HOME_LINK.test(html) && !html.includes(ROW_MARKER)) {
       failures.push(`${relative(next, f)} has the site chrome but no Ask Jason row in the bar`);
     }
     if (isDeck(f)) {
@@ -139,7 +140,7 @@ if (mode === "on") {
     if (found.length)
       failures.push(`${relative(next, f)} (first-load script) carries: ${found.join(", ")}`);
   }
-  const chromePages = pages.filter((f) => pageText.get(f).includes(HOME_LINK));
+  const chromePages = pages.filter((f) => HOME_LINK.test(pageText.get(f)));
   if (chromePages.length === 0) failures.push("no page with the site chrome was found");
   console.log(
     `on: ${chromePages.length} chrome pages, ${scriptText.size} first-load scripts checked`,

@@ -62,24 +62,17 @@
   right: -8px;
 }
 
-.tabWrap {
+.tablist {
   position: relative;
   z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  border-left: 1px solid var(--rule);
-}
-
-.tabWrap:first-of-type,
-.tabWrap[data-active="true"],
-.tabWrap[data-active="true"] + .tabWrap {
-  border-left-color: transparent;
+  display: flex;
 }
 
 .tab {
-  padding: 10px 4px 10px 14px;
+  flex: none;
+  padding: 10px 34px 10px 14px;
   border: 0;
+  border-left: 1px solid var(--rule);
   background: transparent;
   color: var(--ink);
   font-family: var(--font-mono);
@@ -88,22 +81,31 @@
   cursor: pointer;
 }
 
-.tabWrap:hover .tab {
+.tab:first-child,
+.tab[data-active="true"],
+.tab[data-active="true"] + .tab {
+  border-left-color: transparent;
+}
+
+.tab:hover {
   background: rgb(var(--ink-rgb) / 0.06);
 }
 
-.tabWrap[data-active="true"] .tab,
-.tabWrap[data-active="true"] .x {
+.tab[data-active="true"] {
   color: var(--bg);
   background: transparent;
 }
 
+/* Laid over each tab's reserved right edge; outside the tablist so it holds only tabs. */
 .x {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
   display: inline-grid;
   place-items: center;
   width: 22px;
   height: 22px;
-  margin: 0 8px 0 2px;
+  margin-top: -11px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -118,7 +120,11 @@
   background: rgb(var(--ink-rgb) / 0.12);
 }
 
-.tabWrap[data-active="true"] .x:hover {
+.x[data-active="true"] {
+  color: var(--bg);
+}
+
+.x[data-active="true"]:hover {
   background: color-mix(in srgb, var(--bg) 18%, transparent);
 }
 

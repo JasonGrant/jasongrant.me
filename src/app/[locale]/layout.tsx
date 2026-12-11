@@ -7,10 +7,8 @@ import { baseMetadata } from "@/lib/metadata";
 import classNames from "classnames";
 import type { Metadata, Viewport } from "next";
 
-// Route spike for feature 010 (research R1, task T002). The six non-English locales render
-// under /{locale}. Each root layout sets its own <html lang>, which is why the English tree
-// lives in (en) with a root layout of its own. T006 replaces this body with the shared
-// RootShell; src/i18n/locales.ts (T004) will supply the list.
+// The six translated languages render under /{locale}. Each root layout sets its own <html lang>,
+// which is why the English tree lives in (en) with a root layout of its own (research R1).
 
 // Not `dynamicParams = false`: a miss on that setting skips every not-found.tsx and shows
 // Next's unstyled default (found in the T002 spike). The page checks the prefix itself and

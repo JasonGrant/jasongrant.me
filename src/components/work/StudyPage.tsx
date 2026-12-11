@@ -20,6 +20,7 @@ import type { GlossaryText } from "@/content/studies/localize";
 import type {
   CaseStudy,
   ConceptDemoBlock,
+  ContentBlock,
   DemoId,
   EmailFlowBlock,
   FigureBlock,
@@ -43,6 +44,14 @@ export interface StudyCtx {
   glossary: GlossaryText;
   ui: Messages["study"];
   f: Formatter;
+}
+
+// Which depth shows a block (research R6): the overview and the closing result read on their
+// own at depth 1, the other prose sections add at depth 2, and the interactive demos,
+// walkthroughs, flows and figures belong to the deepest level.
+function depthOf(block: ContentBlock): 1 | 2 | 3 {
+  if (block.kind !== "prose") return 3;
+  return block.id === "overview" || block.id === "impact" || block.id === "outcome" ? 1 : 2;
 }
 
 const DEMO_COMPONENTS: Record<
@@ -212,6 +221,7 @@ function ProseBlock({
         id={block.id}
         className={`${styles.section} ${styles.wide}`}
         aria-labelledby={`${block.id}-heading`}
+        data-depth={depthOf(block)}
       >
         <h2 id={`${block.id}-heading`} className={styles.sectionHeading}>
           {block.heading}
@@ -230,7 +240,12 @@ function ProseBlock({
   }
 
   return (
-    <section id={block.id} className={styles.section} aria-labelledby={`${block.id}-heading`}>
+    <section
+      id={block.id}
+      className={styles.section}
+      aria-labelledby={`${block.id}-heading`}
+      data-depth={depthOf(block)}
+    >
       <h2 id={`${block.id}-heading`} className={styles.sectionHeading}>
         {block.heading}
       </h2>
@@ -242,7 +257,12 @@ function ProseBlock({
 function DemoBlock({ block, ctx }: { block: ConceptDemoBlock; ctx: StudyCtx }) {
   const DemoComponent = DEMO_COMPONENTS[block.demo];
   return (
-    <section id={block.id} className={styles.section} aria-labelledby={`${block.id}-heading`}>
+    <section
+      id={block.id}
+      className={styles.section}
+      aria-labelledby={`${block.id}-heading`}
+      data-depth={depthOf(block)}
+    >
       <h2 id={`${block.id}-heading`} className={styles.sectionHeading}>
         {demoTitle(block.demo, ctx.ui)}
       </h2>
@@ -289,6 +309,7 @@ function WalkthroughBlock({
       id={block.id}
       className={`${styles.section} ${styles.wide}`}
       aria-labelledby={`${block.id}-heading`}
+      data-depth={depthOf(block)}
     >
       <h2 id={`${block.id}-heading`} className={styles.sectionHeading}>
         {block.title}
@@ -305,6 +326,7 @@ function FigureSection({ block, ctx }: { block: FigureBlock; ctx: StudyCtx }) {
       id={block.id}
       className={`${styles.section} ${styles.wide} ${block.heading ? "" : styles.attached}`}
       aria-labelledby={block.heading ? `${block.id}-heading` : undefined}
+      data-depth={depthOf(block)}
     >
       {block.heading ? (
         <h2 id={`${block.id}-heading`} className={styles.sectionHeading}>
@@ -330,6 +352,7 @@ function EmailFlowSection({ block }: { block: EmailFlowBlock }) {
       id={block.id}
       className={`${styles.section} ${styles.wide}`}
       aria-labelledby={`${block.id}-heading`}
+      data-depth={depthOf(block)}
     >
       <h2 id={`${block.id}-heading`} className={styles.sectionHeading}>
         {block.heading}

@@ -2,7 +2,7 @@
 
 **Feature Branch**: `010-configuration-bar`
 **Created**: 2026-12-10
-**Status**: Draft
+**Status**: Implemented on branch `010-configuration-bar`, awaiting preview gates and Jason's sign-off (not merged)
 **Depends on**: `009` Ask Jason (owns the chat; this spec owns its on/off switch and the layout
 contract that lets the two share the screen)
 **Input**: User description: "A right vertical configuration bar that showcases my skills and

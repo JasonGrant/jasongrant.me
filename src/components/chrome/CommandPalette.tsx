@@ -1,6 +1,6 @@
 "use client";
 
-import { useAskJasonEnabled } from "@/components/config/ConfigProvider";
+import { type ConfigApi, useAskJasonEnabled, useConfig } from "@/components/config/ConfigProvider";
 import { buildPaletteItems } from "@/content/palette";
 import { useLocale } from "@/i18n/context";
 import { splitLocalePath } from "@/i18n/paths";
@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./CommandPalette.module.css";
 
-function runAction(action: PaletteAction, router: ReturnType<typeof useRouter>) {
+function runAction(action: PaletteAction, router: ReturnType<typeof useRouter>, cfg: ConfigApi) {
   switch (action.kind) {
     case "scroll-to": {
       if (typeof window === "undefined") return;
@@ -41,6 +41,27 @@ function runAction(action: PaletteAction, router: ReturnType<typeof useRouter>) 
     case "open-ask-jason":
       dispatchOpenAskJason();
       return;
+    case "config": {
+      const { state } = cfg;
+      switch (action.op) {
+        case "theme:dark":
+          return cfg.setTheme("dark");
+        case "theme:light":
+          return cfg.setTheme("light");
+        case "theme:contrast":
+          return cfg.setTheme("contrast");
+        case "toggle:lang":
+          return cfg.setLang(!state.langOn);
+        case "toggle:a11y":
+          return cfg.setSim(state.sim === "off" ? state.lastSim : "off");
+        case "toggle:inspect":
+          return cfg.setInspect(!state.inspect);
+        case "toggle:gates":
+          return cfg.setGates(!state.gatesOn);
+        case "toggle:ask":
+          return cfg.setAsk(!state.askJason);
+      }
+    }
   }
 }
 
@@ -53,6 +74,7 @@ export function CommandPalette() {
   const router = useRouter();
   const askArmed = useAskArmed();
   const askOn = useAskJasonEnabled();
+  const cfg = useConfig();
   const { locale, chrome } = useLocale();
   const paletteItems = useMemo(() => buildPaletteItems(chrome, locale), [chrome, locale]);
 
@@ -146,9 +168,9 @@ export function CommandPalette() {
     (item: CommandPaletteItem) => {
       setOpen(false);
       trackPaletteAction(item.group, item.label);
-      setTimeout(() => runAction(item.action, router), 50);
+      setTimeout(() => runAction(item.action, router, cfg), 50);
     },
-    [router],
+    [router, cfg],
   );
 
   const onInputKey = useCallback(
