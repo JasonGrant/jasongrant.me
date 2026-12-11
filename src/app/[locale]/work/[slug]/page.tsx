@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export function generateStaticParams() {
-  return PREFIXED_LOCALE_CODES.flatMap((locale) =>
+  return PREFIXED_LOCALE_CODES.filter((l) => l !== "ko").flatMap((locale) =>
     studySlugs().map(({ slug }) => ({ locale, slug })),
   );
 }

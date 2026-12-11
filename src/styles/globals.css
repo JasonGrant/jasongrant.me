@@ -89,9 +89,16 @@ html:has(.ask-reserve) {
    words kept whole at line breaks and no synthetic italic, because the Korean fonts have no
    italic. The system Korean font shows until the web font is ready. */
 html:lang(ko) {
-  --font-display: var(--font-noto-serif-kr), "Apple SD Gothic Neo", "Malgun Gothic",
+  --font-display: "AppleMyungjo", "Batang", "Noto Serif CJK KR", "Noto Serif KR",
     var(--font-petrona, "Times New Roman", serif);
-  --font-body: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic",
+  --font-body: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR",
+    var(--font-funnel-sans, system-ui, sans-serif);
+}
+
+/* Once the web fonts are cached (KoreanFonts, after the first view) they lead the stack. */
+html:lang(ko).ko-fonts {
+  --font-display: "Noto Serif KR", "AppleMyungjo", "Batang", var(--font-petrona, serif);
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
     var(--font-funnel-sans, system-ui, sans-serif);
 }
 

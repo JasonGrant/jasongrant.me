@@ -127,6 +127,16 @@ italic (FR-017).
 **Rationale**: CJK fonts are large. `optional` keeps CLS at 0; the system Korean font shows if
 Noto misses first paint. The existing Latin fonts use `display: "swap"` and are not changed.
 
+**Changed 2026-12-11 (implementation)**: next/font's Korean faces shipped about 250 `@font-face`
+slices (230 KB of render-blocking CSS) and cost Korean mobile Lighthouse about 25 points, and
+sharing one `[locale]` layout put that CSS on every language. So: Korean has its own route tree
+(a static `/ko` segment that wins over `[locale]`), and the faces are self-hosted subsets
+generated from the Korean catalog's own characters (`scripts/build-ko-fonts.mjs`, about 165 KB in
+two woff2 files, committed under `public/fonts/ko/`). The first Korean view uses the system
+Korean fonts; `KoreanFonts` warms the files after load and the next view turns them on before
+first paint (`html.ko-fonts`), so nothing swaps after load. Rerun the script when Korean text
+changes; a missing glyph falls back to the system font.
+
 **Check**: `scripts/patch-next-font.mjs` (the build fix from PR #15) must be confirmed against
 the two new families.
 

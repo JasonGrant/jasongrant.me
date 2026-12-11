@@ -2,9 +2,7 @@ import "@/styles/globals.css";
 
 import { RootShell } from "@/components/shell/RootShell";
 import { PREFIXED_LOCALE_CODES, isPrefixedLocaleCode } from "@/i18n/locales";
-import { notoSansKR, notoSerifKR } from "@/lib/fontsKo";
 import { baseMetadata } from "@/lib/metadata";
-import classNames from "classnames";
 import type { Metadata, Viewport } from "next";
 
 // The six translated languages render under /{locale}. Each root layout sets its own <html lang>,
@@ -14,7 +12,8 @@ import type { Metadata, Viewport } from "next";
 // Next's unstyled default (found in the T002 spike). The page checks the prefix itself and
 // calls notFound(), so an unknown prefix gets the styled 404 inside this layout.
 export function generateStaticParams() {
-  return PREFIXED_LOCALE_CODES.map((locale) => ({ locale }));
+  // Korean has its own tree under /ko.
+  return PREFIXED_LOCALE_CODES.filter((l) => l !== "ko").map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({
@@ -36,12 +35,5 @@ export default async function LocaleLayout({
 }: Readonly<{ children: React.ReactNode; params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   const code = isPrefixedLocaleCode(locale) ? locale : "en";
-  return (
-    <RootShell
-      locale={code}
-      className={code === "ko" ? classNames(notoSerifKR.variable, notoSansKR.variable) : undefined}
-    >
-      {children}
-    </RootShell>
-  );
+  return <RootShell locale={code}>{children}</RootShell>;
 }
