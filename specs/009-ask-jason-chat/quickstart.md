@@ -135,7 +135,17 @@ In DevTools → Application: only `sessionStorage["ask-jason.session"]` (and, in
 
 ## PR record
 
-Paste into the PR: Lighthouse scores for the six URLs on both profiles against the previous
-run; axe summary (page count, open-state count, 0 violations); the three bundle-check lines;
-first-words latency from the preview; the constitution version (v1.4.0 if D19 lands, else the
-PR note on the bounded unprompted motion); and the Vercel environment values set (names only).
+Recorded 2026-12-11.
+
+| Check | Result |
+|---|---|
+| Quality Gates on `main` (Lighthouse mobile and desktop, axe, bundle check) | Passed at `3260071` |
+| Lighthouse scores, last local run (2026-11-02) | Core pages 98 mobile, 100 desktop, CLS 0. `/work` 92 to 93 mobile |
+| axe, local, with the T070 fix | All routes and widget states pass; phone width passes closed and open |
+| Bundle check, local | `private` and `on` pass |
+| Constitution | v1.5.0 |
+| First-words latency | Not yet recorded (T065) |
+| Vercel variables (names only) | `NEXT_PUBLIC_ASK_JASON`, `NEXT_PUBLIC_ASK_JASON_API`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `ASK_JASON_PREVIEW_SECRET` |
+
+Left before launch: the VoiceOver pass (T056), a real iPhone and Android phone (T058), and the
+live checks (T065). Then set `NEXT_PUBLIC_ASK_JASON=on` and redeploy.

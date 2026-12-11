@@ -67,6 +67,20 @@
   visibility: hidden;
 }
 
+/* Invisible, but focusable (see Bar.tsx). 16 px stops iOS zooming the page. */
+.keyboardHold {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
+  pointer-events: none;
+}
+
 .bar {
   position: fixed;
   z-index: 20;

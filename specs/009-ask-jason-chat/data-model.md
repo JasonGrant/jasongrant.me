@@ -39,7 +39,7 @@ export interface Starter {
 
 export const ask = {
   greeting: "Ask me about my work, how I lead, or what I've written.",
-  placeholder: "Ask about my work, how I lead, or what I've written",
+  placeholder: "Ask about my work or writing",
   followUpPlaceholder: "Ask a follow-up",
   closedLabel: "Chat closed · email me",
   starters: [/* three Starter entries, Jason's copy */] as const,
@@ -208,9 +208,9 @@ failure sets `networkRetry`, returns the text to `draft`, and keeps the widget i
 
 | Mode | When | Field | Button |
 |---|---|---|---|
-| `rotating` | no conversation, not interacted, not reduced motion, rotation cycles < 3 | rotating overlay, native placeholder hidden | "Ask Jason →" |
-| `static` | otherwise before a conversation | static placeholder | "Ask Jason →" |
-| `follow-up` | conversation exists, widget `conversation` and closed | "Ask a follow-up" | "Ask Jason →" |
+| `rotating` | no conversation, not interacted, not reduced motion, rotation cycles < 3 | rotating overlay, native placeholder hidden | "Ask Jason" (arrow on phones) |
+| `static` | otherwise before a conversation | static placeholder | "Ask Jason" (arrow on phones) |
+| `follow-up` | conversation exists, widget `conversation` and closed | "Ask a follow-up" | "Ask Jason" (arrow on phones) |
 | `closed` | widget `ended`, `address-limit` or `cta` and closed | no field; the bar is one button | "Chat closed · email me" |
 
 ### Focus targets

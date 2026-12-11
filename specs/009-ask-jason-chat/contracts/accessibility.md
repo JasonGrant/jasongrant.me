@@ -28,7 +28,8 @@ Spec FR-038 to FR-045, Story 5. WCAG 2.1 AA throughout; 2.2's 2.4.11 and 2.5.8 a
 | Event | Focus goes to |
 |---|---|
 | open by send from the bar | composer |
-| open with empty draft, or from the palette | heading |
+| tap on the bar on a phone | composer, with the keyboard up (a hidden field holds it while the code loads) |
+| open with empty draft on tablet or desktop, or from the palette | heading |
 | close (Escape, Close, swipe, scrim, bar) | the bar's field; the bar's button when the bar is in `closed` mode; if the bar is off-screen it is scrolled into view first |
 | Stop control disappears | composer |
 | Try again (network) | composer, with the text restored |

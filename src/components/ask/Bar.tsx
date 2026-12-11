@@ -42,6 +42,7 @@ export default function Bar() {
   const bar = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const closedButton = useRef<HTMLButtonElement>(null);
+  const keyboardHold = useRef<HTMLInputElement>(null);
   const previousPhase = useRef(phase);
   // The field is UNCONTROLLED on purpose. A controlled field makes React put the old value back
   // after every keystroke whose render has not committed yet, and in production builds commits
@@ -183,6 +184,18 @@ export default function Bar() {
   return (
     <>
       <div className={styles.halo} data-open={open ? "true" : "false"} aria-hidden="true" />
+      {phone ? (
+        // iPhones raise the keyboard only for a focus made inside the tap itself, and
+        // on the first open the composer's code is still on its way. This field takes
+        // the focus at once; the sheet moves it to the composer when that exists.
+        <input
+          ref={keyboardHold}
+          className={styles.keyboardHold}
+          type="text"
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+      ) : null}
       <div
         ref={bar}
         className={styles.bar}
@@ -257,6 +270,7 @@ export default function Bar() {
                 className={styles.tapLayer}
                 aria-label="Ask Jason"
                 onClick={() => {
+                  keyboardHold.current?.focus({ preventScroll: true });
                   firstIntent();
                   requestOpen("bar");
                 }}
