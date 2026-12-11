@@ -1,5 +1,6 @@
 "use client";
 
+import { useAskJasonEnabled } from "@/components/config/ConfigProvider";
 import { buildPaletteItems } from "@/content/palette";
 import { useLocale } from "@/i18n/context";
 import { splitLocalePath } from "@/i18n/paths";
@@ -51,6 +52,7 @@ export function CommandPalette() {
   const triggerRef = useRef<Element | null>(null);
   const router = useRouter();
   const askArmed = useAskArmed();
+  const askOn = useAskJasonEnabled();
   const { locale, chrome } = useLocale();
   const paletteItems = useMemo(() => buildPaletteItems(chrome, locale), [chrome, locale]);
 
@@ -133,10 +135,12 @@ export function CommandPalette() {
   const filtered = useMemo<CommandPaletteItem[]>(() => {
     const q = query.trim().toLowerCase();
     // "Ask Jason" appears only where the widget is available in this browser.
-    const items = paletteItems.filter((it) => it.action.kind !== "open-ask-jason" || askArmed);
+    const items = paletteItems.filter(
+      (it) => it.action.kind !== "open-ask-jason" || (askArmed && askOn),
+    );
     if (!q) return items;
     return items.filter((it) => `${it.label} ${it.group} ${it.hint}`.toLowerCase().includes(q));
-  }, [query, askArmed, paletteItems]);
+  }, [query, askArmed, askOn, paletteItems]);
 
   const run = useCallback(
     (item: CommandPaletteItem) => {

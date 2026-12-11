@@ -1,5 +1,6 @@
 "use client";
 
+import { inspectable } from "@/components/config/inspectable";
 import { useLocale } from "@/i18n/context";
 import type { Messages } from "@/i18n/messages/en";
 import { splitLocalePath } from "@/i18n/paths";
@@ -126,7 +127,11 @@ export function LeftRail({ sections: sectionsProp }: { sections?: Section[] } = 
   if (sections.length === 0) return null;
 
   return (
-    <nav className={styles.rail} aria-label={chrome.sectionNav}>
+    <nav
+      className={styles.rail}
+      aria-label={chrome.sectionNav}
+      {...inspectable("LeftRail", "src/components/chrome/LeftRail.tsx")}
+    >
       <ul className={styles.list}>
         {sections.map(({ id, label }) => (
           <li key={id} className={classNames(styles.item, { [styles.active]: active === id })}>

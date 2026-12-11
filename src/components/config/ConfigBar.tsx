@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/i18n/context";
+import { fill } from "@/i18n/fill";
 import { getLocale } from "@/i18n/locales";
 import { useAskArmed } from "@/lib/askArmed";
 import { useEffect, useId, useRef } from "react";
@@ -211,7 +212,13 @@ export function ConfigBar() {
             label={config.rows.gates}
             on={state.gatesOn}
             onToggle={cfg.setGates}
-            second={state.gatesOn ? config.on : config.off}
+            second={
+              state.gatesOn
+                ? state.gatesPass === null
+                  ? config.on
+                  : fill(config.status.summaryGates, { pass: state.gatesPass, total: 6 })
+                : config.off
+            }
             info={<InfoPopover row={config.rows.gates} entries={pop.gates} />}
           />
           {armed ? (

@@ -1,0 +1,190 @@
+/* Shared styles for the bottom bar's panels. 13px (--fs-meta) for tables, controls and status
+   lines; 17px (--fs-body) for narration sentences. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.segment {
+  padding: 6px 12px;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  cursor: pointer;
+}
+
+.segment:last-child {
+  border-right: 0;
+}
+
+.segment:hover {
+  color: var(--ink);
+}
+
+.segment[aria-checked="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.tableWrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+}
+
+.table th,
+.table td {
+  padding: 6px 12px 6px 0;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table thead th {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.table tr[data-here="true"] th,
+.table tr[data-here="true"] td {
+  color: var(--accent);
+}
+
+.here {
+  display: block;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+.note {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+}
+
+.status {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+
+.narration {
+  margin: 12px 0 4px;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.did {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.label {
+  margin: 14px 0 6px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn:disabled {
+  color: var(--ink-mute);
+  cursor: default;
+}
+
+.btn[data-on="true"],
+.btn[aria-checked="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.caption {
+  margin: 12px 0 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.facts dt {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.facts code {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.chip {
+  display: inline-block;
+  margin: 0 12px 2px 0;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}

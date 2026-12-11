@@ -1,3 +1,4 @@
+import { inspectable } from "@/components/config/inspectable";
 import { site } from "@/content/site";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
@@ -22,7 +23,13 @@ export function NowBlock({
     substack: external(site.socials.substack),
   };
   return (
-    <section className={styles.now} id="now" aria-labelledby="now-heading" data-depth="2">
+    <section
+      className={styles.now}
+      id="now"
+      aria-labelledby="now-heading"
+      data-depth="2"
+      {...inspectable("NowBlock", "src/components/home/NowBlock.tsx")}
+    >
       <div className={styles.fence}>
         <div className={styles.header} data-reveal>
           <span className={styles.path} id="now-heading">

@@ -1,0 +1,103 @@
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px 40px;
+}
+
+@media (max-width: 767px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.h {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.runRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress {
+  flex: 1;
+  height: 6px;
+  accent-color: var(--accent);
+}
+
+.checks,
+.release {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-meta);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 18px 1fr auto auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  font-size: var(--fs-meta);
+  line-height: 1;
+}
+
+.check[data-state="running"] .mark {
+  border-color: var(--accent);
+  border-top-color: transparent;
+  animation: spin 800ms linear infinite;
+}
+
+.check[data-state="pass"] .mark {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.check[data-state="fail"] .mark {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.threshold {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+
+.value {
+  min-width: 56px;
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.release li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check[data-state="running"] .mark {
+    animation: none;
+  }
+}

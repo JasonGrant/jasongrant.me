@@ -132,7 +132,7 @@ export default function Bar() {
   useEffect(() => {
     if (!rotating || open) return;
     return startRotation(setGhost, ask.starters);
-  }, [rotating, open]);
+  }, [rotating, open, ask.starters]);
 
   // The occasional colour nudge (spec FR-004b).
   useEffect(() => {

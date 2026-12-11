@@ -1,3 +1,4 @@
+import { inspectable } from "@/components/config/inspectable";
 import { ArrowOut } from "@/components/primitives/ArrowOut";
 import { MarkTile } from "@/components/primitives/MarkTile";
 import type { Formatter } from "@/i18n/format";
@@ -20,7 +21,15 @@ export function WorkEntry({ entry, m, f, first = false }: Props) {
   const sentences = text.sentences as Msg[];
   const bullets = text.bullets as Msg[];
   return (
-    <article className={classNames(styles.entry, { [styles.first]: first })} id={entry.id}>
+    <article
+      className={classNames(styles.entry, { [styles.first]: first })}
+      id={entry.id}
+      {...inspectable("WorkEntry", "src/components/home/WorkEntry.tsx", {
+        id: entry.id,
+        org: entry.org,
+        mark: entry.mark?.kind === "logo" ? entry.mark.key : undefined,
+      })}
+    >
       <div className={styles.meta}>
         <span className={styles.org}>
           {entry.mark && <MarkTile mark={entry.mark} title={entry.org} />}

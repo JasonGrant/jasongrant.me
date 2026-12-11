@@ -3,27 +3,29 @@
    .wide), never left, so they never collide with the rail (constitution v1.2.3). */
 .page {
   position: relative;
+  /* The bottom bar's height keeps the last content clear of it (--dock-h is 0 without tabs). */
+  scroll-margin-bottom: var(--dock-h, 0px);
   z-index: 1;
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 56px 56px 64px;
+  padding: 56px 56px calc(64px + var(--dock-h, 0px));
 }
 
 @media (max-width: 720px) {
   .page {
-    padding: 40px 24px 56px;
+    padding: 40px 24px calc(56px + var(--dock-h, 0px));
   }
 }
 
 /* Room below the last content for the Ask Jason entry bar (mode "on" only), so the
    footer's last row can scroll clear of it. */
 .withAskBar {
-  padding-bottom: calc(64px + 72px);
+  padding-bottom: calc(64px + 72px + var(--dock-h, 0px));
 }
 
 @media (max-width: 720px) {
   .withAskBar {
-    padding-bottom: calc(56px + 72px);
+    padding-bottom: calc(56px + 72px + var(--dock-h, 0px));
   }
 }
 

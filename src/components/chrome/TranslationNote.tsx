@@ -1,5 +1,6 @@
 "use client";
 
+import { inspectable } from "@/components/config/inspectable";
 import { useLocale } from "@/i18n/context";
 import { localizedPath, splitLocalePath } from "@/i18n/paths";
 import { usePathname } from "next/navigation";
@@ -13,7 +14,11 @@ export function TranslationNote() {
   if (locale === "en") return null;
   const n = chrome.translationNote;
   return (
-    <p className={styles.note} data-translation-note>
+    <p
+      className={styles.note}
+      data-translation-note
+      {...inspectable("TranslationNote", "src/components/chrome/TranslationNote.tsx", { locale })}
+    >
       <span>{n.text}</span>{" "}
       <a href={localizedPath("en", splitLocalePath(pathname).path)} hrefLang="en" lang="en">
         {n.viewOriginal}

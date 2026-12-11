@@ -78,6 +78,10 @@ function firstLoadScripts(html) {
 const failures = [];
 const notes = [];
 const hits = (text, list = markers) => list.filter((m) => text.includes(m));
+// The configuration bar's Ask Jason row (feature 010, contracts/ask-jason-toggle.md). Its
+// attribute name is a string in the bar's own script in every build, so it is looked for in
+// page HTML only: the server never renders the row unless the widget is "on".
+const ROW_MARKER = "data-config-ask-row";
 
 const pageText = new Map(pages.map((f) => [f, readFileSync(f, "utf8")]));
 const scriptsOf = new Map(pages.map((f) => [f, firstLoadScripts(pageText.get(f))]));
@@ -90,7 +94,7 @@ if (mode === "off") {
   const files = [...pages, ...walk(staticDir)];
   for (const f of files) {
     const text = pageText.get(f) ?? readFileSync(f, "utf8");
-    const found = hits(text);
+    const found = hits(text, pageText.has(f) ? [...markers, ROW_MARKER] : markers);
     if (found.length) failures.push(`${relative(next, f)} carries: ${found.join(", ")}`);
   }
   console.log(`off: searched ${files.length} files for ${markers.length} markers`);
@@ -99,7 +103,7 @@ if (mode === "off") {
 if (mode === "private") {
   const allowedInFirstLoad = ["ask-jason.preview-key"];
   for (const f of pages) {
-    const found = hits(pageText.get(f));
+    const found = hits(pageText.get(f), [...markers, ROW_MARKER]);
     if (found.length) failures.push(`${relative(next, f)} (page) carries: ${found.join(", ")}`);
   }
   for (const [f, text] of scriptText) {
@@ -121,6 +125,9 @@ if (mode === "on") {
     const html = pageText.get(f);
     if (html.includes(HOME_LINK) && !html.includes("data-ask-jason")) {
       failures.push(`${relative(next, f)} has the site chrome but no entry bar`);
+    }
+    if (html.includes(HOME_LINK) && !html.includes(ROW_MARKER)) {
+      failures.push(`${relative(next, f)} has the site chrome but no Ask Jason row in the bar`);
     }
     if (isDeck(f)) {
       const found = hits(html);

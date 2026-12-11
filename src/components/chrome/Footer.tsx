@@ -1,3 +1,4 @@
+import { inspectable } from "@/components/config/inspectable";
 import { ArrowOut } from "@/components/primitives/ArrowOut";
 import { site } from "@/content/site";
 import type { LocaleCode } from "@/i18n/locales";
@@ -8,7 +9,10 @@ import styles from "./Footer.module.css";
 export function Footer({ locale }: { locale: LocaleCode }) {
   const c = getMessages(locale).chrome;
   return (
-    <footer className={styles.footer}>
+    <footer
+      className={styles.footer}
+      {...inspectable("Footer", "src/components/chrome/Footer.tsx")}
+    >
       <nav className={styles.links} aria-label={c.elsewhere}>
         <a href={site.socials.github} target="_blank" rel="noreferrer">
           GitHub

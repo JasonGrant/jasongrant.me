@@ -1,3 +1,4 @@
+import { inspectable } from "@/components/config/inspectable";
 import { writing } from "@/content/writing";
 import type { Formatter } from "@/i18n/format";
 import { postMonthYear } from "@/lib/postDate";
@@ -6,7 +7,10 @@ import styles from "./ArchiveList.module.css";
 export function ArchiveList({ f }: { f: Formatter }) {
   const sorted = [...writing].sort((a, b) => (a.isoDate < b.isoDate ? 1 : -1));
   return (
-    <ol className={styles.list}>
+    <ol
+      className={styles.list}
+      {...inspectable("ArchiveList", "src/components/writing/ArchiveList.tsx")}
+    >
       {sorted.map((entry) => (
         <li key={entry.href} className={styles.item}>
           <a href={entry.href} target="_blank" rel="noreferrer" className={styles.row}>

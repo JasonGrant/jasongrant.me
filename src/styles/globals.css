@@ -44,7 +44,7 @@ body {
    clear of the fixed bar (WCAG 2.2 SC 2.4.11). :has() is absent in Firefox below 121;
    there the reserved padding alone still keeps the footer reachable. */
 html:has(.ask-reserve) {
-  scroll-padding-bottom: 96px;
+  scroll-padding-bottom: calc(96px + var(--dock-h, 0px));
 }
 
 :focus-visible {
@@ -127,4 +127,17 @@ html:lang(ko) {
 html.js:not([data-depth-max]) :is([data-depth="2"], [data-depth="3"]),
 html.js[data-depth-max="2"] [data-depth="3"] {
   display: none;
+}
+
+/* Accessibility simulation: 200% zoom on the page column, with its measure halved so it wraps
+   as a zoomed page would, and the narrow padding forced (specs/010-configuration-bar, FR-020). */
+html[data-sim-zoom] [data-page-column] {
+  zoom: 2;
+  max-width: calc((100vw - var(--bar-w, 0px)) / 2);
+  padding-inline: 24px;
+}
+
+/* Screen-reader simulation: the page recedes so the current stop's outline reads. */
+html[data-sim-sr] [data-page-column] {
+  opacity: 0.18;
 }

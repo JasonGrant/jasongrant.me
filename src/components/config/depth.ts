@@ -54,7 +54,10 @@ export function applyDepth(depth: Depth, animate: boolean): void {
     else html.setAttribute(ATTR, String(depth));
   };
 
-  if (!animate || reduce) return set();
+  if (!animate || reduce) {
+    set();
+    return;
+  }
 
   if (depth > current) {
     set();
@@ -75,7 +78,10 @@ export function applyDepth(depth: Depth, animate: boolean): void {
 
   // Closing: fade out, then collapse, then hide.
   const running = blocks.filter((el) => !el.hasAttribute("data-inline") && isVisible(el));
-  if (running.length === 0) return set();
+  if (running.length === 0) {
+    set();
+    return;
+  }
   const anims = running.map((el) => {
     const h = el.getBoundingClientRect().height;
     return el.animate(

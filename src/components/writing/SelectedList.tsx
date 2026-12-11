@@ -1,3 +1,4 @@
+import { inspectable } from "@/components/config/inspectable";
 import { writing } from "@/content/writing";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
@@ -7,7 +8,10 @@ import styles from "./SelectedList.module.css";
 export function SelectedList({ m, f }: { m: Messages; f: Formatter }) {
   const selected = writing.filter((w) => w.selected);
   return (
-    <div className={styles.list}>
+    <div
+      className={styles.list}
+      {...inspectable("SelectedList", "src/components/writing/SelectedList.tsx")}
+    >
       {selected.map((entry) => {
         const slug = entry.href.split("/").pop() ?? "";
         const blurb = m.writing.blurbs[slug];

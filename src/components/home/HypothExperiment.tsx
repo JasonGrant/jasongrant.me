@@ -1,3 +1,4 @@
+import { inspectable } from "@/components/config/inspectable";
 import { ArrowOut } from "@/components/primitives/ArrowOut";
 import { MarkTile } from "@/components/primitives/MarkTile";
 import type { Messages } from "@/i18n/messages/en";
@@ -8,7 +9,13 @@ export function HypothExperiment({ experiment, m }: { experiment: TExperiment; m
   const text = m.work.experiments[experiment.id];
   const tag = text.stage ? `${experiment.index} · ${text.stage}` : experiment.index;
   return (
-    <div className={styles.sub}>
+    <div
+      className={styles.sub}
+      {...inspectable("HypothExperiment", "src/components/home/HypothExperiment.tsx", {
+        id: experiment.id,
+        index: experiment.index,
+      })}
+    >
       <span className={styles.mark}>
         <MarkTile mark={experiment.mark} title={experiment.name} />
       </span>

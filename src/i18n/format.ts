@@ -14,6 +14,8 @@ export interface Formatter {
   percent(fraction: number, maximumFractionDigits?: number): string;
   /** "May 2026" (short month by default). Month is 1 to 12. */
   monthYear(year: number, month: number, style?: "short" | "long"): string;
+  /** "19 May 2026" in the language's medium date style. */
+  date(year: number, month: number, day: number): string;
   /** "2021–2025", with `presentLabel` standing in when `to` is "present". */
   yearRange(from: number, to: number | "present", presentLabel: string): string;
   /** "A, B and C" in the page's language. */
@@ -71,6 +73,10 @@ export function createFormatter(code: LocaleCode): Formatter {
     monthYear: (year, month, style = "short") =>
       new Intl.DateTimeFormat(tag, { month: style, year: "numeric", timeZone: "UTC" }).format(
         new Date(Date.UTC(year, month - 1, 1)),
+      ),
+    date: (year, month, day) =>
+      new Intl.DateTimeFormat(tag, { dateStyle: "medium", timeZone: "UTC" }).format(
+        new Date(Date.UTC(year, month - 1, day)),
       ),
     yearRange: (from, to, presentLabel) =>
       `${f.number(from, { useGrouping: false })}–${

@@ -40,6 +40,27 @@ export default function AskJasonRoot() {
     return () => mq.removeEventListener("change", apply);
   }, []);
 
+  // Tell the page whether the panel or sheet is open: the configuration bar goes inert while
+  // it is (spec 010, ask-jason-toggle.md). Nothing here imports the bar.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (phase === "closed") html.removeAttribute("data-ask-panel");
+    else html.setAttribute("data-ask-panel", "open");
+    return () => html.removeAttribute("data-ask-panel");
+  }, [phase]);
+
+  // The visitor switched Ask Jason off in the configuration bar: close an open panel (FR-027).
+  useEffect(() => {
+    const html = document.documentElement;
+    const mo = new MutationObserver(() => {
+      if (html.getAttribute("data-ask") === "off" && getAsk().phase !== "closed") {
+        actions.requestClose();
+      }
+    });
+    mo.observe(html, { attributes: true, attributeFilter: ["data-ask"] });
+    return () => mo.disconnect();
+  }, []);
+
   // Consume the open request the bar (or the palette) left for us.
   useEffect(() => {
     if (!request) return;

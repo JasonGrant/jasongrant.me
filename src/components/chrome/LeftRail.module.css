@@ -74,3 +74,11 @@
     display: none;
   }
 }
+
+/* From 1100px to 1279px the docked configuration bar leaves no room for the rail beside the
+   720px column, so the rail hides until the bar is hidden (spec edge case). */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  :global(html:not([data-bar="hidden"])) .rail {
+    display: none;
+  }
+}

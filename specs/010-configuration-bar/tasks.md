@@ -85,10 +85,10 @@ depends on it.
 
 - [X] T025 Create `src/components/config/ConfigProvider.tsx` with the state, persistence and transitions in data-model.md, publishing `--bar-w` and `--dock-h` on `<html>`, and mount it in `ChromeShell.tsx`
 - [X] T026 Create `src/components/config/ConfigBar.tsx` and `ConfigBar.module.css`: 296px, docked from 1100px with the width reserved by a media query, overlay below with a floating Configure button, Escape and Hide, focus return, server-rendered row frames, 13px and 17px type only (contracts/config-bar.md, research R13)
-- [ ] T027 Shift the page column for the docked bar in `src/app/(en)/(main)/layout.module.css` and `src/app/(en)/work/[slug]/layout.module.css` without narrowing the 720px measure, and hide the left rail from 1100px to 1279px while docked in `src/components/chrome/LeftRail.module.css`
+- [X] T027 Shift the page column for the docked bar in `src/app/(en)/(main)/layout.module.css` and `src/app/(en)/work/[slug]/layout.module.css` without narrowing the 720px measure, and hide the left rail from 1100px to 1279px while docked in `src/components/chrome/LeftRail.module.css`
 - [X] T028 [P] Create `src/components/config/InfoPopover.tsx` with the close button exactly over the info button, focus handling, and entries typed as link, unlisted (named, no link) or gap (FR-003, FR-004, research R14)
-- [ ] T029 Create `src/components/config/BottomBar.tsx` and `BottomBar.module.css`: ARIA tabs, arrow keys, Delete to close, separate close buttons, sliding active shape with SVG feet, Minimize and Expand with chevron, height easing that continues from the current height, a tab row that scrolls sideways on narrow screens and scrolls the active tab into view, reduced-motion fallbacks (contracts/bottom-bar.md, research R10)
-- [ ] T030 Carry the open tabs, front tab and minimized flag through one language navigation in `sessionStorage` in `ConfigProvider.tsx` (research R17)
+- [X] T029 Create `src/components/config/BottomBar.tsx` and `BottomBar.module.css`: ARIA tabs, arrow keys, Delete to close, separate close buttons, sliding active shape with SVG feet, Minimize and Expand with chevron, height easing that continues from the current height, a tab row that scrolls sideways on narrow screens and scrolls the active tab into view, reduced-motion fallbacks (contracts/bottom-bar.md, research R10)
+- [X] T030 Carry the open tabs, front tab and minimized flag through one language navigation in `sessionStorage` in `ConfigProvider.tsx` (research R17)
 
 **Checkpoint**: All seven locales render every in-scope route. `tsc` fails if a key is removed
 from any locale. The bar and an empty bottom bar work by keyboard in three themes.
@@ -121,9 +121,9 @@ matches the visible word count, nothing shifts on load, and with scripting off e
 **Independent Test**: Every route renders in all seven locales with no untranslated strings,
 correct formatting and `lang`, and the Language tab shows one comparison table.
 
-- [ ] T038 [US2] Build the Language row and its transitions in `ConfigBar.tsx` and `ConfigProvider.tsx`: on opens the tab and keeps the page's language; off navigates to the English path (data-model.md)
-- [ ] T039 [US2] Create `src/components/config/panels/LanguagePanel.tsx`: segmented control with English first, navigation to the same route in the chosen locale preserving the hash, focus returned to the chosen option on arrival
-- [ ] T040 [US2] Add the comparison table to `LanguagePanel.tsx`: locales as rows, formats as columns, the page's locale marked, compact number and currency columns labelled as samples (FR-016)
+- [X] T038 [US2] Build the Language row and its transitions in `ConfigBar.tsx` and `ConfigProvider.tsx`: on opens the tab and keeps the page's language; off navigates to the English path (data-model.md)
+- [X] T039 [US2] Create `src/components/config/panels/LanguagePanel.tsx`: segmented control with English first, navigation to the same route in the chosen locale preserving the hash, focus returned to the chosen option on arrival
+- [X] T040 [US2] Add the comparison table to `LanguagePanel.tsx`: locales as rows, formats as columns, the page's locale marked, compact number and currency columns labelled as samples (FR-016)
 - [ ] T041 [US2] Fill the Language info popover and rerun `scripts/translate.mjs` for this story's new keys, then check German and Portuguese labels wrap without clipping in the bar and tab row (spec edge case "Copy length")
 
 **Checkpoint**: User Stories 1 and 2 work on every route in every locale.
@@ -137,12 +137,12 @@ correct formatting and `lang`, and the Language tab shows one comparison table.
 **Independent Test**: Each mode starts, narrates, can be switched and stops cleanly, and leaves
 the page exactly as it was.
 
-- [ ] T042 [US3] Create `src/components/config/overlay/Overlay.tsx`, the shared overlay over the page column redrawn on resize, scroll and state change (research R7)
-- [ ] T043 [P] [US3] Create `src/components/config/simulations/colorVision.tsx`: four SVG color-matrix filters applied to the page column only (research R8)
-- [ ] T044 [P] [US3] Create `src/components/config/simulations/zoom.ts` and `contrast.ts`: 200% zoom on the page column, using CSS `zoom: 2` on the column with the narrow layout forced, and checked in Safari, Chrome and Firefox before settling on it (fall back to a scale variable on the type and spacing tokens if any of the three misbehaves); more contrast switches to the high-contrast theme and restores the previous one (FR-020)
-- [ ] T045 [US3] Create `src/components/config/simulations/keyboard.tsx`: numbered focus order from the real focusable elements, Previous and Next; turns Inspect off
-- [ ] T046 [US3] Create `src/components/config/simulations/screenReader.tsx`: stops built from landmarks, headings, lists, links and text, captions, Next, Previous, Next heading, Next link, and "Speak aloud" only where speech synthesis exists (FR-021); turns Inspect off
-- [ ] T047 [US3] Create `src/components/config/panels/AccessibilityPanel.tsx` and the Accessibility row: segmented control with color vision first, "Simulation" label, one narration sentence and one "What I did" line per mode, last mode remembered for the session (FR-019, FR-020); then rerun `scripts/translate.mjs` for this story's new keys
+- [X] T042 [US3] Create `src/components/config/overlay/Overlay.tsx`, the shared overlay over the page column redrawn on resize, scroll and state change (research R7)
+- [X] T043 [P] [US3] Create `src/components/config/simulations/colorVision.tsx`: four SVG color-matrix filters applied to the page column only (research R8)
+- [X] T044 [P] [US3] Create `src/components/config/simulations/zoom.ts` and `contrast.ts`: 200% zoom on the page column, using CSS `zoom: 2` on the column with the narrow layout forced, and checked in Safari, Chrome and Firefox before settling on it (fall back to a scale variable on the type and spacing tokens if any of the three misbehaves); more contrast switches to the high-contrast theme and restores the previous one (FR-020)
+- [X] T045 [US3] Create `src/components/config/simulations/keyboard.tsx`: numbered focus order from the real focusable elements, Previous and Next; turns Inspect off
+- [X] T046 [US3] Create `src/components/config/simulations/screenReader.tsx`: stops built from landmarks, headings, lists, links and text, captions, Next, Previous, Next heading, Next link, and "Speak aloud" only where speech synthesis exists (FR-021); turns Inspect off
+- [X] T047 [US3] Create `src/components/config/panels/AccessibilityPanel.tsx` and the Accessibility row: segmented control with color vision first, "Simulation" label, one narration sentence and one "What I did" line per mode, last mode remembered for the session (FR-019, FR-020); then rerun `scripts/translate.mjs` for this story's new keys
 
 **Checkpoint**: Each simulation leaves no trace when stopped, in all three themes.
 
@@ -155,10 +155,10 @@ the page exactly as it was.
 **Independent Test**: Every inspectable component shows a file path that exists and token names
 that exist in `src/styles/tokens.css`.
 
-- [ ] T048 [US4] Create `src/components/config/inspectable.ts` and add `data-c`, `data-file` and public `data-props` to the components under `src/components/home/`, `experience/`, `writing/`, `primitives/` and `chrome/` (FR-022)
-- [ ] T049 [US4] Draw component boxes and name tags in `Overlay.tsx` and handle selection by pointer and keyboard
-- [ ] T050 [US4] Create `src/components/config/panels/InspectPanel.tsx` and the Inspect row: empty state, then file, props, size, type token, color token and spacing from computed styles mapped back to token names, updating on theme change, plus "Show the grid" (FR-023); then rerun `scripts/translate.mjs` for this story's new keys
-- [ ] T051 [P] [US4] Write `scripts/check-inspect-data.mjs` to assert every `data-file` exists and every token name is in `tokens.css`, and add it to `.github/workflows/quality.yml`
+- [X] T048 [US4] Create `src/components/config/inspectable.ts` and add `data-c`, `data-file` and public `data-props` to the components under `src/components/home/`, `experience/`, `writing/`, `primitives/` and `chrome/` (FR-022)
+- [X] T049 [US4] Draw component boxes and name tags in `Overlay.tsx` and handle selection by pointer and keyboard
+- [X] T050 [US4] Create `src/components/config/panels/InspectPanel.tsx` and the Inspect row: empty state, then file, props, size, type token, color token and spacing from computed styles mapped back to token names, updating on theme change, plus "Show the grid" (FR-023); then rerun `scripts/translate.mjs` for this story's new keys
+- [X] T051 [P] [US4] Write `scripts/check-inspect-data.mjs` to assert every `data-file` exists and every token name is in `tokens.css`, and add it to `.github/workflows/quality.yml`
 
 **Checkpoint**: Inspect works beside the color-vision simulation and is turned off by keyboard and screen-reader modes.
 
@@ -171,9 +171,9 @@ that exist in `src/styles/tokens.css`.
 **Independent Test**: The live checks agree with the CI axe run on the same page, and the release
 section shows the real latest run or says it is unavailable.
 
-- [ ] T052 [P] [US5] Create the six checks in `src/components/config/gates/checks.ts` (layout shift on page content only, lowest text contrast, smallest text, heading order, link names, declared language) per contracts/gates.md and research R12
-- [ ] T053 [P] [US5] Create `src/components/config/gates/releaseStatus.ts`: fetch the latest completed "Quality Gates" run on `main` after the tab opens, cache in `sessionStorage`, return null on any error (research R9)
-- [ ] T054 [US5] Create `src/components/config/panels/GatesPanel.tsx` and the Gates row: paced run with progress and counter, totals and elapsed time in the page's locale, release thresholds, run status and link, the "unavailable" fallback, and the one-line GitHub note (FR-024, FR-026); then rerun `scripts/translate.mjs` for this story's new keys
+- [X] T052 [P] [US5] Create the six checks in `src/components/config/gates/checks.ts` (layout shift on page content only, lowest text contrast, smallest text, heading order, link names, declared language) per contracts/gates.md and research R12
+- [X] T053 [P] [US5] Create `src/components/config/gates/releaseStatus.ts`: fetch the latest completed "Quality Gates" run on `main` after the tab opens, cache in `sessionStorage`, return null on any error (research R9)
+- [X] T054 [US5] Create `src/components/config/panels/GatesPanel.tsx` and the Gates row: paced run with progress and counter, totals and elapsed time in the page's locale, release thresholds, run status and link, the "unavailable" fallback, and the one-line GitHub note (FR-024, FR-026); then rerun `scripts/translate.mjs` for this story's new keys
 
 **Checkpoint**: Gates runs on every route in every locale and never errors without a network.
 
@@ -187,11 +187,11 @@ the screen.
 **Independent Test**: Toggling the switch shows and hides 009's input through
 contracts/ask-jason-toggle.md; with the widget unavailable the bar has six rows.
 
-- [ ] T055 [US6] Add the Ask Jason row to `ConfigBar.tsx`, rendered only when `useAskArmed()` is true, with `data-config-ask-row`, plus `useAskJasonEnabled` and `useSetAskJasonEnabled` in `ConfigProvider.tsx` storing only the off choice (FR-027, FR-030); then rerun `scripts/translate.mjs` for the row's new keys
-- [ ] T056 [US6] Honor the switch in 009: hide the input under `html[data-ask="off"]` in `src/components/ask/Bar.module.css`, close an open panel from `src/components/ask/AskJasonRoot.tsx` when it turns off, and hide the palette item in `src/components/chrome/CommandPalette.tsx`
-- [ ] T057 [US6] Make the input ride above the bottom bar: add `var(--dock-h, 0px)` to `bottom` and centre in `100% - var(--bar-w, 0px)` in `src/components/ask/Bar.module.css`, and add `--dock-h` to the `.ask-reserve` padding in `src/styles/globals.css` and the two `layout.module.css` files (FR-031)
-- [ ] T058 [US6] Set the stacking order (bar and bottom bar 18, below 009's 19, 20 and 30), make the bar `inert` and close popovers while the chat panel is open, and minimize the bottom bar when the chat sheet opens under 768px, in `ConfigProvider.tsx` and `ConfigBar.module.css`
-- [ ] T059 [US6] Add `data-config-ask-row` to the markers in `scripts/check-ask-jason-bundle.mjs` and confirm the `off` and `private` builds pass
+- [X] T055 [US6] Add the Ask Jason row to `ConfigBar.tsx`, rendered only when `useAskArmed()` is true, with `data-config-ask-row`, plus `useAskJasonEnabled` and `useSetAskJasonEnabled` in `ConfigProvider.tsx` storing only the off choice (FR-027, FR-030); then rerun `scripts/translate.mjs` for the row's new keys
+- [X] T056 [US6] Honor the switch in 009: hide the input under `html[data-ask="off"]` in `src/components/ask/Bar.module.css`, close an open panel from `src/components/ask/AskJasonRoot.tsx` when it turns off, and hide the palette item in `src/components/chrome/CommandPalette.tsx`
+- [X] T057 [US6] Make the input ride above the bottom bar: add `var(--dock-h, 0px)` to `bottom` and centre in `100% - var(--bar-w, 0px)` in `src/components/ask/Bar.module.css`, and add `--dock-h` to the `.ask-reserve` padding in `src/styles/globals.css` and the two `layout.module.css` files (FR-031)
+- [X] T058 [US6] Set the stacking order (bar and bottom bar 18, below 009's 19, 20 and 30), make the bar `inert` and close popovers while the chat panel is open, and minimize the bottom bar when the chat sheet opens under 768px, in `ConfigProvider.tsx` and `ConfigBar.module.css`
+- [X] T059 [US6] Add `data-config-ask-row` to the markers in `scripts/check-ask-jason-bundle.mjs` and confirm the `off` and `private` builds pass
 
 **Checkpoint**: All six stories work together, with the widget on, off and private.
 

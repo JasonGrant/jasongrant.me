@@ -1,3 +1,4 @@
+import { inspectable } from "@/components/config/inspectable";
 import type { LocaleCode } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/paths";
 import { getMessages } from "@/i18n/t";
@@ -10,7 +11,10 @@ import styles from "./TopBar.module.css";
 export function TopBar({ locale }: { locale: LocaleCode }) {
   const c = getMessages(locale).chrome;
   return (
-    <header className={styles.topbar}>
+    <header
+      className={styles.topbar}
+      {...inspectable("TopBar", "src/components/chrome/TopBar.tsx")}
+    >
       <Link href={localizedPath(locale, "/")} className={styles.mark} aria-label={c.homeLink}>
         jasongrant.me
       </Link>

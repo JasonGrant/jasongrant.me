@@ -8,6 +8,9 @@ import { TopBar } from "@/components/chrome/TopBar";
 import { TranslationNote } from "@/components/chrome/TranslationNote";
 import { ConfigBar } from "@/components/config/ConfigBar";
 import { ConfigProvider } from "@/components/config/ConfigProvider";
+import { Dock } from "@/components/config/Dock";
+import { SimulationProvider } from "@/components/config/SimulationProvider";
+import { Simulations } from "@/components/config/simulations/Simulations";
 import { LocaleProvider } from "@/i18n/context";
 import type { LocaleCode } from "@/i18n/locales";
 import { getMessages } from "@/i18n/t";
@@ -35,6 +38,7 @@ export function ChromeShell({
           <BackgroundFX />
           <LeftRail sections={sections} />
           <div
+            data-page-column
             className={classNames(
               styles.page,
               ASK_JASON_MODE === "on" && [styles.withAskBar, "ask-reserve"],
@@ -51,6 +55,10 @@ export function ChromeShell({
           <AskJasonMount />
           <ClickTracker />
           <ConfigBar />
+          <SimulationProvider>
+            <Simulations />
+            <Dock />
+          </SimulationProvider>
         </div>
       </ConfigProvider>
     </LocaleProvider>

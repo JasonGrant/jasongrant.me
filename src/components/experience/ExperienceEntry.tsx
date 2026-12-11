@@ -1,3 +1,4 @@
+import { inspectable } from "@/components/config/inspectable";
 import { ArrowOut } from "@/components/primitives/ArrowOut";
 import { MarkTile } from "@/components/primitives/MarkTile";
 import type { Formatter } from "@/i18n/format";
@@ -17,7 +18,14 @@ export function ExperienceEntry({
   const text = m.work.entries[entry.id as keyof Messages["work"]["entries"]];
   const bullets = text.bullets as Msg[];
   return (
-    <article className={classNames(styles.entry, { [styles.first]: first })} id={entry.id}>
+    <article
+      className={classNames(styles.entry, { [styles.first]: first })}
+      id={entry.id}
+      {...inspectable("ExperienceEntry", "src/components/experience/ExperienceEntry.tsx", {
+        id: entry.id,
+        org: entry.org,
+      })}
+    >
       <div className={styles.meta}>
         <span className={styles.org}>
           {entry.mark && <MarkTile mark={entry.mark} title={entry.org} />}

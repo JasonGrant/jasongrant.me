@@ -121,3 +121,17 @@ jobs:
         env:
           NEXT_PUBLIC_ASK_JASON: private
           ASK_JASON_PREVIEW_SECRET: ci-placeholder-secret-for-private-builds
+
+  # Every component the Inspect overlay names must point at a file that exists, and every token
+  # name it shows must exist in tokens.css (feature 010, User Story 4).
+  inspect-data:
+    name: Inspect data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: node scripts/check-inspect-data.mjs

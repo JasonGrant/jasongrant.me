@@ -15,6 +15,7 @@ const KEY_ASK = "jg.ask";
 const KEY_BAR = "jg.bar";
 const KEY_LAST_SIM = "jg.lastSim";
 const KEY_DOCK = "jg.dock";
+export const KEY_LANG_FOCUS = "jg.langFocus";
 
 export interface DockState {
   order: DockTabId[];
@@ -35,6 +36,8 @@ export interface ConfigState {
   grid: boolean;
   selected: string | null;
   gatesOn: boolean;
+  /** Checks that passed in the latest run of the live gates, or null before a run. */
+  gatesPass: number | null;
   askJason: boolean;
   dock: DockState;
   /** Docked bar hidden by the visitor (persisted). */
@@ -57,6 +60,7 @@ const initial: ConfigState = {
   grid: false,
   selected: null,
   gatesOn: false,
+  gatesPass: null,
   askJason: true,
   dock: { order: [], front: null, min: false },
   hidden: false,
@@ -75,6 +79,7 @@ type Action =
   | { type: "grid"; on: boolean }
   | { type: "select"; id: string | null }
   | { type: "gates"; on: boolean }
+  | { type: "gatesResult"; pass: number | null }
   | { type: "ask"; on: boolean }
   | { type: "front"; id: DockTabId }
   | { type: "min"; min: boolean }
@@ -163,8 +168,11 @@ function reducer(s: ConfigState, a: Action): ConfigState {
       return {
         ...s,
         gatesOn: a.on,
+        gatesPass: a.on ? s.gatesPass : null,
         dock: a.on ? addTab(s.dock, "gates") : removeTab(s.dock, "gates"),
       };
+    case "gatesResult":
+      return { ...s, gatesPass: a.pass };
     case "ask":
       return { ...s, askJason: a.on };
     case "front":
@@ -193,6 +201,7 @@ export interface ConfigApi {
   setGrid: (on: boolean) => void;
   select: (id: string | null) => void;
   setGates: (on: boolean) => void;
+  setGatesPass: (pass: number | null) => void;
   setAsk: (on: boolean) => void;
   frontTab: (id: DockTabId) => void;
   setMin: (min: boolean) => void;
@@ -228,7 +237,6 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
   stateRef.current = state;
 
   // Read what the pre-paint script and the previous page left behind.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: once, on mount
   useEffect(() => {
     const html = document.documentElement;
     const ls = store();
@@ -306,11 +314,23 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
     return () => mo.disconnect();
   }, []);
 
+  // While the Ask Jason panel is open the bar is inert (ConfigBar), open popovers close because
+  // they live in the top layer and would sit above the panel, and on a phone the bottom bar
+  // minimizes when the sheet opens (ask-jason-toggle.md section 4).
+  useEffect(() => {
+    if (!state.chatOpen) return;
+    for (const p of Array.from(document.querySelectorAll<HTMLElement>(":popover-open"))) {
+      p.hidePopover();
+    }
+    if (window.matchMedia("(max-width: 767px)").matches) dispatch({ type: "min", min: true });
+  }, [state.chatOpen]);
+
   const actions = useMemo<Omit<ConfigApi, "state">>(() => {
     const goTo = (code: LocaleCode) => {
       const s = stateRef.current;
       // The open tabs ride through the navigation once (research R17).
       session()?.setItem(KEY_DOCK, JSON.stringify(s.dock));
+      session()?.setItem(KEY_LANG_FOCUS, code);
       const { path } = splitLocalePath(window.location.pathname);
       window.location.assign(`${localizedPath(code, path)}${window.location.hash}`);
     };
@@ -337,6 +357,7 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
       setGrid: (on) => dispatch({ type: "grid", on }),
       select: (id) => dispatch({ type: "select", id }),
       setGates: (on) => dispatch({ type: "gates", on }),
+      setGatesPass: (pass) => dispatch({ type: "gatesResult", pass }),
       setAsk: (on) => {
         const ls = store();
         if (on) ls?.removeItem(KEY_ASK);

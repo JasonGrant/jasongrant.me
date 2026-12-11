@@ -3,7 +3,9 @@ import "@/styles/globals.css";
 import { RootShell } from "@/components/shell/RootShell";
 import { PREFIXED_LOCALE_CODES, isPrefixedLocaleCode } from "@/i18n/locales";
 import { notoSansKR, notoSerifKR } from "@/lib/fontsKo";
+import { baseMetadata } from "@/lib/metadata";
 import classNames from "classnames";
+import type { Metadata, Viewport } from "next";
 
 // Route spike for feature 010 (research R1, task T002). The six non-English locales render
 // under /{locale}. Each root layout sets its own <html lang>, which is why the English tree
@@ -16,6 +18,19 @@ import classNames from "classnames";
 export function generateStaticParams() {
   return PREFIXED_LOCALE_CODES.map((locale) => ({ locale }));
 }
+
+export async function generateMetadata({
+  params,
+}: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return baseMetadata(isPrefixedLocaleCode(locale) ? locale : "en");
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#15120D",
+};
 
 export default async function LocaleLayout({
   children,

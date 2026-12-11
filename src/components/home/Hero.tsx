@@ -1,3 +1,4 @@
+import { inspectable } from "@/components/config/inspectable";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
 import { rich } from "@/i18n/rich";
@@ -5,7 +6,11 @@ import styles from "./Hero.module.css";
 
 export function Hero({ m }: { m: Messages["home"]; f?: Formatter }) {
   return (
-    <section className={styles.hero} id="top">
+    <section
+      className={styles.hero}
+      id="top"
+      {...inspectable("Hero", "src/components/home/Hero.tsx")}
+    >
       <h1 className={styles.headline} data-depth="1">
         {rich(m.headline, {
           em: (c) => <span className={styles.em}>{c}</span>,
