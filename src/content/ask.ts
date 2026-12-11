@@ -18,7 +18,7 @@ export const STARTER_LABEL_MAX = 40;
 
 export const ask = {
   greeting: "Ask me about my work, how I lead, or what I've written.",
-  placeholder: "Ask about my work, how I lead, or what I've written",
+  placeholder: "Ask about my work or writing",
   followUpPlaceholder: "Ask a follow-up",
   closedLabel: "Chat closed · email me",
   starters: [

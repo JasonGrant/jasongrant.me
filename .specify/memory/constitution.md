@@ -1,6 +1,24 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 1.4.0 → 1.5.0
+Rationale: MINOR. Widens the "Ask Jason widget" exception in Principle IV by one
+  surface treatment: a blurred halo around the entry bar that fades with
+  distance, so page text passing behind the bar reads as separate from it. The
+  fade needs gradient masks, which the exception's "no gradients" wording did not
+  allow. Nothing visible is painted as a gradient, and no rule changes outside
+  the widget.
+
+Modified principles:
+  - IV. Design-Engineer Craft — "Ask Jason widget" (a) now permits the feathered
+    blur around the bar.
+
+Added sections: None. Removed sections: None. Removed rules: None.
+Templates requiring updates: none.
+Deferred / TODO: None.
+==================
+PRIOR REPORT (v1.4.0)
+==================
 Version change: 1.3.0 → 1.4.0
 Rationale: MINOR. Adds one named exception to Principle IV, a note to Principle
   V, and an approved-script note to Stack & Delivery, to admit the "Ask Jason"
@@ -635,7 +653,10 @@ IF AND ONLY IF all of the following hold:
 - (a) *Overlays, not layout*: the bar, panel and sheet are fixed and out of the
   page flow, shift nothing (CLS 0), and use the flat vocabulary of the rest of the
   site: elevated tone and 1px hairline borders, no shadows, no gradients. The
-  panel's header shows the AI disclosure at all times.
+  panel's header shows the AI disclosure at all times. One addition: the bar MAY
+  sit in a soft blur that fades out with distance, using gradient masks only to
+  feather it, never to paint a visible gradient. The blur takes no pointer input
+  and is hidden while the panel is open.
 - (b) *Bounded unprompted motion*: the bar's placeholder MAY retype a short set of
   questions and the bar MAY change its border and label colour for a moment, with
   no movement, scale or shimmer, IF AND ONLY IF: the rotation starts no sooner than
@@ -873,4 +894,4 @@ the audit.
 context, refer to `CLAUDE.md` and the active rebuild plan referenced from
 it. Those documents MUST defer to this constitution where they overlap.
 
-**Version**: 1.4.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-11-02
+**Version**: 1.5.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-11

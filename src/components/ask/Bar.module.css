@@ -2,6 +2,71 @@
    Server-rendered at its final size and out of the page's flow, so it never shifts
    anything (CLS 0). Flat: elevated tone and a 1px hairline, no shadow. */
 
+/* A soft blur around the bar, so page text passing behind it reads as separate:
+   strongest against the bar and gone 28px out, with no edge to see. It is two
+   feathered layers, a wide faint one and a tighter, stronger one. It sits apart
+   from the bar, which keeps its exact size (the panel morph measures it), and
+   clicks pass straight through. The container must not take a mask or filter of
+   its own, or the layers could no longer see the page behind them. */
+.halo {
+  --reach: 28px;
+  position: fixed;
+  z-index: 19;
+  left: 0;
+  right: 0;
+  bottom: calc(24px - var(--reach));
+  margin-inline: auto;
+  width: calc(min(440px, 100% - 32px) + 2 * var(--reach));
+  height: calc(48px + 2 * var(--reach));
+  pointer-events: none;
+}
+
+.halo::before,
+.halo::after {
+  --feather-x: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--feather),
+    #000 calc(100% - var(--feather)),
+    transparent
+  );
+  --feather-y: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--feather),
+    #000 calc(100% - var(--feather)),
+    transparent
+  );
+  content: "";
+  position: absolute;
+  inset: var(--inset);
+  background: color-mix(in srgb, var(--bg) var(--tint), transparent);
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+  -webkit-mask-image: var(--feather-x), var(--feather-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--feather-x), var(--feather-y);
+  mask-composite: intersect;
+}
+
+.halo::before {
+  --inset: 0px;
+  --feather: 26px;
+  --blur: 2px;
+  --tint: 45%;
+}
+
+.halo::after {
+  --inset: 12px;
+  --feather: 16px;
+  --blur: 4px;
+  --tint: 45%;
+}
+
+.halo[data-open="true"] {
+  visibility: hidden;
+}
+
 .bar {
   position: fixed;
   z-index: 20;
@@ -20,9 +85,10 @@
   transition: border-color 300ms ease;
 }
 
+/* The ring sits on the bar's own border, with no gap between them. */
 .bar:focus-within {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: -1px;
 }
 
 .bar[data-open="true"] {
@@ -97,8 +163,12 @@
   text-overflow: ellipsis;
 }
 
+/* The cursor glyph paints only the left three eighths of its box; reserving just
+   that much leaves the question room to fit on a phone. */
 .caret {
   flex: 0 0 auto;
+  width: 0.375em;
+  overflow: hidden;
   margin-left: 1px;
   color: var(--accent);
 }
@@ -116,10 +186,14 @@
   color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   white-space: nowrap;
   transition: color 300ms ease, border-color 0.12s ease;
+}
+
+/* Words where there is room for them; on phones an arrow, so a whole question
+   fits in the field. CSS picks, so the server-rendered bar is right from the start. */
+.sendArrow {
+  display: none;
 }
 
 /* A 46 px hit area around the 36 px visible button, kept inside the bar's own 46 px interior. */
@@ -187,6 +261,25 @@
   .bar {
     bottom: calc(16px + env(safe-area-inset-bottom));
     width: calc(100% - 32px);
+  }
+
+  .halo {
+    bottom: calc(16px - var(--reach) + env(safe-area-inset-bottom));
+    width: calc(100% - 32px + 2 * var(--reach));
+  }
+
+  .send {
+    width: 36px;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .sendText {
+    display: none;
+  }
+
+  .sendArrow {
+    display: inline;
   }
 }
 
