@@ -21,11 +21,11 @@ import { barModeOf, countChars, getAsk, setAsk, useAsk } from "./store";
 const COUNT_FROM = 0.8;
 
 /**
- * The entry bar: a fixed input at the bottom centre of every chrome page, a
- * "Ask Jason →" button at its end. Sending from it morphs it into the panel. It is
- * server-rendered at its final size and out of flow. Everything that takes time (the
- * panel, the chat client, Turnstile) is fetched on the first focus or tap
- * (rootLoader.ts), never at page load.
+ * The entry bar: a fixed input at the bottom centre of every chrome page, with an
+ * "Ask Jason" button at its end (an arrow on phones). Sending from it morphs it into the panel.
+ * It is server-rendered at its final size and out of flow. Everything that takes
+ * time (the panel, the chat client, Turnstile) is fetched on the first focus or
+ * tap (rootLoader.ts), never at page load.
  */
 export default function Bar() {
   const draft = useAsk((s) => s.draft);
@@ -182,6 +182,7 @@ export default function Bar() {
 
   return (
     <>
+      <div className={styles.halo} data-open={open ? "true" : "false"} aria-hidden="true" />
       <div
         ref={bar}
         className={styles.bar}
@@ -234,15 +235,19 @@ export default function Bar() {
             </div>
             <button
               type="submit"
-              className={classNames(styles.button, label !== null && styles.counter)}
+              className={classNames(styles.button, label === null ? styles.send : styles.counter)}
               data-over={over ? "true" : "false"}
+              aria-label={label === null ? "Ask Jason" : undefined}
               disabled={over}
               tabIndex={phone ? -1 : undefined}
               onPointerEnter={markInteracted}
             >
               {label ?? (
                 <>
-                  Ask Jason <span aria-hidden="true">→</span>
+                  <span className={styles.sendText}>Ask Jason</span>
+                  <span className={styles.sendArrow} aria-hidden="true">
+                    →
+                  </span>
                 </>
               )}
             </button>
