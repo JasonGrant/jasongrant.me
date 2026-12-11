@@ -1,17 +1,21 @@
 import { writing } from "@/content/writing";
+import type { Formatter } from "@/i18n/format";
+import { postMonthYear } from "@/lib/postDate";
 import styles from "./ArchiveList.module.css";
 
-export function ArchiveList() {
+export function ArchiveList({ f }: { f: Formatter }) {
   const sorted = [...writing].sort((a, b) => (a.isoDate < b.isoDate ? 1 : -1));
   return (
     <ol className={styles.list}>
       {sorted.map((entry) => (
         <li key={entry.href} className={styles.item}>
           <a href={entry.href} target="_blank" rel="noreferrer" className={styles.row}>
-            <span className={styles.title}>{entry.title}</span>
+            <span className={styles.title} lang="en">
+              {entry.title}
+            </span>
             <span className={styles.leader} aria-hidden="true" />
             <time className={styles.date} dateTime={entry.isoDate}>
-              {entry.date}
+              {postMonthYear(entry.isoDate, f)}
             </time>
           </a>
         </li>

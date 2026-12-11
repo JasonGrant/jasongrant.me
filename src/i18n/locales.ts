@@ -19,6 +19,8 @@ export interface Locale {
   fonts: readonly string[];
   /** Formats a fiscal quarter, e.g. "Q3 2026", "T3 2026", "2026년 3분기". */
   quarter: (q: 1 | 2 | 3 | 4, y: number) => string;
+  /** The quarter alone: "Q3", "T3", "3분기". */
+  quarterShort: (q: 1 | 2 | 3 | 4) => string;
   /** True keeps the locale's pages out of search (the per-locale fallback, research R11). */
   noindex: boolean;
   /** Open Graph locale tag. */
@@ -32,6 +34,7 @@ export const LOCALES: readonly Locale[] = [
     prefix: "",
     fonts: [],
     quarter: (q, y) => `Q${q} ${y}`,
+    quarterShort: (q) => `Q${q}`,
     noindex: false,
     ogLocale: "en_US",
   },
@@ -41,6 +44,7 @@ export const LOCALES: readonly Locale[] = [
     prefix: "/fr",
     fonts: [],
     quarter: (q, y) => `T${q} ${y}`,
+    quarterShort: (q) => `T${q}`,
     noindex: false,
     ogLocale: "fr_FR",
   },
@@ -50,6 +54,7 @@ export const LOCALES: readonly Locale[] = [
     prefix: "/de",
     fonts: [],
     quarter: (q, y) => `Q${q} ${y}`,
+    quarterShort: (q) => `Q${q}`,
     noindex: false,
     ogLocale: "de_DE",
   },
@@ -59,6 +64,7 @@ export const LOCALES: readonly Locale[] = [
     prefix: "/es",
     fonts: [],
     quarter: (q, y) => `T${q} ${y}`,
+    quarterShort: (q) => `T${q}`,
     noindex: false,
     ogLocale: "es_ES",
   },
@@ -68,6 +74,7 @@ export const LOCALES: readonly Locale[] = [
     prefix: "/pt",
     fonts: [],
     quarter: (q, y) => `T${q} ${y}`,
+    quarterShort: (q) => `T${q}`,
     noindex: false,
     ogLocale: "pt_BR",
   },
@@ -77,6 +84,7 @@ export const LOCALES: readonly Locale[] = [
     prefix: "/it",
     fonts: [],
     quarter: (q, y) => `T${q} ${y}`,
+    quarterShort: (q) => `T${q}`,
     noindex: false,
     ogLocale: "it_IT",
   },
@@ -86,6 +94,7 @@ export const LOCALES: readonly Locale[] = [
     prefix: "/ko",
     fonts: ["Noto Serif KR", "Noto Sans KR"],
     quarter: (q, y) => `${y}년 ${q}분기`,
+    quarterShort: (q) => `${q}분기`,
     noindex: false,
     ogLocale: "ko_KR",
   },

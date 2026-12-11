@@ -1,0 +1,94 @@
+// Depth: which blocks of a page show (FR-009 to FR-011, research R6).
+//
+// Authors tag blocks with data-depth="1|2|3" (1 reads on its own). Every level is in the
+// HTML. With scripting on (html.js), globals.css hides levels 2 and 3 from first paint, so
+// nothing shifts when the page loads; this module opens them by setting html[data-depth-max]
+// and eases the height. Without scripting nothing is hidden (FR-010). Depth is not stored.
+
+import type { Depth } from "./types";
+
+const ATTR = "data-depth-max";
+
+/** The blocks that carry a depth, outermost only (nested tags would count twice). */
+function tagged(root: ParentNode = document): HTMLElement[] {
+  const all = Array.from(root.querySelectorAll<HTMLElement>("[data-depth]"));
+  return all.filter((el) => !el.parentElement?.closest("[data-depth]"));
+}
+
+function wordsIn(el: Element, f: { wordCount: (t: string) => number }): number {
+  return f.wordCount(el.textContent ?? "");
+}
+
+/** Words a visitor would read at this depth: untagged text plus tagged blocks up to it. */
+export function wordsAtDepth(depth: Depth, f: { wordCount: (t: string) => number }): number {
+  const main = document.querySelector("main");
+  if (!main) return 0;
+  const clone = main.cloneNode(true) as HTMLElement;
+  for (const n of Array.from(clone.querySelectorAll("[data-translation-note], script, style"))) {
+    n.remove();
+  }
+  for (const el of tagged(clone)) {
+    const level = Number(el.getAttribute("data-depth")) as Depth;
+    if (level > depth) el.remove();
+  }
+  return wordsIn(clone, f);
+}
+
+function isVisible(el: HTMLElement): boolean {
+  return el.getClientRects().length > 0;
+}
+
+/** Applies a depth to the page, easing blocks open or shut unless motion is reduced. */
+export function applyDepth(depth: Depth, animate: boolean): void {
+  const html = document.documentElement;
+  const current = Number(html.getAttribute(ATTR) ?? 1) as Depth;
+  if (current === depth) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const blocks = tagged().filter((el) => {
+    const lv = Number(el.getAttribute("data-depth"));
+    return lv > Math.min(current, depth) && lv <= Math.max(current, depth);
+  });
+
+  const set = () => {
+    if (depth === 1) html.removeAttribute(ATTR);
+    else html.setAttribute(ATTR, String(depth));
+  };
+
+  if (!animate || reduce) return set();
+
+  if (depth > current) {
+    set();
+    for (const el of blocks) {
+      if (el.hasAttribute("data-inline") || !isVisible(el)) continue;
+      const h = el.getBoundingClientRect().height;
+      el.animate(
+        [
+          { height: "0px", opacity: 0, overflow: "hidden", offset: 0 },
+          { height: `${h}px`, opacity: 0, overflow: "hidden", offset: 0.44 },
+          { height: `${h}px`, opacity: 1, overflow: "hidden", offset: 1 },
+        ],
+        { duration: 720, easing: "ease" },
+      );
+    }
+    return;
+  }
+
+  // Closing: fade out, then collapse, then hide.
+  const running = blocks.filter((el) => !el.hasAttribute("data-inline") && isVisible(el));
+  if (running.length === 0) return set();
+  const anims = running.map((el) => {
+    const h = el.getBoundingClientRect().height;
+    return el.animate(
+      [
+        { height: `${h}px`, opacity: 1, overflow: "hidden", offset: 0 },
+        { height: `${h}px`, opacity: 0, overflow: "hidden", offset: 0.55 },
+        { height: "0px", opacity: 0, overflow: "hidden", offset: 1 },
+      ],
+      { duration: 720, easing: "ease", fill: "forwards" },
+    );
+  });
+  Promise.all(anims.map((a) => a.finished.catch(() => undefined))).then(() => {
+    set();
+    for (const a of anims) a.cancel();
+  });
+}

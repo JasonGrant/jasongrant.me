@@ -9,6 +9,7 @@ import { SourcesRow } from "./SourcesRow";
 import { retryTurn } from "./actions";
 import styles from "./ask.module.css";
 import type { ReplyMessage, VisitorMessage } from "./store";
+import { type AskText, useAskText } from "./text";
 
 /**
  * A reply's text. While words stream each one fades in; once the reply is finished
@@ -57,20 +58,21 @@ function ReplyText({ reply }: { reply: ReplyMessage }) {
   );
 }
 
-function eyebrowTags(reply: ReplyMessage): string[] {
+function eyebrowTags(reply: ReplyMessage, ask: AskText): string[] {
   const tags: string[] = [];
-  if (reply.updated) tags.push("Updated");
-  if (reply.status === "stopped") tags.push("Stopped");
-  if (reply.status === "failed" && reply.retryable) tags.push("Didn't send");
+  if (reply.updated) tags.push(ask.updated);
+  if (reply.status === "stopped") tags.push(ask.stopped);
+  if (reply.status === "failed" && reply.retryable) tags.push(ask.didntSend);
   return tags;
 }
 
 export const VisitorView = memo(function VisitorView({ message }: { message: VisitorMessage }) {
+  const ask = useAskText();
   const id = `ask-m-${message.id}`;
   return (
     <article className={styles.message} aria-labelledby={id}>
       <h3 id={id} className={styles.eyebrow}>
-        You
+        {ask.you}
       </h3>
       <p className={styles.visitorText}>{message.text}</p>
     </article>
@@ -86,8 +88,9 @@ export const ReplyView = memo(function ReplyView({
   onPick: (prompt: string) => void;
   pickDisabled: boolean;
 }) {
+  const ask = useAskText();
   const id = `ask-m-${reply.id}`;
-  const tags = eyebrowTags(reply);
+  const tags = eyebrowTags(reply, ask);
   const cards: Card[] = reply.options.map((o) => ({
     key: o.entry_id,
     title: o.title,
@@ -97,7 +100,7 @@ export const ReplyView = memo(function ReplyView({
   return (
     <article className={styles.message} aria-labelledby={id}>
       <h3 id={id} className={styles.eyebrow}>
-        Jason · AI
+        {ask.jasonAi}
         {tags.map((tag) => (
           <span key={tag} className={styles.tag}>
             {" "}
@@ -133,7 +136,7 @@ export const ReplyView = memo(function ReplyView({
           className={classNames(styles.kbdBtn, styles.retry)}
           onClick={() => retryTurn(reply.id)}
         >
-          Try again
+          {ask.tryAgain}
         </button>
       ) : null}
     </article>

@@ -1,7 +1,8 @@
 import "@/styles/globals.css";
 
+import { RootShell } from "@/components/shell/RootShell";
 import { PREFIXED_LOCALE_CODES, isPrefixedLocaleCode } from "@/i18n/locales";
-import { dmMono, funnelSans, petrona } from "@/lib/fonts";
+import { notoSansKR, notoSerifKR } from "@/lib/fontsKo";
 import classNames from "classnames";
 
 // Route spike for feature 010 (research R1, task T002). The six non-English locales render
@@ -21,12 +22,13 @@ export default async function LocaleLayout({
   params,
 }: Readonly<{ children: React.ReactNode; params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
+  const code = isPrefixedLocaleCode(locale) ? locale : "en";
   return (
-    <html
-      lang={isPrefixedLocaleCode(locale) ? locale : "en"}
-      className={classNames(petrona.variable, funnelSans.variable, dmMono.variable)}
+    <RootShell
+      locale={code}
+      className={code === "ko" ? classNames(notoSerifKR.variable, notoSansKR.variable) : undefined}
     >
-      <body>{children}</body>
-    </html>
+      {children}
+    </RootShell>
   );
 }

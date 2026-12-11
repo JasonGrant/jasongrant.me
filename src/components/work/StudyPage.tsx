@@ -16,6 +16,7 @@ import { WordOrderDemo } from "@/components/work/demos/WordOrderDemo";
 import { Player } from "@/components/work/player/Player";
 import { reduceSettingsSteps } from "@/components/work/player/stepReducer";
 import { EmailTranslationFlow } from "@/components/work/replica/EmailTranslationFlow";
+import type { GlossaryText } from "@/content/studies/localize";
 import type {
   CaseStudy,
   ConceptDemoBlock,
@@ -30,9 +31,19 @@ import type {
   TextRun,
   WalkthroughSegment,
 } from "@/content/studies/types";
+import { fill } from "@/i18n/fill";
+import type { Formatter } from "@/i18n/format";
+import type { Messages } from "@/i18n/messages/en";
 import Image from "next/image";
 import type { ComponentType } from "react";
 import styles from "./StudyPage.module.css";
+
+// What the study components need from the catalog and the page's language.
+export interface StudyCtx {
+  glossary: GlossaryText;
+  ui: Messages["study"];
+  f: Formatter;
+}
 
 const DEMO_COMPONENTS: Record<
   DemoId,
@@ -59,9 +70,10 @@ const FIGURE_COMPONENTS: Record<FigureId, ComponentType> = {
   "risk-tiers": RiskTiers,
 };
 
-function renderRun(run: TextRun, key: number) {
+function renderRun(run: TextRun, key: number, ctx: StudyCtx) {
   if (typeof run === "string") return <span key={key}>{run}</span>;
-  if ("term" in run) return <GlossaryChip key={key} term={run.term} />;
+  if ("term" in run)
+    return <GlossaryChip key={key} term={run.term} entry={ctx.glossary[run.term]} />;
   if ("em" in run) return <em key={key}>{run.em}</em>;
   return (
     <a
@@ -76,7 +88,7 @@ function renderRun(run: TextRun, key: number) {
   );
 }
 
-function renderRichText(body: RichText) {
+function renderRichText(body: RichText, ctx: StudyCtx) {
   return body.map((node) => {
     const runs = Array.isArray(node) ? node : [node];
     const firstRun = runs[0];
@@ -88,15 +100,15 @@ function renderRichText(body: RichText) {
           : "em" in firstRun
             ? firstRun.em.slice(0, 32)
             : firstRun.href;
-    return <p key={key}>{runs.map(renderRun)}</p>;
+    return <p key={key}>{runs.map((r, i) => renderRun(r, i, ctx))}</p>;
   });
 }
 
 // Inserts an <h3> between two body paragraphs (see ProseSection.subheading) —
 // a secondary point that earns its own label without breaking out to a new
 // top-level section.
-function renderBody(body: RichText, subheading: ProseSection["subheading"]) {
-  const paragraphs = renderRichText(body);
+function renderBody(body: RichText, subheading: ProseSection["subheading"], ctx: StudyCtx) {
+  const paragraphs = renderRichText(body, ctx);
   if (!subheading) return paragraphs;
   const result = paragraphs.slice();
   result.splice(
@@ -135,19 +147,23 @@ function Callout({ callout }: { callout: NonNullable<ProseSection["callout"]> })
 function ProseBlock({
   block,
   milestones,
+  ctx,
 }: {
   block: ProseSection;
   milestones: readonly Milestone[];
+  ctx: StudyCtx;
 }) {
   const EmbeddedDemo = block.embedDemo ? DEMO_COMPONENTS[block.embedDemo] : null;
   const MidFigure = block.midFigure ? FIGURE_COMPONENTS[block.midFigure.figure] : null;
 
   const mainContent = (
     <>
-      <div className={styles.body}>{renderBody(block.body, block.subheading)}</div>
+      <div className={styles.body}>{renderBody(block.body, block.subheading, ctx)}</div>
       {MidFigure ? (
         <div className={styles.midFigure}>
-          <MidFigure />
+          <div lang="en">
+            <MidFigure />
+          </div>
           <p className={styles.srOnly}>{block.midFigure?.staticDescription}</p>
         </div>
       ) : null}
@@ -176,10 +192,14 @@ function ProseBlock({
           ) : null}
         </figure>
       ) : null}
-      {block.showTimeline ? <MilestoneTimeline milestones={milestones} /> : null}
+      {block.showTimeline ? (
+        <MilestoneTimeline milestones={milestones} label={ctx.ui.timelineLabel} f={ctx.f} />
+      ) : null}
       {EmbeddedDemo ? (
         <div className={styles.embeddedDemo}>
-          <EmbeddedDemo annotationLinks={block.embedDemoLinks} />
+          <div lang="en">
+            <EmbeddedDemo annotationLinks={block.embedDemoLinks} />
+          </div>
         </div>
       ) : null}
     </>
@@ -199,7 +219,9 @@ function ProseBlock({
         <div className={styles.withSideFigure}>
           <div className={styles.withSideFigureMain}>{mainContent}</div>
           <div className={styles.withSideFigureAside}>
-            <SideFigure />
+            <div lang="en">
+              <SideFigure />
+            </div>
             <p className={styles.srOnly}>{block.sideFigure.staticDescription}</p>
           </div>
         </div>
@@ -217,46 +239,50 @@ function ProseBlock({
   );
 }
 
-function DemoBlock({ block }: { block: ConceptDemoBlock }) {
+function DemoBlock({ block, ctx }: { block: ConceptDemoBlock; ctx: StudyCtx }) {
   const DemoComponent = DEMO_COMPONENTS[block.demo];
   return (
     <section id={block.id} className={styles.section} aria-labelledby={`${block.id}-heading`}>
       <h2 id={`${block.id}-heading`} className={styles.sectionHeading}>
-        {block.demo === "language-break" ? "See it break" : demoTitle(block.demo)}
+        {demoTitle(block.demo, ctx.ui)}
       </h2>
-      <div className={styles.demoIntro}>{renderRichText(block.intro)}</div>
+      <div className={styles.demoIntro}>{renderRichText(block.intro, ctx)}</div>
       {block.callout ? <Callout callout={block.callout} /> : null}
-      <DemoComponent annotationLinks={block.annotationLinks} />
+      <div lang="en">
+        <DemoComponent annotationLinks={block.annotationLinks} />
+      </div>
       <noscript>
         <p className={styles.noscriptNote}>
-          {block.staticCaption} (interactive version requires JavaScript.)
+          {block.staticCaption} {ctx.ui.needsScripting}
         </p>
       </noscript>
     </section>
   );
 }
 
-function demoTitle(demo: DemoId): string {
+function demoTitle(demo: DemoId, ui: Messages["study"]): string {
   switch (demo) {
+    case "language-break":
+      return ui.seeItBreak;
     case "text-expansion":
-      return "Text expansion";
+      return ui.textExpansion;
     case "word-order":
-      return "Word order";
+      return ui.wordOrder;
     case "formatting":
-      return "Formatting";
+      return ui.formatting;
     case "flags-rule":
-      return "Cultural elements";
-    default:
-      return "";
+      return ui.culturalElements;
   }
 }
 
 function WalkthroughBlock({
   block,
   orgSelectedLanguages,
+  ctx,
 }: {
   block: StudyWalkthroughSegment;
   orgSelectedLanguages: string[];
+  ctx: StudyCtx;
 }) {
   return (
     <section
@@ -267,12 +293,12 @@ function WalkthroughBlock({
       <h2 id={`${block.id}-heading`} className={styles.sectionHeading}>
         {block.title}
       </h2>
-      <Player segment={block} orgSelectedLanguages={orgSelectedLanguages} />
+      <Player segment={block} orgSelectedLanguages={orgSelectedLanguages} ui={ctx.ui.player} />
     </section>
   );
 }
 
-function FigureSection({ block }: { block: FigureBlock }) {
+function FigureSection({ block, ctx }: { block: FigureBlock; ctx: StudyCtx }) {
   const Figure = FIGURE_COMPONENTS[block.figure];
   return (
     <section
@@ -285,9 +311,11 @@ function FigureSection({ block }: { block: FigureBlock }) {
           {block.heading}
         </h2>
       ) : null}
-      {block.intro ? <div className={styles.demoIntro}>{renderRichText(block.intro)}</div> : null}
+      {block.intro ? (
+        <div className={styles.demoIntro}>{renderRichText(block.intro, ctx)}</div>
+      ) : null}
       {block.callout ? <Callout callout={block.callout} /> : null}
-      <div className={styles.figureBlock}>
+      <div className={styles.figureBlock} lang="en">
         <Figure />
       </div>
       {block.caption ? <p className={styles.figureBlockCaption}>{block.caption}</p> : null}
@@ -306,12 +334,14 @@ function EmailFlowSection({ block }: { block: EmailFlowBlock }) {
       <h2 id={`${block.id}-heading`} className={styles.sectionHeading}>
         {block.heading}
       </h2>
-      <EmailTranslationFlow />
+      <div lang="en">
+        <EmailTranslationFlow />
+      </div>
     </section>
   );
 }
 
-export function StudyPage({ study }: { study: CaseStudy }) {
+export function StudyPage({ study, ctx }: { study: CaseStudy; ctx: StudyCtx }) {
   // FR-021 continuity: the email segment offers exactly the languages the
   // org-settings segment's narrative ends up with — computed once from
   // content, independent of a visitor's live progress in either player.
@@ -328,34 +358,43 @@ export function StudyPage({ study }: { study: CaseStudy }) {
   // below regardless.
   const firstMilestone = study.milestones[0];
   const lastMilestone = study.milestones[study.milestones.length - 1];
+  const quarterOf = (m: Milestone) =>
+    ctx.f.quarter(Number(m.quarter.slice(1)) as 1 | 2 | 3 | 4, m.year);
   const timelineRange =
     study.timelineLabel ??
-    `${firstMilestone.quarter} ${firstMilestone.year} to ${lastMilestone.quarter} ${lastMilestone.year}`;
+    fill(ctx.ui.timelineRange, {
+      from: quarterOf(firstMilestone),
+      to: quarterOf(lastMilestone),
+    });
 
   return (
     <article className={styles.page}>
-      <p className={styles.eyebrow}>Case study</p>
+      <p className={styles.eyebrow}>{ctx.ui.caseStudy}</p>
       <h1 className={styles.title}>{study.title}</h1>
       <div className={styles.metaRows}>
-        <span className={styles.metaLabel}>Company</span>
+        <span className={styles.metaLabel}>{ctx.ui.company}</span>
         <span>{study.company}</span>
-        <span className={styles.metaLabel}>Role</span>
+        <span className={styles.metaLabel}>{ctx.ui.role}</span>
         <span>{study.role}</span>
-        <span className={styles.metaLabel}>Timeline</span>
+        <span className={styles.metaLabel}>{ctx.ui.timeline}</span>
         <span>{timelineRange}</span>
       </div>
 
       {study.blocks.map((block) => {
         if (block.kind === "prose")
-          return <ProseBlock key={block.id} block={block} milestones={study.milestones} />;
-        if (block.kind === "demo") return <DemoBlock key={block.id} block={block} />;
-        if (block.kind === "figure") return <FigureSection key={block.id} block={block} />;
+          return (
+            <ProseBlock key={block.id} block={block} milestones={study.milestones} ctx={ctx} />
+          );
+        if (block.kind === "demo") return <DemoBlock key={block.id} block={block} ctx={ctx} />;
+        if (block.kind === "figure")
+          return <FigureSection key={block.id} block={block} ctx={ctx} />;
         if (block.kind === "email-flow") return <EmailFlowSection key={block.id} block={block} />;
         return (
           <WalkthroughBlock
             key={block.id}
             block={block}
             orgSelectedLanguages={orgSelectedLanguages}
+            ctx={ctx}
           />
         );
       })}

@@ -1,24 +1,28 @@
+import type { Formatter } from "@/i18n/format";
+import type { Messages } from "@/i18n/messages/en";
+import { rich } from "@/i18n/rich";
 import styles from "./Hero.module.css";
 
-export function Hero() {
+export function Hero({ m }: { m: Messages["home"]; f?: Formatter }) {
   return (
     <section className={styles.hero} id="top">
-      <h1 className={styles.headline}>
-        I&rsquo;m a design leader who <span className={styles.em}>ships production code</span>
-        <span className={styles.emPunct}>.</span> I lead design at Hi Marley and founded{" "}
-        <span className={styles.em}>Hypoth</span>
-        <span className={styles.emPunct}>,</span> an AI products studio.
+      <h1 className={styles.headline} data-depth="1">
+        {rich(m.headline, {
+          em: (c) => <span className={styles.em}>{c}</span>,
+          dot: (c) => <span className={styles.emPunct}>{c}</span>,
+        })}
       </h1>
-      <p className={styles.context}>
-        I lead product design at <a href="#hi-marley">Hi Marley</a>, where I&rsquo;m consolidating
-        the front-end onto one design system, designing AI-native experiences end-to-end, and
-        shipping production code alongside engineering. Before Hi Marley I led design teams at{" "}
-        <a href="#klaviyo">Klaviyo</a> and <a href="#vertex">Vertex</a>, and built design orgs from
-        zero at both. I founded{" "}
-        <a href="https://hypoth.ai" target="_blank" rel="noreferrer">
-          Hypoth
-        </a>
-        , a small studio for AI products, where we write the question first and ship narrow.
+      <p className={styles.context} data-depth="2">
+        {rich(m.context, {
+          marley: (c) => <a href="#hi-marley">{c}</a>,
+          klaviyo: (c) => <a href="#klaviyo">{c}</a>,
+          vertex: (c) => <a href="#vertex">{c}</a>,
+          hypoth: (c) => (
+            <a href="https://hypoth.ai" target="_blank" rel="noreferrer">
+              {c}
+            </a>
+          ),
+        })}
       </p>
     </section>
   );

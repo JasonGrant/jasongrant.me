@@ -3,18 +3,19 @@ export type MarkRef =
   | { kind: "monogram"; letter: string; style: "solid" | "outline" | "accent" };
 
 export interface WorkLink {
-  label: string;
+  /** Key into the catalog's work.links; the visible label is translated. */
+  id: string;
   href: string;
   external?: boolean;
   pending?: boolean;
 }
 
 export interface HypothExperiment {
+  /** Key into the catalog's work.experiments. */
+  id: "wren" | "olllo";
   index: string;
   name: string;
   href: string;
-  stage: string;
-  description: string;
   mark: MarkRef;
   links?: WorkLink[];
 }
@@ -25,23 +26,17 @@ export interface WorkEntry {
   orgHref?: string;
   external?: boolean;
   mark?: MarkRef;
-  role: string;
-  reportingLine?: string;
-  dates: string;
-  /** Company stage tag, e.g. "Insurtech · Series B", "Martech · Series D to IPO". */
-  companyStage?: string;
-  homeDescription: string;
-  experienceBullets: string[];
+  /** Years only; the visible range is formatted per language. Role, stage and prose live
+   *  in the message catalog under work.entries[id]. */
+  dates: { from: number; to: number | "present" };
   links?: WorkLink[];
   experiments?: HypothExperiment[];
 }
 
 export interface WritingEntry {
   title: string;
-  date: string;
   isoDate: string;
   href: string;
-  blurb?: string;
   selected?: boolean;
 }
 
@@ -65,4 +60,3 @@ export interface CommandPaletteItem {
   hint: string;
   action: PaletteAction;
 }
-

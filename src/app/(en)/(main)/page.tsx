@@ -1,22 +1,9 @@
-import { HomeJsonLd } from "@/components/chrome/HomeJsonLd";
-import { Hero } from "@/components/home/Hero";
-import { NowBlock } from "@/components/home/NowBlock";
-import { WorkShelf } from "@/components/home/WorkShelf";
-import { WritingShelf } from "@/components/home/WritingShelf";
+import { HomePage } from "@/components/pages/HomePage";
+import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata("en", "home");
 
 export default function Home() {
-  return (
-    <>
-      <HomeJsonLd />
-      <Hero />
-      <NowBlock />
-      <WorkShelf />
-      <WritingShelf />
-    </>
-  );
+  return <HomePage locale="en" />;
 }

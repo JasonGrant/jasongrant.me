@@ -1,33 +1,43 @@
 "use client";
 
+import { useLocale } from "@/i18n/context";
+import type { Messages } from "@/i18n/messages/en";
+import { splitLocalePath } from "@/i18n/paths";
 import classNames from "classnames";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./LeftRail.module.css";
 
 type Section = { id: string; label: string };
 
-// Per-route section lists. Routes not in this map render no rail.
+// Per-route section lists, labelled from the catalog. Routes not in this map render no rail.
 // Section ids must match real DOM ids on each page.
-const SECTIONS_BY_PATH: Record<string, Section[]> = {
-  "/": [
-    { id: "now", label: "Now" },
-    { id: "work", label: "Selected work" },
-    { id: "writing", label: "Writing" },
-  ],
-  "/experience": [
-    { id: "hi-marley", label: "Hi Marley" },
-    { id: "hypoth", label: "Hypoth" },
-    { id: "klaviyo", label: "Klaviyo" },
-    { id: "vertex", label: "Vertex" },
-    { id: "resume", label: "Resume" },
-  ],
-  "/writing": [
-    { id: "selected", label: "Selected" },
-    { id: "all-posts", label: "All posts" },
-    { id: "subscribe", label: "Subscribe" },
-  ],
-};
+function sectionsFor(path: string, rail: Messages["chrome"]["rail"]): Section[] {
+  switch (path) {
+    case "/":
+      return [
+        { id: "now", label: rail.home.now },
+        { id: "work", label: rail.home.work },
+        { id: "writing", label: rail.home.writing },
+      ];
+    case "/experience":
+      return [
+        { id: "hi-marley", label: rail.experience["hi-marley"] },
+        { id: "hypoth", label: rail.experience.hypoth },
+        { id: "klaviyo", label: rail.experience.klaviyo },
+        { id: "vertex", label: rail.experience.vertex },
+        { id: "resume", label: rail.experience.resume },
+      ];
+    case "/writing":
+      return [
+        { id: "selected", label: rail.writing.selected },
+        { id: "all-posts", label: rail.writing["all-posts"] },
+        { id: "subscribe", label: rail.writing.subscribe },
+      ];
+    default:
+      return [];
+  }
+}
 
 // How long after a click we suppress the IntersectionObserver from overriding
 // the click-set active section. Matches typical smooth-scroll duration.
@@ -42,7 +52,12 @@ const BOTTOM_THRESHOLD_PX = 80;
 // per-path entry.
 export function LeftRail({ sections: sectionsProp }: { sections?: Section[] } = {}) {
   const pathname = usePathname();
-  const sections = sectionsProp ?? SECTIONS_BY_PATH[pathname] ?? [];
+  const { chrome } = useLocale();
+  // Memoised so the effect below sees a stable list between renders.
+  const sections = useMemo(
+    () => sectionsProp ?? sectionsFor(splitLocalePath(pathname).path, chrome.rail),
+    [sectionsProp, pathname, chrome.rail],
+  );
   const firstId = sections[0]?.id ?? "";
   const lastId = sections[sections.length - 1]?.id ?? "";
   const [active, setActive] = useState<string>(firstId);
@@ -111,7 +126,7 @@ export function LeftRail({ sections: sectionsProp }: { sections?: Section[] } = 
   if (sections.length === 0) return null;
 
   return (
-    <nav className={styles.rail} aria-label="Section navigation">
+    <nav className={styles.rail} aria-label={chrome.sectionNav}>
       <ul className={styles.list}>
         {sections.map(({ id, label }) => (
           <li key={id} className={classNames(styles.item, { [styles.active]: active === id })}>

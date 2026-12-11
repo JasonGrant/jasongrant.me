@@ -1,12 +1,12 @@
 "use client";
 
-import { glossary } from "@/content/studies/glossary";
 import type { GlossaryTermId } from "@/content/studies/types";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import styles from "./GlossaryChip.module.css";
 
 interface GlossaryChipProps {
   term: GlossaryTermId;
+  entry: { label: string; definition: string };
 }
 
 interface Pos {
@@ -26,10 +26,9 @@ const MARGIN = 10; // viewport edge margin
 // above/below by available space and clamps horizontally to stay on-screen,
 // re-anchoring on scroll/resize. Focus stays on the trigger — the definition
 // is non-interactive and exposed to assistive tech via aria-describedby.
-export function GlossaryChip({ term }: GlossaryChipProps) {
+export function GlossaryChip({ term, entry }: GlossaryChipProps) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<Pos | null>(null);
-  const entry = glossary[term];
   const popId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popRef = useRef<HTMLSpanElement>(null);

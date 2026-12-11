@@ -2,6 +2,7 @@
 
 import classNames from "classnames";
 import styles from "./ask.module.css";
+import { fill, useAskText } from "./text";
 
 export interface Card {
   key: string;
@@ -28,6 +29,7 @@ export function OptionCards({
   flush?: boolean;
   onPick: (prompt: string) => void;
 }) {
+  const ask = useAskText();
   return (
     <ul className={classNames(styles.cards, flush && styles.flush)}>
       {cards.map((card, i) => (
@@ -35,7 +37,7 @@ export function OptionCards({
           <button
             type="button"
             className={styles.card}
-            aria-label={`Ask about ${card.title}`}
+            aria-label={fill(ask.askAbout, { title: card.title })}
             aria-disabled={disabled ? "true" : undefined}
             tabIndex={disabled ? -1 : undefined}
             onClick={() => {

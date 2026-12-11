@@ -48,9 +48,15 @@ async function run(): Promise<void> {
 }
 
 /** The text an answer announces on `done`: the whole reply when short, else a count. */
-export function summarizeReply(text: string): string {
+export function summarizeReply(
+  text: string,
+  a: { answerReadyOne: string; answerReadyMany: string },
+): string {
   const clean = text.trim();
   if (clean.length <= MAX_LENGTH) return clean;
   const paragraphs = clean.split(/\n{2,}/).filter(Boolean).length;
-  return `Answer ready, ${paragraphs} ${paragraphs === 1 ? "paragraph" : "paragraphs"}`;
+  return (paragraphs === 1 ? a.answerReadyOne : a.answerReadyMany).replace(
+    "{n}",
+    String(paragraphs),
+  );
 }

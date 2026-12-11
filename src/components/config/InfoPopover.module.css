@@ -1,0 +1,87 @@
+.info,
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.info:hover,
+.close:hover {
+  color: var(--ink);
+  background: rgb(var(--ink-rgb) / 0.06);
+}
+
+/* Anchored by script to the info button: the close button sits exactly over it. */
+.card {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(300px, calc(100vw - 16px));
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--bg-elev);
+  color: var(--ink);
+}
+
+.close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-radius: 50%;
+  background: var(--bg-elev);
+}
+
+.list {
+  margin: 0;
+  padding: 36px 14px 14px;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.entry {
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.entryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.entryHead a {
+  color: var(--accent);
+}
+
+.name {
+  color: var(--ink);
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--ink-soft);
+}
+
+.badge[data-kind="gap"] {
+  color: var(--ink-mute);
+}
+
+.text {
+  color: var(--ink-soft);
+}

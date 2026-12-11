@@ -1,11 +1,21 @@
 import { ArrowOut } from "@/components/primitives/ArrowOut";
 import { MarkTile } from "@/components/primitives/MarkTile";
+import type { Formatter } from "@/i18n/format";
+import type { Messages } from "@/i18n/messages/en";
+import { type Msg, msg } from "@/i18n/t";
 import type { WorkEntry } from "@/types/content";
 import classNames from "classnames";
 import { Fragment } from "react";
 import styles from "./ExperienceEntry.module.css";
 
-export function ExperienceEntry({ entry, first = false }: { entry: WorkEntry; first?: boolean }) {
+export function ExperienceEntry({
+  entry,
+  m,
+  f,
+  first = false,
+}: { entry: WorkEntry; m: Messages; f: Formatter; first?: boolean }) {
+  const text = m.work.entries[entry.id as keyof Messages["work"]["entries"]];
+  const bullets = text.bullets as Msg[];
   return (
     <article className={classNames(styles.entry, { [styles.first]: first })} id={entry.id}>
       <div className={styles.meta}>
@@ -23,35 +33,42 @@ export function ExperienceEntry({ entry, first = false }: { entry: WorkEntry; fi
             entry.org
           )}
         </span>
-        <span className={styles.role}>{entry.role}</span>
-        {entry.reportingLine && <span className={styles.reporting}>{entry.reportingLine}</span>}
-        <span className={styles.dates}>{entry.dates}</span>
-        {entry.companyStage && <span className={styles.stage}>{entry.companyStage}</span>}
+        <span className={styles.role}>{text.role}</span>
+        <span className={styles.dates}>
+          {f.yearRange(entry.dates.from, entry.dates.to, m.work.present)}
+        </span>
+        {text.stage && <span className={styles.stage}>{text.stage}</span>}
       </div>
       <div className={styles.body}>
         <ul className={styles.bullets}>
-          {entry.experienceBullets.map((bullet) => (
-            <li key={bullet.slice(0, 40)} className={styles.bullet}>
-              <span>{bullet}</span>
-            </li>
-          ))}
+          {bullets.map((bullet, i) => {
+            const t = msg(bullet, f);
+            return (
+              <li key={t.slice(0, 40)} className={styles.bullet} data-depth={i === 0 ? 1 : 2}>
+                <span>{t}</span>
+              </li>
+            );
+          })}
         </ul>
         {entry.experiments && entry.experiments.length > 0 && (
-          <div className={styles.experimentsLine}>
-            Current experiments:{" "}
-            {entry.experiments.map((exp, i) => (
-              <Fragment key={exp.name}>
-                {i > 0 && ", "}
-                <a href={exp.href} target="_blank" rel="noreferrer">
-                  {exp.name}
-                  <ArrowOut />
-                </a>{" "}
-                <span className={styles.experimentTag}>
-                  {exp.index}
-                  {exp.stage && ` · ${exp.stage}`}
-                </span>
-              </Fragment>
-            ))}
+          <div className={styles.experimentsLine} data-depth="2">
+            {m.experience.currentExperiments}{" "}
+            {entry.experiments.map((exp, i) => {
+              const stage = m.work.experiments[exp.id].stage;
+              return (
+                <Fragment key={exp.name}>
+                  {i > 0 && ", "}
+                  <a href={exp.href} target="_blank" rel="noreferrer">
+                    {exp.name}
+                    <ArrowOut />
+                  </a>{" "}
+                  <span className={styles.experimentTag}>
+                    {exp.index}
+                    {stage && ` · ${stage}`}
+                  </span>
+                </Fragment>
+              );
+            })}
             .
           </div>
         )}

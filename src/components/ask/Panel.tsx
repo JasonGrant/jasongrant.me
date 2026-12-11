@@ -1,6 +1,5 @@
 "use client";
 
-import { ask } from "@/content/ask";
 import { lockBodyScroll, unlockBodyScroll } from "@/lib/scrollLock";
 import classNames from "classnames";
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -15,6 +14,7 @@ import { markClosed, markOpen, requestClose, retryHealth } from "./actions";
 import styles from "./ask.module.css";
 import { closeMorph, openMorph, rectOf } from "./morph";
 import { getAsk, useAsk, viewOf } from "./store";
+import { useAskText } from "./text";
 
 function useDelayed(active: boolean, ms: number): boolean {
   const [ready, setReady] = useState(false);
@@ -27,6 +27,7 @@ function useDelayed(active: boolean, ms: number): boolean {
 }
 
 function Body() {
+  const ask = useAskText();
   const view = useAsk(viewOf);
   const hasMessages = useAsk((s) => s.messages.length > 0);
   const message = useAsk((s) => s.terminal?.message ?? null);
@@ -34,7 +35,9 @@ function Body() {
 
   if (view === "loading")
     return (
-      <div className={styles.body}>{slow ? <p className={styles.quiet}>Connecting…</p> : null}</div>
+      <div className={styles.body}>
+        {slow ? <p className={styles.quiet}>{ask.connecting}</p> : null}
+      </div>
     );
   if (view === "empty")
     return (
@@ -48,7 +51,7 @@ function Body() {
         <p className={styles.centerNote}>{ask.lines.network}</p>
         <div className={styles.centerNote}>
           <button type="button" className={styles.kbdBtn} onClick={() => retryHealth()}>
-            Try again
+            {ask.tryAgain}
           </button>
         </div>
       </div>
@@ -69,6 +72,7 @@ function Body() {
 }
 
 function Footer() {
+  const ask = useAskText();
   const view = useAsk(viewOf);
   const message = useAsk((s) => s.terminal?.message ?? null);
   const hasMessages = useAsk((s) => s.messages.length > 0);

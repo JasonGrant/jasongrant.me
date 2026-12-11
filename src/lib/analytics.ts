@@ -38,4 +38,3 @@ export function trackPaletteAction(group: string, label: string): void {
     // noop
   }
 }
-

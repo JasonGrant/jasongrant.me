@@ -137,3 +137,16 @@
     gap: 14px;
   }
 }
+
+/* The detail bullets shown at the deepest level of Depth. */
+.detail {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+}
+
+.detail li + li {
+  margin-top: 6px;
+}

@@ -11,6 +11,20 @@ html {
      and other UA-painted chrome use dark defaults regardless of the user's
      system color preference. */
   color-scheme: dark;
+  /* Colour changes between themes ease over 180ms (FR-012); instant under reduced motion. */
+}
+
+html[data-theme-fade] body,
+html[data-theme-fade] body * {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, fill 180ms
+    ease, stroke 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-fade] body,
+  html[data-theme-fade] body * {
+    transition: none;
+  }
 }
 
 body {
@@ -69,4 +83,48 @@ html:has(.ask-reserve) {
     transform: none;
     opacity: 1;
   }
+}
+
+/* Korean pages (FR-017, research R4): a Korean serif and sans in place of the Latin faces, with
+   words kept whole at line breaks and no synthetic italic, because the Korean fonts have no
+   italic. The system Korean font shows until the web font is ready. */
+html:lang(ko) {
+  --font-display: var(--font-noto-serif-kr), "Apple SD Gothic Neo", "Malgun Gothic",
+    var(--font-petrona, "Times New Roman", serif);
+  --font-body: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic",
+    var(--font-funnel-sans, system-ui, sans-serif);
+}
+
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+:lang(ko) em,
+:lang(ko) i,
+:lang(ko) cite {
+  font-style: normal;
+}
+
+/* English passages on a Korean page (essay titles, product names, recreated screens) keep the
+   Latin faces and normal English line breaking. */
+:lang(ko) [lang="en"] {
+  --font-display: var(--font-petrona, "Times New Roman", serif);
+  --font-body: var(--font-funnel-sans, system-ui, sans-serif);
+  word-break: normal;
+}
+
+/* Layout variables shared with the Ask Jason widget (specs/010-configuration-bar/contracts/
+   ask-jason-toggle.md). Both are 0 wherever the configuration bar is absent, such as the deck. */
+:root {
+  --bar-w: 0px;
+  --dock-h: 0px;
+}
+
+/* Depth (research R6): with scripting on, levels 2 and 3 are hidden from first paint, so the
+   page never shifts when it loads. depth.ts opens them by setting html[data-depth-max]. Without
+   scripting nothing here applies and every level shows (FR-010). */
+html.js:not([data-depth-max]) :is([data-depth="2"], [data-depth="3"]),
+html.js[data-depth-max="2"] [data-depth="3"] {
+  display: none;
 }

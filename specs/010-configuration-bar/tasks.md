@@ -35,7 +35,7 @@ depends on it.
 - [X] T002 Route spike (research R1): move `src/app/layout.tsx` to `src/app/(en)/layout.tsx`, move `(main)`, `work` and `deck` under `src/app/(en)/`, add `src/app/[locale]/layout.tsx` with `generateStaticParams` (`fr de es pt it ko`), `dynamicParams = false` and `lang` from params, and one placeholder page at `src/app/[locale]/page.tsx`
 - [X] T003 Check the spike on a Vercel preview and record the results at the top of `specs/010-configuration-bar/research.md` R1: `/experience` and `/deck/…` still resolve, `/xx/experience` returns 404, a URL matching neither tree gets a styled 404 (client-rendered is accepted, R1 option A), the deck's `<html>` mutation still works. Stop here if any fails
 - [X] T004 [P] Create `src/i18n/locales.ts` with the Locale fields in data-model.md (code, native name, prefix, fonts, quarter function, `noindex`, `ogLocale`), ordered `en fr de es pt it ko`
-- [ ] T005 [P] Capture the pre-feature Lighthouse scores for the six English URLs, mobile and desktop, from a build of `main` (not this branch), into `specs/010-configuration-bar/baseline.md` (the "within one point" comparison in quickstart step 4)
+- [X] T005 [P] Capture the pre-feature Lighthouse scores for the six English URLs, mobile and desktop, from a build of `main` (not this branch), into `specs/010-configuration-bar/baseline.md` (the "within one point" comparison in quickstart step 4)
 
 **Checkpoint**: Amendment committed. Routing proven. English site unchanged.
 
@@ -49,44 +49,44 @@ depends on it.
 
 ### Routes and shell
 
-- [ ] T006 Extract `src/components/shell/RootShell.tsx` (font classes, head elements, body, analytics) from `src/app/(en)/layout.tsx` and use it from both root layouts
-- [ ] T007 Extract `src/components/shell/ChromeShell.tsx` from `src/app/(en)/(main)/layout.tsx` and `src/app/(en)/work/[slug]/layout.tsx` (rail, top bar, footer, palette, `AskJasonMount`, click tracker), keeping the `ask-reserve` logic
-- [ ] T008 Create shared page components in `src/components/pages/` (`HomePage.tsx`, `ExperiencePage.tsx`, `WritingPage.tsx`, `ColophonPage.tsx`, `StudyRoute.tsx`), each taking a `locale`; make the English pages under `src/app/(en)/` thin wrappers
-- [ ] T009 Mount the localized wrappers under `src/app/[locale]/(main)/` and `src/app/[locale]/work/[slug]/`, with `generateStaticParams` for slugs, and add `not-found.tsx` to both root layouts (localized under `[locale]`)
+- [X] T006 Extract `src/components/shell/RootShell.tsx` (font classes, head elements, body, analytics) from `src/app/(en)/layout.tsx` and use it from both root layouts
+- [X] T007 Extract `src/components/shell/ChromeShell.tsx` from `src/app/(en)/(main)/layout.tsx` and `src/app/(en)/work/[slug]/layout.tsx` (rail, top bar, footer, palette, `AskJasonMount`, click tracker), keeping the `ask-reserve` logic
+- [X] T008 Create shared page components in `src/components/pages/` (`HomePage.tsx`, `ExperiencePage.tsx`, `WritingPage.tsx`, `ColophonPage.tsx`, `StudyRoute.tsx`), each taking a `locale`; make the English pages under `src/app/(en)/` thin wrappers
+- [X] T009 Mount the localized wrappers under `src/app/[locale]/(main)/` and `src/app/[locale]/work/[slug]/`, with `generateStaticParams` for slugs, and add `not-found.tsx` to both root layouts (localized under `[locale]`)
 
 ### Catalogs and formatting
 
-- [ ] T010 [P] Write `src/i18n/format.ts` (research R3): number, signed percent, month and year, year range, lists, plurals, units, currency, compact number, compact currency, quarter, and a word counter on `Intl.Segmenter`
-- [ ] T011 Create `src/i18n/messages/en.ts` exporting `messages` and `type Messages`, and `src/i18n/t.ts` for server lookup and for passing key subsets to client components (research R2)
-- [ ] T012 Move page and chrome prose into `en.ts` from `src/content/site.ts`, `work.ts`, `now.ts`, `writing.ts` and `palette.ts` and from the components under `src/components/chrome/`, `home/`, `experience/` and `writing/`; essay titles and product names stay in `src/content` and render with `lang="en"`
-- [ ] T013 Move the two studies' prose from `src/content/studies/internationalization/index.ts` and `src/content/studies/app-shell/index.ts` into `en.ts`; leave everything inside `.replicaFrame` untouched (non-goal)
-- [ ] T014 Move the Ask Jason widget's own strings from `src/content/ask.ts` and `src/components/ask/` into `en.ts`, and add the "answers are written in English" line shown on non-English pages (research R15)
-- [ ] T015 Make dates structured in `src/content/work.ts` and `src/types/content.ts` (`{ from, to }`), and replace every hand-formatted number, percentage, date, range and list on in-scope routes with calls to `src/i18n/format.ts` (FR-015)
-- [ ] T016 Confirm the English HTML of all six routes is unchanged apart from the date dashes, by diffing a production build before and after T011 to T015
+- [X] T010 [P] Write `src/i18n/format.ts` (research R3): number, signed percent, month and year, year range, lists, plurals, units, currency, compact number, compact currency, quarter, and a word counter on `Intl.Segmenter`
+- [X] T011 Create `src/i18n/messages/en.ts` exporting `messages` and `type Messages`, and `src/i18n/t.ts` for server lookup and for passing key subsets to client components (research R2)
+- [X] T012 Move page and chrome prose into `en.ts` from `src/content/site.ts`, `work.ts`, `now.ts`, `writing.ts` and `palette.ts` and from the components under `src/components/chrome/`, `home/`, `experience/` and `writing/`; essay titles and product names stay in `src/content` and render with `lang="en"`
+- [X] T013 Move the two studies' prose from `src/content/studies/internationalization/index.ts` and `src/content/studies/app-shell/index.ts` into `en.ts`; leave everything inside `.replicaFrame` untouched (non-goal)
+- [X] T014 Move the Ask Jason widget's own strings from `src/content/ask.ts` and `src/components/ask/` into `en.ts`, and add the "answers are written in English" line shown on non-English pages (research R15)
+- [X] T015 Make dates structured in `src/content/work.ts` and `src/types/content.ts` (`{ from, to }`), and replace every hand-formatted number, percentage, date, range and list on in-scope routes with calls to `src/i18n/format.ts` (FR-015)
+- [X] T016 Confirm the English HTML of all six routes is unchanged apart from the date dashes, by diffing a production build before and after T011 to T015
 
 ### Head, sitemap, note
 
-- [ ] T017 Add per-locale metadata in both root layouts and page wrappers: translated title, description, Open Graph text, `og:locale`, JSON-LD, self canonical, seven `hreflang` alternates plus `x-default`; unlisted studies stay `noindex` in every locale (contracts/routes-i18n.md, research R16)
-- [ ] T018 [P] Extend `src/app/sitemap.ts` with the 24 localized listed URLs and their alternates
-- [ ] T019 Create `src/components/chrome/TranslationNote.tsx` (machine-translation note with "View the original") and render it first in the page column on every non-English page
+- [X] T017 Add per-locale metadata in both root layouts and page wrappers: translated title, description, Open Graph text, `og:locale`, JSON-LD, self canonical, seven `hreflang` alternates plus `x-default`; unlisted studies stay `noindex` in every locale (contracts/routes-i18n.md, research R16)
+- [X] T018 [P] Extend `src/app/sitemap.ts` with the 24 localized listed URLs and their alternates
+- [X] T019 Create `src/components/chrome/TranslationNote.tsx` (machine-translation note with "View the original") and render it first in the page column on every non-English page
 
 ### Translations
 
 - [ ] T020 Write `scripts/translate.mjs` (dev-time, model and key from environment variables), generate `src/i18n/messages/{fr,de,es,pt,it,ko}.ts`, each `satisfies Messages` with a machine-translated header. Run it again after T026 to T030 add the chrome strings. From here on, any task that adds or changes a key in `en.ts` ends by rerunning the script and committing the six catalogs, so `tsc` stays clean (analysis H1). Jason reads each locale's home page before sign-off
-- [ ] T021 Add Noto Serif KR and Noto Sans KR to `src/lib/fonts.ts` (`preload: false`, `display: "optional"`), apply them only in `src/app/[locale]/layout.tsx` for `ko`, add `word-break: keep-all` and no synthetic italic for `:lang(ko)` in `src/styles/globals.css`, and confirm `scripts/patch-next-font.mjs` handles both families (research R4)
+- [X] T021 Add Noto Serif KR and Noto Sans KR to `src/lib/fonts.ts` (`preload: false`, `display: "optional"`), apply them only in `src/app/[locale]/layout.tsx` for `ko`, add `word-break: keep-all` and no synthetic italic for `:lang(ko)` in `src/styles/globals.css`, and confirm `scripts/patch-next-font.mjs` handles both families (research R4)
 
 ### Themes
 
-- [ ] T022 Add `[data-site-theme="light"]` and `[data-site-theme="contrast"]` token sets to `src/styles/tokens.css`, each value annotated with its contrast ratio; text pairs at 4.5:1 or better, UI pairs at 3:1 or better (research R5)
-- [ ] T023 Make `color-scheme` and the ambient texture in `src/styles/globals.css` and `src/components/chrome/BackgroundFX.module.css` follow the theme, and audit every `*.module.css` for hard-coded colors that bypass tokens
-- [ ] T024 Add the pre-paint script to `src/components/shell/RootShell.tsx`: theme (saved, else `prefers-contrast: more`, else `prefers-color-scheme`), `data-ask="off"`, the hidden-bar flag, and the scripting marker used by Depth
+- [X] T022 Add `[data-site-theme="light"]` and `[data-site-theme="contrast"]` token sets to `src/styles/tokens.css`, each value annotated with its contrast ratio; text pairs at 4.5:1 or better, UI pairs at 3:1 or better (research R5)
+- [X] T023 Make `color-scheme` and the ambient texture in `src/styles/globals.css` and `src/components/chrome/BackgroundFX.module.css` follow the theme, and audit every `*.module.css` for hard-coded colors that bypass tokens
+- [X] T024 Add the pre-paint script to `src/components/shell/RootShell.tsx`: theme (saved, else `prefers-contrast: more`, else `prefers-color-scheme`), `data-ask="off"`, the hidden-bar flag, and the scripting marker used by Depth
 
 ### Provider, bar and bottom bar
 
-- [ ] T025 Create `src/components/config/ConfigProvider.tsx` with the state, persistence and transitions in data-model.md, publishing `--bar-w` and `--dock-h` on `<html>`, and mount it in `ChromeShell.tsx`
-- [ ] T026 Create `src/components/config/ConfigBar.tsx` and `ConfigBar.module.css`: 296px, docked from 1100px with the width reserved by a media query, overlay below with a floating Configure button, Escape and Hide, focus return, server-rendered row frames, 13px and 17px type only (contracts/config-bar.md, research R13)
+- [X] T025 Create `src/components/config/ConfigProvider.tsx` with the state, persistence and transitions in data-model.md, publishing `--bar-w` and `--dock-h` on `<html>`, and mount it in `ChromeShell.tsx`
+- [X] T026 Create `src/components/config/ConfigBar.tsx` and `ConfigBar.module.css`: 296px, docked from 1100px with the width reserved by a media query, overlay below with a floating Configure button, Escape and Hide, focus return, server-rendered row frames, 13px and 17px type only (contracts/config-bar.md, research R13)
 - [ ] T027 Shift the page column for the docked bar in `src/app/(en)/(main)/layout.module.css` and `src/app/(en)/work/[slug]/layout.module.css` without narrowing the 720px measure, and hide the left rail from 1100px to 1279px while docked in `src/components/chrome/LeftRail.module.css`
-- [ ] T028 [P] Create `src/components/config/InfoPopover.tsx` with the close button exactly over the info button, focus handling, and entries typed as link, unlisted (named, no link) or gap (FR-003, FR-004, research R14)
+- [X] T028 [P] Create `src/components/config/InfoPopover.tsx` with the close button exactly over the info button, focus handling, and entries typed as link, unlisted (named, no link) or gap (FR-003, FR-004, research R14)
 - [ ] T029 Create `src/components/config/BottomBar.tsx` and `BottomBar.module.css`: ARIA tabs, arrow keys, Delete to close, separate close buttons, sliding active shape with SVG feet, Minimize and Expand with chevron, height easing that continues from the current height, a tab row that scrolls sideways on narrow screens and scrolls the active tab into view, reduced-motion fallbacks (contracts/bottom-bar.md, research R10)
 - [ ] T030 Carry the open tabs, front tab and minimized flag through one language navigation in `sessionStorage` in `ConfigProvider.tsx` (research R17)
 
@@ -102,12 +102,12 @@ from any locale. The bar and an empty bottom bar work by keyboard in three theme
 **Independent Test**: With every switch off, each depth shows the right blocks, the readout
 matches the visible word count, nothing shifts on load, and with scripting off every depth shows.
 
-- [ ] T031 [US1] Create `src/components/config/Depth.tsx` and the collapse rules in `src/styles/globals.css`: all levels in the HTML, levels 2 and 3 `hidden` and `inert` when scripting is on, eased height on change, instant under reduced motion (FR-009, FR-010, research R6)
+- [X] T031 [US1] Create `src/components/config/Depth.tsx` and the collapse rules in `src/styles/globals.css`: all levels in the HTML, levels 2 and 3 `hidden` and `inert` when scripting is on, eased height on change, instant under reduced motion (FR-009, FR-010, research R6)
 - [ ] T032 [US1] Tag the home page blocks in `src/components/pages/HomePage.tsx` and `src/components/home/*`: depth 1 is the headline and the first sentence of each role's description; depth 2 adds the hero paragraph, full role text, Now block and writing shelf; depth 3 adds detail bullets
 - [ ] T033 [P] [US1] Tag `src/components/pages/ExperiencePage.tsx`, `WritingPage.tsx` and `ColophonPage.tsx` so depth 1 reads on its own
 - [ ] T034 [P] [US1] Tag study blocks in `src/components/work/StudyPage.tsx` using a `depth` field added to the block types in `src/content/studies/types.ts`
-- [ ] T035 [US1] Build the Depth row in `ConfigBar.tsx`: a native radio group drawn as a three-stop dial, with the word count and reading time readout from `format.ts` (FR-011)
-- [ ] T036 [US1] Build the Theme row in `ConfigBar.tsx`: a native radio group with swatches, saved choice, 180ms color cross-fade (FR-012, FR-013)
+- [X] T035 [US1] Build the Depth row in `ConfigBar.tsx`: a native radio group drawn as a three-stop dial, with the word count and reading time readout from `format.ts` (FR-011)
+- [X] T036 [US1] Build the Theme row in `ConfigBar.tsx`: a native radio group with swatches, saved choice, 180ms color cross-fade (FR-012, FR-013)
 - [ ] T037 [US1] Fill the Depth and Theme info popovers from contracts/config-bar.md, showing the gap where there is no evidence yet; then rerun `scripts/translate.mjs` for this story's new keys and confirm `tsc` is clean
 
 **Checkpoint**: User Story 1 works alone and CLS is 0 on every route.

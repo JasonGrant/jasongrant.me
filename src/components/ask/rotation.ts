@@ -1,5 +1,3 @@
-import { ask } from "@/content/ask";
-
 // The entry bar's retyping placeholder (spec FR-004a, constitution v1.4.0).
 //
 // After 2 s on the page it types one starter question at about 30 ms a character,
@@ -28,9 +26,12 @@ export function rotationFinished(): boolean {
   return cyclesDone >= MAX_CYCLES;
 }
 
-export function startRotation(onText: (text: string) => void): () => void {
+export function startRotation(
+  onText: (text: string) => void,
+  starters: readonly { label: string }[],
+): () => void {
   if (cyclesDone >= MAX_CYCLES) return () => {};
-  const questions = ask.starters.map((s) => s.label);
+  const questions = starters.map((s) => s.label);
   let cancelled = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
 

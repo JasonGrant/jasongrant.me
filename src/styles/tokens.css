@@ -20,6 +20,15 @@
   --accent-strong: #7ddada; /* oklch(0.84 0.10 195) */
   --accent-soft: #445757;
 
+  /* Channel triples for the few overlays that need an alpha of the ink or accent, so they
+     follow the theme: rgb(var(--ink-rgb) / 0.06). */
+  --ink-rgb: 236 227 207;
+  --accent-rgb: 94 203 203;
+  --scrim: rgb(10 8 5 / 0.5); /* behind palettes and sheets */
+  --shadow: rgb(0 0 0 / 0.35);
+  --shadow-strong: rgb(0 0 0 / 0.5);
+  --theme-color: #15120d; /* browser chrome color, mirrors --bg */
+
   /* Error tone for the Ask Jason widget (counter overage, inline errors). Never the only
      cue: the text always says what is wrong. 7.0:1 on --bg-elev, 6.1:1 on the ink@6% tone block. */
   --danger: #ec8a7a;
@@ -53,4 +62,54 @@
   /* Layout */
   --measure: 720px;
   --rail-width: 18px;
+}
+
+/* Light (FR-012, FR-013): near white and neutral. Contrast ratios in the comments are WCAG 2.1,
+   measured on --bg (#fbfbfa) and --bg-elev (#f1f1ef). Text pairs are 4.5:1 or better and UI
+   pairs 3:1 or better. */
+:root[data-site-theme="light"] {
+  --bg: #fbfbfa;
+  --bg-elev: #f1f1ef;
+  --ink: #1b1b1a; /* 16.65:1 on --bg, 15.24:1 on --bg-elev */
+  --ink-soft: #55534e; /* 7.42:1, 6.79:1 */
+  --ink-mute: #625f59; /* 6.14:1, 5.63:1 */
+  --rule: rgb(27 27 26 / 0.12); /* decorative hairline */
+  --rule-strong: rgb(27 27 26 / 0.5); /* control borders: about 4.4:1 on --bg */
+  --accent: #0a6a6d; /* 6.15:1 on --bg, 5.63:1 on --bg-elev; also 3:1 or better as a UI color */
+  --accent-strong: #064c4f; /* 9.41:1, 8.62:1 */
+  --accent-soft: #a9cdce; /* fills only, never text */
+  --danger: #b3261e; /* 6.31:1, 5.78:1 */
+  --ink-rgb: 27 27 26;
+  --accent-rgb: 10 106 109;
+  --scrim: rgb(20 20 18 / 0.35);
+  --shadow: rgb(0 0 0 / 0.12);
+  --shadow-strong: rgb(0 0 0 / 0.2);
+  --theme-color: #fbfbfa;
+  --fx-blend: multiply; /* ambient halo on a light page */
+  --grain-opacity: 0.035;
+  color-scheme: light;
+}
+
+/* High contrast: black and white with a bright teal. Every text pair is above 15:1 and every
+   UI boundary is 7:1 or better on --bg (#000000) and --bg-elev (#0d0d0d). */
+:root[data-site-theme="contrast"] {
+  --bg: #000000;
+  --bg-elev: #0d0d0d;
+  --ink: #ffffff; /* 21:1 on --bg, 19.44:1 on --bg-elev */
+  --ink-soft: #f0f0f0; /* 18.43:1, 17.05:1 */
+  --ink-mute: #e0e0e0; /* 15.91:1, 14.72:1 */
+  --rule: rgb(255 255 255 / 0.6); /* about 7.4:1 */
+  --rule-strong: rgb(255 255 255 / 0.9);
+  --accent: #66f0f0; /* 15.29:1, 14.15:1 */
+  --accent-strong: #9cffff; /* 18.16:1, 16.81:1 */
+  --accent-soft: #1f5f5f; /* fills only, never text */
+  --danger: #ff9a8c; /* 10.25:1, 9.49:1 */
+  --ink-rgb: 255 255 255;
+  --accent-rgb: 102 240 240;
+  --scrim: rgb(0 0 0 / 0.75);
+  --shadow: rgb(0 0 0 / 0);
+  --shadow-strong: rgb(0 0 0 / 0);
+  --theme-color: #000000;
+  --fx-display: none; /* no ambient texture in high contrast */
+  color-scheme: dark;
 }
