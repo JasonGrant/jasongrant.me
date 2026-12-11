@@ -3,6 +3,7 @@
   "version": "1.1.1",
   "private": true,
   "scripts": {
+    "postinstall": "node scripts/patch-next-font.mjs",
     "dev": "next dev --turbopack",
     "export": "next export",
     "build": "next build",
