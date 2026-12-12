@@ -27,7 +27,9 @@ Add after the "Ask Jason widget" exception:
 >   so the tabs read clear of it, as the Ask Jason entry bar's halo does. Second, the active tab's
 >   two concave feet, drawn as solid-colour masks. Nothing visible is painted as a gradient fill,
 >   and neither allowance applies to the right-hand bar.
-> - (c) *Existing type sizes*: chrome uses only sizes already in the four-size scale.
+> - (c) *Type sizes*: chrome uses the four-size scale, plus three chrome-only sizes that never
+>   reach page content: 22px for popover headings, 16px for popover body text and links, and 15px
+>   for the dial and theme labels in the right-hand bar. No other size is added.
 > - (d) *Grids inside panels*: tables and grid layouts MAY be used inside bottom-bar panels on any
 >   page. Homepage content keeps the no-grid rule.
 > - (e) *Visitor-started motion only*: the depth dial, the sliding tab shape, panel height

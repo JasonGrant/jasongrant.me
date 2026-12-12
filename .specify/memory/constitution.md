@@ -16,7 +16,8 @@ Rationale: MINOR. Admits the configuration bar and full-site localization
 
 Modified principles:
   - IV. Design-Engineer Craft — new "Configuration bar" exception (including a
-    feathered blur behind the bottom bar's tab row and solid-colour tab feet); a
+    feathered blur behind the bottom bar's tab row, solid-colour tab feet and three
+    chrome-only type sizes); a
     high-contrast color mode MAY ship; the Ask Jason exception (a) lets the
     entry bar move with the bottom bar.
   - V. Content Discipline — localized variants of permitted routes are the
@@ -738,8 +739,10 @@ AND ONLY IF all of the following hold:
   it, as the Ask Jason entry bar's halo does. Second, the active tab's two
   concave feet, drawn as solid-colour masks. Nothing visible is painted as a
   gradient fill, and neither allowance applies to the right-hand bar.
-- (c) *Existing type sizes*: chrome uses only sizes already in the four-size
-  scale.
+- (c) *Type sizes*: chrome uses the four-size scale, plus three chrome-only
+  sizes that never reach page content: 22px for popover headings, 16px for
+  popover body text and links, and 15px for the dial and theme labels in the
+  right-hand bar. No other size is added.
 - (d) *Grids inside panels*: tables and grid layouts MAY be used inside
   bottom-bar panels on any page. Homepage content keeps the no-grid rule.
 - (e) *Visitor-started motion only*: the depth dial, the sliding tab shape,
