@@ -183,6 +183,7 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
       data-dock
     >
       <div className={styles.tabRow}>
+        <span className={styles.veil} aria-hidden="true" />
         <div ref={strip} className={styles.strip}>
           {shape ? (
             <span

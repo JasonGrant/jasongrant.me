@@ -17,6 +17,39 @@
   padding-inline: max(16px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
 }
 
+/* Page text passing behind the tab row is blurred and dimmed, more toward the bottom than the top,
+   so the row reads clear of it. Two feathered layers (a wide soft one and a stronger one), with
+   nothing painted as a gradient: the gradients are masks only. Clicks pass straight through. */
+.veil {
+  position: absolute;
+  inset: -16px 0 0;
+  pointer-events: none;
+}
+
+.veil::before,
+.veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--ramp));
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--ramp));
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+  background: color-mix(in srgb, var(--bg) var(--tint), transparent);
+}
+
+.veil::before {
+  --ramp: 100%;
+  --blur: 6px;
+  --tint: 70%;
+}
+
+.veil::after {
+  --ramp: 55%;
+  --blur: 2px;
+  --tint: 20%;
+}
+
 /* One solid surface, only as wide as its tabs plus 12px each side. No border, shadow or blur. */
 .strip {
   position: relative;
@@ -172,6 +205,8 @@
 }
 
 .minimize {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 9px;
