@@ -3,7 +3,7 @@
 // info popovers is Jason's to sign off (T066).
 export const config = {
   title: "Configure",
-  intro: "Change how this page reads, looks and behaves.",
+  intro: "Each control here is work I do. Press i to see where I did it.",
   hide: "Hide",
   show: "Show the configuration bar",
   configure: "Configure",
@@ -24,7 +24,9 @@ export const config = {
     public: "public",
     unlisted: "unlisted today",
     moves: "moves here with hypoth.ai",
-    gap: "Not yet",
+    whereLabel: "Where I used it",
+    moreLabel: "Read more",
+    gapLabel: "Gap:",
   },
   depth: {
     stops: ["30 seconds", "3 minutes", "Everything"],
@@ -32,91 +34,80 @@ export const config = {
   },
   theme: { dark: "Dark", light: "Light", contrast: "High contrast" },
   popovers: {
-    depth: [
-      {
-        kind: "unlisted",
-        label: "Internationalization at Klaviyo",
-        text: "A long story told in layers: the overview first, the detail when you ask for it.",
-      },
-      {
-        kind: "gap",
-        label: "A page that adapts its length to the reader",
-        text: "No other page of mine does this yet.",
-      },
-    ],
-    theme: [
-      {
-        kind: "link",
-        label: "Ascent design system",
-        text: "About 1,000 design tokens that I built at Klaviyo.",
-        href: "https://www.ascentdesignsystem.com/",
-      },
-      {
-        kind: "link",
-        label: "Hypoth design system",
-        text: "The same token approach in a small studio.",
-        href: "https://hypoth.ai/",
-        moves: true,
-      },
-    ],
-    language: [
-      {
-        kind: "unlisted",
-        label: "Internationalization at Klaviyo",
-        text: "French shipped first in 2024, with five more languages the same year.",
-      },
-    ],
-    accessibility: [
-      {
-        kind: "link",
-        label: "Case study: Contrast Checker",
-        text: "A tool for checking colour pairs against the WCAG ratios.",
-        href: "https://mrjasongrant.substack.com/p/case-study-contrast-checker",
-      },
-      {
-        kind: "gap",
-        label: "Simulating access needs on a live page",
-        text: "First time I have shown this.",
-      },
-    ],
-    inspect: [
-      {
-        kind: "link",
-        label: "Ascent design system",
-        text: "Components documented down to their tokens.",
-        href: "https://www.ascentdesignsystem.com/",
-      },
-      {
-        kind: "unlisted",
-        label: "App Shell Evolution at Hi Marley",
-        text: "One shell that several teams could reason about.",
-      },
-    ],
-    gates: [
-      {
-        kind: "link",
-        label: "Colophon",
-        text: "The gates this site holds itself to.",
-        href: "/colophon",
-        local: true,
-      },
-      {
-        kind: "link",
-        label: "Hypoth architecture",
-        text: "Quality checks that run on every change.",
-        href: "https://hypoth.ai/",
-        moves: true,
-      },
-    ],
-    ask: [
-      {
-        kind: "link",
-        label: "Hypoth: AI product craft",
-        text: "Building AI products that answer in a clear voice.",
-        href: "https://hypoth.ai/",
-        moves: true,
-      },
-    ],
+    depth: {
+      heading: "Telling one story at the length the reader has.",
+      where: "This site. Every page opens with the result and lets you go one layer down.",
+      gap: "the room where you did this for executives",
+      more: [{ kind: "unlisted", label: "Internationalization at Klaviyo" }],
+    },
+    theme: {
+      heading: "Token architecture: one source of truth, many surfaces.",
+      where:
+        "Klaviyo: Ascent, roughly 1,000 design tokens. Hypoth: one design system across web and native.",
+      more: [
+        {
+          kind: "link",
+          label: "Design system across web and native",
+          href: "https://hypoth.ai/",
+          moves: true,
+        },
+        {
+          kind: "link",
+          label: "Ascent design system",
+          href: "https://www.ascentdesignsystem.com/",
+        },
+      ],
+    },
+    language: {
+      heading: "Designing a product to work in every language it ships in.",
+      where:
+        "Klaviyo. I led design strategy for the launch that took the product from English-only to seven languages in under a year, and built the Internationalization design team from zero. The list here is those seven.",
+      more: [{ kind: "unlisted", label: "Internationalization at Klaviyo" }],
+    },
+    accessibility: {
+      heading: "Designing for people who read, see and navigate differently.",
+      where: "This site. A release ships only when axe reports zero violations.",
+      gap: "the product work where you led accessibility",
+      more: [
+        {
+          kind: "link",
+          label: "Case Study: Contrast Checker",
+          href: "https://mrjasongrant.substack.com/p/case-study-contrast-checker",
+        },
+      ],
+    },
+    inspect: {
+      heading: "Design systems: components, tokens and the rules between them.",
+      where:
+        "Klaviyo: founding PM, designer and systems architect for the Ascent Design System, roughly 1,000 tokens and 50+ new components. Hi Marley: four component libraries consolidated into one.",
+      more: [
+        {
+          kind: "link",
+          label: "Ascent design system",
+          href: "https://www.ascentdesignsystem.com/",
+        },
+        { kind: "unlisted", label: "App Shell Evolution" },
+      ],
+    },
+    gates: {
+      heading: "Holding engineering quality as a release rule.",
+      where:
+        "This site. A release has to pass Lighthouse 95+, axe with zero violations, and zero layout shift.",
+      more: [
+        { kind: "link", label: "Colophon", href: "/colophon", local: true },
+        {
+          kind: "link",
+          label: "Architecture and technology",
+          href: "https://hypoth.ai/",
+          moves: true,
+        },
+      ],
+    },
+    ask: {
+      heading: "Building an AI interface and controlling what it will say.",
+      where: "Hypoth. I built two AI products solo and took both to beta.",
+      more: [{ kind: "link", label: "AI product craft", href: "https://hypoth.ai/", moves: true }],
+    },
   },
   dock: {
     tablist: "Open tools",

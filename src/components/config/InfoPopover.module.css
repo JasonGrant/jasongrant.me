@@ -1,70 +1,134 @@
+/* The info button sits at the right edge of its row; the popover's close button lands exactly on
+   it. Open, the info button fills with the accent, and so does Close (same place, same look). */
 .info,
 .close {
   display: inline-grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  flex: none;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 1px solid var(--rule-strong);
   border-radius: 50%;
   background: transparent;
   color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-body);
   line-height: 1;
   cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
 }
 
-.info:hover,
-.close:hover {
+.info:hover {
   color: var(--ink);
   background: rgb(var(--ink-rgb) / 0.06);
 }
 
-/* Anchored by script to the info button: the close button sits exactly over it. */
-.card {
-  position: fixed;
-  inset: auto;
-  margin: 0;
-  width: min(300px, calc(100vw - 16px));
-  padding: 0;
-  border: 1px solid var(--rule-strong);
-  border-radius: 6px;
-  background: var(--bg-elev);
-  color: var(--ink);
+.info[data-open="true"],
+.close {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
 }
 
 .close {
   position: absolute;
-  top: 0;
-  right: 0;
-  border-radius: 50%;
-  background: var(--bg-elev);
+  top: 12px;
+  right: 12px;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: var(--fs-body);
 }
 
-.list {
+.close:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+/* Anchored by script: the card's top-right corner is 12px beyond the info button's. */
+.card {
+  position: fixed;
+  inset: auto;
   margin: 0;
-  padding: 36px 14px 14px;
-  list-style: none;
-  display: grid;
-  gap: 12px;
+  width: min(340px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 16px;
+  background: var(--bg-elev);
+  color: var(--ink);
 }
 
-.entry {
-  display: grid;
-  gap: 2px;
+.kicker {
+  margin: 0 48px 14px 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.label {
+  margin: 0 0 8px;
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+}
+
+.where {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+}
+
+.gap {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px dashed var(--ink-mute);
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
   font-size: var(--fs-meta);
   line-height: 1.5;
 }
 
-.entryHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 8px;
+.more {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
 }
 
-.entryHead a {
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: var(--fs-body);
+  line-height: 1.35;
+}
+
+.entry a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.entry a:hover {
   color: var(--accent);
 }
 
@@ -73,15 +137,17 @@
 }
 
 .badge {
+  padding: 2px 8px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
-  color: var(--ink-soft);
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
-.badge[data-kind="gap"] {
-  color: var(--ink-mute);
-}
-
-.text {
-  color: var(--ink-soft);
+.badge[data-kind="link"][data-moves="false"] {
+  border-color: var(--accent);
+  color: var(--accent);
 }

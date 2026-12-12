@@ -28,10 +28,6 @@ export function DepthDial() {
     <div className={styles.dialWrap}>
       <fieldset className={styles.dial} data-stop={state.depth}>
         <legend className={styles.srOnly}>{config.rows.depth}</legend>
-        <span className={styles.dialTrack} aria-hidden="true">
-          <span className={styles.dialFill} />
-          <span className={styles.dialThumb} />
-        </span>
         {([1, 2, 3] as Depth[]).map((d) => (
           <label key={d} className={styles.dialStop} data-checked={state.depth === d}>
             <input
@@ -44,6 +40,7 @@ export function DepthDial() {
                 setDepth(d);
               }}
             />
+            <span className={styles.node} aria-hidden="true" />
             <span>{config.depth.stops[d - 1]}</span>
           </label>
         ))}

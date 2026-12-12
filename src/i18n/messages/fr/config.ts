@@ -3,7 +3,8 @@ import type * as En from "../en/config";
 // La barre de configuration, la barre du bas et leurs panneaux (français).
 export const config = {
   title: "Configurer",
-  intro: "Changez la façon dont cette page se lit, se voit et se comporte.",
+  intro:
+    "Chaque contrôle ici est du travail que j’ai fait. Appuyez sur i pour voir où je l’ai fait.",
   hide: "Masquer",
   show: "Afficher la barre de configuration",
   configure: "Configurer",
@@ -24,7 +25,9 @@ export const config = {
     public: "public",
     unlisted: "non listé aujourd’hui",
     moves: "migre vers hypoth.ai",
-    gap: "Pas encore",
+    whereLabel: "Où je l’ai utilisé",
+    moreLabel: "En savoir plus",
+    gapLabel: "Manque :",
   },
   depth: {
     stops: ["30 secondes", "3 minutes", "Tout"],
@@ -32,91 +35,83 @@ export const config = {
   },
   theme: { dark: "Sombre", light: "Clair", contrast: "Contraste élevé" },
   popovers: {
-    depth: [
-      {
-        kind: "unlisted",
-        label: "L’internationalisation chez Klaviyo",
-        text: "Une longue histoire racontée par couches : l’aperçu d’abord, le détail sur demande.",
-      },
-      {
-        kind: "gap",
-        label: "Une page qui adapte sa longueur au lecteur",
-        text: "Aucune autre de mes pages ne le fait encore.",
-      },
-    ],
-    theme: [
-      {
-        kind: "link",
-        label: "Design system Ascent",
-        text: "Environ 1 000 design tokens que j’ai construits chez Klaviyo.",
-        href: "https://www.ascentdesignsystem.com/",
-      },
-      {
-        kind: "link",
-        label: "Design system Hypoth",
-        text: "La même approche des tokens, dans un petit studio.",
-        href: "https://hypoth.ai/",
-        moves: true,
-      },
-    ],
-    language: [
-      {
-        kind: "unlisted",
-        label: "L’internationalisation chez Klaviyo",
-        text: "Le français a été livré en premier en 2024, suivi de cinq autres langues la même année.",
-      },
-    ],
-    accessibility: [
-      {
-        kind: "link",
-        label: "Étude de cas : Contrast Checker",
-        text: "Un outil pour vérifier des paires de couleurs selon les ratios WCAG.",
-        href: "https://mrjasongrant.substack.com/p/case-study-contrast-checker",
-      },
-      {
-        kind: "gap",
-        label: "Simuler des besoins d’accès sur une page en ligne",
-        text: "C’est la première fois que je le montre.",
-      },
-    ],
-    inspect: [
-      {
-        kind: "link",
-        label: "Design system Ascent",
-        text: "Des composants documentés jusqu’à leurs tokens.",
-        href: "https://www.ascentdesignsystem.com/",
-      },
-      {
-        kind: "unlisted",
-        label: "L’évolution de l’app shell chez Hi Marley",
-        text: "Un seul shell que plusieurs équipes pouvaient comprendre.",
-      },
-    ],
-    gates: [
-      {
-        kind: "link",
-        label: "Colophon",
-        text: "Les contrôles que ce site s’impose.",
-        href: "/colophon",
-        local: true,
-      },
-      {
-        kind: "link",
-        label: "Architecture d’Hypoth",
-        text: "Des vérifications de qualité lancées à chaque changement.",
-        href: "https://hypoth.ai/",
-        moves: true,
-      },
-    ],
-    ask: [
-      {
-        kind: "link",
-        label: "Hypoth : l’art des produits d’IA",
-        text: "Construire des produits d’IA qui répondent d’une voix claire.",
-        href: "https://hypoth.ai/",
-        moves: true,
-      },
-    ],
+    depth: {
+      heading: "Raconter une même histoire à la longueur dont le lecteur dispose.",
+      where:
+        "Ce site. Chaque page s’ouvre sur le résultat et permet de descendre d’un niveau à la fois.",
+      gap: "la salle où vous l’avez fait pour des dirigeants",
+      more: [{ kind: "unlisted", label: "L’internationalisation chez Klaviyo" }],
+    },
+    theme: {
+      heading: "Architecture de tokens : une seule source de vérité, plusieurs surfaces.",
+      where:
+        "Klaviyo : Ascent, environ 1 000 design tokens. Hypoth : un seul design system pour le web et le natif.",
+      more: [
+        {
+          kind: "link",
+          label: "Un design system pour le web et le natif",
+          href: "https://hypoth.ai/",
+          moves: true,
+        },
+        {
+          kind: "link",
+          label: "Design system Ascent",
+          href: "https://www.ascentdesignsystem.com/",
+        },
+      ],
+    },
+    language: {
+      heading: "Concevoir un produit pour qu’il fonctionne dans chaque langue où il est livré.",
+      where:
+        "Klaviyo. J’ai dirigé la stratégie de design du lancement qui a fait passer le produit de l’anglais seul à sept langues en moins d’un an, et j’ai monté l’équipe de design de l’internationalisation à partir de zéro. La liste ici reprend ces sept langues.",
+      more: [{ kind: "unlisted", label: "L’internationalisation chez Klaviyo" }],
+    },
+    accessibility: {
+      heading: "Concevoir pour les personnes qui lisent, voient et naviguent autrement.",
+      where: "Ce site. Une version n’est livrée que si axe ne signale aucune violation.",
+      gap: "le travail produit où vous avez dirigé l’accessibilité",
+      more: [
+        {
+          kind: "link",
+          label: "Étude de cas : Contrast Checker",
+          href: "https://mrjasongrant.substack.com/p/case-study-contrast-checker",
+        },
+      ],
+    },
+    inspect: {
+      heading: "Design systems : composants, tokens et règles qui les relient.",
+      where:
+        "Klaviyo : PM fondateur, designer et architecte de systèmes du design system Ascent, environ 1 000 tokens et plus de 50 nouveaux composants. Hi Marley : quatre bibliothèques de composants regroupées en une seule.",
+      more: [
+        {
+          kind: "link",
+          label: "Design system Ascent",
+          href: "https://www.ascentdesignsystem.com/",
+        },
+        { kind: "unlisted", label: "L’évolution de l’app shell" },
+      ],
+    },
+    gates: {
+      heading: "Tenir la qualité d’ingénierie comme règle de mise en production.",
+      where:
+        "Ce site. Une version doit obtenir 95 ou plus à Lighthouse, zéro violation avec axe et zéro décalage de mise en page.",
+      more: [
+        { kind: "link", label: "Colophon", href: "/colophon", local: true },
+        {
+          kind: "link",
+          label: "Architecture et technologie",
+          href: "https://hypoth.ai/",
+          moves: true,
+        },
+      ],
+    },
+    ask: {
+      heading: "Construire une interface d’IA et contrôler ce qu’elle dira.",
+      where: "Hypoth. J’ai construit seul deux produits d’IA et les ai menés jusqu’à la bêta.",
+      more: [
+        { kind: "link", label: "L’art des produits d’IA", href: "https://hypoth.ai/", moves: true },
+      ],
+    },
   },
   dock: {
     tablist: "Outils ouverts",

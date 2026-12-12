@@ -4,7 +4,7 @@ import type * as En from "../en/config";
 // {name} placeholders. Labels are short; sentences use the 합니다 style.
 export const config = {
   title: "설정",
-  intro: "이 페이지가 읽히고, 보이고, 동작하는 방식을 바꿔 보세요.",
+  intro: "여기 있는 컨트롤은 모두 제가 해 온 일입니다. i를 누르면 어디에서 했는지 볼 수 있습니다.",
   hide: "숨기기",
   show: "설정 바 표시",
   configure: "설정",
@@ -25,7 +25,9 @@ export const config = {
     public: "공개",
     unlisted: "현재 비공개",
     moves: "hypoth.ai로 이동 예정",
-    gap: "아직 없음",
+    whereLabel: "활용한 곳",
+    moreLabel: "더 읽기",
+    gapLabel: "아직 없음:",
   },
   depth: {
     stops: ["30초", "3분", "전체"],
@@ -33,91 +35,82 @@ export const config = {
   },
   theme: { dark: "다크", light: "라이트", contrast: "고대비" },
   popovers: {
-    depth: [
-      {
-        kind: "unlisted",
-        label: "Klaviyo의 국제화",
-        text: "겹겹이 풀어내는 긴 이야기입니다. 개요를 먼저 보여 주고, 요청하면 세부 내용을 보여 줍니다.",
-      },
-      {
-        kind: "gap",
-        label: "독자에 맞춰 길이가 달라지는 페이지",
-        text: "제 다른 페이지에는 아직 이런 기능이 없습니다.",
-      },
-    ],
-    theme: [
-      {
-        kind: "link",
-        label: "Ascent 디자인 시스템",
-        text: "Klaviyo에서 만든 약 1,000개의 디자인 토큰입니다.",
-        href: "https://www.ascentdesignsystem.com/",
-      },
-      {
-        kind: "link",
-        label: "Hypoth 디자인 시스템",
-        text: "작은 스튜디오에 적용한 같은 토큰 접근 방식입니다.",
-        href: "https://hypoth.ai/",
-        moves: true,
-      },
-    ],
-    language: [
-      {
-        kind: "unlisted",
-        label: "Klaviyo의 국제화",
-        text: "2024년에 프랑스어를 먼저 출시했고, 같은 해에 다섯 개 언어를 더했습니다.",
-      },
-    ],
-    accessibility: [
-      {
-        kind: "link",
-        label: "사례 연구: Contrast Checker",
-        text: "색상 쌍을 WCAG 대비율 기준으로 확인하는 도구입니다.",
-        href: "https://mrjasongrant.substack.com/p/case-study-contrast-checker",
-      },
-      {
-        kind: "gap",
-        label: "실제 페이지에서 접근성 요구 시뮬레이션",
-        text: "처음 공개하는 기능입니다.",
-      },
-    ],
-    inspect: [
-      {
-        kind: "link",
-        label: "Ascent 디자인 시스템",
-        text: "토큰 단위까지 문서화된 컴포넌트입니다.",
-        href: "https://www.ascentdesignsystem.com/",
-      },
-      {
-        kind: "unlisted",
-        label: "Hi Marley의 앱 셸 진화",
-        text: "여러 팀이 함께 이해할 수 있는 하나의 셸입니다.",
-      },
-    ],
-    gates: [
-      {
-        kind: "link",
-        label: "콜로폰",
-        text: "이 사이트가 스스로 지키는 게이트입니다.",
-        href: "/colophon",
-        local: true,
-      },
-      {
-        kind: "link",
-        label: "Hypoth 아키텍처",
-        text: "모든 변경마다 실행되는 품질 검사입니다.",
-        href: "https://hypoth.ai/",
-        moves: true,
-      },
-    ],
-    ask: [
-      {
-        kind: "link",
-        label: "Hypoth: AI 프로덕트 크래프트",
-        text: "명확한 목소리로 답하는 AI 프로덕트를 만듭니다.",
-        href: "https://hypoth.ai/",
-        moves: true,
-      },
-    ],
+    depth: {
+      heading: "하나의 이야기를 독자에게 맞는 길이로 전달합니다.",
+      where: "이 사이트입니다. 모든 페이지는 결과로 시작하고, 한 겹 더 깊이 들어갈 수 있게 합니다.",
+      gap: "임원진을 대상으로 이 작업을 했던 자리",
+      more: [{ kind: "unlisted", label: "Klaviyo의 국제화" }],
+    },
+    theme: {
+      heading: "토큰 아키텍처: 하나의 기준에서 여러 화면으로.",
+      where:
+        "Klaviyo: 약 1,000개의 디자인 토큰으로 이루어진 Ascent. Hypoth: 웹과 네이티브를 아우르는 하나의 디자인 시스템.",
+      more: [
+        {
+          kind: "link",
+          label: "웹과 네이티브를 아우르는 디자인 시스템",
+          href: "https://hypoth.ai/",
+          moves: true,
+        },
+        {
+          kind: "link",
+          label: "Ascent 디자인 시스템",
+          href: "https://www.ascentdesignsystem.com/",
+        },
+      ],
+    },
+    language: {
+      heading: "제품이 출시되는 모든 언어에서 제대로 동작하도록 설계합니다.",
+      where:
+        "Klaviyo입니다. 영어 전용이던 제품을 1년 안에 일곱 개 언어로 확장한 출시의 디자인 전략을 이끌었고, 국제화 디자인 팀을 처음부터 만들었습니다. 여기에 나열된 언어가 그 일곱 개입니다.",
+      more: [{ kind: "unlisted", label: "Klaviyo의 국제화" }],
+    },
+    accessibility: {
+      heading: "읽고, 보고, 탐색하는 방식이 다른 사람들을 위해 설계합니다.",
+      where: "이 사이트입니다. axe에서 위반이 0건일 때만 릴리스합니다.",
+      gap: "접근성을 이끈 제품 작업",
+      more: [
+        {
+          kind: "link",
+          label: "사례 연구: Contrast Checker",
+          href: "https://mrjasongrant.substack.com/p/case-study-contrast-checker",
+        },
+      ],
+    },
+    inspect: {
+      heading: "디자인 시스템: 컴포넌트, 토큰, 그 사이의 규칙.",
+      where:
+        "Klaviyo: Ascent 디자인 시스템의 초기 PM, 디자이너, 시스템 아키텍트로서 약 1,000개의 토큰과 50개 이상의 새 컴포넌트를 만들었습니다. Hi Marley: 네 개의 컴포넌트 라이브러리를 하나로 통합했습니다.",
+      more: [
+        {
+          kind: "link",
+          label: "Ascent 디자인 시스템",
+          href: "https://www.ascentdesignsystem.com/",
+        },
+        { kind: "unlisted", label: "앱 셸 진화" },
+      ],
+    },
+    gates: {
+      heading: "엔지니어링 품질을 릴리스 규칙으로 지킵니다.",
+      where:
+        "이 사이트입니다. 릴리스하려면 Lighthouse 95점 이상, axe 위반 0건, 레이아웃 이동 0을 통과해야 합니다.",
+      more: [
+        { kind: "link", label: "콜로폰", href: "/colophon", local: true },
+        {
+          kind: "link",
+          label: "아키텍처와 기술",
+          href: "https://hypoth.ai/",
+          moves: true,
+        },
+      ],
+    },
+    ask: {
+      heading: "AI 인터페이스를 만들고, AI가 말할 내용을 통제합니다.",
+      where: "Hypoth입니다. AI 프로덕트 두 개를 혼자 만들어 둘 다 베타까지 가져갔습니다.",
+      more: [
+        { kind: "link", label: "AI 프로덕트 크래프트", href: "https://hypoth.ai/", moves: true },
+      ],
+    },
   },
   dock: {
     tablist: "열린 도구",
