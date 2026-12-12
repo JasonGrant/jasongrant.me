@@ -28,8 +28,8 @@ export default function KoreanLayout({ children }: Readonly<{ children: React.Re
     <RootShell locale="ko">
       {/* biome-ignore lint/security/noDangerouslySetInnerHtml: generated, static @font-face rules */}
       <style dangerouslySetInnerHTML={{ __html: FONT_CSS }} />
-      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, runs before first paint */}
       <script
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, runs before first paint
         dangerouslySetInnerHTML={{
           __html:
             'try{if(localStorage.getItem("jg.kofonts"))document.documentElement.classList.add("ko-fonts")}catch(e){}',
