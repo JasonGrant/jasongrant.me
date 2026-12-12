@@ -22,7 +22,11 @@ Add after the "Ask Jason widget" exception:
 >   the bar docks, the column moves and never narrows below that measure. The docked width is
 >   reserved before first paint, so nothing shifts on load (CLS 0).
 > - (b) *Flat surfaces*: one hairline border and an elevated background tone. No drop shadows,
->   gradients or backdrop blur.
+>   gradients or backdrop blur, with two narrow allowances in the bottom bar. First, a feathered
+>   blur and dimming of the page text that passes behind the tab row (stronger toward the bottom),
+>   so the tabs read clear of it, as the Ask Jason entry bar's halo does. Second, the active tab's
+>   two concave feet, drawn as solid-colour masks. Nothing visible is painted as a gradient fill,
+>   and neither allowance applies to the right-hand bar.
 > - (c) *Existing type sizes*: chrome uses only sizes already in the four-size scale.
 > - (d) *Grids inside panels*: tables and grid layouts MAY be used inside bottom-bar panels on any
 >   page. Homepage content keeps the no-grid rule.

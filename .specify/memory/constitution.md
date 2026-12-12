@@ -15,7 +15,8 @@ Rationale: MINOR. Admits the configuration bar and full-site localization
   content measure and the deck is excluded.
 
 Modified principles:
-  - IV. Design-Engineer Craft — new "Configuration bar" exception; a
+  - IV. Design-Engineer Craft — new "Configuration bar" exception (including a
+    feathered blur behind the bottom bar's tab row and solid-colour tab feet); a
     high-contrast color mode MAY ship; the Ask Jason exception (a) lets the
     entry bar move with the bottom bar.
   - V. Content Discipline — localized variants of permitted routes are the
@@ -731,7 +732,12 @@ AND ONLY IF all of the following hold:
   below that measure. The docked width is reserved before first paint, so
   nothing shifts on load (CLS 0).
 - (b) *Flat surfaces*: one hairline border and an elevated background tone. No
-  drop shadows, gradients or backdrop blur.
+  drop shadows, gradients or backdrop blur, with two narrow allowances in the
+  bottom bar. First, a feathered blur and dimming of the page text that passes
+  behind the tab row (stronger toward the bottom), so the tabs read clear of
+  it, as the Ask Jason entry bar's halo does. Second, the active tab's two
+  concave feet, drawn as solid-colour masks. Nothing visible is painted as a
+  gradient fill, and neither allowance applies to the right-hand bar.
 - (c) *Existing type sizes*: chrome uses only sizes already in the four-size
   scale.
 - (d) *Grids inside panels*: tables and grid layouts MAY be used inside
