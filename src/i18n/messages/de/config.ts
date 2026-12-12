@@ -130,7 +130,6 @@ export const config = {
     tab: "Sprache",
     control: "Sprache",
     pageLanguage: "Seitensprache",
-    sample: "Beispiel",
     samples: "Kompaktzahl und Währung sind Beispiele, keine Werte dieser Seite.",
     columns: {
       language: "Sprache",

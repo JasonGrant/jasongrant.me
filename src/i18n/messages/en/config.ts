@@ -119,7 +119,6 @@ export const config = {
     tab: "Language",
     control: "Language",
     pageLanguage: "page language",
-    sample: "sample",
     samples: "Compact number and currency are samples, not values on this page.",
     columns: {
       language: "Language",

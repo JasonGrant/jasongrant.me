@@ -122,7 +122,6 @@ export const config = {
     tab: "언어",
     control: "언어",
     pageLanguage: "페이지 언어",
-    sample: "샘플",
     samples: "축약 숫자와 통화는 샘플이며, 이 페이지의 값이 아닙니다.",
     columns: {
       language: "언어",

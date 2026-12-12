@@ -128,7 +128,6 @@ export const config = {
     tab: "Lingua",
     control: "Lingua",
     pageLanguage: "lingua della pagina",
-    sample: "esempio",
     samples: "Numero compatto e valuta sono esempi, non valori di questa pagina.",
     columns: {
       language: "Lingua",

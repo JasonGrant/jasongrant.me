@@ -123,7 +123,6 @@ export const config = {
     tab: "Langue",
     control: "Langue",
     pageLanguage: "langue de la page",
-    sample: "exemple",
     samples: "Le format compact et la devise sont des exemples, pas des valeurs de cette page.",
     columns: {
       language: "Langue",

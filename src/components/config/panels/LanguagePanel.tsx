@@ -35,9 +35,9 @@ export function LanguagePanel() {
     ["date", c.columns.date],
     ["range", c.columns.range],
     ["list", c.columns.list],
-    ["compact", `${c.columns.compact} (${c.sample})`],
-    ["currency", `${c.columns.currency} (${c.sample})`],
-    ["compactCurrency", `${c.columns.compactCurrency} (${c.sample})`],
+    ["compact", `${c.columns.compact}`],
+    ["currency", `${c.columns.currency}`],
+    ["compactCurrency", `${c.columns.compactCurrency}`],
   ] as const;
 
   return (
