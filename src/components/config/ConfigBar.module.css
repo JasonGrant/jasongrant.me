@@ -236,7 +236,7 @@
 .dialStop + .dialStop::before {
   content: "";
   position: absolute;
-  left: 9.5px;
+  left: 12.5px;
   top: -50%;
   width: 1px;
   height: 100%;
@@ -246,8 +246,8 @@
 /* The line is highlighted from the first stop down to the chosen one. */
 .dial[data-stop="2"] .dialStop:nth-of-type(2)::before,
 .dial[data-stop="3"] .dialStop:nth-of-type(n + 2)::before {
-  left: 9px;
-  width: 2px;
+  left: 11.5px;
+  width: 3px;
   background: var(--accent);
 }
 
@@ -256,8 +256,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
 }
 
@@ -266,7 +266,7 @@
   width: 10px;
   height: 10px;
   box-sizing: border-box;
-  border: 1.5px solid var(--ink-mute);
+  border: 2px solid var(--ink-mute);
   border-radius: 50%;
   background: var(--bg-elev);
 }
@@ -281,9 +281,20 @@
 }
 
 .dialStop[data-checked="true"] .node::before {
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--accent);
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid var(--accent);
+}
+
+/* The chosen node keeps a small grey ring inside its accent ring. */
+.dialStop[data-checked="true"] .node::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink-mute);
+  border-radius: 50%;
 }
 
 .dialStop:has(input:focus-visible) .node,
@@ -293,7 +304,7 @@
 }
 
 .readout {
-  margin: 2px 0 0 34px;
+  margin: 2px 0 0 40px;
   min-height: 20px;
   color: var(--accent);
   font-family: var(--font-mono);
