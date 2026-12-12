@@ -104,7 +104,7 @@
 }
 
 .intro {
-  margin: 14px 0 20px;
+  margin: 10px 0 14px;
   color: var(--ink-soft);
   font-size: var(--fs-body);
   line-height: 1.5;
@@ -117,7 +117,7 @@
 }
 
 .row {
-  padding: 18px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--rule);
 }
 
@@ -134,12 +134,12 @@
   min-width: 0;
   font-size: var(--fs-body);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
 .second {
-  margin-top: 4px;
+  margin-top: 0;
   color: var(--ink-soft);
   font-size: var(--fs-meta);
 }
@@ -198,7 +198,7 @@
 
 /* Depth dial: native radios, drawn as a vertical three-stop dial of ring nodes on a line. */
 .dialWrap {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .dial {
@@ -214,8 +214,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-height: 40px;
+  gap: 14px;
+  min-height: 34px;
   color: var(--ink-soft);
   font-size: var(--fs-body);
   cursor: pointer;
@@ -236,11 +236,19 @@
 .dialStop + .dialStop::before {
   content: "";
   position: absolute;
-  left: 11.5px;
+  left: 9.5px;
   top: -50%;
   width: 1px;
   height: 100%;
   background: var(--rule-strong);
+}
+
+/* The line is highlighted from the first stop down to the chosen one. */
+.dial[data-stop="2"] .dialStop:nth-of-type(2)::before,
+.dial[data-stop="3"] .dialStop:nth-of-type(n + 2)::before {
+  left: 9px;
+  width: 2px;
+  background: var(--accent);
 }
 
 .node {
@@ -248,15 +256,15 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
 }
 
 .node::before {
   content: "";
-  width: 14px;
-  height: 14px;
+  width: 10px;
+  height: 10px;
   box-sizing: border-box;
   border: 1.5px solid var(--ink-mute);
   border-radius: 50%;
@@ -273,9 +281,9 @@
 }
 
 .dialStop[data-checked="true"] .node::before {
-  width: 18px;
-  height: 18px;
-  border: 2.5px solid var(--accent);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent);
 }
 
 .dialStop:has(input:focus-visible) .node,
@@ -285,7 +293,7 @@
 }
 
 .readout {
-  margin: 6px 0 0 40px;
+  margin: 2px 0 0 34px;
   min-height: 20px;
   color: var(--accent);
   font-family: var(--font-mono);
@@ -295,7 +303,7 @@
 /* Theme: radios with a three-part swatch (page, text, accent) at the right. */
 .themes {
   display: grid;
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   padding: 0;
   border: 0;
   min-width: 0;
@@ -309,8 +317,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   box-sizing: border-box;
   border: 1.5px solid var(--ink-mute);
   border-radius: 50%;
@@ -337,15 +345,15 @@
   display: flex;
   flex: none;
   margin-left: auto;
-  width: 68px;
-  height: 28px;
   overflow: hidden;
   border: 1px solid var(--rule-strong);
-  border-radius: 7px;
+  border-radius: 5px;
 }
 
+/* Three square chips: page, text, accent. */
 .swatch span {
-  flex: 1;
+  width: 16px;
+  height: 16px;
 }
 
 .theme[data-checked="true"] .swatch {

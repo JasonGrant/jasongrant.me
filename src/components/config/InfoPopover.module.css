@@ -57,8 +57,13 @@
   padding: 24px 24px 22px;
   border: 1px solid var(--rule-strong);
   border-radius: 16px;
-  background: var(--bg-elev);
+  background: var(--bg);
   color: var(--ink);
+}
+
+/* The page behind an open popover is dimmed. */
+.card::backdrop {
+  background: var(--scrim);
 }
 
 .kicker {
