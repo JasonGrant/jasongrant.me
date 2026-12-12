@@ -2,7 +2,7 @@
 
 import { useLocale } from "@/i18n/context";
 import { fill } from "@/i18n/fill";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import styles from "./BottomBar.module.css";
 import { useConfig } from "./ConfigProvider";
 import type { DockTabId } from "./types";
@@ -23,8 +23,10 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
   const strip = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const tabRefs = useRef(new Map<DockTabId, HTMLButtonElement>());
-  const [shape, setShape] = useState<{ x: number; w: number } | null>(null);
+  const [shape, setShape] = useState<{ x: number; w: number; top: number; h: number } | null>(null);
   const [rects, setRects] = useState<Record<string, { x: number; w: number }>>({});
+  const [instant, setInstant] = useState(true);
+  const [hover, setHover] = useState<DockTabId | null>(null);
   const prevFocus = useRef<DockTabId | null>(null);
 
   const label = (id: DockTabId) =>
@@ -36,20 +38,51 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
           ? config.inspect.tab
           : config.gates.tab;
 
-  // Slide the active shape under the front tab (transform and width, 220ms).
-  // biome-ignore lint/correctness/useExhaustiveDependencies: dock.order re-measures when tabs change
+  // Measure the tabs and place the one accent shape under the front tab. Positions come from
+  // offsetLeft/offsetWidth (relative to the strip, which scrolls with its content) and only
+  // transform and width animate. Re-measures without a transition on first show, resize and
+  // after fonts load, so a font swap never animates.
+  const measure = useCallback(
+    (noAnim: boolean) => {
+      const next: Record<string, { x: number; w: number }> = {};
+      let front: { x: number; w: number; top: number; h: number } | null = null;
+      for (const [id, el] of tabRefs.current) {
+        next[id] = { x: el.offsetLeft, w: el.offsetWidth };
+        if (id === dock.front) {
+          front = {
+            x: el.offsetLeft,
+            w: el.offsetWidth,
+            top: el.offsetTop,
+            h: el.offsetHeight + 5,
+          };
+        }
+      }
+      setInstant(noAnim);
+      setRects(next);
+      setShape(front);
+    },
+    [dock.front],
+  );
+
+  const shown = useRef(false);
   useLayoutEffect(() => {
+    measure(!shown.current);
+    shown.current = dock.order.length > 0;
+  }, [measure, dock.order]);
+
+  useEffect(() => {
     const host = strip.current;
     if (!host) return;
-    const s = host.getBoundingClientRect();
-    const next: Record<string, { x: number; w: number }> = {};
-    for (const [id, el] of tabRefs.current) {
-      const r = el.getBoundingClientRect();
-      next[id] = { x: r.left - s.left + host.scrollLeft, w: r.width };
-    }
-    setRects(next);
-    setShape(dock.front ? (next[dock.front] ?? null) : null);
-  }, [dock.front, dock.order]);
+    const again = () => measure(true);
+    const ro = new ResizeObserver(again);
+    ro.observe(host);
+    document.fonts?.ready.then(again);
+    window.addEventListener("resize", again);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", again);
+    };
+  }, [measure]);
 
   // Keep the active tab in view when the row scrolls sideways on narrow screens.
   useEffect(() => {
@@ -102,7 +135,7 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
     if (from !== null && !reduce && Math.abs(from - to) > 1) {
       anim.current = p.animate([{ height: `${from}px` }, { height: `${to}px` }], {
         duration: 320,
-        easing: "ease",
+        easing: "cubic-bezier(.32,.72,0,1)",
       });
       anim.current.onfinish = () => {
         anim.current = null;
@@ -155,15 +188,14 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
             <span
               className={styles.shape}
               aria-hidden="true"
-              style={{ transform: `translateX(${shape.x}px)`, width: `${shape.w}px` }}
-            >
-              <svg className={styles.footL} viewBox="0 0 8 8" aria-hidden="true">
-                <path d="M0 8h8V0C8 4.4 4.4 8 0 8z" />
-              </svg>
-              <svg className={styles.footR} viewBox="0 0 8 8" aria-hidden="true">
-                <path d="M8 8H0V0c0 4.4 3.6 8 8 8z" />
-              </svg>
-            </span>
+              data-instant={instant}
+              style={{
+                transform: `translateX(${shape.x}px)`,
+                width: `${shape.w}px`,
+                top: `${shape.top}px`,
+                height: `${shape.h}px`,
+              }}
+            />
           ) : null}
           {/* Only tabs may sit inside the tablist; the close buttons are siblings laid over
               each tab's reserved right edge (contracts/bottom-bar.md, aria-required-children). */}
@@ -183,6 +215,9 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
                 tabIndex={dock.front === id ? 0 : -1}
                 className={styles.tab}
                 data-active={dock.front === id}
+                data-hover={hover === id}
+                onPointerEnter={() => setHover(id)}
+                onPointerLeave={() => setHover(null)}
                 onClick={() => cfg.frontTab(id)}
                 onKeyDown={(e) => onKey(e, id)}
               >
@@ -199,6 +234,8 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
                 className={styles.x}
                 data-active={dock.front === id}
                 style={{ left: r.x + r.w - 30 }}
+                onPointerEnter={() => setHover(id)}
+                onPointerLeave={() => setHover(null)}
                 aria-label={fill(config.dock.closeTab, { name: label(id) })}
                 onClick={() => close(id)}
               >

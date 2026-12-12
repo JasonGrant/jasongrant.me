@@ -98,7 +98,7 @@ export function GatesPanel() {
           {g.live}
         </h3>
         <div className={styles.runRow}>
-          <button type="button" className={panel.btn} onClick={run} disabled={running}>
+          <button type="button" className={styles.run} onClick={run} disabled={running}>
             {g.run}
           </button>
           <progress
@@ -126,8 +126,10 @@ export function GatesPanel() {
                 <span className={styles.mark} aria-hidden="true">
                   {state === "pass" ? "✓" : state === "fail" ? "✕" : ""}
                 </span>
-                <span className={styles.name}>{g.checks[id]}</span>
-                <span className={styles.threshold}>{g.thresholds[id]}</span>
+                <span className={styles.label}>
+                  <span className={styles.name}>{g.checks[id]}</span>
+                  <span className={styles.threshold}>{g.thresholds[id]}</span>
+                </span>
                 <span className={styles.value}>
                   {r ? show(r) : ""}
                   <span className={panel.srOnly}>
