@@ -52,7 +52,9 @@ for (const fam of FAMILIES) {
   const weight = face?.match(/font-weight:\s*([^;]+);/)?.[1];
   if (!face || !src) throw new Error(`${fam.name}: no font-face in the response`);
   const file = `${fam.slug}.woff2`;
-  const bin = Buffer.from(await (await fetch(src, { headers: { "User-Agent": UA } })).arrayBuffer());
+  const bin = Buffer.from(
+    await (await fetch(src, { headers: { "User-Agent": UA } })).arrayBuffer(),
+  );
   writeFileSync(join(OUT, file), bin);
   console.log(`${file}: ${(bin.length / 1024).toFixed(1)} KB`);
   css += `@font-face {\n  font-family: "${fam.name}";\n  font-style: normal;\n  font-weight: ${weight};\n  font-display: optional;\n  src: url(/fonts/ko/${file}) format("woff2");\n}\n`;

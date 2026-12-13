@@ -85,10 +85,7 @@
                 "minScore": 0.95
               }
             ],
-            "categories:seo": [
-              "off",
-              {}
-            ]
+            "categories:seo": ["off", {}]
           }
         },
         {
@@ -112,10 +109,7 @@
                 "minScore": 0.95
               }
             ],
-            "categories:seo": [
-              "off",
-              {}
-            ]
+            "categories:seo": ["off", {}]
           }
         }
       ]

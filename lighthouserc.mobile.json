@@ -77,10 +77,7 @@
                 "minScore": 0.95
               }
             ],
-            "categories:seo": [
-              "off",
-              {}
-            ]
+            "categories:seo": ["off", {}]
           }
         }
       ]
