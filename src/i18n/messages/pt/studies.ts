@@ -9,7 +9,7 @@ export const studies = {
       "Como uma iniciativa de sistema de design flagrou um produto antes de ele ser lançado quebrado em alemão, e as configurações, os formatos e o fluxo de tradução que surgiram dela.",
     role: "Estratégia de Design, Líder de Design, Design na prática, Líder de Pessoas, Responsável pela Iniciativa da Empresa (um de três)",
     milestones: [
-      "Auditoria e preparação do sistema de design para i18n",
+      "Início oficial e preparação do sistema de design para i18n",
       "Escolha de fornecedor, frameworks, ferramentas e contratações",
       "Apoio entre engenharias para o lançamento do francês",
       "Mais cinco idiomas: alemão, português, coreano, espanhol, italiano",
@@ -19,6 +19,7 @@ export const studies = {
       overview: {
         heading: "Visão geral",
         body: [
+          "A Klaviyo passou de apenas inglês a sete idiomas em menos de um ano. Liderei a estratégia de design como um dos três responsáveis pela iniciativa.",
           [
             "Por quase dois anos, isso foi uma expectativa informal de ",
             { term: "i18n" },
@@ -26,14 +27,14 @@ export const studies = {
             { term: "globalization" },
             ", para que, quando a iniciativa fosse oficializada, o produto não partisse do zero.",
           ],
-          "Quando foi formalizada, assumi a tarefa de definir o que internacionalização significaria para a equipe de design em particular: quais padrões precisavam mudar, quais diretrizes ainda não existiam e como o trabalho de design seria avaliado nesse aspecto daí em diante.",
+          "Quando a iniciativa se tornou oficial, assumi a tarefa de definir o que internacionalização significaria para a equipe de design em particular: quais padrões precisavam mudar, quais diretrizes ainda não existiam e como o trabalho de design seria avaliado nesse aspecto daí em diante.",
         ],
       },
       "pre-ipo-audit": {
         heading: "Auditoria pré-IPO",
         body: [
           "No primeiro trimestre de 2023, antes do IPO, a liderança queria uma linha de base clara de em que pé o produto realmente estava em quatro frentes: desempenho (notas do Lighthouse), adoção do sistema de design, internacionalização e conformidade de acessibilidade.",
-          "Cada página do app recebeu nota nas quatro. Os sites de marketing e de suporte foram avaliados apenas em acessibilidade.",
+          "A auditoria cobriu 175 páginas do app. Os sites de marketing e de suporte foram avaliados apenas em acessibilidade.",
           "A internacionalização era uma dessas quatro colunas, e foi ela que deu origem a esta iniciativa: a auditoria mostrou o quanto do produto ainda supunha um só idioma e uma só localidade, e deu à liderança a evidência para financiar o trabalho.",
         ],
         imageAlt:
@@ -61,9 +62,6 @@ export const studies = {
         intro: [
           "A maior fonte isolada de bugs novos. Só o alemão pode ficar mais de 80% mais longo que o texto em inglês. Uma tradução cortada não só fica feia; ela pode dizer, em silêncio, outra coisa.",
         ],
-        calloutFigure: "~10%",
-        calloutText:
-          "dos novos bugs de internacionalização durante o lançamento do francês eram bugs de expansão de texto.",
         staticCaption:
           "O par de textos em inglês e alemão aparece em largura total, sem cortes, ao lado da tabela de faixas de expansão do W3C.",
       },
@@ -258,12 +256,14 @@ export const studies = {
       overview: {
         heading: "Visão geral",
         body: [
-          "Liderei a reformulação do shell do app na Hi Marley, não só como uma abordagem de ofício de design, mas usando uma limitação crítica de escalabilidade e de expansão do produto para dar propósito à mudança.",
+          "O painel ao lado de cada sinistro era um acordeão, e cada nova capacidade tirava espaço dos próprios detalhes do sinistro. Redesenhei o shell da aplicação para que uma só plataforma pudesse receber agentes de IA, fluxos de trabalho e parceiros.",
+          "O motivo da mudança não era visual. O shell antigo limitava até onde o produto podia crescer.",
+          "Desenhei e especifiquei o shell, construí um protótipo em código de tudo e planejei o lançamento e a medição. Equipes de engenharia separadas o construíram.",
         ],
       },
       "context-strip": {
         staticDescription:
-          "Uma sequência de quatro etapas, do 4º tri de 2025 ao 3º tri de 2026: configurações e padronização da biblioteca de componentes (quatro bibliotecas consolidadas em uma), depois páginas de lista, depois design de threads e, por fim, o shell da aplicação, em uma ordem deliberada das áreas menos acessadas do app para as mais críticas, de modo que a abordagem fosse provada onde o risco era menor antes de chegar ao núcleo.",
+          "Uma sequência de quatro etapas, do 4º tri de 2025 ao 3º tri de 2026: configurações e padronização da biblioteca de componentes (duas bibliotecas legadas desativadas em favor de um único sistema de design), depois páginas de lista, depois design de threads e, por fim, o shell da aplicação, em uma ordem deliberada das áreas menos acessadas do app para as mais críticas, de modo que a abordagem fosse provada onde o risco era menor antes de chegar ao núcleo.",
       },
       "state-early-2025": {
         heading: "O estado da Hi Marley no início de 2025",
@@ -328,7 +328,8 @@ export const studies = {
         body: [],
       },
       "shell-after": {
-        caption: "O shell lançado, em uma tela real de uma conta de demonstração interna.",
+        caption:
+          "O novo shell, em uma tela real de uma conta de demonstração interna. O lançamento para todas as seguradoras é em janeiro de 2027.",
         staticDescription:
           "Uma tela real do novo shell da Hi Marley: a barra de navegação da aplicação à esquerda recolhida em ícones, uma caixa de entrada e uma thread de caso no centro e, à direita, uma faixa vertical de ícones das seções ao lado de um único painel Detalhes de altura total (Informações do cliente, Detalhes do caso e Detalhes do incidente), com espaço para respirar e uma área comum de ações na base.",
       },
@@ -336,7 +337,7 @@ export const studies = {
         heading: "Gerenciando o risco",
         body: [
           "O difícil em uma mudança de shell não é o design; é entregá-la a usuários corporativos que decoraram onde fica cada coisa. Por isso, as mudanças foram classificadas pela ruptura da memória posicional: o custo cognitivo de mover algo que a mão do usuário já conhece.",
-          "As mudanças de maior risco, realocar Criar caso e as ações do caso, afetam só uma pequena fração dos clientes, já que a maioria cria casos no seu sistema de registro de sinistros.",
+          "As mudanças de maior risco são realocar Criar caso e as ações do caso, porque as pessoas recorrem aos dois sem olhar.",
           "Para acompanhar de perto essas mudanças de maior risco, a medição no Pendo e no Datadog foi configurada antes do lançamento, comparando a análise anterior à mudança com as expectativas posteriores, de modo que uma regressão aparecesse na hora, e não depois que bastantes seguradoras tivessem reclamado.",
         ],
       },
@@ -347,8 +348,10 @@ export const studies = {
       outcome: {
         heading: "Resultado",
         body: [
+          "A navegação passa de cerca de 10% da página para 2,5% quando recolhida. O novo shell será lançado para todas as seguradoras em janeiro de 2027, com uma chave que os administradores de cada seguradora podem desligar para voltar ao shell anterior.",
           "O shell nunca foi o objetivo em si; era o que estava entre a plataforma e a expansão: agentes de IA, fluxos de trabalho, parceiros da rede. Nada disso cabia dentro de um acordeão.",
-          "A meta do lançamento foi deliberadamente defensiva: nenhuma queda na velocidade nem no sucesso das tarefas dos usuários atuais durante a transição.",
+          "A meta do lançamento é deliberadamente defensiva: nenhuma queda na velocidade nem no sucesso das tarefas dos usuários atuais durante a transição.",
+          "Essa meta é um alvo, ainda não um resultado. Os dados de antes e depois virão do próprio lançamento.",
         ],
       },
     },

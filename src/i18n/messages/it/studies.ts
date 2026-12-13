@@ -9,7 +9,7 @@ export const studies = {
       "Come un’iniziativa di design system ha fermato un prodotto prima che uscisse rotto in tedesco, e le impostazioni, i formati e il flusso di traduzione che ne sono nati.",
     role: "Strategia di design, Design Lead, design operativo, People Leader, responsabile di un’iniziativa aziendale (uno di tre)",
     milestones: [
-      "Audit e abilitazione i18n del design system",
+      "Avvio ufficiale e abilitazione i18n del design system",
       "Scelta del fornitore, framework, strumenti e assunzioni",
       "Supporto trasversale all’ingegneria per il lancio in francese",
       "Altre cinque lingue: tedesco, portoghese, coreano, spagnolo, italiano",
@@ -19,6 +19,7 @@ export const studies = {
       overview: {
         heading: "Panoramica",
         body: [
+          "Klaviyo è passata dal solo inglese a sette lingue in meno di un anno. Ho guidato la strategia di design come uno dei tre responsabili dell’iniziativa.",
           [
             "Per quasi due anni era stata un’aspettativa informale di ",
             { term: "i18n" },
@@ -26,14 +27,14 @@ export const studies = {
             { term: "globalization" },
             ", così che, quando l’iniziativa fosse diventata ufficiale, il prodotto non partisse da zero.",
           ],
-          "Una volta avviata ufficialmente, mi sono occupato di definire che cosa avrebbe significato l’internazionalizzazione per il team di design in particolare: quali pattern dovevano cambiare, quali linee guida ancora non esistevano e come il lavoro di design sarebbe stato valutato da lì in avanti.",
+          "Una volta che l’iniziativa è diventata ufficiale, mi sono occupato di definire che cosa avrebbe significato l’internazionalizzazione per il team di design in particolare: quali pattern dovevano cambiare, quali linee guida ancora non esistevano e come il lavoro di design sarebbe stato valutato da lì in avanti.",
         ],
       },
       "pre-ipo-audit": {
         heading: "Audit pre-IPO",
         body: [
           "Nel Q1 2023, in vista dell’IPO, la leadership voleva una base chiara di dove fosse davvero il prodotto su quattro fronti: prestazioni (punteggi Lighthouse), adozione del design system, internazionalizzazione e conformità all’accessibilità.",
-          "Ogni pagina dell’app è stata valutata su tutti e quattro. I siti di marketing e di supporto sono stati valutati solo per l’accessibilità.",
+          "L’audit ha coperto 175 pagine dell’app. I siti di marketing e di supporto sono stati valutati solo per l’accessibilità.",
           "L’internazionalizzazione era una di quelle quattro colonne ed è ciò che ha dato il via a questa iniziativa: l’audit ha mostrato quanta parte del prodotto presupponeva ancora una sola lingua e un solo locale, e ha dato alla leadership le prove per finanziare il lavoro.",
         ],
         imageAlt:
@@ -61,9 +62,6 @@ export const studies = {
         intro: [
           "La singola fonte più grande di nuovi bug. Il solo tedesco può essere più lungo di oltre l’80% rispetto alla stringa inglese di partenza. Una traduzione troncata non solo ha un brutto aspetto: può dire in silenzio un’altra cosa.",
         ],
-        calloutFigure: "~10%",
-        calloutText:
-          "dei nuovi bug di internazionalizzazione durante il lancio in francese erano bug di espansione del testo.",
         staticCaption:
           "La coppia di stringhe inglese/tedesco è mostrata a larghezza piena, senza troncamenti, accanto alla tabella dei livelli di espansione del W3C.",
       },
@@ -260,12 +258,14 @@ export const studies = {
       overview: {
         heading: "Panoramica",
         body: [
-          "Ho guidato il ridisegno della app shell a Hi Marley, non come semplice approccio di mestiere del design, ma usando un limite critico alla scalabilità e all’espansione del prodotto per dare uno scopo al cambiamento.",
+          "Il pannello accanto a ogni sinistro era un accordion, e ogni nuova funzione toglieva spazio ai dettagli del sinistro stesso. Ho ridisegnato la shell applicativa perché una sola piattaforma potesse accogliere agenti AI, workflow e partner.",
+          "Il motivo del cambiamento non era estetico. La vecchia shell limitava quanto il prodotto potesse crescere.",
+          "Ho progettato e specificato la shell, costruito un prototipo in codice dell’intero sistema e pianificato il rilascio e la misurazione. Team di ingegneria separati l’hanno realizzata.",
         ],
       },
       "context-strip": {
         staticDescription:
-          "Una sequenza in quattro passi dal Q4 2025 al Q3 2026: impostazioni e standardizzazione della libreria di componenti (quattro librerie ridotte a una), poi pagine elenco, poi design del thread, poi la shell applicativa, ordinate di proposito dalle aree meno usate dell’app verso le più critiche, così che l’approccio fosse provato dove il rischio era più basso prima di arrivare al cuore.",
+          "Una sequenza in quattro passi dal Q4 2025 al Q3 2026: impostazioni e standardizzazione della libreria di componenti (due librerie legacy ritirate su un unico design system), poi pagine elenco, poi design del thread, poi la shell applicativa, ordinate di proposito dalle aree meno usate dell’app verso le più critiche, così che l’approccio fosse provato dove il rischio era più basso prima di arrivare al cuore.",
       },
       "state-early-2025": {
         heading: "Lo stato di Hi Marley a inizio 2025",
@@ -328,7 +328,8 @@ export const studies = {
         body: [],
       },
       "shell-after": {
-        caption: "La shell rilasciata, su una schermata reale di un account demo interno.",
+        caption:
+          "La nuova shell, su una schermata reale di un account demo interno. Viene rilasciata a tutti gli assicuratori a gennaio 2027.",
         staticDescription:
           "Una schermata reale della nuova shell di Hi Marley: la rail di navigazione dell’applicazione a sinistra ridotta alle icone, una posta in arrivo e un thread di pratica al centro, e a destra una barra verticale di icone delle sezioni accanto a un unico pannello Dettagli a tutta altezza (Informazioni sul cliente, Dettagli della pratica e Dettagli dell’incidente) con spazio per respirare e un’area di azioni comuni in fondo.",
       },
@@ -336,7 +337,7 @@ export const studies = {
         heading: "Gestire il rischio",
         body: [
           "La parte difficile di un cambio di shell non è il design: è rilasciarlo a utenti enterprise che hanno memorizzato dove si trova ogni cosa. Per questo i cambiamenti sono stati ordinati in base al disturbo alla memoria posizionale: il costo cognitivo di spostare qualcosa che la mano dell’utente già conosce.",
-          "Gli spostamenti a più alto rischio, la collocazione di Crea pratica e delle azioni sulla pratica, riguardano solo una piccola parte dei clienti, perché la maggior parte crea le pratiche nel proprio sistema di riferimento per i sinistri.",
+          "Gli spostamenti a più alto rischio sono la collocazione di Crea pratica e delle azioni sulla pratica, perché le persone le cercano senza guardare.",
           "Per tenere d’occhio proprio gli spostamenti a più alto rischio, i report di Pendo e Datadog sono stati impostati prima del rilascio, confrontando le analisi precedenti alla modifica con le aspettative successive, così che una regressione emergesse subito e non dopo i reclami di molti assicuratori.",
         ],
       },
@@ -347,8 +348,10 @@ export const studies = {
       outcome: {
         heading: "Risultato",
         body: [
+          "La navigazione passa da circa il 10% della pagina al 2,5% quando è compressa. La nuova shell viene rilasciata a tutti gli assicuratori a gennaio 2027, con un interruttore che gli amministratori di ogni assicuratore possono riportare indietro.",
           "La shell non è mai stata un obiettivo in sé: era ciò che stava tra la piattaforma e l’espansione: agenti AI, workflow, partner di rete. Nessuno di questi stava dentro un accordion.",
-          "L’asticella per il rilascio era volutamente difensiva: nessuna diminuzione della velocità o del successo delle attività per gli utenti esistenti durante la transizione.",
+          "L’asticella per il rilascio è volutamente difensiva: nessuna diminuzione della velocità o del successo delle attività per gli utenti esistenti durante la transizione.",
+          "Quell’asticella è un obiettivo, non ancora un risultato. I dati prima e dopo arriveranno dal rilascio stesso.",
         ],
       },
     },

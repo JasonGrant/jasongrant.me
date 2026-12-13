@@ -2,7 +2,7 @@ import { inspectable } from "@/components/config/inspectable";
 import { writing } from "@/content/writing";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
-import { postMonthYear } from "@/lib/postDate";
+import { postMonthYear, postSlug } from "@/lib/postDate";
 import styles from "./SelectedList.module.css";
 
 export function SelectedList({ m, f }: { m: Messages; f: Formatter }) {
@@ -13,8 +13,7 @@ export function SelectedList({ m, f }: { m: Messages; f: Formatter }) {
       {...inspectable("SelectedList", "src/components/writing/SelectedList.tsx")}
     >
       {selected.map((entry) => {
-        const slug = entry.href.split("/").pop() ?? "";
-        const blurb = m.writing.blurbs[slug];
+        const blurb = m.writing.blurbs[postSlug(entry.href)];
         return (
           <article key={entry.href} className={styles.item}>
             <a

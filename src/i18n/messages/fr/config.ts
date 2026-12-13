@@ -68,7 +68,7 @@ export const config = {
     language: {
       heading: "Concevoir un produit pour qu’il fonctionne dans chaque langue où il est livré.",
       where:
-        "Klaviyo. J’ai dirigé la stratégie de design du lancement qui a fait passer le produit de l’anglais seul à sept langues en moins d’un an, et j’ai monté l’équipe de design de l’internationalisation à partir de zéro. La liste ici reprend ces sept langues.",
+        "Klaviyo. L’un des trois porteurs de l’initiative, j’ai dirigé la stratégie de design du lancement qui a fait passer le produit de l’anglais seul à sept langues en moins d’un an, et j’ai monté l’équipe de design de l’internationalisation à partir de zéro. La liste ici reprend ces sept langues.",
       more: [{ kind: "unlisted", label: "L’internationalisation chez Klaviyo" }],
     },
     accessibility: {
@@ -86,7 +86,7 @@ export const config = {
     inspect: {
       heading: "Design systems : composants, tokens et règles qui les relient.",
       where:
-        "Klaviyo : PM fondateur, designer et architecte de systèmes du design system Ascent, environ 1 000 tokens et plus de 50 nouveaux composants. Hi Marley : quatre bibliothèques de composants regroupées en une seule.",
+        "Klaviyo : PM fondateur, designer et architecte de systèmes du design system Ascent, environ 1 000 tokens et plus de 50 nouveaux composants. Hi Marley : deux bibliothèques de composants héritées retirées au profit d’un seul design system.",
       more: [
         {
           kind: "link",

@@ -9,7 +9,7 @@ export const studies = {
       "Comment une initiative de design system a repéré un produit sur le point d’être livré cassé en allemand, et les réglages, formats et flux de traduction qui en sont nés.",
     role: "Stratégie de design, Design Lead, design en pratique, responsable d’équipe, porteur d’initiative d’entreprise (l’un des trois)",
     milestones: [
-      "Audit et préparation du design system à l’i18n",
+      "Lancement officiel et préparation du design system à l’i18n",
       "Choix du prestataire, frameworks, outils et recrutement",
       "Soutien transverse de l’ingénierie pour le lancement du français",
       "Cinq langues de plus : allemand, portugais, coréen, espagnol, italien",
@@ -19,6 +19,7 @@ export const studies = {
       overview: {
         heading: "Vue d’ensemble",
         body: [
+          "Klaviyo est passé de l’anglais seul à sept langues en moins d’un an. J’ai dirigé la stratégie de design, comme l’un des trois porteurs de l’initiative.",
           [
             "C’était une attente informelle d’",
             { term: "i18n" },
@@ -26,14 +27,14 @@ export const studies = {
             { term: "globalization" },
             ", pour que le produit ne parte pas de zéro le jour où l’initiative deviendrait officielle.",
           ],
-          "Une fois l’initiative formalisée, j’ai pris en charge la définition de ce que l’internationalisation signifierait pour l’équipe de design : quels modèles devaient changer, quelles règles n’existaient pas encore, et comment le travail de design serait évalué sur ce point à l’avenir.",
+          "Une fois l’initiative officielle, j’ai pris en charge la définition de ce que l’internationalisation signifierait pour l’équipe de design : quels modèles devaient changer, quelles règles n’existaient pas encore, et comment le travail de design serait évalué sur ce point à l’avenir.",
         ],
       },
       "pre-ipo-audit": {
         heading: "Audit avant l’IPO",
         body: [
           "Au premier trimestre 2023, avant l’IPO, la direction voulait un état des lieux clair de l’avancement réel du produit sur quatre fronts : la performance (scores Lighthouse), l’adoption du design system, l’internationalisation et la conformité en accessibilité.",
-          "Chaque page de l’application a été notée sur les quatre. Les sites marketing et support n’ont été notés que sur l’accessibilité.",
+          "L’audit a porté sur 175 pages de l’application. Les sites marketing et support n’ont été notés que sur l’accessibilité.",
           "L’internationalisation était l’une de ces quatre colonnes, et c’est ce qui a lancé cette initiative : l’audit a montré à quel point le produit supposait encore une seule langue et un seul pays, et a donné à la direction les éléments pour financer le travail.",
         ],
         imageAlt:
@@ -61,9 +62,6 @@ export const studies = {
         intro: [
           "La première source de nouveaux bugs, de loin. L’allemand seul peut être plus long de 80 % ou plus que la chaîne anglaise d’origine. Une traduction tronquée n’est pas seulement laide : elle peut dire autre chose sans que personne ne le remarque.",
         ],
-        calloutFigure: "~10%",
-        calloutText:
-          "des nouveaux bugs d’internationalisation pendant le lancement du français étaient des bugs d’expansion de texte.",
         staticCaption:
           "La paire de chaînes anglais/allemand s’affiche en pleine largeur, sans troncature, à côté du tableau des paliers d’expansion du W3C.",
       },
@@ -263,12 +261,14 @@ export const studies = {
       overview: {
         heading: "Vue d’ensemble",
         body: [
-          "J’ai dirigé la refonte de l’app shell chez Hi Marley, non pas seulement comme une démarche de métier du design, mais en m’appuyant sur une limite critique à la montée en charge et à l’extension du produit pour justifier le changement.",
+          "Le panneau à côté de chaque sinistre était un accordéon, et chaque nouvelle capacité prenait de la place aux détails du sinistre lui-même. J’ai repensé l’app shell pour qu’une seule plateforme puisse accueillir des agents IA, des workflows et des partenaires.",
+          "L’argument en faveur du changement n’était pas visuel. L’ancien shell limitait la croissance possible du produit.",
+          "J’ai conçu et spécifié le shell, construit un prototype codé de l’ensemble, et planifié son déploiement et sa mesure. Des équipes d’ingénierie distinctes l’ont construit.",
         ],
       },
       "context-strip": {
         staticDescription:
-          "Une séquence en quatre étapes du T4 2025 au T3 2026 : réglages et standardisation de la bibliothèque de composants (quatre bibliothèques fusionnées en une), puis pages de liste, puis conception des fils de conversation, puis app shell, dans un ordre voulu allant des zones les moins utilisées de l’application vers les plus critiques, pour valider l’approche là où le risque était le plus faible avant de toucher au cœur.",
+          "Une séquence en quatre étapes du T4 2025 au T3 2026 : réglages et standardisation de la bibliothèque de composants (deux bibliothèques héritées retirées au profit d’un seul design system), puis pages de liste, puis conception des fils de conversation, puis app shell, dans un ordre voulu allant des zones les moins utilisées de l’application vers les plus critiques, pour valider l’approche là où le risque était le plus faible avant de toucher au cœur.",
       },
       "state-early-2025": {
         heading: "L’état de Hi Marley début 2025",
@@ -333,7 +333,8 @@ export const studies = {
         body: [],
       },
       "shell-after": {
-        caption: "Le shell livré, sur un vrai écran d’un compte de démonstration interne.",
+        caption:
+          "Le nouveau shell, sur un vrai écran d’un compte de démonstration interne. Son déploiement auprès de tous les assureurs est prévu en janvier 2027.",
         staticDescription:
           "Un vrai écran du nouveau shell de Hi Marley : le rail de navigation de l’application, à gauche, replié en icônes, une boîte de réception et un fil de dossier au centre, et à droite une bande verticale d’icônes de sections à côté d’un seul panneau Détails pleine hauteur (Informations client, Détails du dossier et Détails du sinistre), avec de l’air et une zone d’actions communes en bas.",
       },
@@ -341,7 +342,7 @@ export const studies = {
         heading: "Maîtriser le risque",
         body: [
           "Le plus difficile dans un changement de shell n’est pas le design ; c’est de le livrer à des utilisateurs en entreprise qui savent par cœur où tout se trouve. Les changements ont donc été classés selon la perturbation de la mémoire positionnelle : le coût cognitif de déplacer ce que la main d’un utilisateur connaît déjà.",
-          "Les déplacements les plus risqués, celui de Créer un dossier et celui des actions du dossier, ne touchent qu’une petite part des clients, puisque la plupart créent leurs dossiers dans leur système de gestion des sinistres de référence.",
+          "Les déplacements les plus risqués sont celui de Créer un dossier et celui des actions du dossier, parce que les gens cherchent les deux sans regarder.",
           "Pour suivre de près ces déplacements les plus risqués, des rapports Pendo et Datadog ont été mis en place avant la livraison, en comparant les analyses d’avant le changement aux attentes d’après, afin qu’une régression soit visible tout de suite plutôt qu’après les plaintes d’assez nombreux assureurs.",
         ],
       },
@@ -352,8 +353,10 @@ export const studies = {
       outcome: {
         heading: "Résultat",
         body: [
+          "La navigation passe d’environ 10 % de la page à 2,5 % une fois repliée. Le nouveau shell sera déployé auprès de tous les assureurs en janvier 2027, avec un interrupteur que les administrateurs de chaque assureur peuvent rebasculer.",
           "Le shell n’a jamais été un but en soi ; il se tenait entre la plateforme et son expansion : agents IA, workflows, partenaires du réseau. Aucun d’eux ne tenait dans un accordéon.",
-          "Le niveau d’exigence pour le déploiement était volontairement défensif : aucune baisse de la vitesse ni de la réussite des tâches pour les utilisateurs existants pendant la transition.",
+          "Le niveau d’exigence pour le déploiement est volontairement défensif : aucune baisse de la vitesse ni de la réussite des tâches pour les utilisateurs existants pendant la transition.",
+          "Ce niveau est un objectif, pas encore un résultat. Les données d’avant et d’après viendront du déploiement lui-même.",
         ],
       },
     },

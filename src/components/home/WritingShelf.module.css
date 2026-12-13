@@ -8,22 +8,28 @@
 }
 
 .item {
+  padding: 10px 0;
+}
+
+.item a {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 10px 0;
   font-family: var(--font-body);
   font-size: 15.5px;
   color: var(--ink);
   transition: color 0.15s;
 }
 
-.item:hover {
+.item a:hover {
   color: var(--accent);
 }
 
-.item a {
-  display: contents;
+.blurb {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
 }
 
 .title {

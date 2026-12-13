@@ -5,8 +5,8 @@ import type { Formatter } from "../../format";
 // lang="en". Strings with <tag>…</tag> markers are rendered by src/i18n/rich.tsx.
 
 export const site = {
-  jobTitle: "Director of Product Design",
-  bio: "Jason Grant is a design engineering leader: a senior product design leader who ships production code. He leads product design at Hi Marley and founded Hypoth, a studio for AI products. Previously led design teams at Klaviyo and Vertex Pharmaceuticals, where he built design organizations from zero.",
+  jobTitle: "Director, Product Design & Operations",
+  bio: "Jason Grant is a design engineering leader: a senior product design leader who ships production code. He leads product design at Hi Marley and founded Hypoth, a studio for AI products. Previously led design teams at Klaviyo and Vertex Pharmaceuticals, where he built design teams from zero.",
   siteTitle: "jasongrant.me",
   expertise: [
     "Design engineering",
@@ -26,9 +26,9 @@ export const meta = {
     title: "Jason Grant — design leader who ships production code",
     description: site.bio,
     ogDescription:
-      "Director of Product Design at Hi Marley. Founder of Hypoth, an AI products studio. Writing Designing Forward on Substack.",
+      "Director, Product Design & Operations at Hi Marley. Founder of Hypoth, an AI products studio. Writing Designing Forward on Substack.",
     twitterDescription:
-      "Director of Product Design at Hi Marley. Founder of Hypoth, an AI products studio.",
+      "Director, Product Design & Operations at Hi Marley. Founder of Hypoth, an AI products studio.",
   },
   experience: {
     title: "Experience",
@@ -47,93 +47,109 @@ export const meta = {
   colophon: {
     title: "Colophon",
     description:
-      "Typefaces, framework, hosting, and design tokens for jasongrant.me. Hand-rolled in Next.js 15 + React 19 with plain CSS.",
+      "Typefaces, framework, hosting, and design tokens for jasongrant.me. Designed by Jason Grant and built with Claude Code, in Next.js 15 and React 19 with plain CSS.",
     ogTitle: "Colophon — jasongrant.me",
     ogDescription: "Typefaces, framework, hosting, and design tokens.",
   },
 };
 
+// Text that grows with the depth dial. Each depth ADDS to the one before and never replaces
+// it, so the page holds one copy of every sentence (crawlers, screen readers and visitors
+// without scripting read it once) and each item reads well cut off at any of the three.
 export const home = {
-  headline:
-    "I’m a design leader who <em>ships production code</em><dot>.</dot> I lead design at Hi Marley and founded <em>Hypoth</em><dot>,</dot> an AI products studio.",
-  context:
-    "I lead product design at <marley>Hi Marley</marley>, where I’m consolidating the front-end onto one design system, designing AI-native experiences end-to-end, and shipping production code alongside engineering. Before Hi Marley I led design teams at <klaviyo>Klaviyo</klaviyo> and <vertex>Vertex</vertex>, and built design orgs from zero at both. I founded <hypoth>Hypoth</hypoth>, a small studio for AI products, where we write the question first and ship narrow.",
+  // [Skim, + Read, + Everything]
+  headline: [
+    "I’m a design leader who <em>ships production code</em><dot>.</dot>",
+    "I lead design at Hi Marley and founded <em>Hypoth</em><dot>,</dot> an AI products studio.",
+    "I’ve built design teams at three companies, and I still do the work.",
+  ],
+  context: [
+    "I set the direction, lead the team, and build the product alongside engineering.",
+    "At <marley>Hi Marley</marley> I’m rebuilding an insurance claims platform in stages and designing how adjusters work with AI agents. Before that I led design teams at <klaviyo>Klaviyo</klaviyo>, where the design org grew from 12 to 80, and at <vertex>Vertex</vertex>, where I was the first UX hire.",
+    "I’ve managed designers since 2015, with up to 15 direct reports. Outside work I run <hypoth>Hypoth</hypoth>, where I write the question first and ship small: one app is in beta, and I closed another with a public post-mortem.",
+  ],
+  // Depth of each line: NOW_DEPTH in NowBlock.tsx.
   now: [
     "leading design @ <hi-marley>Hi Marley</hi-marley>",
-    "building <wren>Wren</wren> and <olllo>Olllo</olllo> @ Hypoth",
+    "building <wren>Wren</wren> @ Hypoth",
     "writing <substack>Designing Forward</substack> on Substack",
+    "getting a new application shell ready for every carrier in January 2027",
+    "closed <olllo>Olllo</olllo> and published why",
   ],
-  updated: (f: Formatter) => `Updated ${f.monthYear(2026, 5)}`,
+  updated: (f: Formatter) => `Updated ${f.monthYear(2026, 12)}`,
   workHeading: "Selected work",
   writingHeading: "Selected writing",
   allWriting: "All writing on Substack",
-  currentExperiments: "Current experiments",
+  currentExperiments: "Experiments",
 };
 
-// Work entries by id. `sentences` is the home-page description split into sentences, so
-// the depth dial can show the first alone (research R6). `bullets` are the Experience page.
+// Work entries by id. `skim` and `read` are the description at those depths on both pages.
+// `results` come strongest first: the home page adds the first three at Everything; the
+// Experience page shows two at Read and the rest at Everything. Facts are checked against
+// Cortex and Jason's resume of December 2026.
 export const work = {
   entries: {
     "hi-marley": {
-      role: "Director of Product Design",
+      role: "Director, Product Design & Operations",
       stage: "Insurtech · Series B",
-      sentences: [
-        "Lead design across every product surface, reporting to the CPO.",
-        "Established a three-tier design fidelity model — production code, Figma overlays, and an interactive Vercel prototype site — chosen by intent rather than default.",
-        "Consolidated four legacy component libraries into one production design system.",
-      ],
-      bullets: [
-        "Established a three-tier design fidelity model (production code, Figma overlays, and an interactive Vercel prototype site) chosen by intent rather than default. Replaced single-fidelity handoffs with a system where each tier earns its use.",
-        "Consolidated four legacy component libraries into one production design system used by every product surface.",
-        "Embedded design in engineering workflow by shipping production code alongside the team, not handoffs.",
+      skim: "Lead product design and operations, reporting to the CPO, and stay the most senior hands-on designer on the product.",
+      read: (f: Formatter) =>
+        `The platform is used by 13 of the top 30 property and casualty carriers and about ${f.number(30000)} adjusters and other carrier staff. I set the design agenda from a first-month audit, then rebuilt the product in stages, from settings to the application shell.`,
+      results: [
+        (f: Formatter) =>
+          `Redesigned the application shell so one platform can take on AI agents, workflows and partners. Navigation goes from ${f.percent(0.1)} of the page to ${f.percent(0.025, 1)} when collapsed. It rolls out to all carriers in January 2027, with a switch each carrier can turn back.`,
+        "Designed AI that adjusters stay accountable for: delegation from the claim’s thread, a one-click interrupt, and hand-back of the cases that need a person.",
+        "Led the retirement of two legacy component libraries onto one design system, and wrote much of the code.",
+        "Rebuilt settings with deep links, search and reusable page components, and built most of it myself. It reached every customer in November 2025.",
+        "Moved design from static mockups to a coded prototype: explore in Figma, decide in the prototype, finish proven patterns in production code.",
+        "Built a year-out vision prototype for the 2025 customer forum, reused in 12+ sales presentations and contributing to three new customers.",
+        "Grew design from one designer to three, with a five-level design technologist ladder.",
       ],
     },
     hypoth: {
       role: "Founder",
       stage: "",
-      sentences: [
-        "A studio for AI products.",
-        "We start each one with a question we can't stop thinking about, then build an experiment to test it.",
-      ],
-      bullets: [
-        "Founded a studio framed as a sequence of hypothesis-led experiments. The pattern: write the question first, ship narrow, publish a continuation note or post-mortem either way.",
-        "Currently running two experiments in beta (Wren) and ideation (Olllo); deferred a third (AI conversational interface, H-04) until v1 of the studio's public properties is locked.",
+      skim: "A studio for AI products.",
+      read: "Each one starts with a question I can’t stop thinking about, written down before any code, then ships small to test it.",
+      results: [
+        "Every product is specified first, then built with AI and checked against the spec.",
+        "Wren’s episodes come from a multi-agent pipeline and are checked by an AI judge before anyone hears them.",
+        "A third experiment, a Mac app about the terminal, is in early development.",
+        "Closed Olllo in May 2026 and published why: people described the problem clearly and didn’t show up to do the work.",
       ],
     },
     klaviyo: {
       role: "Senior Manager → Director of Product Design",
       stage: "Martech · Series D to IPO",
-      sentences: [
-        "Held sole design quality authority across an 80-person design org after the VP of Design left, and was a primary design sign-off on PRDs.",
-        "Built three design teams from zero (Design Systems, Content Design, Internationalization) as the design org grew from 12 to 80, including the Ascent Design System.",
+      skim: (f: Formatter) =>
+        `Built three design teams from zero, then held design quality authority for an ${f.number(80)}-person design org.`,
+      read: (f: Formatter) =>
+        `Hired ${f.number(16)} designers and ${f.number(2)} managers into Design Systems, Content Design and Internationalization while the org grew from ${f.number(12)} to ${f.number(80)}. After the VP of Design left, I made the final call on more than ${f.number(160)} design reviews in six months.`,
+      results: [
         (f: Formatter) =>
-          `Ran growth experiments, including a free-to-paid conversion test that lifted 28-day conversion ${f.signedPercent(0.007)} absolute and went GA.`,
-      ],
-      bullets: [
+          `Founding product manager, designer and architect of the Ascent design system: about ${f.number(1000)} tokens, ${f.number(50)}+ new components, and ${f.percent(0.81)} of about ${f.number(2700)} legacy form components replaced.`,
         (f: Formatter) =>
-          `Following the VP of Design's departure, held sole design quality authority across the ${f.number(80)}-person design organization: the single approver on ${f.number(160)}+ design reviews across all product areas, including ventures and AI.`,
+          `Led design strategy for internationalization as one of three owners. French shipped in ${f.quarter(2, 2024)}, and France became the fastest-growing country for new business, up more than ${f.percent(0.65)} in a quarter. Five more languages followed by ${f.quarter(3, 2024)}.`,
         (f: Formatter) =>
-          `Built three design teams from zero (Design Systems, Content Design, Internationalization), growing the group to ${f.number(16)} ICs and ${f.number(2)} managers while the design org expanded from ${f.number(12)} to ${f.number(80)}.`,
+          `As PM and designer of the free-to-paid experiments, lifted ${f.number(7)}-day conversion for new accounts by ${f.percent(0.14)} with one variant, and pulled another after two weeks when activation fell.`,
         (f: Formatter) =>
-          `Founding PM, designer, and systems architect for the Ascent Design System: roughly ${f.number(1000)} design tokens, ${f.number(50)}+ net new components, and ${f.number(2203)} of ~${f.number(2700)} legacy form components replaced.`,
+          `My org’s engagement score rose from ${f.percent(0.83)} to ${f.percent(0.92)}, ${f.number(22)} points above the company average.`,
         (f: Formatter) =>
-          `Led design strategy for the company-wide internationalization initiative: French shipped in ${f.quarter(2, 2024)} as the platform's first non-English language, followed by five more languages by ${f.quarter(3, 2024)}.`,
-        (f: Formatter) =>
-          `Ran growth experiments, including a free-to-paid conversion test that lifted 28-day conversion ${f.signedPercent(0.007)} absolute and went GA.`,
+          `Rewrote the career ladder, ${f.number(22)} skills across five levels, and the promotion guidance the design leadership team used to calibrate.`,
+        "Built the Ascent documentation site myself: a first version in one week, the full site in two.",
       ],
     },
     vertex: {
       role: "Head of Design",
       stage: "Pharma · Public",
-      sentences: [
-        "Built and led the Experience Design team from zero.",
-        "Created the design system.",
-        "Interfaced with C-level on platform consolidation across biology, chemistry, clinical, and exec knowledge management.",
-      ],
-      bullets: [
-        "Built and led the Experience Design team from zero inside a Fortune 500 biotech.",
-        "Created the company's first design system, consolidating tooling across biology, chemistry, clinical, and exec knowledge management.",
-        "Reported to and partnered with C-level on platform consolidation strategy.",
+      skim: "First UX hire. Built the Experience Design team from zero.",
+      read: "Founded VIA, the company’s first design system, on web components, so one source served both Angular and Vue apps. Worked with IT and research leadership to consolidate tools across biology, chemistry and clinical work.",
+      results: [
+        (f: Formatter) =>
+          `Ran design as an in-house service: ${f.number(38)} services in six categories, a usability-testing standard, and more than ${f.number(100)} projects by early 2021.`,
+        (f: Formatter) =>
+          `Led the research behind a new high-throughput screening platform, with ${f.number(20)} people interviewed at three sites and a week shadowing scientists in their lab, then designed the app.`,
+        "Ran a human-centered design forum open to every employee.",
       ],
     },
   },
@@ -142,32 +158,67 @@ export const work = {
   experiments: {
     wren: {
       stage: "in beta",
-      description: "Articles you save become a short, private podcast you can listen to anywhere.",
+      description:
+        "Turns the articles you save into narrated episodes, on iOS, Android and CarPlay.",
     },
-    olllo: { stage: "", description: "A career growth tracker for the people doing the work." },
+    olllo: {
+      stage: "closed",
+      description: "A weekly career reflection. The post-mortem is public.",
+    },
   },
 };
 
 export const writing = {
-  // Blurbs by the slug at the end of each post's address.
+  // One line per post, by the slug at the end of its address. The selected posts show theirs
+  // at Read; every post shows it at Everything.
   blurbs: {
+    "everyone-got-faster-nothing-shipped":
+      "AI multiplied what every role produces. Without shared context, none of it reaches customers sooner.",
+    "scrappy-is-no-longer-faster-its-just":
+      "AI took away the excuse for cutting corners. It doesn’t supply the discipline.",
+    "i-shipped-a-real-problem-and-nobody":
+      "What Olllo’s beta taught me: people can describe a problem clearly and still not show up to solve it.",
     "your-org-chart-decides-your-speed":
       "Structure beats willpower. How team topology sets the ceiling on how fast design can ship.",
     "execution-collapsed-direction-didnt":
-      "AI is absorbing the production layer of design work. What's left, and why it matters more than ever.",
+      "AI is absorbing the production layer of design work. What’s left, and why it matters more than ever.",
+    "experience-strategy":
+      "AI makes features easy to copy. The experience around them is what competitors can’t.",
+    "we-dont-manage-people-we-enable-them":
+      "Enable people, manage process, design systems. And the arguments against it.",
+    "taming-complexity-in-your-app":
+      "Why to fix an app’s foundations before adding more to it, and where to start.",
     "post-figma-design-real-ui-real-data":
       "What it means when the design tool stops being a separate place from the product itself.",
     "design-isnt-dead-it-just-needs-to":
-      "The case for splitting product design into a craft track and a leadership track — and why both need to be senior.",
+      "The case for splitting design into two embedded roles, one in product and one in engineering.",
+    "breaking-free-from-micromanagement":
+      "Micromanagement is often a lack of trust. How designers can earn it by communicating up.",
+    "case-study-contrast-checker":
+      "Building one tool that checks color contrast against both WCAG and the newer APCA method.",
     "why-every-company-needs-a-ux-engineer":
-      "The hybrid role that fixes the handoff problem — what it is, what it isn't, and who to hire.",
+      "The hybrid role that fixes the handoff problem: what it is, what it isn’t, and who to hire.",
+    "innovating-beyond-user-data-and-feedback":
+      "When to follow what users ask for, and when to trust a view of where the product should go.",
+    "mastering-the-art-of-balancing-paradoxes":
+      "Six pairs of opposing forces that leaders have to hold at once in hypergrowth.",
+    "clarity-of-thought-and-clarity-of":
+      "Knowing why and what, then knowing how and when. Good strategy needs both.",
+    "building-future-proof-component-libraries":
+      "Web components or your framework’s own? The trade-offs of each, and which I’d choose.",
+    "unlocking-the-secret-to-becoming":
+      "Why learning the skill next to yours, like front-end code for a designer, moves your career faster.",
+    "the-silent-saboteur-how-avoiding":
+      "What happens to a team when design managers hand off the critical feedback they should give.",
+    "your-velocity-is-droppingheres-why":
+      "How design and technical debt slow a startup down, and how to pay it back without stopping.",
   } as Record<string, string>,
 };
 
 export const experience = {
   title: "Experience",
   lede: "Design engineering leadership across an operator-and-founder career. Outcomes are quantified where they can be.",
-  currentExperiments: "Current experiments:",
+  currentExperiments: "Experiments:",
   forRecruiters: "For recruiters",
   resume: "↓ Resume (PDF)",
 };
@@ -183,7 +234,7 @@ export const writingPage = {
 
 export const colophon = {
   title: "Colophon",
-  p1: "This site is hand-rolled in Next.js 15 (App Router) and React 19, with plain CSS modules and CSS custom properties. No design-system library, no CSS-in-JS, no build step beyond Next.js itself. Hosted on <vercel>Vercel</vercel>.",
+  p1: "I designed this site and build it with Claude Code. It runs on Next.js 15 (App Router) and React 19, with plain CSS modules and CSS custom properties. No design-system library, no CSS-in-JS, no build step beyond Next.js itself. Hosted on <vercel>Vercel</vercel>.",
   p2: "Three typefaces, served via <code>next/font/google</code> with the Latin subset only. <petrona>Petrona</petrona> carries display italic; body and UI use <funnel>Funnel Sans</funnel>; metadata and small labels use <dmmono>DM Mono</dmmono>.",
   p3: "Source on <github>GitHub</github>. View source on any page for the build-credit comment at the top of <codehead>head</codehead>.",
   framework: "Framework",

@@ -9,7 +9,7 @@ export const studies = {
       "Wie eine Initiative im Designsystem ein Produkt rechtzeitig erwischte, bevor es auf Deutsch kaputt ausgeliefert wurde, und welche Einstellungen, Formate und welcher Übersetzungsablauf daraus entstanden.",
     role: "Designstrategie, Design Lead, praktische Designarbeit, People Leader, Verantwortlicher für die Unternehmensinitiative (einer von dreien)",
     milestones: [
-      "Audit und i18n-Fähigkeit des Designsystems",
+      "Offizieller Auftakt und i18n-Fähigkeit des Designsystems",
       "Anbieterauswahl, Frameworks, Werkzeuge und Einstellungen",
       "Engineering-übergreifende Unterstützung für den französischen Launch",
       "Fünf weitere Sprachen: Deutsch, Portugiesisch, Koreanisch, Spanisch, Italienisch",
@@ -19,6 +19,7 @@ export const studies = {
       overview: {
         heading: "Überblick",
         body: [
+          "Klaviyo ging in weniger als einem Jahr von nur Englisch auf sieben Sprachen. Ich habe die Designstrategie als einer von drei Verantwortlichen der Initiative geleitet.",
           [
             "Fast zwei Jahre lang war das eine informelle ",
             { term: "i18n" },
@@ -26,14 +27,14 @@ export const studies = {
             { term: "globalization" },
             " ausgerichtet, damit das Produkt nicht bei null anfängt, sobald die Initiative offiziell wird.",
           ],
-          "Als sie formell beschlossen war, übernahm ich die Aufgabe zu definieren, was Internationalisierung für das Designteam konkret bedeutet: welche Muster sich ändern mussten, welche Richtlinien noch fehlten und wie Designarbeit künftig daraufhin bewertet wird.",
+          "Als die Initiative offiziell war, übernahm ich die Aufgabe zu definieren, was Internationalisierung für das Designteam konkret bedeutet: welche Muster sich ändern mussten, welche Richtlinien noch fehlten und wie Designarbeit künftig daraufhin bewertet wird.",
         ],
       },
       "pre-ipo-audit": {
         heading: "Audit vor dem Börsengang",
         body: [
           "Im Q1 2023, vor dem Börsengang, wollte die Führung eine klare Ausgangslage: Wie weit war das Produkt tatsächlich in vier Bereichen: Performance (Lighthouse-Werte), Einsatz des Designsystems, Internationalisierung und Barrierefreiheit.",
-          "Jede Seite der App wurde in allen vier Bereichen bewertet. Die Marketing- und Support-Websites wurden nur auf Barrierefreiheit bewertet.",
+          "Das Audit umfasste 175 Seiten der App. Die Marketing- und Support-Websites wurden nur auf Barrierefreiheit bewertet.",
           "Die Internationalisierung war eine dieser vier Spalten, und sie hat diese Initiative angestoßen: Das Audit zeigte, wie viel im Produkt noch von einer einzigen Sprache und einem einzigen Locale ausging, und gab der Führung die Belege, um die Arbeit zu finanzieren.",
         ],
         imageAlt:
@@ -61,9 +62,6 @@ export const studies = {
         intro: [
           "Die größte Einzelquelle neuer Bugs. Allein Deutsch kann über 80 % länger werden als der englische Ausgangstext. Eine abgeschnittene Übersetzung sieht nicht nur schlecht aus, sie kann unbemerkt etwas anderes sagen.",
         ],
-        calloutFigure: "~10%",
-        calloutText:
-          "der neuen Internationalisierungs-Bugs beim französischen Launch waren Bugs durch Textlänge.",
         staticCaption:
           "Das englisch-deutsche Textpaar erscheint in voller Breite ohne Kürzung, neben der Tabelle der W3C-Erweiterungsstufen.",
       },
@@ -262,12 +260,14 @@ export const studies = {
       overview: {
         heading: "Überblick",
         body: [
-          "Ich habe das Redesign der App-Shell bei Hi Marley geleitet, nicht allein als gestalterischen Ansatz, sondern mit einer entscheidenden Grenze bei Skalierbarkeit und Produkterweiterung als Grund für die Änderung.",
+          "Das Panel neben jeder Schadenmeldung war ein Akkordeon, und jede neue Fähigkeit nahm den Details der Meldung selbst Platz weg. Ich habe die Anwendungs-Shell neu gestaltet, damit eine Plattform KI-Agenten, Workflows und Partner aufnehmen kann.",
+          "Der Grund für die Änderung war nicht optisch. Die alte Shell begrenzte, wie weit das Produkt wachsen konnte.",
+          "Ich habe die Shell gestaltet und spezifiziert, einen Code-Prototyp des Ganzen gebaut sowie Rollout und Messung geplant. Getrennte Engineering-Teams haben sie gebaut.",
         ],
       },
       "context-strip": {
         staticDescription:
-          "Eine Abfolge in vier Schritten von Q4 2025 bis Q3 2026: Vereinheitlichung von Einstellungen und Komponentenbibliothek (vier Bibliotheken zu einer zusammengeführt), dann Listenseiten, dann Thread-Design, dann die Anwendungs-Shell, bewusst geordnet von den am seltensten genutzten Bereichen der App zu den kritischsten, sodass sich der Ansatz dort bewährte, wo das Risiko am geringsten war, bevor er den Kern erreichte.",
+          "Eine Abfolge in vier Schritten von Q4 2025 bis Q3 2026: Vereinheitlichung von Einstellungen und Komponentenbibliothek (zwei alte Bibliotheken auf ein Designsystem abgelöst), dann Listenseiten, dann Thread-Design, dann die Anwendungs-Shell, bewusst geordnet von den am seltensten genutzten Bereichen der App zu den kritischsten, sodass sich der Ansatz dort bewährte, wo das Risiko am geringsten war, bevor er den Kern erreichte.",
       },
       "state-early-2025": {
         heading: "Hi Marley Anfang 2025",
@@ -331,7 +331,7 @@ export const studies = {
       },
       "shell-after": {
         caption:
-          "Die ausgelieferte Shell, gezeigt an einem echten Bildschirm aus einem internen Demokonto.",
+          "Die neue Shell, an einem echten Bildschirm aus einem internen Demokonto. Der Rollout für alle Versicherer folgt im Januar 2027.",
         staticDescription:
           "Ein echter Bildschirm der neuen Hi-Marley-Shell: die linke Anwendungsnavigation auf Icons eingeklappt, in der Mitte Posteingang und Fallthread, rechts eine vertikale Icon-Leiste mit Bereichen neben einem einzigen Details-Panel in voller Höhe (Customer Information, Case Details und Incident Details), mit Luft zum Atmen und einem gemeinsamen Aktionsbereich unten.",
       },
@@ -339,7 +339,7 @@ export const studies = {
         heading: "Das Risiko steuern",
         body: [
           "Das Schwierige an einer Shell-Änderung ist nicht das Design, sondern sie an Unternehmensnutzer auszuliefern, die auswendig wissen, wo alles liegt. Deshalb wurde jede Änderung danach eingestuft, wie stark sie das Ortsgedächtnis stört: die kognitiven Kosten, etwas zu verschieben, was die Hand des Nutzers schon kennt.",
-          "Die riskantesten Änderungen, die Verlagerung von Create Case und der Fallaktionen, betreffen nur einen kleinen Teil der Kunden, denn die meisten legen Fälle in ihrem führenden Schadensystem an.",
+          "Am riskantesten ist die Verlagerung von Create Case und der Fallaktionen, denn nach beiden greifen die Leute, ohne hinzusehen.",
           "Um gerade die riskantesten Änderungen im Blick zu behalten, wurden Pendo- und Datadog-Auswertungen vor dem Release eingerichtet. Sie vergleichen die Analysen vor der Änderung mit den Erwartungen danach, sodass sich ein Rückschritt sofort zeigt und nicht erst, nachdem sich genug Versicherer beschwert haben.",
         ],
       },
@@ -350,8 +350,10 @@ export const studies = {
       outcome: {
         heading: "Ergebnis",
         body: [
+          "Die Navigation sinkt von rund 10 % der Seite auf 2,5 %, wenn sie eingeklappt ist. Die neue Shell geht im Januar 2027 an alle Versicherer, mit einem Schalter, den die Administratoren jedes Versicherers wieder zurückstellen können.",
           "Die Shell war nie für sich genommen das Ziel; sie war das, was zwischen der Plattform und der Erweiterung stand: KI-Agenten, Workflows, Netzwerkpartner. Nichts davon passt in ein Akkordeon.",
-          "Die Messlatte für den Rollout war bewusst defensiv: kein Rückgang bei Aufgabengeschwindigkeit oder Aufgabenerfolg für bestehende Nutzer während des Übergangs.",
+          "Die Messlatte für den Rollout ist bewusst defensiv: kein Rückgang bei Aufgabengeschwindigkeit oder Aufgabenerfolg für bestehende Nutzer während des Übergangs.",
+          "Diese Messlatte ist ein Ziel, noch kein Ergebnis. Die Daten vor und nach der Umstellung liefert der Rollout selbst.",
         ],
       },
     },

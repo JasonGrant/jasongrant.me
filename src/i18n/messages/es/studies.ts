@@ -9,7 +9,7 @@ export const studies = {
       "Cómo una iniciativa de sistema de diseño detectó a tiempo un producto que habría salido roto en alemán, y los ajustes, formatos y flujo de traducción que surgieron de ahí.",
     role: "Estrategia de diseño, líder de diseño, diseño práctico, líder de personas, responsable de iniciativa de la empresa (uno de tres)",
     milestones: [
-      "Auditoría y habilitación de i18n en el sistema de diseño",
+      "Arranque oficial y habilitación de i18n en el sistema de diseño",
       "Selección de proveedores, frameworks, herramientas y contratación",
       "Apoyo transversal de ingeniería para el lanzamiento en francés",
       "Cinco idiomas más: alemán, portugués, coreano, español e italiano",
@@ -19,6 +19,7 @@ export const studies = {
       overview: {
         heading: "Resumen",
         body: [
+          "Klaviyo pasó de solo inglés a siete idiomas en menos de un año. Lideré la estrategia de diseño como uno de los tres responsables de la iniciativa.",
           [
             "Durante casi dos años, esto fue una expectativa informal de ",
             { term: "i18n" },
@@ -26,14 +27,14 @@ export const studies = {
             { term: "globalization" },
             ", de modo que, cuando la iniciativa fuera oficial, el producto no partiera de cero.",
           ],
-          "Cuando quedó formalmente establecida, me encargué de definir qué significaría la internacionalización para el equipo de diseño en concreto: qué patrones tenían que cambiar, qué guías aún no existían y cómo se evaluaría el trabajo de diseño a partir de entonces.",
+          "Una vez que la iniciativa fue oficial, me encargué de definir qué significaría la internacionalización para el equipo de diseño en concreto: qué patrones tenían que cambiar, qué guías aún no existían y cómo se evaluaría el trabajo de diseño a partir de entonces.",
         ],
       },
       "pre-ipo-audit": {
         heading: "Auditoría previa a la salida a bolsa",
         body: [
           "En el primer trimestre de 2023, antes de la salida a bolsa, la dirección quería una línea base clara de cuánto había avanzado realmente el producto en cuatro frentes: rendimiento (puntuaciones de Lighthouse), adopción del sistema de diseño, internacionalización y cumplimiento de accesibilidad.",
-          "Cada página de la aplicación se puntuó en los cuatro. Los sitios de marketing y de soporte se puntuaron solo en accesibilidad.",
+          "La auditoría cubrió 175 páginas de la aplicación. Los sitios de marketing y de soporte se puntuaron solo en accesibilidad.",
           "La internacionalización era una de esas cuatro columnas, y fue lo que dio pie a esta iniciativa: la auditoría mostró cuánto del producto seguía dando por hecho un solo idioma y una sola configuración regional, y le dio a la dirección la evidencia para financiar el trabajo.",
         ],
         imageAlt:
@@ -61,9 +62,6 @@ export const studies = {
         intro: [
           "La mayor fuente de errores nuevos. Solo el alemán puede ser más de un 80% más largo que el texto original en inglés. Una traducción truncada no solo se ve mal; puede decir algo distinto sin que nadie lo note.",
         ],
-        calloutFigure: "~10%",
-        calloutText:
-          "de los nuevos errores de internacionalización durante el lanzamiento en francés fueron errores de expansión de texto.",
         staticCaption:
           "El par de textos en inglés y alemán se muestra a ancho completo y sin truncar, junto a la tabla de niveles de expansión del W3C.",
       },
@@ -262,12 +260,14 @@ export const studies = {
       overview: {
         heading: "Resumen",
         body: [
-          "Lideré el rediseño del shell de aplicación en Hi Marley, no solo como un enfoque de oficio de diseño, sino usando una limitación crítica de escalabilidad y de expansión del producto como motivo del cambio.",
+          "El panel junto a cada siniestro era un acordeón, y cada capacidad nueva le quitaba espacio a los detalles del propio siniestro. Rediseñé el shell de aplicación para que una sola plataforma pudiera asumir agentes de IA, flujos de trabajo y socios.",
+          "El motivo del cambio no era visual. El shell anterior limitaba cuánto podía crecer el producto.",
+          "Diseñé y especifiqué el shell, construí un prototipo en código de todo el conjunto y planifiqué su despliegue y su medición. Lo construyeron equipos de ingeniería aparte.",
         ],
       },
       "context-strip": {
         staticDescription:
-          "Una secuencia de cuatro pasos del cuarto trimestre de 2025 al tercero de 2026: ajustes y estandarización de la biblioteca de componentes (cuatro bibliotecas consolidadas en una), luego páginas de lista, luego diseño de hilos y por último el shell de aplicación, ordenados a propósito de las áreas menos usadas de la aplicación hacia las más críticas, de modo que el enfoque se probó donde el riesgo era menor antes de llegar al núcleo.",
+          "Una secuencia de cuatro pasos del cuarto trimestre de 2025 al tercero de 2026: ajustes y estandarización de la biblioteca de componentes (dos bibliotecas heredadas retiradas en favor de un solo sistema de diseño), luego páginas de lista, luego diseño de hilos y por último el shell de aplicación, ordenados a propósito de las áreas menos usadas de la aplicación hacia las más críticas, de modo que el enfoque se probó donde el riesgo era menor antes de llegar al núcleo.",
       },
       "state-early-2025": {
         heading: "El estado de Hi Marley a principios de 2025",
@@ -333,7 +333,8 @@ export const studies = {
         body: [],
       },
       "shell-after": {
-        caption: "El shell publicado, en una pantalla real de una cuenta de demostración interna.",
+        caption:
+          "El nuevo shell, en una pantalla real de una cuenta de demostración interna. Se despliega a todas las aseguradoras en enero de 2027.",
         staticDescription:
           "Una pantalla real del nuevo shell de Hi Marley: el riel de navegación de la aplicación a la izquierda, plegado a iconos; una bandeja de entrada y un hilo de caso en el centro; y a la derecha una tira vertical de iconos de secciones junto a un único panel Details de altura completa (Customer Information, Case Details e Incident Details), con aire de sobra y un área de acciones comunes al final.",
       },
@@ -341,7 +342,7 @@ export const studies = {
         heading: "Gestionar el riesgo",
         body: [
           "Lo difícil de cambiar un shell no es el diseño; es llevarlo a usuarios empresariales que se han aprendido de memoria dónde está todo. Por eso se clasificó el cambio según cuánto altera la memoria posicional: el costo cognitivo de mover algo que la mano del usuario ya conoce.",
-          "Los movimientos de mayor riesgo, reubicar Create Case y las acciones del caso, afectan solo a una pequeña fracción de clientes, porque la mayoría crea los casos en su sistema de siniestros de referencia.",
+          "Los movimientos de mayor riesgo son reubicar Create Case y las acciones del caso, porque la gente recurre a ambos sin mirar.",
           "Para vigilar de cerca esos movimientos de mayor riesgo, se configuraron informes de Pendo y Datadog antes del lanzamiento, comparando las analíticas previas al cambio con lo esperado después, para que una regresión saliera a la luz de inmediato y no cuando se hubieran quejado suficientes aseguradoras.",
         ],
       },
@@ -352,8 +353,10 @@ export const studies = {
       outcome: {
         heading: "Resultado",
         body: [
+          "La navegación pasa de ocupar cerca del 10% de la página al 2,5% cuando está plegada. El nuevo shell se despliega a todas las aseguradoras en enero de 2027, con un interruptor que los administradores de cada aseguradora pueden volver a desactivar.",
           "El shell nunca fue un fin en sí mismo; era lo que se interponía entre la plataforma y la expansión: agentes de IA, flujos de trabajo, socios de la red. Ninguno cabía dentro de un acordeón.",
-          "El listón del despliegue fue deliberadamente defensivo: ninguna caída en la velocidad ni en el éxito de las tareas de los usuarios existentes durante la transición.",
+          "El listón del despliegue es deliberadamente defensivo: ninguna caída en la velocidad ni en el éxito de las tareas de los usuarios existentes durante la transición.",
+          "Ese listón es una meta, todavía no un resultado. Los datos de antes y después saldrán del propio despliegue.",
         ],
       },
     },

@@ -6,8 +6,12 @@ import type { Messages } from "@/i18n/messages/en";
 import { type Msg, msg } from "@/i18n/t";
 import type { WorkEntry as TWorkEntry } from "@/types/content";
 import classNames from "classnames";
+import { Deepening } from "../primitives/Deepening";
 import { HypothExperiment } from "./HypothExperiment";
 import styles from "./WorkEntry.module.css";
+
+/** How many results the home page adds at Everything; the Experience page has them all. */
+const HOME_RESULTS = 3;
 
 type Props = {
   entry: TWorkEntry;
@@ -18,8 +22,7 @@ type Props = {
 
 export function WorkEntry({ entry, m, f, first = false }: Props) {
   const text = m.work.entries[entry.id as keyof Messages["work"]["entries"]];
-  const sentences = text.sentences as Msg[];
-  const bullets = text.bullets as Msg[];
+  const results = text.results as Msg[];
   return (
     <article
       className={classNames(styles.entry, { [styles.first]: first })}
@@ -53,19 +56,10 @@ export function WorkEntry({ entry, m, f, first = false }: Props) {
       </div>
       <div className={styles.body}>
         <p className={styles.desc}>
-          <span data-depth="1">{msg(sentences[0], f)}</span>
-          {sentences.length > 1 && (
-            <span data-depth="2" data-inline>
-              {" "}
-              {sentences
-                .slice(1)
-                .map((s) => msg(s, f))
-                .join(" ")}
-            </span>
-          )}
+          <Deepening parts={[msg(text.skim, f), msg(text.read, f)]} />
         </p>
         <ul className={styles.detail} data-depth="3">
-          {bullets.map((b) => {
+          {results.slice(0, HOME_RESULTS).map((b) => {
             const t = msg(b, f);
             return <li key={t.slice(0, 40)}>{t}</li>;
           })}
@@ -94,7 +88,9 @@ export function WorkEntry({ entry, m, f, first = false }: Props) {
           <div className={styles.sublist} data-depth="2">
             <div className={styles.sublistLabel}>{m.home.currentExperiments}</div>
             {entry.experiments.map((exp) => (
-              <HypothExperiment key={exp.name} experiment={exp} m={m} />
+              <div key={exp.name} data-depth={exp.closed ? 3 : 2}>
+                <HypothExperiment experiment={exp} m={m} />
+              </div>
             ))}
           </div>
         )}

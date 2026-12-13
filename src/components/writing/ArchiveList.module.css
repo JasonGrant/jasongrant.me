@@ -27,6 +27,14 @@
   display: contents;
 }
 
+.blurb {
+  margin: -6px 0 0;
+  padding-bottom: 12px;
+  color: var(--ink-soft);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
 .title {
   white-space: nowrap;
   overflow: hidden;

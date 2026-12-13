@@ -44,7 +44,7 @@ export function WritingPage({ locale }: { locale: LocaleCode }) {
         <SectionLabel>
           <span id="all-posts-heading">{m.writingPage.allPosts}</span>
         </SectionLabel>
-        <ArchiveList f={f} />
+        <ArchiveList m={m} f={f} />
       </section>
       <div className={styles.rssBlock} id="subscribe" data-depth="2">
         <span className={styles.rssLabel}>{m.writingPage.subscribeVia}</span>

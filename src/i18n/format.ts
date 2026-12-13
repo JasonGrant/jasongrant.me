@@ -9,8 +9,6 @@ export interface Formatter {
   readonly tag: string;
   readonly code: LocaleCode;
   number(value: number, options?: Intl.NumberFormatOptions): string;
-  /** +0.7% style. `fraction` is 0.007 for 0.7%. */
-  signedPercent(fraction: number, maximumFractionDigits?: number): string;
   percent(fraction: number, maximumFractionDigits?: number): string;
   /** "May 2026" (short month by default). Month is 1 to 12. */
   monthYear(year: number, month: number, style?: "short" | "long"): string;
@@ -61,12 +59,6 @@ export function createFormatter(code: LocaleCode): Formatter {
     tag,
     code,
     number: (value, options) => new Intl.NumberFormat(tag, options).format(value),
-    signedPercent: (fraction, maximumFractionDigits = 1) =>
-      new Intl.NumberFormat(tag, {
-        style: "percent",
-        signDisplay: "exceptZero",
-        maximumFractionDigits,
-      }).format(fraction),
     percent: (fraction, maximumFractionDigits = 0) =>
       new Intl.NumberFormat(tag, { style: "percent", maximumFractionDigits }).format(fraction),
     monthYear: (year, month, style = "short") =>

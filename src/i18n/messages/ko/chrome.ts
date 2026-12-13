@@ -10,7 +10,7 @@ export const chrome = {
   sectionNav: "섹션 내비게이션",
   elsewhere: "다른 곳에서",
   sourceOnGithub: "GitHub 소스",
-  builtBy: "직접 만들었습니다 · Next.js · ",
+  builtBy: "제가 디자인하고 Claude Code로 만들었습니다 · ",
   copyright: "© 2026",
   rail: {
     home: { now: "지금", work: "주요 작업", writing: "글" },
@@ -32,7 +32,7 @@ export const chrome = {
     noMatches: "일치하는 항목 없음",
     navigateHint: "↑↓ 이동",
     selectHint: "⏎ 선택",
-    credit: "직접 제작 · Next.js · 소스 보기",
+    credit: "Claude Code로 제작 · 소스 보기",
     groups: {
       Navigate: "이동",
       External: "외부",

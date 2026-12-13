@@ -34,29 +34,29 @@ export function ColophonPage({ locale }: { locale: LocaleCode }) {
   return (
     <>
       <h1 className={styles.h1}>{m.title}</h1>
-      <div className={styles.body} data-depth="2">
+      <div className={styles.body}>
         <p>{rich(m.p1, map)}</p>
-        <p>{rich(m.p2, map)}</p>
-        <p>{rich(m.p3, map)}</p>
-        <p>{rich(m.p4, map)}</p>
+        <p data-depth="2">{rich(m.p2, map)}</p>
+        <p data-depth="2">{rich(m.p3, map)}</p>
+        <p data-depth="3">{rich(m.p4, map)}</p>
       </div>
       <dl className={styles.dl}>
         <dt>{m.framework}</dt>
         <dd>{m.frameworkValue}</dd>
         <dt>{m.hosting}</dt>
         <dd>{m.hostingValue}</dd>
-        <dt>{m.styling}</dt>
-        <dd>{m.stylingValue}</dd>
+        <dt data-depth="2">{m.styling}</dt>
+        <dd data-depth="2">{m.stylingValue}</dd>
         <dt>{m.type}</dt>
         <dd>{m.typeValue}</dd>
-        <dt>{m.bar}</dt>
-        <dd>{m.barValue}</dd>
-        <dt>{m.themes}</dt>
-        <dd>{m.themesValue}</dd>
-        <dt>{m.languages}</dt>
-        <dd>{m.languagesValue}</dd>
-        <dt>{m.colors}</dt>
-        <dd>
+        <dt data-depth="2">{m.bar}</dt>
+        <dd data-depth="2">{m.barValue}</dd>
+        <dt data-depth="2">{m.themes}</dt>
+        <dd data-depth="2">{m.themesValue}</dd>
+        <dt data-depth="2">{m.languages}</dt>
+        <dd data-depth="2">{m.languagesValue}</dd>
+        <dt data-depth="2">{m.colors}</dt>
+        <dd data-depth="2">
           <div className={styles.swatchRow}>
             {[
               ["--bg", "var(--bg)"],
@@ -70,8 +70,8 @@ export function ColophonPage({ locale }: { locale: LocaleCode }) {
             ))}
           </div>
         </dd>
-        <dt>{m.gates}</dt>
-        <dd>
+        <dt data-depth="2">{m.gates}</dt>
+        <dd data-depth="2">
           <div className={styles.gates}>
             <div className={styles.gateRow}>
               <span className={styles.mono}>{m.lighthouseDesktop}</span>
@@ -98,16 +98,18 @@ export function ColophonPage({ locale }: { locale: LocaleCode }) {
               </span>
             </div>
           </div>
-          <p className={styles.gateNote}>{rich(m.gateNote, map)}</p>
+          <p className={styles.gateNote} data-depth="3">
+            {rich(m.gateNote, map)}
+          </p>
         </dd>
-        <dt>{m.reveal}</dt>
-        <dd>{m.revealValue}</dd>
-        <dt>{m.domain}</dt>
-        <dd>{rich(m.domainValue, map)}</dd>
-        <dt>{m.newsletter}</dt>
-        <dd>{rich(m.newsletterValue, map)}</dd>
-        <dt>{m.repo}</dt>
-        <dd>
+        <dt data-depth="3">{m.reveal}</dt>
+        <dd data-depth="3">{m.revealValue}</dd>
+        <dt data-depth="3">{m.domain}</dt>
+        <dd data-depth="3">{rich(m.domainValue, map)}</dd>
+        <dt data-depth="3">{m.newsletter}</dt>
+        <dd data-depth="3">{rich(m.newsletterValue, map)}</dd>
+        <dt data-depth="3">{m.repo}</dt>
+        <dd data-depth="3">
           <a href={site.github} target="_blank" rel="noreferrer">
             {site.github.replace("https://", "")}
           </a>

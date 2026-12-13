@@ -19,7 +19,12 @@ export const internationalizationStudy: CaseStudy = {
   company: "Klaviyo",
   role: "Design Strategy, Design Lead, Hands-on Design, People Leader, Company Initiative Owner (one of three)",
   milestones: [
-    { quarter: "Q4", year: 2023, showYear: true, label: "Audit and design system i18n enablement" },
+    {
+      quarter: "Q4",
+      year: 2023,
+      showYear: true,
+      label: "Official kickoff and design system i18n enablement",
+    },
     {
       quarter: "Q1",
       year: 2024,
@@ -51,7 +56,10 @@ export const internationalizationStudy: CaseStudy = {
       id: "overview",
       heading: "Overview",
       showTimeline: true,
+      timelineDepth: 2,
+      bodyDepth: [1, 3, 2],
       body: [
+        "Klaviyo went from English only to seven languages in under a year. I led the design strategy as one of the initiative’s three owners.",
         [
           "This had been an informal, ",
           { term: "i18n" },
@@ -59,7 +67,7 @@ export const internationalizationStudy: CaseStudy = {
           { term: "globalization" },
           ", so that whenever the initiative went official, the product wouldn't be starting from zero.",
         ],
-        "Once it was formally established, I took charge of defining what internationalization would mean for the design team specifically: which patterns needed to change, which guidelines didn't exist yet, and how design work would get evaluated for it going forward.",
+        "Once the initiative was official, I took charge of defining what internationalization would mean for the design team specifically: which patterns needed to change, which guidelines didn't exist yet, and how design work would get evaluated for it going forward.",
       ],
     },
     {
@@ -76,7 +84,7 @@ export const internationalizationStudy: CaseStudy = {
       },
       body: [
         "In Q1 2023, ahead of the IPO, leadership wanted a clear baseline of how far along the product actually was on four fronts: performance (Lighthouse scores), design-system adoption, internationalization, and accessibility compliance.",
-        "Every page of the app was scored on all four. The marketing and support sites were scored for accessibility only.",
+        "The audit covered 175 pages of the app. The marketing and support sites were scored for accessibility only.",
         "Internationalization was one of those four columns, and it is what set up this initiative: the audit showed how much of the product still assumed one language and one locale, and gave leadership the evidence to fund the work.",
       ],
     },
@@ -111,10 +119,6 @@ export const internationalizationStudy: CaseStudy = {
       intro: [
         "The single biggest source of new bugs. German alone can run 80%+ longer than the English source string. A truncated translation doesn't just look bad; it can silently say something different.",
       ],
-      callout: {
-        figure: "~10%",
-        text: "of new internationalization bugs during the French launch were text-expansion bugs.",
-      },
       staticCaption:
         "The English/German string pair renders at full width with no truncation, alongside the W3C expansion-tier table.",
     },
@@ -376,6 +380,7 @@ export const internationalizationStudy: CaseStudy = {
       //   prompted this pass.
       // - Country new business: France/Germany/Spain each >100% YoY in Q1 2025,
       //   stated on the Q1 2025 earnings call.
+      bodyDepth: [2, 1, 2],
       body: [
         "Internationalization shipped as a foundation, not a feature, and the results compounded from there.",
         [

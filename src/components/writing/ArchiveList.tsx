@@ -1,10 +1,11 @@
 import { inspectable } from "@/components/config/inspectable";
 import { writing } from "@/content/writing";
 import type { Formatter } from "@/i18n/format";
-import { postMonthYear } from "@/lib/postDate";
+import type { Messages } from "@/i18n/messages/en";
+import { postMonthYear, postSlug } from "@/lib/postDate";
 import styles from "./ArchiveList.module.css";
 
-export function ArchiveList({ f }: { f: Formatter }) {
+export function ArchiveList({ m, f }: { m: Messages; f: Formatter }) {
   const sorted = [...writing].sort((a, b) => (a.isoDate < b.isoDate ? 1 : -1));
   return (
     <ol
@@ -22,6 +23,9 @@ export function ArchiveList({ f }: { f: Formatter }) {
               {postMonthYear(entry.isoDate, f)}
             </time>
           </a>
+          <p className={styles.blurb} data-depth="3">
+            {m.writing.blurbs[postSlug(entry.href)]}
+          </p>
         </li>
       ))}
     </ol>

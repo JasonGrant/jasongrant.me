@@ -187,7 +187,16 @@ studies each need a tagging pass; the rule is that depth 1 alone must make sense
 the dial would take that for the whole page. The default is still fixed in CSS before first paint
 (`html.js` with no `data-depth-max` means level 2), so nothing shifts. The stops lost their time
 labels ("30 seconds", "3 minutes") because the real times run from 10 seconds to 8 minutes by
-page. On Experience, Writing and Colophon levels 2 and 3 are the same: no block is tagged 3.
+page. On Experience, Writing and Colophon levels 2 and 3 were the same: no block was tagged 3.
+
+**Changed 2026-12-12 (2): every item grows.** Jason asked for content that changes at each stop for
+every item, the headline included. The rule: each level **adds** sentences and never swaps them, so
+the HTML holds one copy of the text and reads correctly for crawlers, screen readers and visitors
+without scripting. `Deepening` renders a heading or paragraph from up to three parts; levels may
+nest (a paragraph inside a section), and `depth.ts` counts and animates only the outermost block
+that changes. Studies set a level for each paragraph with `bodyDepth`, by position, in the English
+source, so translations must keep the paragraph count. Facts come from Cortex and Jason's resume of
+December 2026; a claim that neither supports is not on the page.
 
 ## R7. Overlay engine
 

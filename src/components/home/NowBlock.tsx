@@ -11,6 +11,9 @@ const external = (href: string) => (c: React.ReactNode) => (
   </a>
 );
 
+/** The depth each line of `home.now` joins at. */
+const NOW_DEPTH = [1, 2, 2, 3, 3];
+
 export function NowBlock({
   m,
   chrome,
@@ -27,7 +30,6 @@ export function NowBlock({
       className={styles.now}
       id="now"
       aria-labelledby="now-heading"
-      data-depth="2"
       {...inspectable("NowBlock", "src/components/home/NowBlock.tsx")}
     >
       <div className={styles.fence}>
@@ -39,8 +41,8 @@ export function NowBlock({
         </div>
         <div className={styles.body}>
           <ul className={styles.list}>
-            {m.now.map((line) => (
-              <li key={line} className={styles.row}>
+            {m.now.map((line, i) => (
+              <li key={line} className={styles.row} data-depth={NOW_DEPTH[i] ?? 3}>
                 <span>{rich(line, map)}</span>
               </li>
             ))}

@@ -18,6 +18,8 @@ export interface HypothExperiment {
   href: string;
   mark: MarkRef;
   links?: WorkLink[];
+  /** No longer running: shown only at the deepest level. */
+  closed?: boolean;
 }
 
 export interface WorkEntry {

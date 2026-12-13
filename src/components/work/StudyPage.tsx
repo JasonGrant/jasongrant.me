@@ -97,8 +97,8 @@ function renderRun(run: TextRun, key: number, ctx: StudyCtx) {
   );
 }
 
-function renderRichText(body: RichText, ctx: StudyCtx) {
-  return body.map((node) => {
+function renderRichText(body: RichText, ctx: StudyCtx, depths?: readonly number[]) {
+  return body.map((node, n) => {
     const runs = Array.isArray(node) ? node : [node];
     const firstRun = runs[0];
     const key =
@@ -109,21 +109,26 @@ function renderRichText(body: RichText, ctx: StudyCtx) {
           : "em" in firstRun
             ? firstRun.em.slice(0, 32)
             : firstRun.href;
-    return <p key={key}>{runs.map((r, i) => renderRun(r, i, ctx))}</p>;
+    return (
+      <p key={key} data-depth={depths?.[n]}>
+        {runs.map((r, i) => renderRun(r, i, ctx))}
+      </p>
+    );
   });
 }
 
 // Inserts an <h3> between two body paragraphs (see ProseSection.subheading) —
 // a secondary point that earns its own label without breaking out to a new
 // top-level section.
-function renderBody(body: RichText, subheading: ProseSection["subheading"], ctx: StudyCtx) {
-  const paragraphs = renderRichText(body, ctx);
+function renderBody(block: ProseSection, ctx: StudyCtx) {
+  const { subheading } = block;
+  const paragraphs = renderRichText(block.body, ctx, block.bodyDepth);
   if (!subheading) return paragraphs;
   const result = paragraphs.slice();
   result.splice(
     subheading.afterParagraph + 1,
     0,
-    <h3 key="subheading" className={styles.subheading}>
+    <h3 key="subheading" className={styles.subheading} data-depth={block.detailDepth}>
       {subheading.text}
     </h3>,
   );
@@ -167,9 +172,9 @@ function ProseBlock({
 
   const mainContent = (
     <>
-      <div className={styles.body}>{renderBody(block.body, block.subheading, ctx)}</div>
+      <div className={styles.body}>{renderBody(block, ctx)}</div>
       {MidFigure ? (
-        <div className={styles.midFigure}>
+        <div className={styles.midFigure} data-depth={block.detailDepth}>
           <div lang="en">
             <MidFigure />
           </div>
@@ -177,7 +182,7 @@ function ProseBlock({
         </div>
       ) : null}
       {block.list ? (
-        <ul className={styles.list}>
+        <ul className={styles.list} data-depth={block.detailDepth}>
           {block.list.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -202,7 +207,9 @@ function ProseBlock({
         </figure>
       ) : null}
       {block.showTimeline ? (
-        <MilestoneTimeline milestones={milestones} label={ctx.ui.timelineLabel} f={ctx.f} />
+        <div data-depth={block.timelineDepth}>
+          <MilestoneTimeline milestones={milestones} label={ctx.ui.timelineLabel} f={ctx.f} />
+        </div>
       ) : null}
       {EmbeddedDemo ? (
         <div className={styles.embeddedDemo}>

@@ -33,6 +33,7 @@ export const workEntries: WorkEntry[] = [
         name: "Olllo",
         href: "https://www.hypoth.ai/olllo",
         mark: { kind: "logo", key: "olllo" },
+        closed: true,
       },
     ],
   },

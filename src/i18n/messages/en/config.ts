@@ -66,7 +66,7 @@ export const config = {
     language: {
       heading: "Designing a product to work in every language it ships in.",
       where:
-        "Klaviyo. I led design strategy for the launch that took the product from English-only to seven languages in under a year, and built the Internationalization design team from zero. The list here is those seven.",
+        "Klaviyo. As one of three owners, I led design strategy for the launch that took the product from English-only to seven languages in under a year, and built the Internationalization design team from zero. The list here is those seven.",
       more: [{ kind: "unlisted", label: "Internationalization at Klaviyo" }],
     },
     accessibility: {
@@ -84,7 +84,7 @@ export const config = {
     inspect: {
       heading: "Design systems: components, tokens and the rules between them.",
       where:
-        "Klaviyo: founding PM, designer and systems architect for the Ascent Design System, roughly 1,000 tokens and 50+ new components. Hi Marley: four component libraries consolidated into one.",
+        "Klaviyo: founding PM, designer and systems architect for the Ascent Design System, roughly 1,000 tokens and 50+ new components. Hi Marley: two legacy component libraries retired onto one design system.",
       more: [
         {
           kind: "link",

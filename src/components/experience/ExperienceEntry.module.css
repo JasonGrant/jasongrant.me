@@ -74,6 +74,13 @@
   gap: 16px;
 }
 
+.summary {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
 .bullets {
   display: flex;
   flex-direction: column;

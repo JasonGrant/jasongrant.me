@@ -70,7 +70,7 @@ export const config = {
       heading:
         "Ein Produkt so gestalten, dass es in jeder Sprache funktioniert, in der es erscheint.",
       where:
-        "Klaviyo. Ich habe die Design-Strategie für den Launch geleitet, der das Produkt in unter einem Jahr von nur Englisch auf sieben Sprachen brachte, und das Design-Team für Internationalisierung von null aufgebaut. Die Liste hier sind diese sieben.",
+        "Klaviyo. Als einer von drei Verantwortlichen habe ich die Design-Strategie für den Launch geleitet, der das Produkt in unter einem Jahr von nur Englisch auf sieben Sprachen brachte, und das Design-Team für Internationalisierung von null aufgebaut. Die Liste hier sind diese sieben.",
       more: [{ kind: "unlisted", label: "Internationalisierung bei Klaviyo" }],
     },
     accessibility: {
@@ -88,7 +88,7 @@ export const config = {
     inspect: {
       heading: "Design Systems: Komponenten, Tokens und die Regeln dazwischen.",
       where:
-        "Klaviyo: Gründungs-PM, Designer und Systemarchitekt für das Ascent Design System, rund 1.000 Tokens und über 50 neue Komponenten. Hi Marley: vier Komponentenbibliotheken zu einer zusammengeführt.",
+        "Klaviyo: Gründungs-PM, Designer und Systemarchitekt für das Ascent Design System, rund 1.000 Tokens und über 50 neue Komponenten. Hi Marley: zwei alte Komponentenbibliotheken auf ein Designsystem abgelöst.",
       more: [
         {
           kind: "link",

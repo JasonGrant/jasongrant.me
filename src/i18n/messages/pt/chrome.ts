@@ -10,7 +10,7 @@ export const chrome = {
   sectionNav: "Navegação das seções",
   elsewhere: "Em outros lugares",
   sourceOnGithub: "código-fonte no GitHub",
-  builtBy: "Feito à mão · Next.js · ",
+  builtBy: "Projetado por mim, feito com o Claude Code · ",
   copyright: "© 2026",
   rail: {
     home: { now: "Agora", work: "Trabalhos selecionados", writing: "Textos" },
@@ -32,7 +32,7 @@ export const chrome = {
     noMatches: "Nada encontrado",
     navigateHint: "↑↓ Navegar",
     selectHint: "⏎ Selecionar",
-    credit: "Feito à mão · Next.js · ver código-fonte",
+    credit: "Feito com o Claude Code · ver código-fonte",
     groups: {
       Navigate: "Navegar",
       External: "Externos",

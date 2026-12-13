@@ -6,8 +6,8 @@ import type * as En from "../en/pages";
 // lang="en". Strings with <tag>…</tag> markers are rendered by src/i18n/rich.tsx.
 
 export const site = {
-  jobTitle: "Diretor de Design de Produto",
-  bio: "Jason Grant é um líder de design engineering: um líder sênior de design de produto que entrega código em produção. Ele lidera o design de produto na Hi Marley e fundou a Hypoth, um estúdio de produtos de IA. Antes, liderou equipes de design na Klaviyo e na Vertex Pharmaceuticals, onde construiu organizações de design do zero.",
+  jobTitle: "Diretor de Design de Produto e Operações",
+  bio: "Jason Grant é um líder de design engineering: um líder sênior de design de produto que entrega código em produção. Ele lidera o design de produto na Hi Marley e fundou a Hypoth, um estúdio de produtos de IA. Antes, liderou equipes de design na Klaviyo e na Vertex Pharmaceuticals, onde construiu equipes de design do zero.",
   siteTitle: "jasongrant.me",
   expertise: [
     "Design engineering",
@@ -27,9 +27,9 @@ export const meta = {
     title: "Jason Grant — líder de design que entrega código em produção",
     description: site.bio,
     ogDescription:
-      "Diretor de Design de Produto na Hi Marley. Fundador da Hypoth, um estúdio de produtos de IA. Escreve a Designing Forward no Substack.",
+      "Diretor de Design de Produto e Operações na Hi Marley. Fundador da Hypoth, um estúdio de produtos de IA. Escreve a Designing Forward no Substack.",
     twitterDescription:
-      "Diretor de Design de Produto na Hi Marley. Fundador da Hypoth, um estúdio de produtos de IA.",
+      "Diretor de Design de Produto e Operações na Hi Marley. Fundador da Hypoth, um estúdio de produtos de IA.",
   },
   experience: {
     title: "Experiência",
@@ -48,91 +48,101 @@ export const meta = {
   colophon: {
     title: "Colofão",
     description:
-      "Fontes, framework, hospedagem e tokens de design do jasongrant.me. Feito à mão em Next.js 15 + React 19, com CSS puro.",
+      "Fontes, framework, hospedagem e tokens de design do jasongrant.me. Projetado por Jason Grant e feito com o Claude Code, em Next.js 15 e React 19, com CSS puro.",
     ogTitle: "Colofão — jasongrant.me",
     ogDescription: "Fontes, framework, hospedagem e tokens de design.",
   },
 } satisfies typeof En.meta;
 
 export const home = {
-  headline:
-    "Sou um líder de design que <em>entrega código em produção</em><dot>.</dot> Lidero o design na Hi Marley e fundei a <em>Hypoth</em><dot>,</dot> um estúdio de produtos de IA.",
-  context:
-    "Lidero o design de produto na <marley>Hi Marley</marley>, onde estou consolidando o front-end em um só sistema de design, desenhando experiências nativas de IA de ponta a ponta e entregando código em produção junto com a engenharia. Antes da Hi Marley, liderei equipes de design na <klaviyo>Klaviyo</klaviyo> e na <vertex>Vertex</vertex>, e construí organizações de design do zero nas duas. Fundei a <hypoth>Hypoth</hypoth>, um pequeno estúdio de produtos de IA, onde escrevemos a pergunta primeiro e entregamos pouco, mas certo.",
+  // [Skim, + Read, + Everything]
+  headline: [
+    "Sou um líder de design que <em>entrega código em produção</em><dot>.</dot>",
+    "Lidero o design na Hi Marley e fundei a <em>Hypoth</em><dot>,</dot> um estúdio de produtos de IA.",
+    "Formei equipes de design em três empresas e ainda faço o trabalho.",
+  ],
+  context: [
+    "Defino a direção, lidero a equipe e construo o produto junto com a engenharia.",
+    "Na <marley>Hi Marley</marley>, estou reconstruindo em etapas uma plataforma de sinistros de seguros e desenhando como os peritos trabalham com agentes de IA. Antes, liderei equipes de design na <klaviyo>Klaviyo</klaviyo>, onde a organização de design cresceu de 12 para 80 pessoas, e na <vertex>Vertex</vertex>, onde fui a primeira contratação de UX.",
+    "Gerencio designers desde 2015, com até 15 subordinados diretos. Fora do trabalho, toco a <hypoth>Hypoth</hypoth>, onde escrevo a pergunta primeiro e entrego pouco: um app está em beta, e encerrei outro com um post-mortem público.",
+  ],
   now: [
     "liderando o design @ <hi-marley>Hi Marley</hi-marley>",
-    "construindo <wren>Wren</wren> e <olllo>Olllo</olllo> @ Hypoth",
+    "construindo <wren>Wren</wren> @ Hypoth",
     "escrevendo a <substack>Designing Forward</substack> no Substack",
+    "preparando um novo shell de aplicação para todas as seguradoras em janeiro de 2027",
+    "encerrei <olllo>Olllo</olllo> e publiquei o porquê",
   ],
-  updated: (f: Formatter) => `Atualizado em ${f.monthYear(2026, 5)}`,
+  updated: (f: Formatter) => `Atualizado em ${f.monthYear(2026, 12)}`,
   workHeading: "Trabalhos selecionados",
   writingHeading: "Textos selecionados",
   allWriting: "Todos os textos no Substack",
-  currentExperiments: "Experimentos atuais",
+  currentExperiments: "Experimentos",
 } satisfies typeof En.home;
 
 export const work = {
   entries: {
     "hi-marley": {
-      role: "Diretor de Design de Produto",
+      role: "Diretor de Design de Produto e Operações",
       stage: "Insurtech · Série B",
-      sentences: [
-        "Lidero o design em todas as superfícies do produto, reportando ao CPO.",
-        "Estabeleci um modelo de fidelidade de design em três níveis — código de produção, camadas no Figma e um site de protótipos interativos na Vercel — escolhido pela intenção, não por padrão.",
-        "Consolidei quatro bibliotecas de componentes legadas em um único sistema de design de produção.",
-      ],
-      bullets: [
-        "Estabeleci um modelo de fidelidade de design em três níveis (código de produção, camadas no Figma e um site de protótipos interativos na Vercel) escolhido pela intenção, não por padrão. Troquei handoffs de fidelidade única por um sistema em que cada nível conquista o seu uso.",
-        "Consolidei quatro bibliotecas de componentes legadas em um único sistema de design de produção, usado por todas as superfícies do produto.",
-        "Integrei o design ao fluxo de trabalho da engenharia entregando código em produção junto com a equipe, em vez de handoffs.",
+      skim: "Lidero o design de produto e as operações, reportando ao CPO, e sigo como o designer mais sênior a pôr a mão na massa no produto.",
+      read: (f: Formatter) =>
+        `A plataforma é usada por 13 das 30 maiores seguradoras de danos patrimoniais e responsabilidade civil e por cerca de ${f.number(30000)} peritos e outros funcionários das seguradoras. Defini a agenda de design a partir de uma auditoria no primeiro mês e depois reconstruí o produto em etapas, das configurações ao shell da aplicação.`,
+      results: [
+        (f: Formatter) =>
+          `Redesenhei o shell da aplicação para que uma só plataforma possa receber agentes de IA, fluxos de trabalho e parceiros. A navegação passa de ${f.percent(0.1)} da página para ${f.percent(0.025, 1)} quando recolhida. O lançamento para todas as seguradoras é em janeiro de 2027, com uma chave que cada seguradora pode desligar para voltar ao shell anterior.`,
+        "Desenhei uma IA pela qual os peritos continuam responsáveis: delegação a partir da thread do sinistro, interrupção com um clique e devolução a uma pessoa dos casos que precisam de uma.",
+        "Liderei a desativação de duas bibliotecas de componentes legadas em favor de um único sistema de design, e escrevi boa parte do código.",
+        "Reconstruí as configurações com links diretos, busca e componentes de página reutilizáveis, e fiz a maior parte eu mesmo. Chegou a todos os clientes em novembro de 2025.",
+        "Levei o design de mockups estáticos para um protótipo em código: explorar no Figma, decidir no protótipo, finalizar em código de produção os padrões já comprovados.",
+        "Construí um protótipo da visão de um ano à frente para o fórum de clientes de 2025, reaproveitado em pelo menos 12 apresentações de vendas e que contribuiu para três novos clientes.",
+        "Ampliei o design de um designer para três, com uma escada de carreira de cinco níveis para design technologists.",
       ],
     },
     hypoth: {
       role: "Fundador",
       stage: "",
-      sentences: [
-        "Um estúdio de produtos de IA.",
-        "Começamos cada um com uma pergunta em que não paramos de pensar, e então construímos um experimento para testá-la.",
-      ],
-      bullets: [
-        "Fundei um estúdio estruturado como uma sequência de experimentos guiados por hipóteses. O padrão: escrever a pergunta primeiro, entregar pouco e publicar uma nota de continuação ou um post-mortem, de qualquer forma.",
-        "Hoje conduz dois experimentos, em beta (Wren) e em ideação (Olllo); adiei um terceiro (interface conversacional de IA, H-04) até fechar a v1 das propriedades públicas do estúdio.",
+      skim: "Um estúdio de produtos de IA.",
+      read: "Cada um começa com uma pergunta em que não paro de pensar, escrita antes de qualquer código, e depois é entregue de forma enxuta para testá-la.",
+      results: [
+        "Todo produto é especificado primeiro, depois construído com IA e conferido com a especificação.",
+        "Os episódios de Wren vêm de um pipeline multiagente e são conferidos por um avaliador de IA antes de alguém os ouvir.",
+        "Um terceiro experimento, um app para Mac sobre o terminal, está em desenvolvimento inicial.",
+        "Encerrei Olllo em maio de 2026 e publiquei o porquê: as pessoas descreviam o problema com clareza e não apareciam para fazer o trabalho.",
       ],
     },
     klaviyo: {
       role: "Gerente Sênior → Diretor de Design de Produto",
       stage: "Martech · Série D até o IPO",
-      sentences: [
-        "Fui a única autoridade de qualidade de design em uma organização de 80 pessoas depois que o VP de Design saiu, e a principal aprovação de design em PRDs.",
-        "Construí três equipes de design do zero (Sistemas de Design, Content Design, Internacionalização) enquanto a organização crescia de 12 para 80 pessoas, incluindo o sistema de design Ascent.",
+      skim: (f: Formatter) =>
+        `Construí três equipes de design do zero e depois fui a autoridade de qualidade de design de uma organização de ${f.number(80)} pessoas.`,
+      read: (f: Formatter) =>
+        `Contratei ${f.number(16)} designers e ${f.number(2)} gerentes para Sistemas de Design, Content Design e Internacionalização enquanto a organização crescia de ${f.number(12)} para ${f.number(80)}. Depois que o VP de Design saiu, tomei a decisão final em mais de ${f.number(160)} revisões de design em seis meses.`,
+      results: [
         (f: Formatter) =>
-          `Conduzi experimentos de crescimento, incluindo um teste de conversão do plano gratuito para o pago que aumentou a conversão em 28 dias em ${f.signedPercent(0.007)} absoluto e foi lançado para todos.`,
-      ],
-      bullets: [
+          `PM fundador, designer e arquiteto do sistema de design Ascent: cerca de ${f.number(1000)} tokens, mais de ${f.number(50)} componentes novos e ${f.percent(0.81)} de cerca de ${f.number(2700)} componentes de formulário legados substituídos.`,
         (f: Formatter) =>
-          `Após a saída do VP de Design, fui a única autoridade de qualidade de design em uma organização de ${f.number(80)} pessoas: o único aprovador de mais de ${f.number(160)} revisões de design em todas as áreas de produto, incluindo ventures e IA.`,
+          `Liderei a estratégia de design da internacionalização como um dos três responsáveis. O francês foi lançado em ${f.quarter(2, 2024)}, e a França virou o país de maior crescimento em novos negócios, com alta de mais de ${f.percent(0.65)} em um trimestre. Mais cinco idiomas vieram até ${f.quarter(3, 2024)}.`,
         (f: Formatter) =>
-          `Construí três equipes de design do zero (Sistemas de Design, Content Design, Internacionalização), levando o grupo a ${f.number(16)} ICs e ${f.number(2)} gerentes enquanto a organização de design passava de ${f.number(12)} para ${f.number(80)} pessoas.`,
+          `Como PM e designer dos experimentos do plano gratuito para o pago, aumentei em ${f.percent(0.14)} a conversão em ${f.number(7)} dias de contas novas com uma variante, e retirei outra após duas semanas, quando a ativação caiu.`,
         (f: Formatter) =>
-          `PM fundador, designer e arquiteto de sistemas do sistema de design Ascent: cerca de ${f.number(1000)} tokens de design, mais de ${f.number(50)} componentes novos e ${f.number(2203)} de ~${f.number(2700)} componentes de formulário legados substituídos.`,
+          `A nota de engajamento da minha organização subiu de ${f.percent(0.83)} para ${f.percent(0.92)}, ${f.number(22)} pontos acima da média da empresa.`,
         (f: Formatter) =>
-          `Liderei a estratégia de design da iniciativa de internacionalização da empresa: o francês foi lançado em ${f.quarter(2, 2024)} como o primeiro idioma da plataforma além do inglês, seguido de mais cinco idiomas até ${f.quarter(3, 2024)}.`,
-        (f: Formatter) =>
-          `Conduzi experimentos de crescimento, incluindo um teste de conversão do plano gratuito para o pago que aumentou a conversão em 28 dias em ${f.signedPercent(0.007)} absoluto e foi lançado para todos.`,
+          `Reescrevi a escada de carreira, ${f.number(22)} habilidades em cinco níveis, e as orientações de promoção que a liderança de design usava para calibrar.`,
+        "Construí eu mesmo o site de documentação do Ascent: uma primeira versão em uma semana, o site completo em duas.",
       ],
     },
     vertex: {
       role: "Head de Design",
       stage: "Farmacêutica · Capital aberto",
-      sentences: [
-        "Construí e liderei a equipe de Experience Design do zero.",
-        "Criei o sistema de design.",
-        "Atuei com o C-level na consolidação de plataformas em biologia, química, clínica e gestão do conhecimento executivo.",
-      ],
-      bullets: [
-        "Construí e liderei a equipe de Experience Design do zero dentro de uma biotech da Fortune 500.",
-        "Criei o primeiro sistema de design da empresa, consolidando ferramentas em biologia, química, clínica e gestão do conhecimento executivo.",
-        "Reportei ao C-level e atuei em parceria com ele na estratégia de consolidação de plataformas.",
+      skim: "Primeira contratação de UX. Construí a equipe de Experience Design do zero.",
+      read: "Fundei a VIA, o primeiro sistema de design da empresa, sobre web components, para que uma só fonte servisse apps em Angular e em Vue. Trabalhei com a TI e a liderança de pesquisa para consolidar ferramentas em biologia, química e clínica.",
+      results: [
+        (f: Formatter) =>
+          `Conduzi o design como um serviço interno: ${f.number(38)} serviços em seis categorias, um padrão de testes de usabilidade e mais de ${f.number(100)} projetos até o início de 2021.`,
+        (f: Formatter) =>
+          `Liderei a pesquisa por trás de uma nova plataforma de triagem de alto rendimento, com ${f.number(20)} pessoas entrevistadas em três unidades e uma semana acompanhando cientistas no laboratório, e depois desenhei o app.`,
+        "Conduzi um fórum de design centrado no ser humano, aberto a todos os funcionários.",
       ],
     },
   },
@@ -142,35 +152,65 @@ export const work = {
     wren: {
       stage: "em beta",
       description:
-        "Os artigos que você salva viram um podcast curto e privado, para ouvir em qualquer lugar.",
+        "Transforma os artigos que você salva em episódios narrados, no iOS, no Android e no CarPlay.",
     },
     olllo: {
-      stage: "",
-      description: "Um acompanhamento de crescimento na carreira para quem faz o trabalho.",
+      stage: "encerrado",
+      description: "Uma reflexão semanal sobre carreira. O post-mortem é público.",
     },
   },
 } satisfies typeof En.work;
 
 export const writing = {
-  // Blurbs by the slug at the end of each post's address.
+  // One line per post, by the slug at the end of its address.
   blurbs: {
+    "everyone-got-faster-nothing-shipped":
+      "A IA multiplicou o que cada função produz. Sem contexto compartilhado, nada disso chega mais cedo aos clientes.",
+    "scrappy-is-no-longer-faster-its-just":
+      "A IA tirou a desculpa para cortar caminho. Ela não traz a disciplina.",
+    "i-shipped-a-real-problem-and-nobody":
+      "O que o beta de Olllo me ensinou: as pessoas podem descrever um problema com clareza e mesmo assim não aparecer para resolvê-lo.",
     "your-org-chart-decides-your-speed":
       "Estrutura vence força de vontade. Como a topologia das equipes define o teto da velocidade com que o design entrega.",
     "execution-collapsed-direction-didnt":
       "A IA está absorvendo a camada de produção do trabalho de design. O que sobra, e por que importa mais do que nunca.",
+    "experience-strategy":
+      "A IA torna fácil copiar recursos. A experiência em torno deles é o que os concorrentes não conseguem copiar.",
+    "we-dont-manage-people-we-enable-them":
+      "Capacitar pessoas, gerenciar processos, projetar sistemas. E os argumentos contra isso.",
+    "taming-complexity-in-your-app":
+      "Por que corrigir as bases de um app antes de acrescentar mais coisas a ele, e por onde começar.",
     "post-figma-design-real-ui-real-data":
       "O que muda quando a ferramenta de design deixa de ser um lugar separado do próprio produto.",
     "design-isnt-dead-it-just-needs-to":
-      "O argumento para dividir o design de produto em uma trilha de ofício e uma de liderança — e por que as duas precisam ser sêniores.",
+      "O argumento para dividir o design em dois papéis incorporados, um em produto e outro em engenharia.",
+    "breaking-free-from-micromanagement":
+      "Micromanagement muitas vezes é falta de confiança. Como os designers podem conquistá-la comunicando para cima.",
+    "case-study-contrast-checker":
+      "Construindo uma ferramenta que verifica o contraste de cor tanto pela WCAG quanto pelo método APCA, mais novo.",
     "why-every-company-needs-a-ux-engineer":
-      "O papel híbrido que resolve o problema do handoff — o que é, o que não é e quem contratar.",
+      "O papel híbrido que resolve o problema do handoff: o que é, o que não é e quem contratar.",
+    "innovating-beyond-user-data-and-feedback":
+      "Quando seguir o que os usuários pedem e quando confiar em uma visão de para onde o produto deve ir.",
+    "mastering-the-art-of-balancing-paradoxes":
+      "Seis pares de forças opostas que os líderes precisam sustentar ao mesmo tempo no hipercrescimento.",
+    "clarity-of-thought-and-clarity-of":
+      "Saber por quê e o quê, depois saber como e quando. Uma boa estratégia precisa dos dois.",
+    "building-future-proof-component-libraries":
+      "Web components ou os do seu framework? Os prós e contras de cada um, e qual eu escolheria.",
+    "unlocking-the-secret-to-becoming":
+      "Por que aprender a habilidade ao lado da sua, como código front-end para um designer, faz a carreira andar mais rápido.",
+    "the-silent-saboteur-how-avoiding":
+      "O que acontece com uma equipe quando gerentes de design repassam o feedback crítico que deveriam dar.",
+    "your-velocity-is-droppingheres-why":
+      "Como a dívida de design e a dívida técnica atrasam uma startup, e como pagá-las sem parar.",
   } as Record<string, string>,
 } satisfies typeof En.writing;
 
 export const experience = {
   title: "Experiência",
   lede: "Liderança de design engineering em uma carreira como operador e fundador. Os resultados são quantificados sempre que possível.",
-  currentExperiments: "Experimentos atuais:",
+  currentExperiments: "Experimentos:",
   forRecruiters: "Para recrutadores",
   resume: "↓ Currículo (PDF)",
 } satisfies typeof En.experience;
@@ -186,7 +226,7 @@ export const writingPage = {
 
 export const colophon = {
   title: "Colofão",
-  p1: "Este site é feito à mão em Next.js 15 (App Router) e React 19, com módulos CSS puros e propriedades personalizadas de CSS. Sem biblioteca de sistema de design, sem CSS-in-JS, sem etapa de build além do próprio Next.js. Hospedado na <vercel>Vercel</vercel>.",
+  p1: "Projetei este site e o construo com o Claude Code. Ele roda em Next.js 15 (App Router) e React 19, com módulos CSS puros e propriedades personalizadas de CSS. Sem biblioteca de sistema de design, sem CSS-in-JS, sem etapa de build além do próprio Next.js. Hospedado na <vercel>Vercel</vercel>.",
   p2: "Três fontes, servidas por <code>next/font/google</code> apenas com o subconjunto latino. A <petrona>Petrona</petrona> faz os itálicos de destaque; o corpo e a interface usam a <funnel>Funnel Sans</funnel>; metadados e rótulos pequenos usam a <dmmono>DM Mono</dmmono>.",
   p3: "Código-fonte no <github>GitHub</github>. Veja o código-fonte de qualquer página para o comentário de crédito da build no topo do <codehead>head</codehead>.",
   framework: "Framework",

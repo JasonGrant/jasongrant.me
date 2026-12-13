@@ -273,7 +273,8 @@ in the feature's contracts folder.
   in the HTML. Depth 2 shows by default (changed from 1 on 2026-12-12: the first layer hid
   94% of a study) and the setting is not persisted, so pages stay static and load with no layout
   shift. Each stop is named for why a visitor would pick it, with one line of reason; only the
-  readout gives a time, because it differs by page.
+  readout gives a time, because it differs by page. Every item MUST say more at each stop, by
+  adding text to the stop before and never replacing it.
 - **FR-010**: Closed blocks MUST be hidden from assistive tech and the tab order. Without
   scripting, all blocks show.
 - **FR-011**: A readout MUST give the visible word count and reading time, counted by the

@@ -11,10 +11,22 @@ const ATTR = "data-depth-max";
 /** Where every page opens. globals.css assumes the same when the attribute is absent. */
 export const DEFAULT_DEPTH: Depth = 2;
 
-/** The blocks that carry a depth, outermost only (nested tags would count twice). */
-function tagged(root: ParentNode = document): HTMLElement[] {
-  const all = Array.from(root.querySelectorAll<HTMLElement>("[data-depth]"));
-  return all.filter((el) => !el.parentElement?.closest("[data-depth]"));
+function levelOf(el: Element): number {
+  return Number(el.getAttribute("data-depth"));
+}
+
+/** Blocks whose level is in (low, high]: outermost of those only, so a deeper block inside
+ *  one that is already moving does not animate twice. */
+function blocksBetween(low: number, high: number): HTMLElement[] {
+  const hit = (el: Element) => levelOf(el) > low && levelOf(el) <= high;
+  return Array.from(document.querySelectorAll<HTMLElement>("[data-depth]")).filter((el) => {
+    if (!hit(el)) return false;
+    for (let p = el.parentElement?.closest("[data-depth]"); p; ) {
+      if (hit(p)) return false;
+      p = p.parentElement?.closest("[data-depth]");
+    }
+    return true;
+  });
 }
 
 function wordsIn(el: Element, f: { wordCount: (t: string) => number }): number {
@@ -29,9 +41,9 @@ export function wordsAtDepth(depth: Depth, f: { wordCount: (t: string) => number
   for (const n of Array.from(clone.querySelectorAll("[data-translation-note], script, style"))) {
     n.remove();
   }
-  for (const el of tagged(clone)) {
-    const level = Number(el.getAttribute("data-depth")) as Depth;
-    if (level > depth) el.remove();
+  // Levels nest (a sentence inside a section), so every deeper block goes, wherever it sits.
+  for (const el of Array.from(clone.querySelectorAll("[data-depth]"))) {
+    if (levelOf(el) > depth) el.remove();
   }
   return wordsIn(clone, f);
 }
@@ -46,10 +58,7 @@ export function applyDepth(depth: Depth, animate: boolean): void {
   const current = Number(html.getAttribute(ATTR) ?? DEFAULT_DEPTH) as Depth;
   if (current === depth) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const blocks = tagged().filter((el) => {
-    const lv = Number(el.getAttribute("data-depth"));
-    return lv > Math.min(current, depth) && lv <= Math.max(current, depth);
-  });
+  const blocks = blocksBetween(Math.min(current, depth), Math.max(current, depth));
 
   const set = () => {
     if (depth === DEFAULT_DEPTH) html.removeAttribute(ATTR);

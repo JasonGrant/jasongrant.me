@@ -129,6 +129,13 @@ export interface ProseSection {
    *  the text making it. Stacks below on narrow widths. */
   sideFigure?: { figure: FigureId; staticDescription: string };
   body: RichText;
+  /** The depth each paragraph of `body` joins at, by position; a paragraph without one shows
+   *  with its section. Structure, not text, so the translations do not carry it. */
+  bodyDepth?: (1 | 2 | 3)[];
+  /** The depth the list, the mid figure and the subheading join at. */
+  detailDepth?: 2 | 3;
+  /** The depth the timeline joins at (with `showTimeline`). */
+  timelineDepth?: 2 | 3;
 }
 
 /** One row of the project timeline, shown both stacked in the meta block and
