@@ -45,7 +45,9 @@ so 009 behaves exactly as today wherever this feature is absent (the deck never 
 
 009's changes, limited to `Bar.module.css` and the `.ask-reserve` rule in `globals.css`:
 
-- `bottom: calc(24px + var(--dock-h, 0px))` (and the phone variant with the safe-area inset).
+- `bottom: max(24px, var(--dock-h, 0px) + 12px)`: 24px from the window, half that above an open
+  bottom bar. On a phone, 16px plus the safe-area inset, and 8px above the bar.
+- The blur around the input sits at z-index 17, under the bottom bar, so it never blurs the tabs.
 - The input centres in `100% - var(--bar-w, 0px)`, so it sits over the page column, not under
   the bar.
 - `.ask-reserve` bottom padding adds `var(--dock-h, 0px)`.

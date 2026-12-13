@@ -34,8 +34,8 @@
 
 .close {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 11px;
+  right: 11px;
   font-family: var(--font-body);
   font-style: normal;
   font-size: var(--fs-body);
@@ -52,13 +52,18 @@
   inset: auto;
   margin: 0;
   width: min(340px, calc(100vw - 16px));
-  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
   overflow-y: auto;
   padding: 24px 24px 22px;
   border: 1px solid var(--rule-strong);
   border-radius: 16px;
   background: var(--bg);
   color: var(--ink);
+}
+
+/* The browser shows the card a frame before the script can place it. */
+.card:not([data-placed]) {
+  visibility: hidden;
 }
 
 /* The page behind an open popover is dimmed. */

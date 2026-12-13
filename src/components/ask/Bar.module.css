@@ -11,13 +11,15 @@
 .halo {
   --reach: 28px;
   position: fixed;
-  z-index: 19;
+  /* Under the bottom bar (18) and the Inspect overlay's tags stay behind it (16), so the blur
+     softens the page and never the tabs. */
+  z-index: 17;
   left: 0;
   /* Centred over the page column, not under the configuration bar (--bar-w is 0 without it),
      and above the bottom bar (--dock-h). The transition has the bottom bar's own duration and
      curve (DOCK_MOTION in BottomBar.tsx), so they move together (ask-jason-toggle.md). */
   right: var(--bar-w, 0px);
-  bottom: calc(24px + var(--dock-h, 0px) - var(--reach));
+  bottom: calc(max(24px, var(--dock-h, 0px) + 12px) - var(--reach));
   transition: bottom 320ms cubic-bezier(0.32, 0.72, 0, 1);
   margin-inline: auto;
   width: calc(min(440px, 100% - var(--bar-w, 0px) - 32px) + 2 * var(--reach));
@@ -90,7 +92,8 @@
   z-index: 20;
   left: 0;
   right: var(--bar-w, 0px);
-  bottom: calc(24px + var(--dock-h, 0px));
+  /* 24px from the window, or half that above the bottom bar once it is there. */
+  bottom: max(24px, var(--dock-h, 0px) + 12px);
   margin-inline: auto;
   width: min(440px, calc(100% - var(--bar-w, 0px) - 32px));
   height: 48px;
@@ -275,12 +278,12 @@
 
 @media (max-width: 767px) {
   .bar {
-    bottom: calc(16px + env(safe-area-inset-bottom) + var(--dock-h, 0px));
+    bottom: max(16px + env(safe-area-inset-bottom), var(--dock-h, 0px) + 8px);
     width: calc(100% - 32px);
   }
 
   .halo {
-    bottom: calc(16px - var(--reach) + env(safe-area-inset-bottom) + var(--dock-h, 0px));
+    bottom: calc(max(16px + env(safe-area-inset-bottom), var(--dock-h, 0px) + 8px) - var(--reach));
     width: calc(100% - 32px + 2 * var(--reach));
   }
 

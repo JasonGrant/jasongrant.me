@@ -1,12 +1,12 @@
 /* Sits over the page column only: it stops at the configuration bar and above the bottom bar.
-   Below the bars (z-index 18). Clicks pass through except on tags. */
+   Below the bars (z-index 18) and the soft blur around the Ask Jason input (17). Clicks pass through except on tags. */
 .layer {
   position: fixed;
   top: 0;
   left: 0;
   right: var(--bar-w, 0px);
   bottom: var(--dock-h, 0px);
-  z-index: 17;
+  z-index: 16;
   overflow: hidden;
   pointer-events: none;
 }

@@ -3,7 +3,7 @@
 import { useLocale } from "@/i18n/context";
 import { fill } from "@/i18n/fill";
 import { localizedPath } from "@/i18n/paths";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import styles from "./InfoPopover.module.css";
 
 // A popover is the prototype's card: the row's name as a kicker, a heading, where I used it, an
@@ -21,9 +21,12 @@ export type PopoverContent = {
   more: readonly PopoverEntry[];
 };
 
-// The card's close button sits this far in from the card's top and right edges, and the card is
-// placed so it lands exactly over the info button.
+// The card's close button sits this far in from the card's outer top and right edges (an 11px
+// offset plus the 1px border, InfoPopover.module.css), and the card is placed so it lands
+// exactly over the info button.
 const INSET = 12;
+/** The least space kept between the card and the window's edges. */
+const EDGE = 8;
 
 export function InfoPopover({ row, content }: { row: string; content: PopoverContent }) {
   const { config, locale } = useLocale();
@@ -33,18 +36,30 @@ export function InfoPopover({ row, content }: { row: string; content: PopoverCon
   const [open, setOpen] = useState(false);
   const label = fill(config.info.label, { row });
 
-  // Put the popover's close button exactly over the info button: align the card's close corner
-  // with the button's, then move focus to Close (the browser returns it on close).
+  // Put the popover's close button exactly over the info button. Only when that would push the
+  // card past the window's edge does it shift, by just enough to stay inside.
   const place = () => {
     const b = button.current?.getBoundingClientRect();
     const c = card.current;
     if (!b || !c) return;
-    const w = c.offsetWidth;
-    const left = Math.max(8, Math.min(b.right + INSET - w, window.innerWidth - w - 8));
-    c.style.left = `${left}px`;
-    c.style.top = `${Math.max(8, b.top - INSET)}px`;
-    c.querySelector<HTMLElement>("[data-close]")?.focus({ preventScroll: true });
+    const fit = (want: number, size: number, room: number) =>
+      Math.max(EDGE, Math.min(want, room - size - EDGE));
+    c.style.left = `${fit(b.right + INSET - c.offsetWidth, c.offsetWidth, window.innerWidth)}px`;
+    c.style.top = `${fit(b.top - INSET, c.offsetHeight, window.innerHeight)}px`;
+    c.dataset.placed = "";
   };
+
+  // Stay with the button if the window resizes or the bar scrolls under an open card.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: place only reads refs
+  useEffect(() => {
+    if (!open) return;
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open]);
 
   return (
     <>
@@ -69,7 +84,13 @@ export function InfoPopover({ row, content }: { row: string; content: PopoverCon
         onToggle={(e) => {
           const isOpen = (e.nativeEvent as ToggleEvent).newState === "open";
           setOpen(isOpen);
-          if (isOpen) place();
+          if (!isOpen) {
+            delete card.current?.dataset.placed;
+            return;
+          }
+          place();
+          // Focus moves to Close; the browser returns it to the info button on close.
+          card.current?.querySelector<HTMLElement>("[data-close]")?.focus({ preventScroll: true });
         }}
       >
         <button

@@ -37,7 +37,8 @@ live. The Contrast Checker and Ascent URLs must be confirmed as public before th
 - The dial is a native radio group. The thumb and fill are decorative.
 - Theme is a native radio group labelled by the Theme heading.
 - Each info button is labelled "Where I used this: {row}" and opens a popover (`popover`
-  attribute) whose close button sits exactly over the info button. Opening moves focus to the
+  attribute) whose close button sits exactly over the info button. The card shifts only by
+  what it takes to stay 8px inside the window. Opening moves focus to the
   close button; closing returns it to the info button. Escape closes.
 - Status badges read public, unlisted today, or moves here with hypoth.ai. Only public and
   moving entries are links.
