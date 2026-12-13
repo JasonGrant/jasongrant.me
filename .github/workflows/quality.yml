@@ -65,7 +65,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 756 scans in all: 7 languages x 6 pages x 3 themes x 6 bar states (closed, open and
+        # 882 scans in all: 7 languages x 6 pages x 3 themes x 7 states (full depth, bar closed, open and
         # each of the four tabs). English also runs the deck and the Ask Jason states.
         locale: [en, fr, de, es, pt, it, ko]
     # Pinned: ubuntu-latest became Ubuntu 26.04 in October 2026 and Playwright

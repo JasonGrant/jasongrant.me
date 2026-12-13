@@ -66,4 +66,5 @@ There is no feature flag (FR-032). Merging publishes the bar and every translate
 6 routes x 7 locales = 42 URLs.
 
 - Lighthouse: 42 URLs x 2 presets x 3 runs. Shard the workflow by locale (7 x 2 jobs).
-- axe: 42 URLs x 3 themes x 6 bar states = 756 scans. Shard by locale (7 jobs of 108).
+- axe: 42 URLs x 3 themes x 7 states = 882 scans (the six bar states, and the page at full
+  depth). Shard by locale (7 jobs of 126).
