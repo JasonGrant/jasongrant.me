@@ -27,7 +27,6 @@ export const config = {
     moves: "hypoth.ai로 이동 예정",
     whereLabel: "활용한 곳",
     moreLabel: "더 읽기",
-    gapLabel: "아직 없음:",
   },
   depth: {
     stops: ["훑어보기", "읽기", "전체"],
@@ -43,7 +42,6 @@ export const config = {
     depth: {
       heading: "하나의 이야기를 독자에게 맞는 길이로 전달합니다.",
       where: "이 사이트입니다. 모든 페이지는 결과로 시작하고, 한 겹 더 깊이 들어갈 수 있게 합니다.",
-      gap: "임원진을 대상으로 이 작업을 했던 자리",
       more: [{ kind: "unlisted", label: "Klaviyo의 국제화" }],
     },
     theme: {
@@ -73,7 +71,6 @@ export const config = {
     accessibility: {
       heading: "읽고, 보고, 탐색하는 방식이 다른 사람들을 위해 설계합니다.",
       where: "이 사이트입니다. axe에서 위반이 0건일 때만 릴리스합니다.",
-      gap: "접근성을 이끈 제품 작업",
       more: [
         {
           kind: "link",

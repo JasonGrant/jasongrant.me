@@ -297,7 +297,7 @@ bar. Between 1100px and 1279px the left rail hides while the bar is docked (spec
 
 **Decision**: Info popovers link only to public pages: the colophon, Ascent, published essays,
 and hypoth.ai pages while they are live. An unlisted study is named with an "unlisted" badge and
-no link. Evidence that is a gap shows the gap (FR-004).
+no link. Missing evidence is not shown (changed 2026-12-12, FR-004).
 
 **Rationale**: Principle V lets `/work/[slug]` exist only while it is "not linked from primary
 navigation"; a study joins the navigable site through the *Deliberate publicizing* step, which

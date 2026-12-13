@@ -6,9 +6,8 @@ import { localizedPath } from "@/i18n/paths";
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./InfoPopover.module.css";
 
-// A popover is the prototype's card: the row's name as a kicker, a heading, where I used it, an
-// optional gap (no evidence yet), and "Read more" links. Each link is one of two kinds (FR-003,
-// FR-004, research R14): a link to a public page, or an unlisted study named with a badge and no
+// A popover is the prototype's card: the row's name as a kicker, a heading, where I used it, and
+// "Read more" links. Each link is one of two kinds (FR-003, FR-004, research R14): a link to a public page, or an unlisted study named with a badge and no
 // link. Principle V keeps unlisted studies out of navigation, so they never link.
 export type PopoverEntry =
   | { kind: "link"; label: string; href: string; moves?: boolean; local?: boolean }
@@ -17,7 +16,6 @@ export type PopoverEntry =
 export type PopoverContent = {
   heading: string;
   where: string;
-  gap?: string;
   more: readonly PopoverEntry[];
 };
 
@@ -107,11 +105,6 @@ export function InfoPopover({ row, content }: { row: string; content: PopoverCon
         <h3 className={styles.heading}>{content.heading}</h3>
         <p className={styles.label}>{config.info.whereLabel}</p>
         <p className={styles.where}>{content.where}</p>
-        {content.gap ? (
-          <p className={styles.gap}>
-            {config.info.gapLabel} {content.gap}
-          </p>
-        ) : null}
         <p className={styles.label}>{config.info.moreLabel}</p>
         <ul className={styles.more}>
           {content.more.map((e) => (

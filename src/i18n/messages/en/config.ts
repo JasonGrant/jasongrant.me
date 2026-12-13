@@ -26,7 +26,6 @@ export const config = {
     moves: "moves here with hypoth.ai",
     whereLabel: "Where I used it",
     moreLabel: "Read more",
-    gapLabel: "Gap:",
   },
   depth: {
     stops: ["Skim", "Read", "Everything"],
@@ -42,7 +41,6 @@ export const config = {
     depth: {
       heading: "Telling one story at the length the reader has.",
       where: "This site. Every page opens with the result and lets you go one layer down.",
-      gap: "the room where you did this for executives",
       more: [{ kind: "unlisted", label: "Internationalization at Klaviyo" }],
     },
     theme: {
@@ -72,7 +70,6 @@ export const config = {
     accessibility: {
       heading: "Designing for people who read, see and navigate differently.",
       where: "This site. A release ships only when axe reports zero violations.",
-      gap: "the product work where you led accessibility",
       more: [
         {
           kind: "link",

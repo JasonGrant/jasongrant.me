@@ -250,8 +250,8 @@ in the feature's contracts folder.
   hypoth.ai. Public and moving entries are links. An unlisted study is named and badged with no
   link, because the constitution does not let navigation link to unlisted routes. The entry
   becomes a link in the same change that publicizes the study.
-- **FR-004**: Only rows backed by a case study or a published link ship. A row whose only
-  evidence is a gap MUST show the gap until it is filled.
+- **FR-004**: Only rows backed by a case study or a published link ship. (Until
+  2026-12-12 a row also showed where evidence was missing. Jason had those notes removed.)
 
 **Bottom bar**
 

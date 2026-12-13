@@ -101,17 +101,6 @@
   line-height: 1.55;
 }
 
-.gap {
-  margin: 0 0 16px;
-  padding: 10px 14px;
-  border: 1px dashed var(--ink-mute);
-  border-radius: 8px;
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  line-height: 1.5;
-}
-
 .more {
   margin: 0;
   padding: 0;

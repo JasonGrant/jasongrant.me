@@ -28,7 +28,6 @@ export const config = {
     moves: "zieht mit hypoth.ai um",
     whereLabel: "Wo ich es eingesetzt habe",
     moreLabel: "Mehr lesen",
-    gapLabel: "Lücke:",
   },
   depth: {
     stops: ["Überfliegen", "Lesen", "Alles"],
@@ -45,7 +44,6 @@ export const config = {
       heading: "Eine Geschichte in der Länge erzählen, die der Leser hat.",
       where:
         "Diese Website. Jede Seite beginnt mit dem Ergebnis und lässt Sie eine Ebene tiefer gehen.",
-      gap: "der Raum, in dem Sie das für Führungskräfte getan haben",
       more: [{ kind: "unlisted", label: "Internationalisierung bei Klaviyo" }],
     },
     theme: {
@@ -76,7 +74,6 @@ export const config = {
     accessibility: {
       heading: "Gestalten für Menschen, die anders lesen, sehen und navigieren.",
       where: "Diese Website. Ein Release erscheint nur, wenn axe keine Verstöße meldet.",
-      gap: "die Produktarbeit, in der Sie die Barrierefreiheit geleitet haben",
       more: [
         {
           kind: "link",

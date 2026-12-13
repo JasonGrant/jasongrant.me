@@ -15,10 +15,10 @@
 
 | Row | Control | Second line | Info popover evidence |
 |-----|---------|-------------|-----------------------|
-| Depth | Radio group as a vertical dial: Skim, Read (default), Everything, each with one line saying why to pick it | Word count and reading time | Internationalization study (unlisted: named, not linked) + gap |
+| Depth | Radio group as a vertical dial: Skim, Read (default), Everything, each with one line saying why to pick it | Word count and reading time | Internationalization study (unlisted: named, not linked) |
 | Theme | Radio group with swatches: Dark, Light, High contrast | none | Hypoth design system study (link, moves), Ascent (link) |
 | Language | Switch | Language name, or Off | Internationalization study (unlisted: named, not linked) |
-| Accessibility | Switch | Active simulation, or Off | Contrast Checker case study (link) + gap |
+| Accessibility | Switch | Active simulation, or Off | Contrast Checker case study (link) |
 | Inspect | Switch | On or Off | Ascent (link), App Shell study (unlisted: named, not linked) |
 | Gates | Switch | "6 of 6 pass", or Off | Colophon (link), Hypoth architecture study (link, moves) |
 | Ask Jason | Switch | On or Off | Hypoth AI product craft study (link, moves) |
