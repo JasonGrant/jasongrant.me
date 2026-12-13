@@ -37,15 +37,18 @@ export const appShellStudy: CaseStudy = {
       id: "overview",
       heading: "Overview",
       body: [
-        "I led the app-shell redesign at Hi Marley, not as a design craft approach alone but using a critical limitation on scalability and product expansion to drive the purpose for the change.",
+        "The panel beside every claim was an accordion, and each new capability took space from the claim’s own details. I redesigned the application shell so one platform could take on AI agents, workflows and partners.",
+        "The case for changing it wasn’t visual. The old shell limited how far the product could grow.",
+        "I designed and specified the shell, built a coded prototype of the whole thing, and planned its rollout and measurement. Separate engineering teams built it.",
       ],
+      bodyDepth: [1, 2, 3],
     },
     {
       kind: "figure",
       id: "context-strip",
       figure: "context-strip",
       staticDescription:
-        "A four-step sequence from Q4 2025 to Q3 2026: settings and component-library standardization (four libraries consolidated to one), then list pages, then thread design, then the application shell, deliberately ordered from the least-accessed areas of the app toward the most critical, so the approach was proven where the risk was lowest before it reached the core.",
+        "A four-step sequence from Q4 2025 to Q3 2026: settings and component-library standardization (two legacy libraries retired onto one design system), then list pages, then thread design, then the application shell, deliberately ordered from the least-accessed areas of the app toward the most critical, so the approach was proven where the risk was lowest before it reached the core.",
     },
     // ── Beat 1b: The baseline ──────────────────────────────────────────────
     {
@@ -78,6 +81,8 @@ export const appShellStudy: CaseStudy = {
         ],
         "The accordion was the primary need, but the shell had accumulated debt too. Reserved space at the top and left of every page was largely unused.",
       ],
+      bodyDepth: [2, 3],
+      detailDepth: 3,
       subheading: { text: "Secondary problem", afterParagraph: 0 },
       midFigure: {
         figure: "nav-footprint-before",
@@ -141,7 +146,8 @@ export const appShellStudy: CaseStudy = {
       kind: "figure",
       id: "shell-after",
       figure: "shell-after",
-      caption: "The shipped shell, shown on a real screen from an internal demo account.",
+      caption:
+        "The new shell, on a real screen from an internal demo account. It rolls out to all carriers in January 2027.",
       staticDescription:
         "A real screen of the new Hi Marley shell: the left application-navigation rail collapsed to icons, an inbox and case thread in the center, and on the right a vertical icon strip of sections beside a single full-height Details panel (Customer Information, Case Details, and Incident Details) with room to breathe and a common action area at the bottom.",
     },
@@ -152,7 +158,7 @@ export const appShellStudy: CaseStudy = {
       heading: "Managing the risk",
       body: [
         "The hard part of a shell change isn't the design; it's shipping it to enterprise users who have memorized where everything is. So change was ranked by positional-memory disruption: the cognitive cost of moving something a user's hand already knows.",
-        "The highest-risk moves, relocating Create Case and the case actions, affect only a small fraction of customers, since most create cases in their claims system of record.",
+        "The highest-risk moves are relocating Create Case and the case actions, because people reach for both without looking.",
         "To keep an eye on the highest-risk moves specifically, Pendo and Datadog reporting was set up ahead of the release, comparing pre-change analytics against post-change expectations so a regression would surface immediately rather than after enough carriers had complained.",
       ],
     },
@@ -169,9 +175,12 @@ export const appShellStudy: CaseStudy = {
       id: "outcome",
       heading: "Outcome",
       body: [
+        "Navigation goes from about 10% of the page to 2.5% when collapsed. The new shell rolls out to all carriers in January 2027, with a switch each carrier’s admins can turn back.",
         "The shell was never the goal on its own; it was the thing standing between the platform and the expansion: AI agents, workflows, network partners. None of those fit inside an accordion.",
-        "The bar for the rollout was deliberately defensive: no decrease in task speed or task success for existing users through the transition.",
+        "The bar for the rollout is deliberately defensive: no decrease in task speed or task success for existing users through the transition.",
+        "That bar is a target, not yet a result. The before-and-after data will come from the rollout itself.",
       ],
+      bodyDepth: [1, 2, 2, 3],
     },
   ],
 };

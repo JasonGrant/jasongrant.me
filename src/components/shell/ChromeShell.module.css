@@ -1,0 +1,49 @@
+/* 720px reading column, centered, so the LeftRail sits clear of the content. Interactive
+   walkthrough players on study pages break out to the RIGHT of this column (StudyPage
+   .wide), never left, so they never collide with the rail (constitution v1.2.3). */
+.page {
+  position: relative;
+  /* The bottom bar's height keeps the last content clear of it (--dock-h is 0 without tabs). */
+  scroll-margin-bottom: var(--dock-h, 0px);
+  z-index: 1;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 56px 56px calc(64px + var(--dock-h, 0px));
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 40px 24px calc(56px + var(--dock-h, 0px));
+  }
+}
+
+/* Room below the last content for the Ask Jason entry bar (mode "on" only), so the
+   footer's last row can scroll clear of it. */
+.withAskBar {
+  padding-bottom: calc(64px + 72px + var(--dock-h, 0px));
+}
+
+@media (max-width: 720px) {
+  .withAskBar {
+    padding-bottom: calc(56px + 72px + var(--dock-h, 0px));
+  }
+}
+
+/* The shell reserves the configuration bar's width before first paint with a media query, not
+   script, so nothing shifts when the page loads (research R13). --bar-w is read by the Ask
+   Jason input and the bottom bar. --dock-h (the bottom bar's height) is published on <html>
+   by the provider and defaults to 0 in globals.css. */
+.shell {
+  --bar-w: 0px;
+  padding-right: var(--bar-w);
+}
+
+@media (min-width: 1100px) {
+  .shell {
+    --bar-w: 296px;
+  }
+
+  :global(html[data-bar="hidden"]) .shell {
+    --bar-w: 0px;
+  }
+}

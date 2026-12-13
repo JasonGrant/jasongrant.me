@@ -1,6 +1,44 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 1.5.0 → 1.6.0
+Rationale: MINOR. Admits the configuration bar and full-site localization
+  (feature 010). Adds one named exception to Principle IV, widens its
+  color-mode rule and the Ask Jason exception by one clause each, adds a
+  localized-routes rule and a chrome-links note to Principle V, and adds a
+  font note, an approved request and a gate note. No principle is removed and
+  no previously compliant code becomes non-compliant; every new allowance is
+  conditional and scoped to chrome pages, as the Ask Jason exceptions were in
+  v1.4.0 and v1.5.0. Bump ambiguity: "No sidebars on content pages" could be
+  read as inverted by a sidebar, which would make this MAJOR. It is treated as
+  MINOR because the named exception carves out chrome (not content), keeps the
+  content measure and the deck is excluded.
+
+Modified principles:
+  - IV. Design-Engineer Craft — new "Configuration bar" exception (including a
+    feathered blur behind the bottom bar's tab row, solid-colour tab feet and three
+    chrome-only type sizes); a
+    high-contrast color mode MAY ship; the Ask Jason exception (a) lets the
+    entry bar move with the bottom bar.
+  - V. Content Discipline — localized variants of permitted routes are the
+    same pages; site chrome may name but never link an unlisted study.
+Modified sections:
+  - Stack & Delivery Constraints — locale-specific fonts on their own routes;
+    approved GitHub Actions status request from the Gates tab.
+  - Workflow & Quality Gates — gates run per locale and color mode; the
+    widget bundle check covers the configuration bar's Ask Jason row.
+
+Added sections: None. Removed sections: None. Removed rules: None.
+Templates requiring updates:
+  - ✅ specs/010-configuration-bar/* — cite v1.6.0.
+  - ✅ CLAUDE.md — SPECKIT block points at feature 010 and v1.6.0.
+  - ✅ Other templates: generic; no edits required.
+
+Deferred / TODO: The hypoth.ai move in the content strategy conflicts with other
+  lines of Principle V and needs its own amendment before it ships.
+==================
+PRIOR REPORT (v1.5.0)
+==================
 Version change: 1.4.0 → 1.5.0
 Rationale: MINOR. Widens the "Ask Jason widget" exception in Principle IV by one
   surface treatment: a blurred halo around the entry bar that fades with
@@ -521,7 +559,10 @@ Required:
   theme meets WCAG AA contrast on every text and UI surface (Principle I),
   and (b) the choice is the deliberate design direction, not an unfinished
   second mode. If both modes ship, the theme toggle MUST transition smoothly
-  (~150–200ms ease).
+  (~150–200ms ease). A high-contrast mode MAY ship beside light and dark.
+  With no saved choice it follows `prefers-contrast: more`, then
+  `prefers-color-scheme`. Every shipped mode is a "shipped color mode" for
+  gates 3 and 7, and every mode meets Principle I on every surface.
 - Hairline (1px, low-contrast) dividers only. No cards or bordered boxes
   around content blocks, except for deliberate framed devices used sparingly
   (e.g., a "now" terminal fence or an inline newsletter card). Such devices
@@ -656,7 +697,11 @@ IF AND ONLY IF all of the following hold:
   panel's header shows the AI disclosure at all times. One addition: the bar MAY
   sit in a soft blur that fades out with distance, using gradient masks only to
   feather it, never to paint a visible gradient. The blur takes no pointer input
-  and is hidden while the panel is open.
+  and is hidden while the panel is open. Where the configuration bar's bottom
+  bar is present, the entry bar MAY move vertically with the bottom bar's
+  height and recentre in the width the configuration bar leaves, so the two
+  never cover each other. That movement follows the bottom bar's own
+  visitor-started easing and is instant under reduced motion.
 - (b) *Bounded unprompted motion*: the bar's placeholder MAY retype a short set of
   questions and the bar MAY change its border and label colour for a moment, with
   no movement, scale or shimmer, IF AND ONLY IF: the rotation starts no sooner than
@@ -678,6 +723,40 @@ IF AND ONLY IF all of the following hold:
 - (e) The exception applies only to the widget. The deck and every other route are
   unchanged.
 
+**Named exception — Configuration bar** (feature 010): On the pages that carry
+the site chrome (not the deck), a right-hand configuration bar, a bottom bar
+with tabs, information popovers and one floating Configure button MAY ship, IF
+AND ONLY IF all of the following hold:
+
+- (a) *Chrome, not content*: the page column keeps the ~640–720px
+  single-column measure. When the bar docks, the column moves and never narrows
+  below that measure. The docked width is reserved before first paint, so
+  nothing shifts on load (CLS 0).
+- (b) *Flat surfaces*: one hairline border and an elevated background tone. No
+  drop shadows, gradients or backdrop blur, with two narrow allowances in the
+  bottom bar. First, a feathered blur and dimming of the page text that passes
+  behind the tab row (stronger toward the bottom), so the tabs read clear of
+  it, as the Ask Jason entry bar's halo does. Second, the active tab's two
+  concave feet, drawn as solid-colour masks. Nothing visible is painted as a
+  gradient fill, and neither allowance applies to the right-hand bar.
+- (c) *Type sizes*: chrome uses the four-size scale, plus three chrome-only
+  sizes that never reach page content: 22px for popover headings, 16px for
+  popover body text and links, and 15px for the dial and theme labels in the
+  right-hand bar. No other size is added.
+- (d) *Grids inside panels*: tables and grid layouts MAY be used inside
+  bottom-bar panels on any page. Homepage content keeps the no-grid rule.
+- (e) *Visitor-started motion only*: the depth dial, the sliding tab shape,
+  panel height easing, depth blocks opening and theme cross-fades each respond
+  to the visitor's input, last at most 400ms, and have no overshoot or bounce.
+  Nothing in the chrome animates on load or on scroll, and all of it is instant
+  under `prefers-reduced-motion: reduce`.
+- (f) *Simulations are labelled and local*: accessibility simulations MAY apply
+  color-matrix filters, a zoom factor or an overlay to the page column while
+  the visitor has one switched on. Each is labelled a simulation, changes
+  nothing outside the page column, and is fully removed when switched off.
+- (g) The exception applies only to this chrome. The deck and every other rule
+  are unchanged.
+
 Rationale: The page is judged on the same craft signals that judge a
 portfolio piece. Restraint is the proof. Every banned pattern listed above
 reads as "designed by a designer who needs to prove they can design" and
@@ -693,7 +772,12 @@ Experience (`/experience`), Writing (`/writing`) — plus an optional
 `/colophon`. No portfolio pages, no `/about`, no `/contact`. Unlisted
 interactive case-study routes under `/work/[slug]` and the unlisted
 presentation deck under `/deck/[secret]` are permitted solely under the named
-exceptions below.
+exceptions below. Localized variants of permitted routes, under `/{locale}/…`
+for the locales listed in `src/i18n/locales.ts`, are the same pages in another
+language and do not count toward the page limit. Each carries `lang`,
+`hreflang` alternates and, when machine translated, a visible note linking to
+the English original. A route that is unlisted in English is unlisted in every
+locale. `/deck` is not localized.
 
 Required:
 
@@ -719,7 +803,9 @@ violating the page-count rule, IF AND ONLY IF all of the following hold:
   carries `noindex` robots metadata, and is not linked from primary
   navigation. Reach is by direct URL. The "no portfolio pages" rule above
   governs the listed, navigable IA — an unlisted case study joins that IA
-  only through the deliberate publicizing step below.
+  only through the deliberate publicizing step below. Site chrome that appears
+  on every page (for example the configuration bar's information popovers)
+  counts as navigation: it MAY name an unlisted study and MUST NOT link to it.
 - *Fully gated*: every case-study route is a shipped page for the purposes
   of the Workflow & Quality Gates — Lighthouse 95+ in all four categories
   on mobile and desktop, axe zero violations, CLS 0, and the manual
@@ -793,7 +879,9 @@ The shipped stack is constrained to support Principles I, II, and IV:
   tokens is acceptable. Tailwind v4 is also acceptable. Either choice MUST
   preserve a single source of truth for color, spacing, and type tokens.
 - **Fonts**: Self-hosted via `next/font` with subsetting where possible. No
-  third-party font CDNs on the critical path.
+  third-party font CDNs on the critical path. Locale-specific fonts (for
+  example Korean) MAY be loaded only on that locale's routes, through
+  `next/font`, with `display: "optional"`.
 - **Content**: MDX for any on-site authored content. Substack RSS or a
   manually curated list is acceptable for the Writing page.
 - **Repository**: Public on GitHub. The repo itself is part of the
@@ -808,6 +896,10 @@ session only against a Turnstile token. The script MAY be loaded by the widget
 after the visitor's first intent (focusing the entry bar, tapping it on a phone, or
 choosing the command-palette action), asynchronously, and MUST NOT appear in any
 page's first-load HTML or scripts. It is approved for the widget only.
+
+Approved request — GitHub Actions status: the configuration bar's Gates tab MAY
+request the latest "Quality Gates" run from the public GitHub API after the
+visitor opens that tab. It loads no script and MUST NOT run on page load.
 
 ## Workflow & Quality Gates
 
@@ -849,6 +941,12 @@ on, so the entry bar is part of every measured page, and a bundle check on the
 reference in any page's HTML or first-load scripts (`off`: anywhere in the build
 output). Scores on the core pages MUST stay within one point of the pre-widget
 run.
+
+Every localized URL of a changed page is a changed page. Gates 3, 4, 5 and 7
+run across all shipped locales and color modes; gate 3 also runs with the
+configuration bar open and with each bottom-bar tab open. The Ask Jason bundle
+check also asserts that no configuration-bar row for the widget is present in
+`off` or `private` first-load HTML.
 
 If a Lighthouse score drops below 95 on any category, the change MUST NOT
 ship. Either fix the regression or revert. Negotiating the gate downward
@@ -894,4 +992,4 @@ the audit.
 context, refer to `CLAUDE.md` and the active rebuild plan referenced from
 it. Those documents MUST defer to this constitution where they overlap.
 
-**Version**: 1.5.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-11
+**Version**: 1.6.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-11

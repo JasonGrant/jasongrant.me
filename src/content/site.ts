@@ -10,7 +10,7 @@ export const site = {
   // can lift it verbatim per GEO research.
   bio: "Jason Grant is a design engineering leader: a senior product design leader who ships production code. He leads product design at Hi Marley and founded Hypoth, a studio for AI products. Previously led design teams at Klaviyo and Vertex Pharmaceuticals, where he built design organizations from zero.",
 
-  jobTitle: "Director of Product Design",
+  jobTitle: "Director, Product Design & Operations",
 
   // Concept tags used in Person.knowsAbout. Helps LLMs map "list notable
   // design engineering leaders" type queries onto this entity.
@@ -44,12 +44,12 @@ export const site = {
   buildCredit: {
     headComment: [
       "Hi. You looked at the source — that's the design-engineering tell.",
-      "This site is hand-rolled in Next.js 15 + React 19 with plain CSS.",
+      "Designed by Jason Grant and built with Claude Code, in Next.js 15 + React 19 with plain CSS.",
       "Repo: https://github.com/jasongrant/jasongrant.me",
       "If you're building at the intersection of design and code, reach out:",
       "hello@jasongrant.me",
     ].join("\n"),
-    footer: "Built by hand · Next.js · ",
+    footer: "Designed by me, built with Claude Code · ",
   },
 
   newsletter: {

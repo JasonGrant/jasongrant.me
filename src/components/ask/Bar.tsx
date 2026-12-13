@@ -1,6 +1,5 @@
 "use client";
 
-import { ask } from "@/content/ask";
 import { OPEN_ASK_JASON_EVENT } from "@/lib/keyboard";
 import { useReducedMotion } from "@/lib/motion";
 import classNames from "classnames";
@@ -12,11 +11,13 @@ import {
   useRef,
   useState,
 } from "react";
+import { AskTextSync } from "./AskTextSync";
 import styles from "./Bar.module.css";
 import { NUDGE_MS, startNudges } from "./nudge";
 import { loadRoot, loadedRoot } from "./rootLoader";
 import { startRotation } from "./rotation";
 import { barModeOf, countChars, getAsk, setAsk, useAsk } from "./store";
+import { fill, useAskText } from "./text";
 
 const COUNT_FROM = 0.8;
 
@@ -28,6 +29,7 @@ const COUNT_FROM = 0.8;
  * tap (rootLoader.ts), never at page load.
  */
 export default function Bar() {
+  const ask = useAskText();
   const draft = useAsk((s) => s.draft);
   const limit = useAsk((s) => s.inputLimit);
   const phase = useAsk((s) => s.phase);
@@ -129,8 +131,8 @@ export default function Bar() {
   // The retyping placeholder, until the visitor first interacts (spec FR-004a).
   useEffect(() => {
     if (!rotating || open) return;
-    return startRotation(setGhost);
-  }, [rotating, open]);
+    return startRotation(setGhost, ask.starters);
+  }, [rotating, open, ask.starters]);
 
   // The occasional colour nudge (spec FR-004b).
   useEffect(() => {
@@ -161,7 +163,11 @@ export default function Bar() {
   const used = countChars(draft);
   const over = used > limit;
   const showCount = used >= limit * COUNT_FROM;
-  const label = showCount ? (over ? `${used - limit} over` : `${limit - used} left`) : null;
+  const label = showCount
+    ? over
+      ? fill(ask.over, { n: used - limit })
+      : fill(ask.left, { n: limit - used })
+    : null;
   const ghosting = rotating && ghost !== "" && draft === "";
   const placeholder = mode === "follow-up" ? ask.followUpPlaceholder : ask.placeholder;
 
@@ -183,7 +189,12 @@ export default function Bar() {
 
   return (
     <>
-      <div className={styles.halo} data-open={open ? "true" : "false"} aria-hidden="true" />
+      <div
+        className={styles.halo}
+        data-chat
+        data-open={open ? "true" : "false"}
+        aria-hidden="true"
+      />
       {phone ? (
         // iPhones raise the keyboard only for a focus made inside the tap itself, and
         // on the first open the composer's code is still on its way. This field takes
@@ -200,6 +211,7 @@ export default function Bar() {
         ref={bar}
         className={styles.bar}
         data-ask-jason="bar"
+        data-chat
         data-open={open ? "true" : "false"}
         data-nudge={nudging ? "true" : "false"}
       >
@@ -214,14 +226,14 @@ export default function Bar() {
             {ask.closedLabel}
           </button>
         ) : (
-          <form className={styles.form} aria-label="Ask Jason" onSubmit={submit}>
+          <form className={styles.form} aria-label={ask.name} onSubmit={submit}>
             <div className={styles.fieldWrap} data-ghost={ghosting ? "true" : "false"}>
               <input
                 ref={field}
                 className={styles.field}
                 type="text"
                 name="ask-jason-bar"
-                aria-label="Ask Jason"
+                aria-label={ask.name}
                 placeholder={placeholder}
                 defaultValue={initialDraft}
                 autoComplete="off"
@@ -242,7 +254,6 @@ export default function Bar() {
               {ghosting ? (
                 <span className={styles.ghost} aria-hidden="true">
                   <span className={styles.ghostText}>{ghost}</span>
-                  <span className={styles.caret}>▍</span>
                 </span>
               ) : null}
             </div>
@@ -250,14 +261,14 @@ export default function Bar() {
               type="submit"
               className={classNames(styles.button, label === null ? styles.send : styles.counter)}
               data-over={over ? "true" : "false"}
-              aria-label={label === null ? "Ask Jason" : undefined}
+              aria-label={label === null ? ask.name : undefined}
               disabled={over}
               tabIndex={phone ? -1 : undefined}
               onPointerEnter={markInteracted}
             >
               {label ?? (
                 <>
-                  <span className={styles.sendText}>Ask Jason</span>
+                  <span className={styles.sendText}>{ask.name}</span>
                   <span className={styles.sendArrow} aria-hidden="true">
                     →
                   </span>
@@ -268,7 +279,7 @@ export default function Bar() {
               <button
                 type="button"
                 className={styles.tapLayer}
-                aria-label="Ask Jason"
+                aria-label={ask.name}
                 onClick={() => {
                   keyboardHold.current?.focus({ preventScroll: true });
                   firstIntent();
@@ -279,6 +290,7 @@ export default function Bar() {
           </form>
         )}
       </div>
+      <AskTextSync />
       {Root ? <Root /> : null}
     </>
   );

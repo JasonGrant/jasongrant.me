@@ -7,8 +7,6 @@
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent);
 }
 
@@ -188,6 +186,8 @@
 }
 
 .calloutBody {
+  /* Lets the source link wrap on a phone, where translated text runs longer. */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
@@ -201,7 +201,7 @@
 
 /* Small link to the figure's public source, under the completing phrase. */
 .calloutSource {
-  width: max-content;
+  width: fit-content;
   max-width: 100%;
   font-size: var(--fs-meta);
   color: var(--ink-mute);

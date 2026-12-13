@@ -1,16 +1,5 @@
 "use client";
 
-// The widget's behaviour: health, the bot check, the session, and the send path
-// from a typed question to a finished reply. It follows
-// specs/009-ask-jason-chat/contracts/widget-states.md; read that for the tables.
-//
-// Ground rules from the widget contract (cortex 007 widget.md, "Must not"):
-//   - nothing is sent but the session token, the message, the referrer host and the
-//     Turnstile token;
-//   - POST /api/chat is never retried on its own (a retry would spend another turn);
-//   - the only error text shown is the API's `error.message`, plus the four lines in
-//     content/ask.ts for cases the API cannot speak to.
-import { ask } from "@/content/ask";
 import { announce, summarizeReply } from "./announce";
 import { type ChatClient, ChatHttpError, ChatNetworkError, getChatClient } from "./chatClient";
 import { type Pacer, createPacer } from "./pacer";
@@ -26,6 +15,17 @@ import {
   setAsk,
   uid,
 } from "./store";
+// The widget's behaviour: health, the bot check, the session, and the send path
+// from a typed question to a finished reply. It follows
+// specs/009-ask-jason-chat/contracts/widget-states.md; read that for the tables.
+//
+// Ground rules from the widget contract (cortex 007 widget.md, "Must not"):
+//   - nothing is sent but the session token, the message, the referrer host and the
+//     Turnstile token;
+//   - POST /api/chat is never retried on its own (a retry would spend another turn);
+//   - the only error text shown is the API's `error.message`, plus the four lines in
+//     content/ask.ts for cases the API cannot speak to.
+import { askText } from "./text";
 import { getToken, loadTurnstile, prewarmToken, resetToken } from "./turnstile";
 import { type Health, SUPPORTED_API_VERSION } from "./wire";
 
@@ -195,7 +195,7 @@ async function acquireToken(client: ChatClient): Promise<string> {
     setAsk({ botCheck: "checking", botCheckMessage: null });
     if (mode.outcome === "interactive") {
       setAsk({ botCheck: "interactive", fakeChallenge: true });
-      announce("Verification needed");
+      announce(askText().announce.verificationNeeded);
       await new Promise<void>((resolve) => {
         fakeChallenge = resolve;
       });
@@ -209,7 +209,7 @@ async function acquireToken(client: ChatClient): Promise<string> {
     {
       setState(state) {
         setAsk({ botCheck: state, botCheckMessage: null });
-        if (state === "interactive") announce("Verification needed");
+        if (state === "interactive") announce(askText().announce.verificationNeeded);
       },
     },
     mode.siteKey,
@@ -306,7 +306,7 @@ export async function sendMessage(raw: string): Promise<void> {
     botCheckMessage: null,
     settled: false,
   }));
-  announce("Jason is answering");
+  announce(askText().announce.answering);
 
   const current: Turn = { replyId: reply.id, controller: new AbortController(), pacer: null };
   turn = current;
@@ -413,11 +413,13 @@ async function consume(
         const done = getAsk();
         const reply = done.messages.find((m) => m.id === id) as ReplyMessage | undefined;
         const text = reply ? reply.chunks.join("") : "";
-        announce(`${reply?.updated ? "Answer updated. " : ""}${summarizeReply(text)}`);
-        if (done.turnsLeft === 1) announce("1 question left");
+        announce(
+          `${reply?.updated ? askText().announce.answerUpdated : ""}${summarizeReply(text, askText().announce)}`,
+        );
+        if (done.turnsLeft === 1) announce(askText().announce.oneLeft);
         if (done.turnsLeft === 0) {
           setAsk({ terminal: { kind: "ended", message: null } });
-          announce("No questions left");
+          announce(askText().announce.noneLeft);
         }
         return;
       }
@@ -494,9 +496,13 @@ function fail(
   // The network failed, the stream dropped, no reply started in time, or the check could not run.
   // Show what arrived, name the failure once, and put the visitor's words back to resend.
   current.pacer?.flush();
-  patchReply(id, () => ({ status: "failed", errorMessage: ask.lines.network, retryable: true }));
+  patchReply(id, () => ({
+    status: "failed",
+    errorMessage: askText().lines.network,
+    retryable: true,
+  }));
   setAsk({ draft: text });
-  announce(ask.lines.network);
+  announce(askText().lines.network);
 }
 
 /** "Try again" under a failed reply: take the failed exchange out and resend, only now. */
@@ -518,7 +524,7 @@ export function stop(): void {
   current.controller.abort();
   patchReply(current.replyId, () => ({ status: "stopped" }));
   setAsk({ inFlight: false });
-  announce("Stopped");
+  announce(askText().announce.stopped);
 }
 
 /** Messages the stand-in plays in order when a scenario is opened with &open=1. */

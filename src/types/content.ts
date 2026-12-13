@@ -2,21 +2,15 @@ export type MarkRef =
   | { kind: "logo"; key: "marley" | "klaviyo" | "vertex" | "hypoth" | "olllo" | "wren" }
   | { kind: "monogram"; letter: string; style: "solid" | "outline" | "accent" };
 
-export interface WorkLink {
-  label: string;
-  href: string;
-  external?: boolean;
-  pending?: boolean;
-}
-
 export interface HypothExperiment {
+  /** Key into the catalog's work.experiments. */
+  id: "wren" | "olllo";
   index: string;
   name: string;
   href: string;
-  stage: string;
-  description: string;
   mark: MarkRef;
-  links?: WorkLink[];
+  /** No longer running: shown only at the deepest level. */
+  closed?: boolean;
 }
 
 export interface WorkEntry {
@@ -25,23 +19,16 @@ export interface WorkEntry {
   orgHref?: string;
   external?: boolean;
   mark?: MarkRef;
-  role: string;
-  reportingLine?: string;
-  dates: string;
-  /** Company stage tag, e.g. "Insurtech · Series B", "Martech · Series D to IPO". */
-  companyStage?: string;
-  homeDescription: string;
-  experienceBullets: string[];
-  links?: WorkLink[];
+  /** Years only; the visible range is formatted per language. Role, stage and prose live
+   *  in the message catalog under work.entries[id]. */
+  dates: { from: number; to: number | "present" };
   experiments?: HypothExperiment[];
 }
 
 export interface WritingEntry {
   title: string;
-  date: string;
   isoDate: string;
   href: string;
-  blurb?: string;
   selected?: boolean;
 }
 
@@ -57,12 +44,23 @@ export type PaletteAction =
   | { kind: "open-external"; href: string }
   | { kind: "copy"; value: string }
   | { kind: "view-source" }
-  | { kind: "open-ask-jason" };
+  | { kind: "open-ask-jason" }
+  | {
+      kind: "config";
+      op:
+        | "theme:dark"
+        | "theme:light"
+        | "theme:contrast"
+        | "toggle:lang"
+        | "toggle:a11y"
+        | "toggle:inspect"
+        | "toggle:gates"
+        | "toggle:ask";
+    };
 
 export interface CommandPaletteItem {
-  group: "Navigate" | "Work" | "External" | "Meta";
+  group: "Navigate" | "Work" | "External" | "Meta" | "Theme" | "Bar";
   label: string;
   hint: string;
   action: PaletteAction;
 }
-

@@ -15,7 +15,7 @@ const STEPS: readonly Step[] = [
   {
     quarter: "Q4 2025",
     title: "Settings & component library",
-    line: "Four component libraries consolidated to one.",
+    line: "Two legacy component libraries retired onto one.",
   },
   {
     quarter: "Q1 2026",

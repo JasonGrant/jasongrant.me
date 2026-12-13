@@ -28,7 +28,7 @@ const STEPS: readonly Step[] = [
   {
     eyebrow: "Q4 2025",
     title: "Settings & component library",
-    line: "Four component libraries consolidated to one.",
+    line: "Two legacy component libraries retired onto one.",
     role: "Player",
     discipline: "Design & Engineering",
     diagram: "cards",

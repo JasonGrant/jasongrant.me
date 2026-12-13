@@ -1,41 +1,49 @@
-import { nowLines, updated } from "@/content/now";
-import type { NowFragment } from "@/types/content";
+import { inspectable } from "@/components/config/inspectable";
+import { site } from "@/content/site";
+import type { Formatter } from "@/i18n/format";
+import type { Messages } from "@/i18n/messages/en";
+import { rich } from "@/i18n/rich";
 import styles from "./NowBlock.module.css";
 
-function renderFragment(frag: NowFragment, key: number) {
-  if (typeof frag === "string") return <span key={key}>{frag}</span>;
-  if (frag.external) {
-    return (
-      <a key={key} href={frag.href} target="_blank" rel="noreferrer">
-        {frag.label}
-      </a>
-    );
-  }
-  return (
-    <a key={key} href={frag.href}>
-      {frag.label}
-    </a>
-  );
-}
+const external = (href: string) => (c: React.ReactNode) => (
+  <a href={href} target="_blank" rel="noreferrer">
+    {c}
+  </a>
+);
 
-export function NowBlock() {
+/** The depth each line of `home.now` joins at. */
+const NOW_DEPTH = [1, 2, 2, 3, 3];
+
+export function NowBlock({
+  m,
+  chrome,
+  f,
+}: { m: Messages["home"]; chrome: Messages["chrome"]; f: Formatter }) {
+  const map = {
+    "hi-marley": (c: React.ReactNode) => <a href="#hi-marley">{c}</a>,
+    wren: external("https://wrenpod.com"),
+    olllo: external("https://hypoth.ai/olllo"),
+    substack: external(site.socials.substack),
+  };
   return (
-    <section className={styles.now} id="now" aria-labelledby="now-heading">
+    <section
+      className={styles.now}
+      id="now"
+      aria-labelledby="now-heading"
+      {...inspectable("NowBlock", "src/components/home/NowBlock.tsx")}
+    >
       <div className={styles.fence}>
         <div className={styles.header} data-reveal>
           <span className={styles.path} id="now-heading">
-            ~/now
+            {chrome.nowPath}
           </span>
-          <span className={styles.updated}>
-            updated {updated.month.toLowerCase()} {updated.year}
-          </span>
+          <span className={styles.updated}>{m.updated(f)}</span>
         </div>
         <div className={styles.body}>
           <ul className={styles.list}>
-            {nowLines.map((line, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: line array order is stable and authored as data
-              <li key={i} className={styles.row}>
-                <span>{line.map((frag, j) => renderFragment(frag, j))}</span>
+            {m.now.map((line, i) => (
+              <li key={line} className={styles.row} data-depth={NOW_DEPTH[i] ?? 3}>
+                <span>{rich(line, map)}</span>
               </li>
             ))}
           </ul>

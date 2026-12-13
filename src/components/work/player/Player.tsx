@@ -4,7 +4,11 @@ import { EmailEditor } from "@/components/work/replica/EmailEditor";
 import { SettingsPanel } from "@/components/work/replica/SettingsPanel";
 import { usePrefersReducedMotion } from "@/components/work/usePrefersReducedMotion";
 import type { WalkthroughSegment } from "@/content/studies/types";
+import { fill } from "@/i18n/fill";
+import type { Messages } from "@/i18n/messages/en";
 import { FEATURES } from "@/lib/featureFlags";
+
+export type PlayerUi = Messages["study"]["player"];
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./Player.module.css";
 import { reduceEmailSteps, reduceSettingsSteps } from "./stepReducer";
@@ -20,6 +24,7 @@ interface SettingsValues {
 export interface PlayerProps {
   segment: WalkthroughSegment<"org-settings" | "personal-settings" | "email-editor">;
   orgSelectedLanguages?: string[];
+  ui: PlayerUi;
 }
 
 // Interaction model (Jason, 2026-08-30): the replica card is LIVE by default —
@@ -27,7 +32,7 @@ export interface PlayerProps {
 // scripted guided tour (card disabled, driven step by step); pausing/stopping
 // returns control to the visitor. So `disabled` === the tour is actively
 // running.
-export function Player({ segment, orgSelectedLanguages = [] }: PlayerProps) {
+export function Player({ segment, orgSelectedLanguages = [], ui }: PlayerProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [stepIndex, setStepIndex] = useState(0);
   const reducedMotion = usePrefersReducedMotion();
@@ -131,7 +136,12 @@ export function Player({ segment, orgSelectedLanguages = [] }: PlayerProps) {
     }
   }
 
-  const liveText = `${statusLabel(status, reducedMotion)} (step ${stepIndex + 1} of ${steps.length}): ${step.caption}`;
+  const liveText = fill(ui.live, {
+    status: statusLabel(status, reducedMotion, ui),
+    n: stepIndex + 1,
+    total: steps.length,
+    caption: step.caption,
+  });
 
   return (
     <section
@@ -181,11 +191,11 @@ export function Player({ segment, orgSelectedLanguages = [] }: PlayerProps) {
               onClick={() => tourGoTo(stepIndex - 1)}
               disabled={isFirst}
             >
-              ◁ Prev
+              {ui.prev}
             </button>
             {reducedMotion ? null : running ? (
               <button type="button" className={styles.button} onClick={handlePause}>
-                ❚❚ Pause
+                {ui.pause}
               </button>
             ) : (
               <button
@@ -193,7 +203,7 @@ export function Player({ segment, orgSelectedLanguages = [] }: PlayerProps) {
                 className={`${styles.button} ${styles.primary}`}
                 onClick={handlePlay}
               >
-                {status === "complete" ? "↻ Restart" : "▷ Play walkthrough"}
+                {status === "complete" ? ui.restart : ui.play}
               </button>
             )}
             {reducedMotion ? null : (
@@ -203,7 +213,7 @@ export function Player({ segment, orgSelectedLanguages = [] }: PlayerProps) {
                 onClick={handleStop}
                 disabled={status === "idle"}
               >
-                ◻ Stop
+                {ui.stop}
               </button>
             )}
             <button
@@ -212,7 +222,7 @@ export function Player({ segment, orgSelectedLanguages = [] }: PlayerProps) {
               onClick={() => tourGoTo(stepIndex + 1)}
               disabled={isLast}
             >
-              Next ▷
+              {ui.next}
             </button>
           </div>
 
@@ -224,7 +234,7 @@ export function Player({ segment, orgSelectedLanguages = [] }: PlayerProps) {
               aria-controls={transcriptId}
               onClick={() => setTranscriptOpen((v) => !v)}
             >
-              {transcriptOpen ? "▾" : "▸"} Transcript
+              {transcriptOpen ? "▾" : "▸"} {ui.transcript}
             </button>
             {transcriptOpen ? (
               <p id={transcriptId} className={styles.transcriptBody}>
@@ -250,12 +260,12 @@ function pickValues(s: {
   };
 }
 
-function statusLabel(status: Status, reducedMotion: boolean): string {
-  if (reducedMotion) return "Step through";
-  if (status === "running") return "Playing";
-  if (status === "paused") return "Paused";
-  if (status === "complete") return "Complete";
-  return "Interactive";
+function statusLabel(status: Status, reducedMotion: boolean, ui: PlayerUi): string {
+  if (reducedMotion) return ui.stepThrough;
+  if (status === "running") return ui.playing;
+  if (status === "paused") return ui.paused;
+  if (status === "complete") return ui.complete;
+  return ui.interactive;
 }
 
 function renderEmail(

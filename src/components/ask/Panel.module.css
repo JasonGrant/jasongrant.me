@@ -65,7 +65,7 @@
 }
 
 .sheetDialog::backdrop {
-  background: rgb(10 8 5 / 0.5);
+  background: var(--scrim);
   animation: scrimIn 200ms ease-out;
 }
 

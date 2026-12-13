@@ -11,12 +11,18 @@
 .halo {
   --reach: 28px;
   position: fixed;
-  z-index: 19;
+  /* Under the bottom bar (18) and the Inspect overlay's tags stay behind it (16), so the blur
+     softens the page and never the tabs. */
+  z-index: 17;
   left: 0;
-  right: 0;
-  bottom: calc(24px - var(--reach));
+  /* Centred over the page column, not under the configuration bar (--bar-w is 0 without it),
+     and above the bottom bar (--dock-h). The transition has the bottom bar's own duration and
+     curve (DOCK_MOTION in BottomBar.tsx), so they move together (ask-jason-toggle.md). */
+  right: var(--bar-w, 0px);
+  bottom: calc(max(24px, var(--dock-h, 0px) + 12px) - var(--reach));
+  transition: bottom 320ms cubic-bezier(0.32, 0.72, 0, 1);
   margin-inline: auto;
-  width: calc(min(440px, 100% - 32px) + 2 * var(--reach));
+  width: calc(min(440px, 100% - var(--bar-w, 0px) - 32px) + 2 * var(--reach));
   height: calc(48px + 2 * var(--reach));
   pointer-events: none;
 }
@@ -85,10 +91,11 @@
   position: fixed;
   z-index: 20;
   left: 0;
-  right: 0;
-  bottom: 24px;
+  right: var(--bar-w, 0px);
+  /* 24px from the window, or half that above the bottom bar once it is there. */
+  bottom: max(24px, var(--dock-h, 0px) + 12px);
   margin-inline: auto;
-  width: min(440px, calc(100% - 32px));
+  width: min(440px, calc(100% - var(--bar-w, 0px) - 32px));
   height: 48px;
   box-sizing: border-box;
   border: 1px solid var(--rule-strong);
@@ -96,7 +103,7 @@
   background: var(--bg-elev);
   color: var(--ink);
   font-family: var(--font-body);
-  transition: border-color 300ms ease;
+  transition: border-color 300ms ease, bottom 320ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* The ring sits on the bar's own border, with no gap between them. */
@@ -172,19 +179,14 @@
   pointer-events: none;
 }
 
+/* The cursor is the text's own right edge. An element that followed the text would count as a
+   layout shift at every letter; a box that only grows does not move, so the page stays at 0. */
 .ghostText {
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* The cursor glyph paints only the left three eighths of its box; reserving just
-   that much leaves the question room to fit on a phone. */
-.caret {
-  flex: 0 0 auto;
-  width: 0.375em;
-  overflow: hidden;
-  margin-left: 1px;
-  color: var(--accent);
+  line-height: 1.2;
+  padding-right: 1px;
+  border-right: 0.375em solid var(--accent);
 }
 
 .button {
@@ -250,8 +252,6 @@
   color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .closedBtn:hover,
@@ -273,12 +273,12 @@
 
 @media (max-width: 767px) {
   .bar {
-    bottom: calc(16px + env(safe-area-inset-bottom));
+    bottom: max(16px + env(safe-area-inset-bottom), var(--dock-h, 0px) + 8px);
     width: calc(100% - 32px);
   }
 
   .halo {
-    bottom: calc(16px - var(--reach) + env(safe-area-inset-bottom));
+    bottom: calc(max(16px + env(safe-area-inset-bottom), var(--dock-h, 0px) + 8px) - var(--reach));
     width: calc(100% - 32px + 2 * var(--reach));
   }
 
@@ -300,6 +300,21 @@
 @media (prefers-reduced-motion: reduce) {
   .bar,
   .button {
+    transition: none;
+  }
+}
+
+/* The visitor switched the entry off in the configuration bar (spec 010, FR-027). The
+   pre-paint script sets data-ask="off" before first paint, so the input never flashes. */
+:global(html[data-ask="off"]) .halo,
+:global(html[data-ask="off"]) .bar,
+:global(html[data-ask="off"]) .keyboardHold {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .bar {
     transition: none;
   }
 }

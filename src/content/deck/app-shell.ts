@@ -117,7 +117,7 @@ export const appShellSection: DeckSection = {
         ],
       ],
       staticDescription:
-        "Sequencing as risk strategy: four steps, deliberately ordered from the least-accessed surfaces to the most critical, proving the approach and process where user impact was minimal. Settings and component library (Q4 2025): four component libraries consolidated to one; player, design and engineering. List pages (Q1 2026): the system applied to high-traffic lists; player-coach, design and engineering. Thread design (Q2 2026): the conversation surface reworked; leadership and oversight, design. Application shell (Q3 2026): the culmination, the shell itself; player, design.",
+        "Sequencing as risk strategy: four steps, deliberately ordered from the least-accessed surfaces to the most critical, proving the approach and process where user impact was minimal. Settings and component library (Q4 2025): two legacy component libraries retired onto one; player, design and engineering. List pages (Q1 2026): the system applied to high-traffic lists; player-coach, design and engineering. Thread design (Q2 2026): the conversation surface reworked; leadership and oversight, design. Application shell (Q3 2026): the culmination, the shell itself; player, design.",
     },
     {
       template: "content",

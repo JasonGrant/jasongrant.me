@@ -5,17 +5,13 @@ import type { ReactNode } from "react";
 
 type Props = {
   className?: string;
+  ariaLabel: string;
   children: ReactNode;
 };
 
-export function PortraitButton({ className, children }: Props) {
+export function PortraitButton({ className, ariaLabel, children }: Props) {
   return (
-    <button
-      type="button"
-      className={className}
-      onClick={dispatchOpenCmdK}
-      aria-label="Open command palette"
-    >
+    <button type="button" className={className} onClick={dispatchOpenCmdK} aria-label={ariaLabel}>
       {children}
     </button>
   );

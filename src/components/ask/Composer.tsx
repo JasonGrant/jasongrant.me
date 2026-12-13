@@ -1,17 +1,17 @@
 "use client";
 
-import { ask } from "@/content/ask";
 import classNames from "classnames";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { firstKeystroke, sendMessage, setDraft, stop } from "./actions";
 import styles from "./ask.module.css";
 import { countChars, getAsk, useAsk } from "./store";
+import { type AskText, fill, useAskText } from "./text";
 
 const COUNT_FROM = 0.8;
 
-function turnsHint(left: number | null): string | null {
+function turnsHint(left: number | null, ask: AskText): string | null {
   if (left === null || left <= 0 || left > 3) return null;
-  return left === 1 ? "1 question left" : `${left} questions left`;
+  return left === 1 ? ask.oneLeft : fill(ask.manyLeft, { n: left });
 }
 
 /**
@@ -21,6 +21,7 @@ function turnsHint(left: number | null): string | null {
  * typed there is the question sent from here, and unsent text survives a close.
  */
 export function Composer() {
+  const ask = useAskText();
   const draft = useAsk((s) => s.draft);
   const inFlight = useAsk((s) => s.inFlight);
   const limit = useAsk((s) => s.inputLimit);
@@ -78,7 +79,7 @@ export function Composer() {
   const over = used > limit;
   const showCount = used >= limit * COUNT_FROM;
   const counter = showCount ? (over ? `${used - limit} over` : `${limit - used} left`) : "";
-  const hint = turnsHint(turnsLeft);
+  const hint = turnsHint(turnsLeft, ask);
   const canSend = draft.trim() !== "" && !over && !inFlight && healthReady;
 
   const submit = () => {
@@ -102,7 +103,7 @@ export function Composer() {
       }}
     >
       <p className={classNames(styles.hintRow, styles.eyebrow)} id="ask-hint-row">
-        {botCheck === "checking" ? "Checking…" : (hint ?? "")}
+        {botCheck === "checking" ? ask.checking : (hint ?? "")}
       </p>
       <div className={styles.composerRow}>
         <textarea
@@ -112,7 +113,7 @@ export function Composer() {
           rows={1}
           defaultValue={initialDraft}
           placeholder={ask.placeholder}
-          aria-label="Your question"
+          aria-label={ask.yourQuestion}
           aria-describedby="ask-keys ask-count"
           aria-invalid={over || inlineError ? true : undefined}
           enterKeyHint="send"
@@ -146,7 +147,7 @@ export function Composer() {
                 ref.current?.focus();
               }}
             >
-              Stop
+              {ask.stop}
             </button>
           ) : (
             <button
@@ -154,18 +155,18 @@ export function Composer() {
               className={classNames(styles.kbdBtn, styles.primary)}
               disabled={!canSend}
             >
-              Send
+              {ask.send}
             </button>
           )}
         </div>
       </div>
       <span id="ask-keys" className={styles.srOnly}>
-        {coarse ? "" : "Enter sends, Shift and Enter add a line. "}
+        {coarse ? "" : ask.enterSends}
         {hint ?? ""}
       </span>
       {inlineError ? (
         <p className={styles.inlineError}>
-          <span className={styles.srOnly}>Error: </span>
+          <span className={styles.srOnly}>{ask.errorPrefix}</span>
           {inlineError}
         </p>
       ) : null}

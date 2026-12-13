@@ -63,7 +63,8 @@ const pages = walk(pagesDir).filter((f) => f.endsWith(".html"));
 const isDeck = (f) => relative(pagesDir, f).split(sep)[0] === "deck";
 // A page "has the site chrome" when it renders the top bar's home link. Pages without
 // it (the deck, the not-found page, standalone design spikes) never get the widget.
-const HOME_LINK = 'aria-label="jasongrant.me — home"';
+// The label is translated, so match any language: aria-label="jasongrant.me — <word>".
+const HOME_LINK = /aria-label="jasongrant\.me — [^"]+"/;
 
 /** The scripts a page loads on first load, as paths under the build directory. */
 function firstLoadScripts(html) {
@@ -78,6 +79,10 @@ function firstLoadScripts(html) {
 const failures = [];
 const notes = [];
 const hits = (text, list = markers) => list.filter((m) => text.includes(m));
+// The configuration bar's Ask Jason row (feature 010, contracts/ask-jason-toggle.md). Its
+// attribute name is a string in the bar's own script in every build, so it is looked for in
+// page HTML only: the server never renders the row unless the widget is "on".
+const ROW_MARKER = "data-config-ask-row";
 
 const pageText = new Map(pages.map((f) => [f, readFileSync(f, "utf8")]));
 const scriptsOf = new Map(pages.map((f) => [f, firstLoadScripts(pageText.get(f))]));
@@ -90,7 +95,7 @@ if (mode === "off") {
   const files = [...pages, ...walk(staticDir)];
   for (const f of files) {
     const text = pageText.get(f) ?? readFileSync(f, "utf8");
-    const found = hits(text);
+    const found = hits(text, pageText.has(f) ? [...markers, ROW_MARKER] : markers);
     if (found.length) failures.push(`${relative(next, f)} carries: ${found.join(", ")}`);
   }
   console.log(`off: searched ${files.length} files for ${markers.length} markers`);
@@ -99,7 +104,7 @@ if (mode === "off") {
 if (mode === "private") {
   const allowedInFirstLoad = ["ask-jason.preview-key"];
   for (const f of pages) {
-    const found = hits(pageText.get(f));
+    const found = hits(pageText.get(f), [...markers, ROW_MARKER]);
     if (found.length) failures.push(`${relative(next, f)} (page) carries: ${found.join(", ")}`);
   }
   for (const [f, text] of scriptText) {
@@ -119,8 +124,11 @@ if (mode === "private") {
 if (mode === "on") {
   for (const f of pages) {
     const html = pageText.get(f);
-    if (html.includes(HOME_LINK) && !html.includes("data-ask-jason")) {
+    if (HOME_LINK.test(html) && !html.includes("data-ask-jason")) {
       failures.push(`${relative(next, f)} has the site chrome but no entry bar`);
+    }
+    if (HOME_LINK.test(html) && !html.includes(ROW_MARKER)) {
+      failures.push(`${relative(next, f)} has the site chrome but no Ask Jason row in the bar`);
     }
     if (isDeck(f)) {
       const found = hits(html);
@@ -132,7 +140,7 @@ if (mode === "on") {
     if (found.length)
       failures.push(`${relative(next, f)} (first-load script) carries: ${found.join(", ")}`);
   }
-  const chromePages = pages.filter((f) => pageText.get(f).includes(HOME_LINK));
+  const chromePages = pages.filter((f) => HOME_LINK.test(pageText.get(f)));
   if (chromePages.length === 0) failures.push("no page with the site chrome was found");
   console.log(
     `on: ${chromePages.length} chrome pages, ${scriptText.size} first-load scripts checked`,

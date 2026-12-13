@@ -1,0 +1,17 @@
+.note {
+  margin: 0 0 24px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--accent);
+  background: var(--bg-elev);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.note a {
+  color: var(--accent);
+  /* Distinguishable without colour, inside a block of text (WCAG 1.4.1). */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

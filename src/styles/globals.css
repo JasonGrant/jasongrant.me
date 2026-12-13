@@ -11,6 +11,20 @@ html {
      and other UA-painted chrome use dark defaults regardless of the user's
      system color preference. */
   color-scheme: dark;
+  /* Colour changes between themes ease over 180ms (FR-012); instant under reduced motion. */
+}
+
+html[data-theme-fade] body,
+html[data-theme-fade] body * {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, fill 180ms
+    ease, stroke 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-fade] body,
+  html[data-theme-fade] body * {
+    transition: none;
+  }
 }
 
 body {
@@ -30,7 +44,7 @@ body {
    clear of the fixed bar (WCAG 2.2 SC 2.4.11). :has() is absent in Firefox below 121;
    there the reserved padding alone still keeps the footer reachable. */
 html:has(.ask-reserve) {
-  scroll-padding-bottom: 96px;
+  scroll-padding-bottom: calc(96px + var(--dock-h, 0px));
 }
 
 :focus-visible {
@@ -69,4 +83,75 @@ html:has(.ask-reserve) {
     transform: none;
     opacity: 1;
   }
+}
+
+/* Korean pages (FR-017, research R4): a Korean serif and sans in place of the Latin faces, with
+   words kept whole at line breaks and no synthetic italic, because the Korean fonts have no
+   italic. The system Korean font shows until the web font is ready. */
+html:lang(ko) {
+  --font-display: "AppleMyungjo", "Batang", "Noto Serif CJK KR", "Noto Serif KR",
+    var(--font-petrona, "Times New Roman", serif);
+  --font-body: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR",
+    var(--font-funnel-sans, system-ui, sans-serif);
+}
+
+/* Once the web fonts are cached (KoreanFonts, after the first view) they lead the stack. Their
+   names end in "Web" so that the stack above, which names installed fonts, never fetches them. */
+html:lang(ko).ko-fonts {
+  --font-display: "Noto Serif KR Web", "AppleMyungjo", "Batang", var(--font-petrona, serif);
+  --font-body: "Noto Sans KR Web", "Apple SD Gothic Neo", "Malgun Gothic",
+    var(--font-funnel-sans, system-ui, sans-serif);
+}
+
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+:lang(ko) em,
+:lang(ko) i,
+:lang(ko) cite {
+  font-style: normal;
+}
+
+/* English passages on a Korean page (essay titles, product names, recreated screens) keep the
+   Latin faces and normal English line breaking. */
+:lang(ko) [lang="en"] {
+  --font-display: var(--font-petrona, "Times New Roman", serif);
+  --font-body: var(--font-funnel-sans, system-ui, sans-serif);
+  word-break: normal;
+}
+
+/* Layout variables shared with the Ask Jason widget (specs/010-configuration-bar/contracts/
+   ask-jason-toggle.md). Both are 0 wherever the configuration bar is absent, such as the deck. */
+:root {
+  --bar-w: 0px;
+  --dock-h: 0px;
+}
+
+/* Depth (research R6): a page opens at the middle stop. With scripting on, level 3 is hidden
+   from first paint, so the page never shifts when it loads; depth.ts sets html[data-depth-max]
+   when the visitor picks another stop. Without scripting every level shows (FR-010). */
+html.js:not([data-depth-max]) [data-depth="3"],
+html.js[data-depth-max="1"] :is([data-depth="2"], [data-depth="3"]) {
+  display: none;
+}
+
+/* Accessibility simulation: 200% zoom on the page column, with its measure halved so it wraps
+   as a zoomed page would, and the narrow padding forced (specs/010-configuration-bar, FR-020). */
+html[data-sim-zoom] [data-page-column] {
+  zoom: 2;
+  max-width: calc((100vw - var(--bar-w, 0px)) / 2);
+  padding-inline: 24px;
+}
+
+/* Screen-reader simulation: the page recedes so the current stop's outline reads. */
+html[data-sim-sr] [data-page-column] {
+  opacity: 0.18;
+}
+
+/* Korean has no italic: the display face's italic emphasis must not be synthesised on Korean text
+   (FR-017). English passages on a Korean page keep theirs. */
+:lang(ko) :not([lang="en"], [lang="en"] *) {
+  font-style: normal;
 }

@@ -3,6 +3,7 @@
 import { ArrowOut } from "@/components/primitives/ArrowOut";
 import Link from "next/link";
 import styles from "./ask.module.css";
+import { useAskText } from "./text";
 import type { Source } from "./wire";
 
 const SITE_HOSTS = new Set(["jasongrant.me", "www.jasongrant.me"]);
@@ -27,9 +28,10 @@ function internalPath(url: string): string | null {
  * opens in a new tab (spec FR-026).
  */
 export function SourcesRow({ sources }: { sources: Source[] }) {
+  const ask = useAskText();
   if (sources.length === 0) return null;
   return (
-    <nav className={styles.sources} aria-label="Sources for this answer">
+    <nav className={styles.sources} aria-label={ask.sources}>
       <span className={styles.eyebrow} aria-hidden="true">
         From
       </span>

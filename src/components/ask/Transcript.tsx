@@ -5,6 +5,7 @@ import { ReplyView, VisitorView } from "./Message";
 import { sendMessage } from "./actions";
 import styles from "./ask.module.css";
 import { getAsk, useAsk } from "./store";
+import { useAskText } from "./text";
 
 /** How far from the bottom still counts as "following" the newest text. */
 const FOLLOW_THRESHOLD_PX = 24;
@@ -16,6 +17,7 @@ const FOLLOW_THRESHOLD_PX = 24;
  * offers "Jump to latest" until they come back to the bottom (spec FR-023).
  */
 export function Transcript() {
+  const ask = useAskText();
   const messages = useAsk((s) => s.messages);
   const inFlight = useAsk((s) => s.inFlight);
   const scroller = useRef<HTMLDivElement>(null);
@@ -79,7 +81,7 @@ export function Transcript() {
         className={styles.log}
         role="log"
         aria-live="off"
-        aria-label="Conversation"
+        aria-label={ask.conversation}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a keyboard-scrollable log must be focusable (spec FR-040)
         tabIndex={0}
         onScroll={onScroll}
@@ -109,7 +111,7 @@ export function Transcript() {
             toBottom();
           }}
         >
-          Jump to latest
+          {ask.jumpToLatest}
         </button>
       ) : null}
     </>

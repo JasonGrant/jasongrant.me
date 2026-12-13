@@ -25,7 +25,18 @@
     "assert": {
       "assertMatrix": [
         {
-          "matchingUrlPattern": "^http://localhost:3000/(experience|writing|colophon)?$",
+          "matchingUrlPattern": "^http://localhost:3000/((fr|de|es|pt|it|ko)/?)?$",
+          "assertions": {
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 1000
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "^http://localhost:3000/((fr|de|es|pt|it|ko)/?)?(experience|writing|colophon)?$",
           "assertions": {
             "categories:performance": [
               "error",
@@ -54,7 +65,7 @@
           }
         },
         {
-          "matchingUrlPattern": "^http://localhost:3000/work/",
+          "matchingUrlPattern": "^http://localhost:3000/((fr|de|es|pt|it|ko)/)?work/",
           "assertions": {
             "categories:performance": [
               "error",

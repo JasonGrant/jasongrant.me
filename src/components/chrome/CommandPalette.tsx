@@ -1,6 +1,9 @@
 "use client";
 
-import { paletteItems } from "@/content/palette";
+import { type ConfigApi, useAskJasonEnabled, useConfig } from "@/components/config/ConfigProvider";
+import { buildPaletteItems } from "@/content/palette";
+import { useLocale } from "@/i18n/context";
+import { splitLocalePath } from "@/i18n/paths";
 import { trackPaletteAction } from "@/lib/analytics";
 import { useAskArmed } from "@/lib/askArmed";
 import { CMDK_OPEN_EVENT, dispatchOpenAskJason, useEscape, useGlobalCmdK } from "@/lib/keyboard";
@@ -10,11 +13,11 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./CommandPalette.module.css";
 
-function runAction(action: PaletteAction, router: ReturnType<typeof useRouter>) {
+function runAction(action: PaletteAction, router: ReturnType<typeof useRouter>, cfg: ConfigApi) {
   switch (action.kind) {
     case "scroll-to": {
       if (typeof window === "undefined") return;
-      if (window.location.pathname === "/") {
+      if (splitLocalePath(window.location.pathname).path === "/") {
         const el = document.getElementById(action.targetId);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
         else window.location.hash = `#${action.targetId}`;
@@ -38,6 +41,27 @@ function runAction(action: PaletteAction, router: ReturnType<typeof useRouter>) 
     case "open-ask-jason":
       dispatchOpenAskJason();
       return;
+    case "config": {
+      const { state } = cfg;
+      switch (action.op) {
+        case "theme:dark":
+          return cfg.setTheme("dark");
+        case "theme:light":
+          return cfg.setTheme("light");
+        case "theme:contrast":
+          return cfg.setTheme("contrast");
+        case "toggle:lang":
+          return cfg.setLang(!state.langOn);
+        case "toggle:a11y":
+          return cfg.setSim(state.sim === "off" ? state.lastSim : "off");
+        case "toggle:inspect":
+          return cfg.setInspect(!state.inspect);
+        case "toggle:gates":
+          return cfg.setGates(!state.gatesOn);
+        case "toggle:ask":
+          return cfg.setAsk(!state.askJason);
+      }
+    }
   }
 }
 
@@ -49,6 +73,10 @@ export function CommandPalette() {
   const triggerRef = useRef<Element | null>(null);
   const router = useRouter();
   const askArmed = useAskArmed();
+  const askOn = useAskJasonEnabled();
+  const cfg = useConfig();
+  const { locale, chrome } = useLocale();
+  const paletteItems = useMemo(() => buildPaletteItems(chrome, locale), [chrome, locale]);
 
   const toggle = useCallback(() => setOpen((v) => !v), []);
   const close = useCallback(() => setOpen(false), []);
@@ -73,8 +101,7 @@ export function CommandPalette() {
       // That breaks list scrolling on iOS (keyboard masks gesture area) and
       // the palette is primarily a tap-to-navigate surface on mobile anyway.
       // Desktop users still get instant search-as-you-type focus.
-      const isTouch =
-        typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
+      const isTouch = typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
       if (!isTouch) {
         requestAnimationFrame(() => inputRef.current?.focus());
       }
@@ -130,18 +157,20 @@ export function CommandPalette() {
   const filtered = useMemo<CommandPaletteItem[]>(() => {
     const q = query.trim().toLowerCase();
     // "Ask Jason" appears only where the widget is available in this browser.
-    const items = paletteItems.filter((it) => it.action.kind !== "open-ask-jason" || askArmed);
+    const items = paletteItems.filter(
+      (it) => it.action.kind !== "open-ask-jason" || (askArmed && askOn),
+    );
     if (!q) return items;
     return items.filter((it) => `${it.label} ${it.group} ${it.hint}`.toLowerCase().includes(q));
-  }, [query, askArmed]);
+  }, [query, askArmed, askOn, paletteItems]);
 
   const run = useCallback(
     (item: CommandPaletteItem) => {
       setOpen(false);
       trackPaletteAction(item.group, item.label);
-      setTimeout(() => runAction(item.action, router), 50);
+      setTimeout(() => runAction(item.action, router, cfg), 50);
     },
-    [router],
+    [router, cfg],
   );
 
   const onInputKey = useCallback(
@@ -182,7 +211,7 @@ export function CommandPalette() {
       onClick={close}
       role="dialog"
       aria-modal="true"
-      aria-label="Command palette"
+      aria-label={chrome.palette.dialog}
     >
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: card-level onClick only stops propagation; all real key handling lives on the input */}
       <div className={styles.card} onClick={(e) => e.stopPropagation()}>
@@ -196,14 +225,14 @@ export function CommandPalette() {
             value={query}
             onChange={onQueryChange}
             onKeyDown={onInputKey}
-            placeholder="Search or jump to…"
+            placeholder={chrome.palette.placeholder}
             spellCheck={false}
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
             enterKeyHint="go"
             className={styles.input}
-            aria-label="Command palette search"
+            aria-label={chrome.palette.search}
             aria-activedescendant={filtered[idx] ? `cmdk-item-${idx}` : undefined}
             aria-controls="cmdk-list"
           />
@@ -211,16 +240,18 @@ export function CommandPalette() {
             type="button"
             className={styles.kbd}
             onClick={close}
-            aria-label="Close command palette"
+            aria-label={chrome.palette.close}
           >
-            esc
+            {chrome.palette.escape}
           </button>
         </div>
         <div className={styles.list} id="cmdk-list" role="listbox">
-          {groups.length === 0 && <div className={styles.empty}>No matches</div>}
+          {groups.length === 0 && <div className={styles.empty}>{chrome.palette.noMatches}</div>}
           {groups.map((g) => (
-            <div key={g.name} className={styles.group}>
-              <div className={styles.groupLabel}>{g.name}</div>
+            <div key={g.items[0]._i} className={styles.group}>
+              <div className={styles.groupLabel}>
+                {chrome.palette.groups[g.name as keyof typeof chrome.palette.groups] ?? g.name}
+              </div>
               {g.items.map((it) => (
                 <button
                   key={`${g.name}-${it.label}`}
@@ -240,9 +271,9 @@ export function CommandPalette() {
           ))}
         </div>
         <div className={styles.foot}>
-          <span>↑↓ navigate</span>
-          <span>⏎ select</span>
-          <span className={styles.footEnd}>built by hand · Next.js · view source</span>
+          <span>{chrome.palette.navigateHint}</span>
+          <span>{chrome.palette.selectHint}</span>
+          <span className={styles.footEnd}>{chrome.palette.credit}</span>
         </div>
       </div>
     </div>
