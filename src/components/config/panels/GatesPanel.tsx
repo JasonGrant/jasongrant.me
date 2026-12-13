@@ -10,8 +10,9 @@ import styles from "./Gates.module.css";
 import panel from "./Panels.module.css";
 
 // The Gates tab (contracts/gates.md): six live checks on this page, run on demand and paced so a
-// person can follow them, beside the release gates with the latest CI result. The CI request is
-// made only after the tab opens (research R9).
+// person can follow them, over a footer that says what every release must pass and how the latest
+// CI run went. GitHub reports one result for the whole run, so the footer claims no more than
+// that. The CI request is made only after the tab opens (research R9).
 export function GatesPanel() {
   const { config, locale, formatter: f } = useLocale();
   const { setGatesPass } = useConfig();
@@ -92,92 +93,67 @@ export function GatesPanel() {
       : g.idle;
 
   return (
-    <div className={styles.cols}>
-      <section aria-labelledby="gates-live">
-        <h3 id="gates-live" className={styles.h}>
-          {g.live}
-        </h3>
-        <div className={styles.runRow}>
-          <button type="button" className={styles.run} onClick={run} disabled={running}>
-            {g.run}
-          </button>
-          <progress
-            className={styles.progress}
-            max={CHECK_ORDER.length}
-            value={Math.max(0, Math.min(at, CHECK_ORDER.length))}
-            aria-label={g.live}
-          />
+    <div>
+      <div className={panel.head}>
+        <div>
+          <h3 className={panel.title}>{g.live}</h3>
+          <p className={styles.status} aria-live="polite">
+            {status}
+          </p>
         </div>
-        <p className={panel.status} aria-live="polite">
-          {status}
-        </p>
-        <ul className={styles.checks}>
-          {CHECK_ORDER.map((id, i) => {
-            const r = results[id];
-            const state = r
-              ? r.pass
-                ? "pass"
-                : "fail"
-              : running && at === i
-                ? "running"
-                : "pending";
-            return (
-              <li key={id} className={styles.check} data-state={state}>
-                <span className={styles.mark} aria-hidden="true">
-                  {state === "pass" ? "✓" : state === "fail" ? "✕" : ""}
+        <button type="button" className={styles.run} onClick={run} disabled={running}>
+          {g.run}
+        </button>
+      </div>
+      <progress
+        className={styles.progress}
+        max={CHECK_ORDER.length}
+        value={Math.max(0, Math.min(at, CHECK_ORDER.length))}
+        aria-label={g.live}
+      />
+      <ul className={styles.checks}>
+        {CHECK_ORDER.map((id, i) => {
+          const r = results[id];
+          const state = r
+            ? r.pass
+              ? "pass"
+              : "fail"
+            : running && at === i
+              ? "running"
+              : "pending";
+          return (
+            <li key={id} className={styles.check} data-state={state}>
+              <span className={styles.mark} aria-hidden="true">
+                {state === "pass" ? "✓" : state === "fail" ? "✕" : ""}
+              </span>
+              <span className={styles.label}>
+                <span className={styles.name}>{g.checks[id]}</span>
+                <span className={styles.threshold}>{g.thresholds[id]}</span>
+              </span>
+              <span className={styles.value}>
+                {r ? show(r) : ""}
+                <span className={panel.srOnly}>
+                  {" "}
+                  {state === "pass" ? g.pass : state === "fail" ? g.fail : g.pending}
                 </span>
-                <span className={styles.label}>
-                  <span className={styles.name}>{g.checks[id]}</span>
-                  <span className={styles.threshold}>{g.thresholds[id]}</span>
-                </span>
-                <span className={styles.value}>
-                  {r ? show(r) : ""}
-                  <span className={panel.srOnly}>
-                    {" "}
-                    {state === "pass" ? g.pass : state === "fail" ? g.fail : g.pending}
-                  </span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-      <section aria-labelledby="gates-release">
-        <h3 id="gates-release" className={styles.h}>
-          {g.release}
-        </h3>
-        <ul className={styles.release}>
-          <li>{g.releaseGates.lighthouse}</li>
-          <li>{g.releaseGates.axe}</li>
-          <li>{g.releaseGates.cls}</li>
-        </ul>
-        <p className={panel.status}>
-          {release === undefined ? (
-            ""
-          ) : release ? (
-            <>
-              {g.latest}:{" "}
-              {release.conclusion === "success"
-                ? g.latestOk
-                : release.conclusion === "failure"
-                  ? g.latestFail
-                  : "—"}
-              {" · "}
-              {new Intl.DateTimeFormat(f.tag, { dateStyle: "medium" }).format(
-                new Date(release.date),
-              )}
-              {" · "}
-              <a href={release.url} target="_blank" rel="noreferrer">
-                {g.viewRun}
-              </a>
-            </>
-          ) : (
-            g.latestUnavailable
-          )}
-        </p>
-        <p className={panel.note}>{g.note}</p>
-        <p className={panel.note}>{g.source}</p>
-      </section>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <footer className={styles.release}>
+        <p>{g.releaseRule}</p>
+        {release && release.conclusion !== "other" ? (
+          <p>
+            {release.conclusion === "success" ? g.latestOk : g.latestFail},{" "}
+            {new Intl.DateTimeFormat(f.tag, { dateStyle: "medium" }).format(new Date(release.date))}
+            {" · "}
+            <a href={release.url} target="_blank" rel="noreferrer">
+              {g.viewRun}
+            </a>
+          </p>
+        ) : null}
+      </footer>
     </div>
   );
 }

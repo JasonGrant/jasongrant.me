@@ -12,13 +12,20 @@ export interface CheckResult {
 }
 
 const TOOL = "[data-config-bar],[data-dock],[data-overlay]";
+/** Also left out of the layout-shift check (FR-025): the chat input and the blur around it
+ *  follow the bottom bar, for a moment longer than browsers credit to the visitor's click. The
+ *  name is neutral on purpose: the widget's own markers must not appear in a build without it
+ *  (scripts/check-ask-jason-bundle.mjs). */
+const CHAT = "[data-chat]";
+/** Recreated screens of other products: pictures, with their own type and headings. */
+const PICTURE = ".replicaFrame";
 
 function pageRoot(): HTMLElement {
   return (document.querySelector("[data-chrome-shell]") as HTMLElement) ?? document.body;
 }
 
 function visible(el: HTMLElement): boolean {
-  if (el.closest(TOOL) || el.closest("[hidden],[inert]")) return false;
+  if (el.closest(`${TOOL},${PICTURE}`) || el.closest("[hidden],[inert]")) return false;
   const cs = getComputedStyle(el);
   return cs.visibility !== "hidden" && cs.display !== "none" && el.getClientRects().length > 0;
 }
@@ -131,7 +138,11 @@ export function layoutShift(): Promise<number> {
         if (e.hadRecentInput) continue;
         const nodes = (e.sources ?? []).map((s) => s.node).filter(Boolean) as Node[];
         const inTool =
-          nodes.length > 0 && nodes.every((n) => (n as Element).parentElement?.closest?.(TOOL));
+          nodes.length > 0 &&
+          nodes.every((n) => {
+            const el = n instanceof Element ? n : n.parentElement;
+            return el?.closest(`${TOOL},${CHAT}`);
+          });
         if (!inTool) sum += e.value;
       }
     };

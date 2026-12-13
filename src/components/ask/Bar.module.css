@@ -179,19 +179,14 @@
   pointer-events: none;
 }
 
+/* The cursor is the text's own right edge. An element that followed the text would count as a
+   layout shift at every letter; a box that only grows does not move, so the page stays at 0. */
 .ghostText {
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* The cursor glyph paints only the left three eighths of its box; reserving just
-   that much leaves the question room to fit on a phone. */
-.caret {
-  flex: 0 0 auto;
-  width: 0.375em;
-  overflow: hidden;
-  margin-left: 1px;
-  color: var(--accent);
+  line-height: 1.2;
+  padding-right: 1px;
+  border-right: 0.375em solid var(--accent);
 }
 
 .button {

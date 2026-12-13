@@ -189,7 +189,12 @@ export default function Bar() {
 
   return (
     <>
-      <div className={styles.halo} data-open={open ? "true" : "false"} aria-hidden="true" />
+      <div
+        className={styles.halo}
+        data-chat
+        data-open={open ? "true" : "false"}
+        aria-hidden="true"
+      />
       {phone ? (
         // iPhones raise the keyboard only for a focus made inside the tap itself, and
         // on the first open the composer's code is still on its way. This field takes
@@ -206,6 +211,7 @@ export default function Bar() {
         ref={bar}
         className={styles.bar}
         data-ask-jason="bar"
+        data-chat
         data-open={open ? "true" : "false"}
         data-nudge={nudging ? "true" : "false"}
       >
@@ -248,7 +254,6 @@ export default function Bar() {
               {ghosting ? (
                 <span className={styles.ghost} aria-hidden="true">
                   <span className={styles.ghostText}>{ghost}</span>
-                  <span className={styles.caret}>▍</span>
                 </span>
               ) : null}
             </div>

@@ -95,7 +95,7 @@ export const config = {
     gates: {
       heading: "엔지니어링 품질을 릴리스 규칙으로 지킵니다.",
       where:
-        "이 사이트입니다. 릴리스하려면 Lighthouse 95점 이상, axe 위반 0건, 레이아웃 이동 0을 통과해야 합니다.",
+        "이 사이트입니다. 릴리스하려면 모든 주요 페이지에서 Lighthouse 95점 이상을 받고 axe 위반이 0건이어야 합니다.",
       more: [
         { kind: "link", label: "콜로폰", href: "/colophon", local: true },
         {
@@ -202,6 +202,8 @@ export const config = {
     color: "색상",
     spacing: "간격",
     grid: "그리드 표시",
+    gridShown: "그리드 표시됨",
+    gridHidden: "그리드 숨김",
     none: "없음",
     tagFor: "{name} 검사",
   },
@@ -234,19 +236,11 @@ export const config = {
     yes: "예",
     no: "아니요",
     outOf: "{total}개 중 {n}개",
-    release: "릴리스 게이트",
-    releaseGates: {
-      lighthouse: "Lighthouse: 모든 항목 95점 이상",
-      axe: "axe: 위반 0건",
-      cls: "레이아웃 이동: 모든 페이지에서 0",
-    },
-    latest: "최근 실행",
-    latestOk: "통과",
-    latestFail: "통과하지 못함",
-    latestUnavailable: "최근 실행을 확인할 수 없음",
+    releaseRule:
+      "모든 릴리스는 Lighthouse 95점 이상(사례 연구의 성능은 90점)을 받고 axe를 위반 없이 통과해야 합니다.",
+    latestOk: "최근 실행 통과",
+    latestFail: "최근 실행 통과하지 못함",
     viewRun: "실행 보기",
-    note: "모든 풀 리퀘스트에서 실행되며, 하나라도 기준에 못 미치면 병합이 차단됩니다.",
-    source: "이 탭을 열 때 GitHub에서 실행 상태를 가져옵니다.",
   },
   ask: {
     summaryOn: "켬",

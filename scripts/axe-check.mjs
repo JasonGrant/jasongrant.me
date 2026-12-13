@@ -59,8 +59,8 @@ const STATIC_URLS = [
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
 // Feature 010: every listed page and the two unlisted studies, in every language, in all three
-// themes, in six states of the configuration bar. 7 x 6 x 3 x 6 = 756 scans. `--locale fr`
-// runs one language's 108 (CI shards by language); with no flag every language runs.
+// themes, in seven states of the configuration bar. 7 x 6 x 3 x 7 = 882 scans. `--locale fr`
+// runs one language's 126 (CI shards by language); with no flag every language runs.
 const LOCALES = ["en", "fr", "de", "es", "pt", "it", "ko"];
 const PAGES = [
   "",
@@ -135,6 +135,11 @@ for (const locale of locales) {
           continue;
         }
         await scan(page, `${url} [${locale}, ${theme}, bar open]`);
+        // The deepest level shows content no other scan reaches; then back to the default.
+        const depth = page.locator("[data-config-bar] input[type=radio]");
+        await depth.nth(2).check({ force: true });
+        await scan(page, `${url} [${locale}, ${theme}, everything]`);
+        await depth.nth(1).check({ force: true });
         // Each tab, opened from its switch, scanned, then closed again.
         const switches = page.getByRole("switch");
         for (const [i, tab] of TABS.entries()) {

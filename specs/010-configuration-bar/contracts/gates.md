@@ -20,17 +20,10 @@ during; "6 of 6 passed in 2.8 s" after, formatted in the page's locale.
 
 ## Release gates
 
-| Gate | Pass rule |
-|------|-----------|
-| Lighthouse | 95 or higher in every category (studies per their exception) |
-| axe | Zero violations |
-| Layout shift | Zero, on every page |
+A footer under the six checks (two columns of three, one column on a phone; the run button is at
+the top right). It says what CI enforces: Lighthouse 95 or higher, 90 for performance on case
+studies, and no axe violations. Layout shift is not a CI gate, so it is not claimed. Beside it: how
+the latest run on `main` went, its date and a link. No run, no second sentence.
 
-Status comes from `GET https://api.github.com/repos/jasongrant/jasongrant.me/actions/workflows/quality.yml/runs?branch=main&status=completed&per_page=1`
-and that run's jobs endpoint. Shown: overall conclusion, date in the page's locale, a link to the
-run. Cached per session. On any error the thresholds show with "Latest run unavailable".
-
-Note under the list: these run on every pull request and block the merge if one misses.
-
-The request is made only after the visitor opens the Gates tab, never on page load. One line
-in the panel says the status is read from GitHub (research R9).
+The checks leave out the bar, the bottom bar, recreated product screens (`.replicaFrame`) and, for
+layout shift, the chat input (`[data-chat]`).

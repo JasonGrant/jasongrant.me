@@ -95,7 +95,7 @@ export const config = {
     gates: {
       heading: "Tratar a qualidade de engenharia como regra de release.",
       where:
-        "Este site. Um release precisa passar no Lighthouse 95+, no axe sem violações e com mudança de layout zero.",
+        "Este site. Um release precisa marcar 95+ no Lighthouse em cada página principal e passar no axe sem violações.",
       more: [
         { kind: "link", label: "Colofão", href: "/colophon", local: true },
         {
@@ -209,6 +209,8 @@ export const config = {
     color: "Cor",
     spacing: "Espaçamento",
     grid: "Mostrar a grade",
+    gridShown: "Grade visível",
+    gridHidden: "Grade oculta",
     none: "nenhum",
     tagFor: "Inspecionar {name}",
   },
@@ -241,19 +243,11 @@ export const config = {
     yes: "Sim",
     no: "Não",
     outOf: "{n} de {total}",
-    release: "Verificações de release",
-    releaseGates: {
-      lighthouse: "Lighthouse: 95 ou mais em todas as categorias",
-      axe: "axe: zero violações",
-      cls: "Mudança de layout: zero, em todas as páginas",
-    },
-    latest: "Última execução",
-    latestOk: "passou",
-    latestFail: "não passou",
-    latestUnavailable: "Última execução indisponível",
+    releaseRule:
+      "Cada release precisa marcar 95 ou mais no Lighthouse (90 em desempenho nos estudos de caso) e passar no axe sem violações.",
+    latestOk: "Última execução passou",
+    latestFail: "Última execução não passou",
     viewRun: "Ver a execução",
-    note: "Elas rodam em cada pull request e bloqueiam o merge se alguma falhar.",
-    source: "O status da execução é lido do GitHub quando você abre esta aba.",
   },
   ask: {
     summaryOn: "Ligado",

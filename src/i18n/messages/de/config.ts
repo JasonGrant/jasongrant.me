@@ -98,7 +98,7 @@ export const config = {
     gates: {
       heading: "Technische Qualität als Release-Regel durchsetzen.",
       where:
-        "Diese Website. Ein Release muss Lighthouse 95+, axe ohne Verstöße und null Layoutverschiebung bestehen.",
+        "Diese Website. Ein Release muss auf jeder Hauptseite Lighthouse 95+ erreichen und axe ohne Verstöße bestehen.",
       more: [
         { kind: "link", label: "Kolophon", href: "/colophon", local: true },
         {
@@ -212,6 +212,8 @@ export const config = {
     color: "Farbe",
     spacing: "Abstand",
     grid: "Raster zeigen",
+    gridShown: "Raster sichtbar",
+    gridHidden: "Raster ausgeblendet",
     none: "keine",
     tagFor: "{name} untersuchen",
   },
@@ -244,19 +246,11 @@ export const config = {
     yes: "Ja",
     no: "Nein",
     outOf: "{n} von {total}",
-    release: "Release-Prüfungen",
-    releaseGates: {
-      lighthouse: "Lighthouse: 95 oder höher in jeder Kategorie",
-      axe: "axe: keine Verstöße",
-      cls: "Layoutverschiebung: null, auf jeder Seite",
-    },
-    latest: "Letzter Lauf",
-    latestOk: "bestanden",
-    latestFail: "nicht bestanden",
-    latestUnavailable: "Letzter Lauf nicht verfügbar",
+    releaseRule:
+      "Jedes Release muss bei Lighthouse mindestens 95 erreichen (90 bei der Performance von Fallstudien) und axe ohne Verstöße bestehen.",
+    latestOk: "Letzter Lauf bestanden",
+    latestFail: "Letzter Lauf nicht bestanden",
     viewRun: "Lauf ansehen",
-    note: "Sie laufen bei jedem Pull Request und blockieren den Merge, wenn eine durchfällt.",
-    source: "Den Status liest die Seite beim Öffnen dieses Tabs von GitHub.",
   },
   ask: {
     summaryOn: "An",

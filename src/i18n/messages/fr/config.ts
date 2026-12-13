@@ -96,7 +96,7 @@ export const config = {
     gates: {
       heading: "Tenir la qualité d’ingénierie comme règle de mise en production.",
       where:
-        "Ce site. Une version doit obtenir 95 ou plus à Lighthouse, zéro violation avec axe et zéro décalage de mise en page.",
+        "Ce site. Une version doit obtenir 95 ou plus à Lighthouse sur chaque page principale et zéro violation avec axe.",
       more: [
         { kind: "link", label: "Colophon", href: "/colophon", local: true },
         {
@@ -205,6 +205,8 @@ export const config = {
     color: "Couleur",
     spacing: "Espacement",
     grid: "Afficher la grille",
+    gridShown: "Grille affichée",
+    gridHidden: "Grille masquée",
     none: "aucun",
     tagFor: "Inspecter {name}",
   },
@@ -237,19 +239,11 @@ export const config = {
     yes: "Oui",
     no: "Non",
     outOf: "{n} sur {total}",
-    release: "Contrôles de mise en production",
-    releaseGates: {
-      lighthouse: "Lighthouse : 95 ou plus dans chaque catégorie",
-      axe: "axe : zéro violation",
-      cls: "Décalage de mise en page : zéro, sur chaque page",
-    },
-    latest: "Dernière exécution",
-    latestOk: "réussie",
-    latestFail: "non réussie",
-    latestUnavailable: "Dernière exécution indisponible",
+    releaseRule:
+      "Chaque mise en production doit obtenir au moins 95 sur Lighthouse (90 en performance pour les études de cas) et passer axe sans aucune violation.",
+    latestOk: "Dernière exécution réussie",
+    latestFail: "Dernière exécution non réussie",
     viewRun: "Voir l’exécution",
-    note: "Ils tournent à chaque pull request et bloquent la fusion si l’un échoue.",
-    source: "L’état est lu sur GitHub à l’ouverture de cet onglet.",
   },
   ask: {
     summaryOn: "Activé",

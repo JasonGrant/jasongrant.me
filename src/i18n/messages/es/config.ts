@@ -93,7 +93,7 @@ export const config = {
     gates: {
       heading: "Mantener la calidad de ingeniería como regla de publicación.",
       where:
-        "Este sitio. Una versión debe pasar Lighthouse 95+, axe con cero infracciones y cero cambios de diseño.",
+        "Este sitio. Una versión debe obtener 95+ en Lighthouse en cada página principal y pasar axe con cero infracciones.",
       more: [
         { kind: "link", label: "Colofón", href: "/colophon", local: true },
         {
@@ -207,6 +207,8 @@ export const config = {
     color: "Color",
     spacing: "Espaciado",
     grid: "Mostrar la cuadrícula",
+    gridShown: "Cuadrícula visible",
+    gridHidden: "Cuadrícula oculta",
     none: "ninguno",
     tagFor: "Inspeccionar {name}",
   },
@@ -239,19 +241,11 @@ export const config = {
     yes: "Sí",
     no: "No",
     outOf: "{n} de {total}",
-    release: "Controles de publicación",
-    releaseGates: {
-      lighthouse: "Lighthouse: 95 o más en cada categoría",
-      axe: "axe: cero infracciones",
-      cls: "Cambio de diseño: cero, en cada página",
-    },
-    latest: "Última ejecución",
-    latestOk: "superada",
-    latestFail: "no superada",
-    latestUnavailable: "Última ejecución no disponible",
+    releaseRule:
+      "Cada publicación debe obtener 95 o más en Lighthouse (90 en rendimiento en los casos de estudio) y pasar axe sin infracciones.",
+    latestOk: "Última ejecución superada",
+    latestFail: "Última ejecución no superada",
     viewRun: "Ver la ejecución",
-    note: "Se ejecutan en cada pull request y bloquean la fusión si alguno no se cumple.",
-    source: "El estado de la ejecución se lee de GitHub al abrir esta pestaña.",
   },
   ask: {
     summaryOn: "Sí",

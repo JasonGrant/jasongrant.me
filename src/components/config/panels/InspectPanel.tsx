@@ -1,18 +1,20 @@
 "use client";
 
 import { useLocale } from "@/i18n/context";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useConfig } from "../ConfigProvider";
+import { Switch } from "../Switch";
 import { type Described, describe } from "../inspectTokens";
 import styles from "./Panels.module.css";
 
 // The Inspect tab: an empty state until a component is chosen, then its file, props, size, type,
 // colour and spacing from computed styles mapped back to token names, refreshed on a theme
-// change, with a "Show the grid" checkbox (FR-023).
+// change. The grid switch sits at the top right and its text says which state it is in (FR-023).
 export function InspectPanel() {
   const { config } = useLocale();
   const t = config.inspect;
   const { state, setGrid } = useConfig();
+  const gridId = useId();
   const [info, setInfo] = useState<{
     name: string;
     file: string;
@@ -45,10 +47,21 @@ export function InspectPanel() {
 
   return (
     <div>
+      <div className={styles.head}>
+        {info ? (
+          <h3 className={styles.title} lang="en">
+            {info.name}
+          </h3>
+        ) : (
+          <p className={styles.title}>{t.empty}</p>
+        )}
+        <div className={styles.gridToggle}>
+          <label htmlFor={gridId}>{state.grid ? t.gridShown : t.gridHidden}</label>
+          <Switch id={gridId} on={state.grid} onToggle={setGrid} label={t.grid} />
+        </div>
+      </div>
       {info ? (
         <dl className={styles.facts}>
-          <dt>{info.name}</dt>
-          <dd />
           <dt>{t.file}</dt>
           <dd>
             <code>{info.file}</code>
@@ -79,13 +92,7 @@ export function InspectPanel() {
                 ))}
           </dd>
         </dl>
-      ) : (
-        <p className={styles.narration}>{t.empty}</p>
-      )}
-      <label className={styles.check}>
-        <input type="checkbox" checked={state.grid} onChange={(e) => setGrid(e.target.checked)} />
-        <span>{t.grid}</span>
-      </label>
+      ) : null}
     </div>
   );
 }

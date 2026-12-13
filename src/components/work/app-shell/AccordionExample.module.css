@@ -37,7 +37,7 @@
   background: transparent;
   color: var(--ink-mute);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-meta);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
@@ -83,7 +83,8 @@
   padding: 5px var(--sp-2);
   border-right: 1px solid var(--ink);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--fs-meta);
+  line-height: 1;
   color: var(--ink);
   text-align: center;
 }
@@ -113,7 +114,8 @@
   padding: 0 var(--sp-2);
   border: 1px solid var(--ink);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--fs-meta);
+  line-height: 1;
   color: var(--ink);
 }
 

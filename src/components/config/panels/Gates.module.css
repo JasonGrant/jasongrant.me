@@ -1,24 +1,7 @@
-.cols {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 24px 40px;
-}
-
-@media (max-width: 767px) {
-  .cols {
-    grid-template-columns: 1fr;
-  }
-}
-
-.h {
-  margin: 0 0 10px;
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  font-weight: 500;
-  color: var(--ink);
-}
-
+/* Six live checks in two columns of three, read down then across, with one thin line for the
+   run's progress, and the release gates as a footer. */
 .run {
+  flex: none;
   padding: 6px 14px;
   border: 0;
   border-radius: 6px;
@@ -49,24 +32,50 @@
   font-weight: 500;
 }
 
-.runRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.status {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
 }
 
 .progress {
-  flex: 1;
-  height: 6px;
-  accent-color: var(--accent);
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: 12px;
+  border: 0;
+  background: var(--rule);
 }
 
-.checks,
-.release {
+.progress::-webkit-progress-bar {
+  background: var(--rule);
+}
+
+.progress::-webkit-progress-value {
+  background: var(--accent);
+  transition: width 300ms ease;
+}
+
+.progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.checks {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: 40px;
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: var(--fs-meta);
+}
+
+@media (max-width: 767px) {
+  .checks {
+    display: block;
+  }
 }
 
 .check {
@@ -115,9 +124,21 @@
   font-weight: 500;
 }
 
-.release li {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--rule);
+.release {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 14px;
+  color: var(--ink-soft);
+}
+
+.release p {
+  margin: 0;
+}
+
+.release a {
+  color: var(--accent);
 }
 
 @keyframes spin {
@@ -129,5 +150,9 @@
 @media (prefers-reduced-motion: reduce) {
   .check[data-state="running"] .mark {
     animation: none;
+  }
+
+  .progress::-webkit-progress-value {
+    transition: none;
   }
 }

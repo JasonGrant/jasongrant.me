@@ -9,6 +9,7 @@ import styles from "./ConfigBar.module.css";
 import { useConfig } from "./ConfigProvider";
 import { DepthDial } from "./DepthDial";
 import { InfoPopover, type PopoverContent } from "./InfoPopover";
+import { Switch } from "./Switch";
 import { THEMES, type Theme } from "./types";
 
 // The right-hand configuration bar (contracts/config-bar.md): 296px, docked from 1100px with
@@ -71,17 +72,7 @@ function SwitchRow({
       askRow={askRow}
       on={on}
     >
-      <button
-        type="button"
-        role="switch"
-        aria-checked={on}
-        aria-labelledby={id}
-        className={styles.switch}
-        data-on={on}
-        onClick={() => onToggle(!on)}
-      >
-        <span className={styles.knob} aria-hidden="true" />
-      </button>
+      <Switch on={on} onToggle={onToggle} labelledBy={id} />
     </Row>
   );
 }

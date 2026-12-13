@@ -103,6 +103,36 @@
   color: var(--ink-soft);
 }
 
+/* The first line of a panel: what it is on the left, its one control at the top right. */
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 26px;
+  overflow-wrap: anywhere;
+}
+
+.gridToggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
+}
+
+.gridToggle label {
+  cursor: pointer;
+}
+
 .status {
   margin: 0 0 12px;
   color: var(--ink-soft);
@@ -169,8 +199,8 @@
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 4px 16px;
-  margin: 0 0 12px;
+  gap: 4px 24px;
+  margin: 10px 0 0;
   font-size: var(--fs-meta);
   line-height: 1.5;
 }
@@ -193,11 +223,4 @@
 .chip {
   display: inline-block;
   margin: 0 12px 2px 0;
-}
-
-.check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
 }

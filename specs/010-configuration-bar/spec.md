@@ -334,8 +334,10 @@ in the feature's contracts folder.
   progress bar, and report pass or fail against stated thresholds.
 - **FR-025**: The layout-shift check MUST count page content only and ignore the bar, bottom bar,
   popovers and 009's chat.
-- **FR-026**: Release gates MUST show thresholds and the conclusion and date of the latest Quality
-  Gates run on `main`, linked to the run. If unavailable, the thresholds still show.
+- **FR-026**: A footer MUST state what every release has to pass, as CI enforces it, with the
+  conclusion and date of the latest Quality Gates run on `main`, linked to the run. GitHub reports
+  one result for the whole run, so nothing is shown per gate. If the run is unavailable, the rule
+  still shows. (Changed 2026-12-12; it was a list of three gates, two of them misstated.)
 
 **Ask Jason**
 

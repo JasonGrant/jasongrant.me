@@ -44,7 +44,7 @@
 |-----|---------|
 | Language | Segmented control (English first, then the six others), then one table: locales as rows, formats as columns (number, percent, plural, date, range, list, compact number, currency). The page's locale row is in the accent colour and `aria-current`. Column widths are fixed, so only the words change between languages. |
 | Accessibility | Segmented control (color vision, 200% zoom, more contrast, keyboard, screen reader), "Simulation" label and mode name, one narration sentence, one "What I did" line, mode tools (color-vision subtype; Previous and Next; screen-reader caption, Next heading, Next link, Speak aloud). No Stop button. |
-| Inspect | Empty state until a component is selected, then file, props, size, type, color and spacing. "Show the grid" checkbox. |
+| Inspect | Empty state until a component is selected, then file, props, size, type, color and spacing. The grid is a switch at the top right whose text says "Grid shown" or "Grid hidden". The label column keeps its width whatever is selected. |
 | Gates | Left: "Checks on this page", Run the gates, progress bar and status, six checks with threshold and value. Right: release gates with thresholds and the latest CI run. |
 
 ## Height
