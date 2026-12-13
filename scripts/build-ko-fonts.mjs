@@ -57,7 +57,8 @@ for (const fam of FAMILIES) {
   );
   writeFileSync(join(OUT, file), bin);
   console.log(`${file}: ${(bin.length / 1024).toFixed(1)} KB`);
-  css += `@font-face {\n  font-family: "${fam.name}";\n  font-style: normal;\n  font-weight: ${weight};\n  font-display: optional;\n  src: url(/fonts/ko/${file}) format("woff2");\n}\n`;
+  // Not the installed font's name: see html:lang(ko) in src/styles/globals.css.
+  css += `@font-face {\n  font-family: "${fam.name} Web";\n  font-style: normal;\n  font-weight: ${weight};\n  font-display: optional;\n  src: url(/fonts/ko/${file}) format("woff2");\n}\n`;
 }
 writeFileSync(join(OUT, "ko.css"), css);
 console.log(`wrote ${join(OUT, "ko.css")}`);

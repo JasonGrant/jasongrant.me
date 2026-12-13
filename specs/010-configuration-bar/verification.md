@@ -44,6 +44,19 @@ API) served locally. CI and the Vercel preview run the same checks; the manual p
 
 The layout shift from the chat cursor, listed above as a known gap, is fixed at its source.
 
+**First CI run: mobile Lighthouse failed in five of seven languages (performance only). Two causes:**
+
+- On load, the provider wrote its defaults to `<html>` before reading the stored and system theme,
+  so a light-theme visitor saw light, dark, then a fade to light across the whole page. Nothing
+  writes to `<html>` now until the choices are read (`ready` in `ConfigProvider`).
+- The Korean fallback stack names the installed font "Noto Serif KR", which was also the web font's
+  name, so devices without an Apple or Windows Korean font (Android, Linux, CI) fetched 173 KB on
+  the first view. The web fonts are now named "Noto Serif KR Web" and "Noto Sans KR Web".
+
+Measured locally at CI speed (benchmark index about 2,450, 4x slowdown): listed pages 96 to 97,
+studies 91 to 92, total blocking time mostly under 50 ms (in CI it was up to 322 ms on listed
+pages and 605 ms on a study). `main` scores 98 on home.
+
 **Open:**
 
 - Between 1100 and 1440 px the docked bar covers part of the wide study sections, including a

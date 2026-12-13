@@ -55,6 +55,9 @@ export interface ConfigState {
   overlayOpen: boolean;
   /** The Ask Jason panel or sheet is open; the bar is inert while it is. */
   chatOpen: boolean;
+  /** The stored choices have been read. Until then nothing here may write to <html>: the
+   *  pre-paint script has already set it, and the defaults would undo that for a frame. */
+  ready: boolean;
 }
 
 const initial: ConfigState = {
@@ -75,6 +78,7 @@ const initial: ConfigState = {
   hidden: false,
   overlayOpen: false,
   chatOpen: false,
+  ready: false,
 };
 
 // The state of the tree on screen, for the next one to start from when the language changes.
@@ -84,7 +88,7 @@ let live: { locale: LocaleCode; state: ConfigState } | null = null;
 function handedOver(locale: LocaleCode): ConfigState | null {
   if (!live || live.locale === locale) return null;
   // Results and selections point at the old page's elements.
-  return { ...live.state, selected: null, gatesPass: null, chatOpen: false };
+  return { ...live.state, selected: null, gatesPass: null, chatOpen: false, ready: true };
 }
 
 type Action =
@@ -123,7 +127,7 @@ function removeTab(dock: DockState, id: DockTabId): DockState {
 function reducer(s: ConfigState, a: Action): ConfigState {
   switch (a.type) {
     case "hydrate":
-      return { ...s, ...a.patch };
+      return { ...s, ...a.patch, ready: true };
     case "depth":
       return { ...s, depth: a.depth };
     case "theme":
@@ -259,7 +263,6 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, locale, (l) => handedOver(l) ?? initial);
   const [switching, startSwitch] = useTransition();
   const [target, setTarget] = useState<LocaleCode | null>(null);
-  const hydrated = useRef(false);
 
   useEffect(() => {
     live = { locale, state };
@@ -267,10 +270,7 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
 
   // Read what the pre-paint script left behind, unless another language handed its state over.
   useEffect(() => {
-    if (resumed) {
-      hydrated.current = true;
-      return;
-    }
+    if (resumed) return;
     const html = document.documentElement;
     const ls = store();
     const ss = session();
@@ -283,14 +283,13 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
     const last = ss?.getItem(KEY_LAST_SIM) as SimulationId | null;
     if (last) patch.lastSim = last;
     dispatch({ type: "hydrate", patch });
-    hydrated.current = true;
   }, [resumed]);
 
   // Theme reaches the page through <html data-site-theme>. A short data-theme-fade window lets
   // colours ease for 180ms (FR-012); a visitor's pick is stored, a simulation's is not.
   const lastTheme = useRef<Theme | null>(null);
   useEffect(() => {
-    if (!hydrated.current) return;
+    if (!state.ready) return;
     const html = document.documentElement;
     if (lastTheme.current !== null && lastTheme.current !== state.theme) {
       html.setAttribute("data-theme-fade", "");
@@ -305,21 +304,21 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
         "content",
         getComputedStyle(html).getPropertyValue("--theme-color").trim() || "#15120d",
       );
-  }, [state.theme]);
+  }, [state.theme, state.ready]);
 
   useEffect(() => {
-    if (!hydrated.current) return;
+    if (!state.ready) return;
     const html = document.documentElement;
     if (state.askJason) html.removeAttribute("data-ask");
     else html.setAttribute("data-ask", "off");
-  }, [state.askJason]);
+  }, [state.askJason, state.ready]);
 
   useEffect(() => {
-    if (!hydrated.current) return;
+    if (!state.ready) return;
     const html = document.documentElement;
     if (state.hidden) html.setAttribute("data-bar", "hidden");
     else html.removeAttribute("data-bar");
-  }, [state.hidden]);
+  }, [state.hidden, state.ready]);
 
   useEffect(() => {
     session()?.setItem(KEY_LAST_SIM, state.lastSim);

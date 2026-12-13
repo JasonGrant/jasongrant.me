@@ -95,10 +95,11 @@ html:lang(ko) {
     var(--font-funnel-sans, system-ui, sans-serif);
 }
 
-/* Once the web fonts are cached (KoreanFonts, after the first view) they lead the stack. */
+/* Once the web fonts are cached (KoreanFonts, after the first view) they lead the stack. Their
+   names end in "Web" so that the stack above, which names installed fonts, never fetches them. */
 html:lang(ko).ko-fonts {
-  --font-display: "Noto Serif KR", "AppleMyungjo", "Batang", var(--font-petrona, serif);
-  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+  --font-display: "Noto Serif KR Web", "AppleMyungjo", "Batang", var(--font-petrona, serif);
+  --font-body: "Noto Sans KR Web", "Apple SD Gothic Neo", "Malgun Gothic",
     var(--font-funnel-sans, system-ui, sans-serif);
 }
 

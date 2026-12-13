@@ -83,7 +83,7 @@ export function describe(el: HTMLElement): Described {
     type: {
       value: cs.fontSize,
       token: typeToken(cs.fontSize),
-      family: cs.fontFamily.split(",")[0].replace(/["']/g, "").trim(),
+      family: cs.fontFamily.split(",")[0].replace(/["']/g, "").trim().replace(/ Web$/, ""),
     },
     color: {
       text: { value: cs.color, token: colorToken(cs.color) },
