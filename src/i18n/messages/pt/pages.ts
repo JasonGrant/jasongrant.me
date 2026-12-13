@@ -64,7 +64,7 @@ export const home = {
     "construindo <wren>Wren</wren> e <olllo>Olllo</olllo> @ Hypoth",
     "escrevendo a <substack>Designing Forward</substack> no Substack",
   ],
-  updated: (f: Formatter) => `atualizado em ${f.monthYear(2026, 5).toLowerCase()}`,
+  updated: (f: Formatter) => `Atualizado em ${f.monthYear(2026, 5)}`,
   workHeading: "Trabalhos selecionados",
   writingHeading: "Textos selecionados",
   allWriting: "Todos os textos no Substack",

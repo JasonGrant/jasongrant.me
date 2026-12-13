@@ -27,7 +27,7 @@ export function Header({ onClose }: { onClose: () => void }) {
           onClick={onClose}
           aria-label={ask.closeChat}
         >
-          esc
+          Esc
         </button>
       </div>
       <p id="ask-disclosure" className={styles.disclosure}>

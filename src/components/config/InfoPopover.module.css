@@ -71,8 +71,6 @@
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .heading {

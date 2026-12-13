@@ -51,9 +51,7 @@
 .reporting {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.06em;
   color: var(--ink-mute);
-  text-transform: uppercase;
   margin-top: 2px;
 }
 
@@ -61,9 +59,7 @@
 .stage {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.06em;
   color: var(--ink-mute);
-  text-transform: uppercase;
   margin-top: 2px;
 }
 
@@ -130,8 +126,6 @@
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--ink-mute);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 @media (max-width: 720px) {

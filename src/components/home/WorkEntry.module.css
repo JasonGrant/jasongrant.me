@@ -52,9 +52,7 @@
 .stage {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.06em;
   color: var(--ink-mute);
-  text-transform: uppercase;
   margin-top: 2px;
 }
 
@@ -91,8 +89,6 @@
 .links a {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--accent);
   border-bottom: 1px solid var(--accent-soft);
   padding-bottom: 1px;
@@ -106,8 +102,6 @@
 .links .pending {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-mute);
   border-bottom: 1px solid var(--rule);
   padding-bottom: 1px;
@@ -125,8 +119,6 @@
 .sublistLabel {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--ink-mute);
   margin-bottom: -4px;
 }

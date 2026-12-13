@@ -45,8 +45,6 @@
 .date {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.06em;
   color: var(--ink-mute);
-  text-transform: uppercase;
   white-space: nowrap;
 }

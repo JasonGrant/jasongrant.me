@@ -81,7 +81,7 @@ export function AccordionExample() {
           ))}
         </div>
         <div className={styles.contentSliver} style={{ flexGrow: available }}>
-          <span className={styles.frameTag}>selected category</span>
+          <span className={styles.frameTag}>Selected category</span>
         </div>
       </div>
 

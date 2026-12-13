@@ -61,8 +61,6 @@
   margin: 0 0 var(--sp-2);
   font-family: var(--font-mono);
   font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-mute);
 }
 
@@ -152,8 +150,6 @@
   overflow: hidden;
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--ink);
 }
 

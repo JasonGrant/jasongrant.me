@@ -248,7 +248,7 @@ export function CommandPalette() {
         <div className={styles.list} id="cmdk-list" role="listbox">
           {groups.length === 0 && <div className={styles.empty}>{chrome.palette.noMatches}</div>}
           {groups.map((g) => (
-            <div key={g.name} className={styles.group}>
+            <div key={g.items[0]._i} className={styles.group}>
               <div className={styles.groupLabel}>
                 {chrome.palette.groups[g.name as keyof typeof chrome.palette.groups] ?? g.name}
               </div>

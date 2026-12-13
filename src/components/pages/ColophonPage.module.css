@@ -38,8 +38,6 @@
 .label {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--ink-mute);
   display: block;
   margin-bottom: 8px;
@@ -64,8 +62,6 @@
 .dl dt {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--ink-mute);
   align-self: baseline;
 }
