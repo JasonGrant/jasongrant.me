@@ -29,11 +29,11 @@ of their own. Unlisted routes stay out, as today.
 
 ## Switching language
 
-Picking a locale navigates to the same route in that locale, preserving the hash. English and
-the localized tree have different root layouts, so this is a full page load (research R1).
-Theme persists through `localStorage`. Open tabs, the front tab and the minimized flag are
-carried in `sessionStorage` for that one navigation, and focus returns to the chosen language
-option (research R17). Depth resets to 1.
+Picking a locale navigates to the same route in that locale, preserving the hash. The
+route trees share a pass-through top layout (`src/app/layout.tsx`), so this happens in place,
+with no page load, and keeps the scroll position (research R1, changed 2026-12-12). Theme,
+depth, open tabs and running tools are handed over in memory, and focus returns to the chosen
+language option (research R17). Opening the Language tab prefetches the other six languages.
 
 Turning Language off, or following "View the original", navigates to the English path.
 

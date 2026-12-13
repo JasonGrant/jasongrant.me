@@ -29,7 +29,6 @@ export interface Formatter {
   unit(value: number, unit: string, display?: "long" | "short" | "narrow"): string;
   currency(value: number, currency: string): string;
   compact(value: number): string;
-  compactCurrency(value: number, currency: string): string;
   /** "Q3 2026", "T3 2026", "2026년 3분기". */
   quarter(q: 1 | 2 | 3 | 4, year: number): string;
   /** "Q3", "T3", "3분기". */
@@ -91,13 +90,6 @@ export function createFormatter(code: LocaleCode): Formatter {
       new Intl.NumberFormat(tag, { style: "currency", currency }).format(value),
     compact: (value) =>
       new Intl.NumberFormat(tag, { notation: "compact", maximumFractionDigits: 1 }).format(value),
-    compactCurrency: (value, currency) =>
-      new Intl.NumberFormat(tag, {
-        style: "currency",
-        currency,
-        notation: "compact",
-        maximumFractionDigits: 1,
-      }).format(value),
     quarter: (q, year) => locale.quarter(q, year),
     quarterShort: (q) => locale.quarterShort(q),
     wordCount: (text) => {

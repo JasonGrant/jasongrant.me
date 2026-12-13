@@ -14,10 +14,11 @@
   z-index: 19;
   left: 0;
   /* Centred over the page column, not under the configuration bar (--bar-w is 0 without it),
-     and above the bottom bar (--dock-h), easing with it (spec 010, ask-jason-toggle.md). */
+     and above the bottom bar (--dock-h). The transition has the bottom bar's own duration and
+     curve (DOCK_MOTION in BottomBar.tsx), so they move together (ask-jason-toggle.md). */
   right: var(--bar-w, 0px);
   bottom: calc(24px + var(--dock-h, 0px) - var(--reach));
-  transition: bottom 320ms ease;
+  transition: bottom 320ms cubic-bezier(0.32, 0.72, 0, 1);
   margin-inline: auto;
   width: calc(min(440px, 100% - var(--bar-w, 0px) - 32px) + 2 * var(--reach));
   height: calc(48px + 2 * var(--reach));
@@ -99,7 +100,7 @@
   background: var(--bg-elev);
   color: var(--ink);
   font-family: var(--font-body);
-  transition: border-color 300ms ease, bottom 320ms ease;
+  transition: border-color 300ms ease, bottom 320ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* The ring sits on the bar's own border, with no gap between them. */

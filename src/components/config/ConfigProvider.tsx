@@ -3,19 +3,27 @@
 import { useLocale } from "@/i18n/context";
 import type { LocaleCode } from "@/i18n/locales";
 import { localizedPath, splitLocalePath } from "@/i18n/paths";
-import { createContext, useContext, useEffect, useMemo, useReducer, useRef } from "react";
+import { useRouter } from "next/navigation";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 import type { CvdKind, Depth, DockTabId, SimulationId, Theme } from "./types";
 
 // The bar's state, persistence and transitions (data-model.md). One reducer; effects write the
-// few things that must reach the page itself (theme, Ask Jason, hidden bar) and the one thing
-// that survives a language change (the open tabs).
+// few things that must reach the page itself (theme, Ask Jason, hidden bar). A language change
+// mounts a new tree in place, so the whole state is handed over in memory (research R17).
 
 const KEY_THEME = "jg.theme";
 const KEY_ASK = "jg.ask";
 const KEY_BAR = "jg.bar";
 const KEY_LAST_SIM = "jg.lastSim";
-const KEY_DOCK = "jg.dock";
-export const KEY_LANG_FOCUS = "jg.langFocus";
 
 export interface DockState {
   order: DockTabId[];
@@ -67,6 +75,16 @@ const initial: ConfigState = {
   overlayOpen: false,
   chatOpen: false,
 };
+
+// The state of the tree on screen, for the next one to start from when the language changes.
+// Only effects write it, so it is always null on the server and while hydrating.
+let live: { locale: LocaleCode; state: ConfigState } | null = null;
+
+function handedOver(locale: LocaleCode): ConfigState | null {
+  if (!live || live.locale === locale) return null;
+  // Results and selections point at the old page's elements.
+  return { ...live.state, selected: null, gatesPass: null, chatOpen: false };
+}
 
 type Action =
   | { type: "hydrate"; patch: Partial<ConfigState> }
@@ -195,6 +213,10 @@ export interface ConfigApi {
   setLang: (on: boolean) => void;
   /** Navigate to the same route in another language. */
   goLocale: (code: LocaleCode) => void;
+  /** The language being switched to, until its page is on screen. */
+  nextLocale: LocaleCode | null;
+  /** This tree took over from another language, so nothing should animate in. */
+  resumed: boolean;
   setSim: (s: SimulationId | "off") => void;
   setCvd: (c: CvdKind) => void;
   setInspect: (on: boolean) => void;
@@ -230,14 +252,24 @@ function session(): Storage | null {
 }
 
 export function ConfigProvider({ children }: { children: React.ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, initial);
   const { locale } = useLocale();
+  const router = useRouter();
+  const [resumed] = useState(() => handedOver(locale) !== null);
+  const [state, dispatch] = useReducer(reducer, locale, (l) => handedOver(l) ?? initial);
+  const [switching, startSwitch] = useTransition();
+  const [target, setTarget] = useState<LocaleCode | null>(null);
   const hydrated = useRef(false);
-  const stateRef = useRef(state);
-  stateRef.current = state;
 
-  // Read what the pre-paint script and the previous page left behind.
   useEffect(() => {
+    live = { locale, state };
+  }, [locale, state]);
+
+  // Read what the pre-paint script left behind, unless another language handed its state over.
+  useEffect(() => {
+    if (resumed) {
+      hydrated.current = true;
+      return;
+    }
     const html = document.documentElement;
     const ls = store();
     const ss = session();
@@ -249,20 +281,9 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
     };
     const last = ss?.getItem(KEY_LAST_SIM) as SimulationId | null;
     if (last) patch.lastSim = last;
-    const carried = ss?.getItem(KEY_DOCK);
-    if (carried) {
-      ss?.removeItem(KEY_DOCK);
-      try {
-        const d = JSON.parse(carried) as DockState & { langOn?: boolean };
-        patch.dock = { order: d.order, front: d.front, min: d.min };
-        patch.langOn = d.order.includes("lang");
-      } catch {
-        // ignore a malformed value
-      }
-    }
     dispatch({ type: "hydrate", patch });
     hydrated.current = true;
-  }, []);
+  }, [resumed]);
 
   // Theme reaches the page through <html data-site-theme>. A short data-theme-fade window lets
   // colours ease for 180ms (FR-012); a visitor's pick is stored, a simulation's is not.
@@ -325,22 +346,19 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
     if (window.matchMedia("(max-width: 767px)").matches) dispatch({ type: "min", min: true });
   }, [state.chatOpen]);
 
-  const actions = useMemo<Omit<ConfigApi, "state">>(() => {
+  const actions = useMemo<Omit<ConfigApi, "state" | "nextLocale" | "resumed">>(() => {
+    // The same route in another language, in place: the page keeps its scroll position.
     const goTo = (code: LocaleCode) => {
-      const s = stateRef.current;
-      // The open tabs ride through the navigation once (research R17).
-      session()?.setItem(KEY_DOCK, JSON.stringify(s.dock));
-      session()?.setItem(KEY_LANG_FOCUS, code);
       const { path } = splitLocalePath(window.location.pathname);
-      window.location.assign(`${localizedPath(code, path)}${window.location.hash}`);
+      setTarget(code);
+      startSwitch(() => {
+        router.push(`${localizedPath(code, path)}${window.location.hash}`, { scroll: false });
+      });
     };
     const setLang = (on: boolean) => {
       dispatch({ type: "lang", on });
-      if (!on && locale !== "en") {
-        // Off returns to the English page; the tab goes with it.
-        const { path } = splitLocalePath(window.location.pathname);
-        window.location.assign(`${localizedPath("en", path)}${window.location.hash}`);
-      }
+      // Off returns to the English page; the tab goes with it.
+      if (!on && locale !== "en") goTo("en");
     };
     const docked = () => window.matchMedia("(min-width: 1100px)").matches;
     return {
@@ -389,9 +407,13 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
         }
       },
     };
-  }, [locale]);
+  }, [locale, router]);
 
-  const value = useMemo<ConfigApi>(() => ({ ...actions, state }), [actions, state]);
+  const nextLocale = switching ? target : null;
+  const value = useMemo<ConfigApi>(
+    () => ({ ...actions, state, nextLocale, resumed }),
+    [actions, state, nextLocale, resumed],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

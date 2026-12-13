@@ -3,6 +3,7 @@
 import { inspectable } from "@/components/config/inspectable";
 import { useLocale } from "@/i18n/context";
 import { localizedPath, splitLocalePath } from "@/i18n/paths";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./TranslationNote.module.css";
 
@@ -20,9 +21,14 @@ export function TranslationNote() {
       {...inspectable("TranslationNote", "src/components/chrome/TranslationNote.tsx", { locale })}
     >
       <span>{n.text}</span>{" "}
-      <a href={localizedPath("en", splitLocalePath(pathname).path)} hrefLang="en" lang="en">
+      <Link
+        href={localizedPath("en", splitLocalePath(pathname).path)}
+        hrefLang="en"
+        prefetch={false}
+        scroll={false}
+      >
         {n.viewOriginal}
-      </a>
+      </Link>
     </p>
   );
 }

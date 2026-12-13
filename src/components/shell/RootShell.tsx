@@ -5,11 +5,11 @@ import { dmMono, funnelSans, petrona } from "@/lib/fonts";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import classNames from "classnames";
+import { FirstLoadOnly, HtmlCarry } from "./HtmlCarry";
 import { PRE_PAINT } from "./prePaint";
 
-// The one <html> and <body> for both route trees: (en) for English at the root and
-// [locale] for the six translations. Each tree's root layout passes its own `lang`, which
-// is why there are two root layouts (research R1).
+// The <html> and <body> for every route tree: (en) for English at the root, [locale] for five
+// translations and ko for Korean. Each tree's layout passes its own `lang` (research R1).
 export function RootShell({
   locale,
   className,
@@ -29,14 +29,17 @@ export function RootShell({
       suppressHydrationWarning
     >
       <head>
-        <script
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, runs before first paint
-          dangerouslySetInnerHTML={{ __html: PRE_PAINT }}
-        />
-        <HeadComment />
+        <FirstLoadOnly>
+          <script
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, runs before first paint
+            dangerouslySetInnerHTML={{ __html: PRE_PAINT }}
+          />
+          <HeadComment />
+        </FirstLoadOnly>
         <JsonLd locale={locale} />
       </head>
       <body>
+        <HtmlCarry />
         {children}
         {process.env.VERCEL ? (
           <>

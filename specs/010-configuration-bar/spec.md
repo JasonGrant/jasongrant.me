@@ -122,7 +122,7 @@ screen readers, and passes every quality gate.
 1. **Given** English at `/experience`, **When** the visitor turns Language on, **Then** the
    Language tab opens and the page stays in English at `/experience`.
 2. **Given** the Language tab, **When** the visitor picks Deutsch, **Then** the browser navigates
-   to `/de/experience`, keeps the theme and the open tabs, returns depth to 30 seconds (FR-009),
+   to `/de/experience`, keeps the theme and the open tabs, and the depth, in place with no page load (changed 2026-12-12),
    and focus returns to the Deutsch option.
 3. **Given** `/de/experience`, **When** the visitor turns Language off or follows "View the
    original", **Then** the browser navigates to `/experience`.
@@ -294,8 +294,8 @@ in the feature's contracts folder.
   currency MUST be formatted by one shared formatter following the page language's
   conventions. No hand-formatted values.
 - **FR-016**: The Language tab MUST show a segmented control (English first) and one table, with
-  locales as rows and formats as columns, marking the page's locale. Values not present on the
-  page (compact numbers, currency) MUST be labelled as samples.
+  locales as rows and formats as columns, marking the page's locale. (Sample labels on compact
+  numbers and currency were dropped at Jason's request, 2026-12-12.)
 - **FR-017**: Korean pages MUST use a Korean serif and a Korean sans typeface, self-hosted and
   loaded only on Korean pages, with Korean line breaking that keeps words whole and no faked
   italic. A late-loading font MUST NOT move the page.

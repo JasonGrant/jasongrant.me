@@ -118,8 +118,6 @@ export const config = {
   language: {
     tab: "Language",
     control: "Language",
-    pageLanguage: "page language",
-    samples: "Compact number and currency are samples, not values on this page.",
     columns: {
       language: "Language",
       number: "Number",
@@ -130,7 +128,6 @@ export const config = {
       list: "List",
       compact: "Compact",
       currency: "Currency",
-      compactCurrency: "Compact currency",
     },
     pluralSample: "{n} items",
     pluralOne: "{n} item",

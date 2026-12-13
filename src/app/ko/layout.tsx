@@ -2,6 +2,7 @@ import "@/styles/globals.css";
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { FirstLoadOnly } from "@/components/shell/HtmlCarry";
 import { KoreanFonts } from "@/components/shell/KoreanFonts";
 import { RootShell } from "@/components/shell/RootShell";
 import { baseMetadata } from "@/lib/metadata";
@@ -28,13 +29,15 @@ export default function KoreanLayout({ children }: Readonly<{ children: React.Re
     <RootShell locale="ko">
       {/* biome-ignore lint/security/noDangerouslySetInnerHtml: generated, static @font-face rules */}
       <style dangerouslySetInnerHTML={{ __html: FONT_CSS }} />
-      <script
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, runs before first paint
-        dangerouslySetInnerHTML={{
-          __html:
-            'try{if(localStorage.getItem("jg.kofonts"))document.documentElement.classList.add("ko-fonts")}catch(e){}',
-        }}
-      />
+      <FirstLoadOnly>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, runs before first paint
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("jg.kofonts"))document.documentElement.classList.add("ko-fonts")}catch(e){}',
+          }}
+        />
+      </FirstLoadOnly>
       <KoreanFonts />
       {children}
     </RootShell>

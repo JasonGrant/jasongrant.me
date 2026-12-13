@@ -80,6 +80,16 @@ itself, if wanted.
   survives through `localStorage`. Open tabs do not survive unless carried (R17).
 - The deck's `<html>` mutation and `suppressHydrationWarning` still work from `(en)/layout.tsx`.
 
+**Changed 2026-12-12: one pass-through layout above the trees.** Jason's screen recording showed
+each language change as a full page load: the bottom bar left, the Ask Jason input dropped and
+came back. `src/app/layout.tsx` now returns its children and nothing else, so Next treats the
+trees as one app and moves between them in place. Each tree still renders its own `<html lang>`,
+so the static HTML is unchanged. React clears `<html>`'s attributes in the swap, so
+`src/components/shell/HtmlCarry.tsx` saves and restores what scripts put there before the new
+page paints. Measured on a local production build: the words change 44 to 76ms after the click,
+the bar and the input do not move, and Back returns to the previous language in place. The 404
+pages behave as before (option A).
+
 ## R2. Message catalogs
 
 **Decision**: `src/i18n/messages/en.ts` is the source and exports `type Messages`. Each other
@@ -312,6 +322,10 @@ as on any navigation.
 **Changed from the spec**: scenario 2 says the navigation "keeps the depth". With depth never
 persisted (FR-009) that cannot hold without a shift on load. The plan keeps FR-009 and resets
 depth; the spec scenario should be amended to say theme and tabs are kept.
+
+**Changed 2026-12-12**: the navigation is in place (R1), so nothing goes through
+`sessionStorage`. `ConfigProvider` hands its state to the next tree in memory. Depth is kept,
+which is what the spec's scenario 2 first asked for: there is no page load, so no shift on load.
 
 ## R18. Ask Jason coexistence
 

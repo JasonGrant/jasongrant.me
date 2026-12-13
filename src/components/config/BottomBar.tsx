@@ -8,16 +8,23 @@ import { useConfig } from "./ConfigProvider";
 import type { DockTabId } from "./types";
 
 // The shared bottom bar (contracts/bottom-bar.md): closable ARIA tabs, one panel, height easing,
-// and its height published as --dock-h so the Ask Jason input rides above it.
+// and its height published as --dock-h so the Ask Jason input moves with it.
 
 type PanelRender = (id: DockTabId) => React.ReactNode;
 
-const REDUCED = "(prefers-reduced-motion: reduce)";
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Shared with the Ask Jason input's transition in src/components/ask/Bar.module.css. */
+export const DOCK_MOTION = { duration: 320, easing: "cubic-bezier(.32,.72,0,1)" } as const;
 
 export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
   const { config } = useLocale();
   const cfg = useConfig();
-  const { dock } = cfg.state;
+  // With no tab left the bar keeps showing the last one while it slides away (LazyTools).
+  const leaving = cfg.state.dock.order.length === 0;
+  const lastDock = useRef(cfg.state.dock);
+  if (!leaving) lastDock.current = cfg.state.dock;
+  const dock = leaving ? lastDock.current : cfg.state.dock;
   const base = useId();
   const root = useRef<HTMLElement>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -90,68 +97,81 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
     tabRefs.current.get(dock.front)?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [dock.front]);
 
-  // Publish the bar's height as --dock-h, following the height easing; 0 with no tabs.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: min and front change the height
-  useEffect(() => {
-    const html = document.documentElement;
+  // One motion for the bar and the Ask Jason input (spec 010, ask-jason-toggle.md). The bar's
+  // *final* height is published once as --dock-h, and the input's CSS transition (Bar.module.css)
+  // has the same duration and curve as the animations here, so the two move as one. Publishing
+  // every frame instead would make the input chase a moving target and always arrive late.
+  const anim = useRef<Animation | null>(null);
+  const lastHeight = useRef<number | null>(null);
+  const publish = useCallback((panelHeight: number) => {
     const el = root.current;
-    if (!el || dock.order.length === 0) {
-      html.style.setProperty("--dock-h", "0px");
-      return;
-    }
-    let raf = 0;
-    const publish = () => {
-      html.style.setProperty("--dock-h", `${Math.round(el.getBoundingClientRect().height)}px`);
-    };
-    const ro = new ResizeObserver(publish);
-    ro.observe(el);
-    publish();
-    // While the height animates, ResizeObserver reports each frame; also poll once per frame
-    // for the first 400ms so the Ask Jason input rides with the same easing.
-    const t0 = performance.now();
-    const tick = () => {
-      publish();
-      if (performance.now() - t0 < 400) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-    };
-  }, [dock.order.length, dock.min, dock.front]);
+    const p = panel.current;
+    if (!el || !p) return;
+    const head = el.offsetHeight - p.offsetHeight;
+    document.documentElement.style.setProperty("--dock-h", `${Math.round(head + panelHeight)}px`);
+  }, []);
 
   // Ease the panel height between tabs and on minimize or expand; continue from the current
   // height if interrupted. Instant under reduced motion.
-  const lastHeight = useRef<number | null>(null);
-  const anim = useRef<Animation | null>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the front tab or minimize changes
   useLayoutEffect(() => {
     const p = panel.current;
-    if (!p) return;
-    const reduce = window.matchMedia(REDUCED).matches;
+    if (!p || leaving) return;
     const from = anim.current ? p.getBoundingClientRect().height : lastHeight.current;
     anim.current?.cancel();
-    const to = dock.min ? 0 : p.scrollHeight;
-    if (from !== null && !reduce && Math.abs(from - to) > 1) {
-      anim.current = p.animate([{ height: `${from}px` }, { height: `${to}px` }], {
-        duration: 320,
-        easing: "cubic-bezier(.32,.72,0,1)",
-      });
-      anim.current.onfinish = () => {
+    anim.current = null;
+    const to = p.getBoundingClientRect().height;
+    publish(to);
+    if (from !== null && !reducedMotion() && Math.abs(from - to) > 1) {
+      const a = p.animate([{ height: `${from}px` }, { height: `${to}px` }], DOCK_MOTION);
+      a.onfinish = () => {
         anim.current = null;
       };
+      anim.current = a;
     }
     lastHeight.current = to;
-  }, [dock.front, dock.min, dock.order.length]);
+  }, [dock.front, dock.min, dock.order.length, leaving]);
+
+  // The content can change height by itself (a gate run, a resize, another font): follow it.
+  useEffect(() => {
+    const p = panel.current;
+    if (!p) return;
+    const ro = new ResizeObserver(() => {
+      if (anim.current || !p.isConnected) return;
+      lastHeight.current = p.getBoundingClientRect().height;
+      publish(lastHeight.current);
+    });
+    ro.observe(p);
+    return () => ro.disconnect();
+  }, [publish]);
+
+  // The whole bar slides up when the first tab opens and down when the last one closes. Coming
+  // from another language it is already there, so nothing plays, the content's fade included.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `resumed` is fixed for the life of the bar
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (cfg.resumed && !leaving) {
+      for (const a of el.getAnimations({ subtree: true })) a.finish();
+      return;
+    }
+    if (reducedMotion()) return;
+    const frames = [{ transform: "translateY(100%)" }, { transform: "none" }];
+    const a = el.animate(leaving ? frames.reverse() : frames, {
+      ...DOCK_MOTION,
+      fill: leaving ? "forwards" : "none",
+    });
+    return () => a.cancel();
+  }, [leaving]);
 
   // After a close, focus moves to the new front tab; with none left, to the row's switch.
   useEffect(() => {
-    if (prevFocus.current && !dock.order.includes(prevFocus.current)) {
-      if (dock.front) tabRefs.current.get(dock.front)?.focus();
+    if (prevFocus.current && (leaving || !dock.order.includes(prevFocus.current))) {
+      if (!leaving && dock.front) tabRefs.current.get(dock.front)?.focus();
       else document.querySelector<HTMLElement>("[data-config-bar] [role=switch]")?.focus();
     }
     prevFocus.current = null;
-  }, [dock.order, dock.front]);
+  }, [dock.order, dock.front, leaving]);
 
   if (dock.order.length === 0) return null;
 
@@ -181,6 +201,7 @@ export function BottomBar({ renderPanel }: { renderPanel: PanelRender }) {
       aria-label={config.dock.tablist}
       data-min={dock.min}
       data-dock
+      inert={leaving ? true : undefined}
     >
       <div className={styles.tabRow}>
         <span className={styles.veil} aria-hidden="true" />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+import { arrivedInPlace } from "./HtmlCarry";
 
 // Warms the Korean web fonts after the page has loaded, so they are in the browser cache for the
 // next page view (FR-017, research R4). The first view uses the system Korean fonts and pays
@@ -10,6 +11,17 @@ import { useEffect } from "react";
 const FILES = ["/fonts/ko/noto-serif-kr.woff2", "/fonts/ko/noto-sans-kr.woff2"];
 
 export function KoreanFonts() {
+  // Arriving from another language runs no pre-paint script, so this does its job.
+  useLayoutEffect(() => {
+    try {
+      if (arrivedInPlace() && localStorage.getItem("jg.kofonts")) {
+        document.documentElement.classList.add("ko-fonts");
+      }
+    } catch {
+      // storage unavailable: the system fonts keep working
+    }
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     const run = async () => {

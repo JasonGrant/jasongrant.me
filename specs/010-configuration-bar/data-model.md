@@ -18,7 +18,7 @@ All state is client-side. Nothing is stored on a server.
 | `selected` | `string \| null` | `null` | No | Element id of the inspected component |
 | `gatesOn` | `boolean` | `false` | No | |
 | `askJason` | `boolean` | `true` | `localStorage` `jg.ask=off` only | Read by spec 009. The row exists only when `useAskArmed()` is true |
-| `dock.order` | `DockTabId[]` | `[]` | One navigation | Activation order. Carried in `sessionStorage` across a language change only (research R17) |
+| `dock.order` | `DockTabId[]` | `[]` | One navigation | Activation order. Handed over in memory across a language change only (research R17) |
 | `dock.front` | `DockTabId \| null` | `null` | One navigation | |
 | `dock.min` | `boolean` | `false` | One navigation | |
 | `barOpen` | `boolean` | docked: `true`; overlay: `false` | `localStorage` `jg.bar=hidden` only | Docked bar can be hidden. Applied before paint |
@@ -32,8 +32,8 @@ Derived layout variables on `<html>`, read by spec 009 (`contracts/ask-jason-tog
 
 - `langOn: false to true`: add `lang` to `dock.order`, set it front. Locale unchanged.
 - `langOn: true to false`: remove tab; if `locale ≠ en`, navigate to the English path.
-- Pick locale `x`: navigate (full page load) to the `x` path for the current route; keep theme
-  and tabs; depth resets to 1.
+- Pick locale `x`: navigate in place to the `x` path for the current route; the whole state is
+  kept except gate results and the Inspect selection, which point at the old page.
 - Chat panel opens (tablet, desktop): the bar becomes `inert` and open popovers close; state is
   otherwise untouched. Chat sheet opens (phone): `dock.min = true`, bar overlay closes.
 - `sim: off to s`: add `a11y`, set front. If `s ∈ {kbd, sr}`, set `inspect = false` and remove

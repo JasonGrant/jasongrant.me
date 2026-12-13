@@ -49,7 +49,8 @@ so 009 behaves exactly as today wherever this feature is absent (the deck never 
 - The input centres in `100% - var(--bar-w, 0px)`, so it sits over the page column, not under
   the bar.
 - `.ask-reserve` bottom padding adds `var(--dock-h, 0px)`.
-- The input's `bottom` transitions with the same 320ms easing as the bottom bar's height and is
+- The input's `bottom` transitions with the bottom bar's own 320ms and
+  `cubic-bezier(.32, .72, 0, 1)`, toward a height published once, so the two move as one. It is
   instant under reduced motion. No other 009 motion changes.
 
 ## 4. Who is on top

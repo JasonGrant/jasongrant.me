@@ -90,6 +90,15 @@ let scans = 0;
 async function scan(page, label) {
   // Give intersection observers a beat to settle reveal animations.
   await page.waitForTimeout(400);
+  // Then let fades finish: text scanned halfway through one fails on contrast it never keeps.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Number.POSITIVE_INFINITY)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   scans++;
   if (results.violations.length === 0) return;

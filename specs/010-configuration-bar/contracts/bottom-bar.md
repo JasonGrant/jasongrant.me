@@ -5,7 +5,8 @@
 - Fixed to the bottom of the viewport, from the left edge to the bar's edge when docked.
   `z-index: 18`.
 - Its rendered height is published as `--dock-h` on `<html>`, so the Ask Jason input rides
-  above it (`ask-jason-toggle.md`). The value follows the height easing below.
+  above it (`ask-jason-toggle.md`). The final height is published once, when a
+  change starts; the input's own transition has the same duration and curve.
 - Tab row with no background of its own. Only the tab strip gets a solid elevated tone, as wide
   as the tabs, so labels stay readable over the page.
 - A 2px accent line runs the full width under the tabs.
@@ -41,7 +42,7 @@
 
 | Tab | Content |
 |-----|---------|
-| Language | Segmented control (English first, then the six others), then one table: locales as rows, formats as columns (number, percent, plural, date, range, list, compact number, currency, compact currency). The page's locale row is marked "page language". Compact and currency columns are labelled samples. |
+| Language | Segmented control (English first, then the six others), then one table: locales as rows, formats as columns (number, percent, plural, date, range, list, compact number, currency). The page's locale row is in the accent colour and `aria-current`. Column widths are fixed, so only the words change between languages. |
 | Accessibility | Segmented control (color vision, 200% zoom, more contrast, keyboard, screen reader), "Simulation" label and mode name, one narration sentence, one "What I did" line, mode tools (color-vision subtype; Previous and Next; screen-reader caption, Next heading, Next link, Speak aloud). No Stop button. |
 | Inspect | Empty state until a component is selected, then file, props, size, type, color and spacing. "Show the grid" checkbox. |
 | Gates | Left: "Checks on this page", Run the gates, progress bar and status, six checks with threshold and value. Right: release gates with thresholds and the latest CI run. |
@@ -49,4 +50,6 @@
 ## Height
 
 The panel eases between heights (320ms) on tab change, minimize and expand, and continues from
-its current height if interrupted. Instant under reduced motion.
+its current height if interrupted. The whole bar slides up when the first tab opens and down
+when the last one closes (320ms). All use `cubic-bezier(.32, .72, 0, 1)`. Instant under reduced
+motion. Nothing plays after a language change.

@@ -122,8 +122,6 @@ export const config = {
   language: {
     tab: "Langue",
     control: "Langue",
-    pageLanguage: "langue de la page",
-    samples: "Le format compact et la devise sont des exemples, pas des valeurs de cette page.",
     columns: {
       language: "Langue",
       number: "Nombre",
@@ -134,7 +132,6 @@ export const config = {
       list: "Liste",
       compact: "Compact",
       currency: "Devise",
-      compactCurrency: "Devise compacte",
     },
     pluralSample: "{n} éléments",
     pluralOne: "{n} élément",

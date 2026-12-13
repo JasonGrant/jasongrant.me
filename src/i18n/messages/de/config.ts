@@ -3,7 +3,7 @@ import type * as En from "../en/config";
 // The configuration bar, the bottom bar and their panels. Client-safe: strings only, with
 // {name} placeholders. Kept compact for the 296px panel.
 export const config = {
-  title: "Einstellungen",
+  title: "Einstellen",
   intro:
     "Jedes Bedienelement hier ist Arbeit, die ich gemacht habe. Drücken Sie i, um zu sehen, wo.",
   hide: "Ausblenden",
@@ -129,8 +129,6 @@ export const config = {
   language: {
     tab: "Sprache",
     control: "Sprache",
-    pageLanguage: "Seitensprache",
-    samples: "Kompaktzahl und Währung sind Beispiele, keine Werte dieser Seite.",
     columns: {
       language: "Sprache",
       number: "Zahl",
@@ -141,7 +139,6 @@ export const config = {
       list: "Liste",
       compact: "Kompakt",
       currency: "Währung",
-      compactCurrency: "Kompakt-Währung",
     },
     pluralSample: "{n} Elemente",
     pluralOne: "{n} Element",

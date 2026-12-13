@@ -127,8 +127,6 @@ export const config = {
   language: {
     tab: "Lingua",
     control: "Lingua",
-    pageLanguage: "lingua della pagina",
-    samples: "Numero compatto e valuta sono esempi, non valori di questa pagina.",
     columns: {
       language: "Lingua",
       number: "Numero",
@@ -139,7 +137,6 @@ export const config = {
       list: "Elenco",
       compact: "Compatto",
       currency: "Valuta",
-      compactCurrency: "Valuta compatta",
     },
     pluralSample: "{n} elementi",
     pluralOne: "{n} elemento",
