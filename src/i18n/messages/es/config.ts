@@ -28,7 +28,12 @@ export const config = {
     gapLabel: "Pendiente:",
   },
   depth: {
-    stops: ["30 segundos", "3 minutos", "Todo"],
+    stops: ["Ojear", "Leer", "Todo"],
+    hints: [
+      "El titular y los resultados clave",
+      "Lo justo para saber si deberíamos hablar",
+      "Cada detalle, para mirar de cerca",
+    ],
     readout: "{words} palabras · {time}",
   },
   theme: { dark: "Oscuro", light: "Claro", contrast: "Alto contraste" },

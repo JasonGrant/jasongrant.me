@@ -8,7 +8,8 @@ import { useConfig } from "./ConfigProvider";
 import { applyDepth, wordsAtDepth } from "./depth";
 import type { Depth } from "./types";
 
-// A native radio group drawn as a three-stop dial. The thumb and fill are decorative; the
+// A native radio group drawn as a three-stop dial. Each stop says why you would pick it; how
+// long that takes differs by page, so only the readout gives a time. The thumb and fill are decorative; the
 // radios carry the semantics (contracts/config-bar.md). Choosing a stop opens the page in place.
 export function DepthDial() {
   const { config, formatter: f } = useLocale();
@@ -35,13 +36,20 @@ export function DepthDial() {
               name={name}
               value={d}
               checked={state.depth === d}
+              aria-labelledby={`${name}-n${d}`}
+              aria-describedby={`${name}-h${d}`}
               onChange={() => {
                 setInteracted(true);
                 setDepth(d);
               }}
             />
             <span className={styles.node} aria-hidden="true" />
-            <span>{config.depth.stops[d - 1]}</span>
+            <span className={styles.stopText}>
+              <span id={`${name}-n${d}`}>{config.depth.stops[d - 1]}</span>
+              <span id={`${name}-h${d}`} className={styles.stopHint}>
+                {config.depth.hints[d - 1]}
+              </span>
+            </span>
           </label>
         ))}
       </fieldset>

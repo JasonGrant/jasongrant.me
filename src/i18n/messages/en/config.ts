@@ -29,7 +29,12 @@ export const config = {
     gapLabel: "Gap:",
   },
   depth: {
-    stops: ["30 seconds", "3 minutes", "Everything"],
+    stops: ["Skim", "Read", "Everything"],
+    hints: [
+      "The headline and key results",
+      "Enough to know if we should talk",
+      "Every detail, for a closer look",
+    ],
     readout: "{words} words · {time}",
   },
   theme: { dark: "Dark", light: "Light", contrast: "High contrast" },

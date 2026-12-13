@@ -14,6 +14,7 @@ import {
   useState,
   useTransition,
 } from "react";
+import { DEFAULT_DEPTH } from "./depth";
 import type { CvdKind, Depth, DockTabId, SimulationId, Theme } from "./types";
 
 // The bar's state, persistence and transitions (data-model.md). One reducer; effects write the
@@ -57,7 +58,7 @@ export interface ConfigState {
 }
 
 const initial: ConfigState = {
-  depth: 1,
+  depth: DEFAULT_DEPTH,
   theme: "dark",
   themeBefore: null,
   langOn: false,

@@ -30,7 +30,12 @@ export const config = {
     gapLabel: "아직 없음:",
   },
   depth: {
-    stops: ["30초", "3분", "전체"],
+    stops: ["훑어보기", "읽기", "전체"],
+    hints: [
+      "제목과 핵심 결과",
+      "함께 이야기할 만한지 알 수 있는 만큼",
+      "자세히 살펴볼 수 있는 모든 내용",
+    ],
     readout: "{words}단어 · {time}",
   },
   theme: { dark: "다크", light: "라이트", contrast: "고대비" },

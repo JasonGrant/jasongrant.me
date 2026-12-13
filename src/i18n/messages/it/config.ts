@@ -30,7 +30,12 @@ export const config = {
     gapLabel: "Lacuna:",
   },
   depth: {
-    stops: ["30 secondi", "3 minuti", "Tutto"],
+    stops: ["Scorri", "Leggi", "Tutto"],
+    hints: [
+      "Il titolo e i risultati chiave",
+      "Quanto basta per capire se dovremmo parlarci",
+      "Ogni dettaglio, per guardare da vicino",
+    ],
     readout: "{words} parole · {time}",
   },
   theme: { dark: "Scuro", light: "Chiaro", contrast: "Alto contrasto" },

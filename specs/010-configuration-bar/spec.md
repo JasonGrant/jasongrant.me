@@ -80,10 +80,10 @@ Two corrections of fact from the repo, then the answers from the clarify session
 
 ### User Story 1 - A hiring executive reads the home page at the depth they have (Priority: P1)
 
-A CEO opens jasongrant.me with 30 seconds to spare. The page opens at the 30-second layer: the
-headline and one result line per role. The configuration bar sits on the right. They drag the
-Depth dial to "3 minutes" and the hero paragraph, roles, Now block and writing shelf open in
-place. "Everything" adds the detail bullets. A readout under the dial says how many words are on
+A CEO opens jasongrant.me. The page opens at the middle stop, "Read": the headline, the hero
+paragraph, roles, the Now block and the writing shelf. The configuration bar sits on the right.
+With 30 seconds to spare they pick "Skim" on the Depth dial, and the page folds down to the
+headline and one result line per role. "Everything" adds the detail bullets. A readout under the dial says how many words are on
 screen and how long they take to read.
 
 **Why this priority**: Depth is the signature control and the reason the bar exists. It works
@@ -94,10 +94,10 @@ readout matches the visible word count, and nothing shifts on load.
 
 **Acceptance Scenarios**:
 
-1. **Given** a first visit, **When** the page loads, **Then** it renders at 30 seconds with no
-   layout shift, and blocks for deeper layers are in the HTML but hidden from view and from
+1. **Given** a first visit, **When** the page loads, **Then** it renders at "Read" with no
+   layout shift, and blocks for the deepest layer are in the HTML but hidden from view and from
    assistive tech.
-2. **Given** the dial at 30 seconds, **When** the visitor picks "Everything", **Then** every
+2. **Given** the dial at "Skim", **When** the visitor picks "Everything", **Then** every
    hidden block opens with an eased height change and becomes reachable by keyboard and screen
    reader.
 3. **Given** scripting is off, **When** the page loads, **Then** every depth is visible.
@@ -270,8 +270,10 @@ in the feature's contracts folder.
 **Depth**
 
 - **FR-009**: Every page MUST tag its content blocks with a depth (1, 2 or 3). All depths render
-  in the HTML. Depth 1 shows by default and the setting is not persisted, so pages stay static
-  and load with no layout shift.
+  in the HTML. Depth 2 shows by default (changed from 1 on 2026-12-12: the first layer hid
+  94% of a study) and the setting is not persisted, so pages stay static and load with no layout
+  shift. Each stop is named for why a visitor would pick it, with one line of reason; only the
+  readout gives a time, because it differs by page.
 - **FR-010**: Closed blocks MUST be hidden from assistive tech and the tab order. Without
   scripting, all blocks show.
 - **FR-011**: A readout MUST give the visible word count and reading time, counted by the

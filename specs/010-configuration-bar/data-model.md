@@ -6,7 +6,7 @@ All state is client-side. Nothing is stored on a server.
 
 | Field | Type | Default | Persisted | Notes |
 |-------|------|---------|-----------|-------|
-| `depth` | `1 \| 2 \| 3` | `1` | No | Not persisted, to keep CLS 0 (research R6) |
+| `depth` | `1 \| 2 \| 3` | `2` | No | Not persisted, to keep CLS 0 (research R6) |
 | `theme` | `"dark" \| "light" \| "contrast"` | system | `localStorage` `jg.theme` | Applied before paint |
 | `locale` | `Locale["code"]` | from URL | URL | Never stored separately |
 | `langOn` | `boolean` | `false` | No | On opens the Language tab only |

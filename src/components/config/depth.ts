@@ -1,13 +1,15 @@
 // Depth: which blocks of a page show (FR-009 to FR-011, research R6).
 //
 // Authors tag blocks with data-depth="1|2|3" (1 reads on its own). Every level is in the
-// HTML. With scripting on (html.js), globals.css hides levels 2 and 3 from first paint, so
-// nothing shifts when the page loads; this module opens them by setting html[data-depth-max]
-// and eases the height. Without scripting nothing is hidden (FR-010). Depth is not stored.
+// HTML. A page opens at level 2: with scripting on (html.js), globals.css hides level 3 from
+// first paint, so nothing shifts when the page loads. For any other stop this module sets
+// html[data-depth-max] and eases the height. Without scripting nothing is hidden (FR-010). Depth is not stored.
 
 import type { Depth } from "./types";
 
 const ATTR = "data-depth-max";
+/** Where every page opens. globals.css assumes the same when the attribute is absent. */
+export const DEFAULT_DEPTH: Depth = 2;
 
 /** The blocks that carry a depth, outermost only (nested tags would count twice). */
 function tagged(root: ParentNode = document): HTMLElement[] {
@@ -41,7 +43,7 @@ function isVisible(el: HTMLElement): boolean {
 /** Applies a depth to the page, easing blocks open or shut unless motion is reduced. */
 export function applyDepth(depth: Depth, animate: boolean): void {
   const html = document.documentElement;
-  const current = Number(html.getAttribute(ATTR) ?? 1) as Depth;
+  const current = Number(html.getAttribute(ATTR) ?? DEFAULT_DEPTH) as Depth;
   if (current === depth) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const blocks = tagged().filter((el) => {
@@ -50,7 +52,7 @@ export function applyDepth(depth: Depth, animate: boolean): void {
   });
 
   const set = () => {
-    if (depth === 1) html.removeAttribute(ATTR);
+    if (depth === DEFAULT_DEPTH) html.removeAttribute(ATTR);
     else html.setAttribute(ATTR, String(depth));
   };
 

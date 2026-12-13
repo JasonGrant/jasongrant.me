@@ -221,10 +221,17 @@
   cursor: pointer;
 }
 
-/* 41px, and the odd sizes below, keep the rings and the line centred on whole pixels. */
+/* The node is centred on the stop's name (a 21px line). Odd sizes keep the rings and the line
+   on whole pixels. */
 .dialStop {
+  align-items: flex-start;
   gap: 7px;
-  min-height: 41px;
+  min-height: 0;
+  padding-bottom: 13px;
+}
+
+.dialStop:last-of-type {
+  padding-bottom: 0;
 }
 
 .dialStop input,
@@ -238,24 +245,39 @@
   cursor: pointer;
 }
 
-/* The line runs from the centre of the stop above to the centre of this one. Each segment comes
-   later in the document than the node above it, so the nodes need a z-index to sit on top. */
-.dialStop + .dialStop::before {
+/* Each stop draws the line from its own node down to the next one. Nodes sit at the same offset
+   in every stop, so the stop's own height is the distance, however its text wraps. The nodes
+   have a z-index to stay on top of it. */
+.dialStop:not(:last-of-type)::before {
   content: "";
   position: absolute;
   left: 9px;
-  top: -50%;
+  top: 10.5px;
   width: 1px;
   height: 100%;
   background: var(--rule-strong);
 }
 
 /* The line is highlighted from the first stop down to the chosen one. */
-.dial[data-stop="2"] .dialStop:nth-of-type(2)::before,
-.dial[data-stop="3"] .dialStop:nth-of-type(n + 2)::before {
+.dial[data-stop="2"] .dialStop:first-of-type::before,
+.dial[data-stop="3"] .dialStop:not(:last-of-type)::before {
   left: 8px;
   width: 3px;
   background: var(--accent);
+}
+
+.stopText {
+  display: grid;
+  gap: 1px;
+  line-height: 21px;
+}
+
+.stopHint {
+  color: var(--ink-mute);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  line-height: 18px;
+  text-wrap: balance;
 }
 
 .node {
@@ -266,7 +288,7 @@
   place-items: center;
   width: 27px;
   height: 27px;
-  margin-left: -4px;
+  margin: -3px 0 -3px -4px;
   border-radius: 50%;
 }
 
@@ -313,7 +335,7 @@
 }
 
 .readout {
-  margin: 7px 0 0 30px;
+  margin: 12px 0 0 30px;
   min-height: 20px;
   color: var(--accent);
   font-family: var(--font-mono);

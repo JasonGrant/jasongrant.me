@@ -31,7 +31,12 @@ export const config = {
     gapLabel: "Lücke:",
   },
   depth: {
-    stops: ["30 Sekunden", "3 Minuten", "Alles"],
+    stops: ["Überfliegen", "Lesen", "Alles"],
+    hints: [
+      "Überschrift und wichtigste Ergebnisse",
+      "Genug, um zu wissen, ob wir reden sollten",
+      "Jedes Detail, für den genauen Blick",
+    ],
     readout: "{words} Wörter · {time}",
   },
   theme: { dark: "Dunkel", light: "Hell", contrast: "Hoher Kontrast" },

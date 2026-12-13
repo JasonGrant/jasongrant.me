@@ -128,11 +128,11 @@ html:lang(ko).ko-fonts {
   --dock-h: 0px;
 }
 
-/* Depth (research R6): with scripting on, levels 2 and 3 are hidden from first paint, so the
-   page never shifts when it loads. depth.ts opens them by setting html[data-depth-max]. Without
-   scripting nothing here applies and every level shows (FR-010). */
-html.js:not([data-depth-max]) :is([data-depth="2"], [data-depth="3"]),
-html.js[data-depth-max="2"] [data-depth="3"] {
+/* Depth (research R6): a page opens at the middle stop. With scripting on, level 3 is hidden
+   from first paint, so the page never shifts when it loads; depth.ts sets html[data-depth-max]
+   when the visitor picks another stop. Without scripting every level shows (FR-010). */
+html.js:not([data-depth-max]) [data-depth="3"],
+html.js[data-depth-max="1"] :is([data-depth="2"], [data-depth="3"]) {
   display: none;
 }
 

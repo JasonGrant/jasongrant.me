@@ -182,6 +182,13 @@ studies each need a tagging pass; the rule is that depth 1 alone must make sense
 
 **SEO note**: all depths are in the HTML, so crawlers read the full page.
 
+**Changed 2026-12-12**: pages open at level 2, not 1. Measured on the English pages, level 1 showed
+94 of 657 words on the home page and 96 of 1,610 on the App Shell study, so a visitor who missed
+the dial would take that for the whole page. The default is still fixed in CSS before first paint
+(`html.js` with no `data-depth-max` means level 2), so nothing shifts. The stops lost their time
+labels ("30 seconds", "3 minutes") because the real times run from 10 seconds to 8 minutes by
+page. On Experience, Writing and Colophon levels 2 and 3 are the same: no block is tagged 3.
+
 ## R7. Overlay engine
 
 **Decision**: One absolutely positioned overlay above the page column, redrawn on resize, scroll
