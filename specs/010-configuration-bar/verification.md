@@ -35,7 +35,7 @@ API) served locally. CI and the Vercel preview run the same checks; the manual p
 | Check | Result |
 |-------|--------|
 | T063 keyboard and VoiceOver, English and Korean | Done by Jason, on the local site rather than the Vercel preview |
-| T066 copy sign-off | Done by Jason. One link does not meet the rule, see below |
+| T066 copy sign-off | Done by Jason. The Ascent site is no longer public, so its link is removed from both popovers and Selected work |
 | T064 screens: 2 pages x 3 languages x 3 themes x 5 widths | 90 of 90 without sideways scrolling or script errors, production build served locally |
 | T064 Ask Jason with the bar, 5 language and width pairs | The input stays 8 to 13 px above the bottom bar, the chat covers the bar, the bar returns unchanged, and a phone minimizes the bottom bar |
 | T065 routes, head tags, scripting off | Pass on the same build. Listed pages carry 8 alternates, studies are `noindex, nofollow` in every language, the sitemap has 28 URLs, and nothing is hidden without scripts |
@@ -46,8 +46,6 @@ The layout shift from the chat cursor, listed above as a known gap, is fixed at 
 
 **Open:**
 
-- The Ascent link in the Theme and Inspect popovers and in Selected work now redirects to a
-  Klaviyo login (401), so visitors cannot open it. The Selected work link is also on `main`.
 - Between 1100 and 1440 px the docked bar covers part of the wide study sections, including a
   control in an App Shell diagram. Deferred by Jason.
 - The Vercel preview uses the project's `private` mode, so it hides Ask Jason; T062 asks for

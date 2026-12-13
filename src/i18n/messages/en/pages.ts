@@ -154,7 +154,6 @@ export const work = {
     },
   },
   present: "present",
-  links: { ascent: "Ascent design system" },
   experiments: {
     wren: {
       stage: "in beta",

@@ -16,10 +16,10 @@
 | Row | Control | Second line | Info popover evidence |
 |-----|---------|-------------|-----------------------|
 | Depth | Radio group as a vertical dial: Skim, Read (default), Everything, each with one line saying why to pick it | Word count and reading time | Internationalization study (unlisted: named, not linked) |
-| Theme | Radio group with swatches: Dark, Light, High contrast | none | Hypoth design system study (link, moves), Ascent (link) |
+| Theme | Radio group with swatches: Dark, Light, High contrast | none | Hypoth design system study (link, moves) |
 | Language | Switch | Language name, or Off | Internationalization study (unlisted: named, not linked) |
 | Accessibility | Switch | Active simulation, or Off | Contrast Checker case study (link) |
-| Inspect | Switch | On or Off | Ascent (link), App Shell study (unlisted: named, not linked) |
+| Inspect | Switch | On or Off | App Shell study (unlisted: named, not linked) |
 | Gates | Switch | "6 of 6 pass", or Off | Colophon (link), Hypoth architecture study (link, moves) |
 | Ask Jason | Switch | On or Off | Hypoth AI product craft study (link, moves) |
 
@@ -28,7 +28,8 @@ The Ask Jason row renders only when the widget is available to the visitor (FR-0
 
 Unlisted studies are named with an "unlisted" badge and no link, because Principle V does not
 allow navigation to link them (research R14). "Moves" entries link to hypoth.ai while it is
-live. The Contrast Checker and Ascent URLs must be confirmed as public before they ship.
+live. The Contrast Checker URL must be confirmed as public before it ships. Ascent is named in the text
+but not linked: its site stopped being public (December 2026).
 
 ## Semantics
 

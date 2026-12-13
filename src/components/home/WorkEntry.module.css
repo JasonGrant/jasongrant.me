@@ -80,33 +80,6 @@
   font-weight: 500;
 }
 
-.links {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.links a {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--accent);
-  border-bottom: 1px solid var(--accent-soft);
-  padding-bottom: 1px;
-  transition: border-color 0.15s;
-}
-
-.links a:hover {
-  border-bottom-color: var(--accent);
-}
-
-.links .pending {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--ink-mute);
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 1px;
-}
-
 .sublist {
   margin-top: 18px;
   padding-top: 16px;

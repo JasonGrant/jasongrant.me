@@ -44,7 +44,6 @@ export const workEntries: WorkEntry[] = [
     external: true,
     mark: { kind: "logo", key: "klaviyo" },
     dates: { from: 2021, to: 2025 },
-    links: [{ id: "ascent", href: "https://www.ascentdesignsystem.com/", external: true }],
   },
   {
     id: "vertex",

@@ -2,14 +2,6 @@ export type MarkRef =
   | { kind: "logo"; key: "marley" | "klaviyo" | "vertex" | "hypoth" | "olllo" | "wren" }
   | { kind: "monogram"; letter: string; style: "solid" | "outline" | "accent" };
 
-export interface WorkLink {
-  /** Key into the catalog's work.links; the visible label is translated. */
-  id: string;
-  href: string;
-  external?: boolean;
-  pending?: boolean;
-}
-
 export interface HypothExperiment {
   /** Key into the catalog's work.experiments. */
   id: "wren" | "olllo";
@@ -17,7 +9,6 @@ export interface HypothExperiment {
   name: string;
   href: string;
   mark: MarkRef;
-  links?: WorkLink[];
   /** No longer running: shown only at the deepest level. */
   closed?: boolean;
 }
@@ -31,7 +22,6 @@ export interface WorkEntry {
   /** Years only; the visible range is formatted per language. Role, stage and prose live
    *  in the message catalog under work.entries[id]. */
   dates: { from: number; to: number | "present" };
-  links?: WorkLink[];
   experiments?: HypothExperiment[];
 }
 

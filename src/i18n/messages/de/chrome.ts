@@ -88,5 +88,4 @@ export const chrome = {
     viewOriginal: "Original ansehen",
   },
   nowPath: "~/now",
-  soon: "(bald)",
 } satisfies typeof En.chrome;

@@ -300,7 +300,7 @@ bar. Between 1100px and 1279px the left rail hides while the bar is docked (spec
 
 ## R14. Popover links and unlisted studies
 
-**Decision**: Info popovers link only to public pages: the colophon, Ascent, published essays,
+**Decision**: Info popovers link only to public pages: the colophon, published essays,
 and hypoth.ai pages while they are live. An unlisted study is named with an "unlisted" badge and
 no link. Missing evidence is not shown (changed 2026-12-12, FR-004).
 

@@ -55,11 +55,6 @@ export const config = {
           href: "https://hypoth.ai/",
           moves: true,
         },
-        {
-          kind: "link",
-          label: "Ascent 디자인 시스템",
-          href: "https://www.ascentdesignsystem.com/",
-        },
       ],
     },
     language: {
@@ -83,14 +78,7 @@ export const config = {
       heading: "디자인 시스템: 컴포넌트, 토큰, 그 사이의 규칙.",
       where:
         "Klaviyo: Ascent 디자인 시스템의 초기 PM, 디자이너, 시스템 아키텍트로서 약 1,000개의 토큰과 50개 이상의 새 컴포넌트를 만들었습니다. Hi Marley: 두 개의 레거시 컴포넌트 라이브러리를 하나의 디자인 시스템으로 정리했습니다.",
-      more: [
-        {
-          kind: "link",
-          label: "Ascent 디자인 시스템",
-          href: "https://www.ascentdesignsystem.com/",
-        },
-        { kind: "unlisted", label: "앱 셸 진화" },
-      ],
+      more: [{ kind: "unlisted", label: "앱 셸 진화" }],
     },
     gates: {
       heading: "엔지니어링 품질을 릴리스 규칙으로 지킵니다.",

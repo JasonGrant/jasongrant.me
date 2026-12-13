@@ -57,11 +57,6 @@ export const config = {
           href: "https://hypoth.ai/",
           moves: true,
         },
-        {
-          kind: "link",
-          label: "Ascent Design System",
-          href: "https://www.ascentdesignsystem.com/",
-        },
       ],
     },
     language: {
@@ -86,14 +81,7 @@ export const config = {
       heading: "Design Systems: Komponenten, Tokens und die Regeln dazwischen.",
       where:
         "Klaviyo: Gründungs-PM, Designer und Systemarchitekt für das Ascent Design System, rund 1.000 Tokens und über 50 neue Komponenten. Hi Marley: zwei alte Komponentenbibliotheken auf ein Designsystem abgelöst.",
-      more: [
-        {
-          kind: "link",
-          label: "Ascent Design System",
-          href: "https://www.ascentdesignsystem.com/",
-        },
-        { kind: "unlisted", label: "App-Shell-Evolution" },
-      ],
+      more: [{ kind: "unlisted", label: "App-Shell-Evolution" }],
     },
     gates: {
       heading: "Technische Qualität als Release-Regel durchsetzen.",

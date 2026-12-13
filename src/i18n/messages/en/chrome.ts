@@ -88,5 +88,4 @@ export const chrome = {
     viewOriginal: "View the original",
   },
   nowPath: "~/now",
-  soon: "(soon)",
 };

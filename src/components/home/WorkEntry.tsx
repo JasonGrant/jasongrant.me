@@ -64,26 +64,6 @@ export function WorkEntry({ entry, m, f, first = false }: Props) {
             return <li key={t.slice(0, 40)}>{t}</li>;
           })}
         </ul>
-        {entry.links && entry.links.length > 0 && (
-          <div className={styles.links} data-depth="2">
-            {entry.links.map((l) =>
-              l.pending ? (
-                <span key={l.id} className={classNames(styles.pending)} aria-disabled="true">
-                  {m.work.links[l.id as keyof Messages["work"]["links"]]} {m.chrome.soon}
-                </span>
-              ) : (
-                <a
-                  key={l.id}
-                  href={l.href}
-                  {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                >
-                  {m.work.links[l.id as keyof Messages["work"]["links"]]}
-                  {l.external && <ArrowOut />}
-                </a>
-              ),
-            )}
-          </div>
-        )}
         {entry.experiments && entry.experiments.length > 0 && (
           <div className={styles.sublist} data-depth="2">
             <div className={styles.sublistLabel}>{m.home.currentExperiments}</div>
