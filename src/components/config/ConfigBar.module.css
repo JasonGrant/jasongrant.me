@@ -198,7 +198,7 @@
 
 /* Depth dial: native radios, drawn as a vertical three-stop dial of ring nodes on a line. */
 .dialWrap {
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .dial {
@@ -221,6 +221,12 @@
   cursor: pointer;
 }
 
+/* 41px, and the odd sizes below, keep the rings and the line centred on whole pixels. */
+.dialStop {
+  gap: 7px;
+  min-height: 41px;
+}
+
 .dialStop input,
 .theme input {
   position: absolute;
@@ -232,11 +238,12 @@
   cursor: pointer;
 }
 
-/* The line runs from the centre of the stop above to the centre of this one. */
+/* The line runs from the centre of the stop above to the centre of this one. Each segment comes
+   later in the document than the node above it, so the nodes need a z-index to sit on top. */
 .dialStop + .dialStop::before {
   content: "";
   position: absolute;
-  left: 12.5px;
+  left: 9px;
   top: -50%;
   width: 1px;
   height: 100%;
@@ -246,27 +253,29 @@
 /* The line is highlighted from the first stop down to the chosen one. */
 .dial[data-stop="2"] .dialStop:nth-of-type(2)::before,
 .dial[data-stop="3"] .dialStop:nth-of-type(n + 2)::before {
-  left: 11.5px;
+  left: 8px;
   width: 3px;
   background: var(--accent);
 }
 
 .node {
   position: relative;
+  z-index: 1;
   flex: none;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 27px;
+  height: 27px;
+  margin-left: -4px;
   border-radius: 50%;
 }
 
 .node::before {
   content: "";
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   box-sizing: border-box;
-  border: 2px solid var(--ink-mute);
+  border: 1px solid var(--ink-mute);
   border-radius: 50%;
   background: var(--bg-elev);
 }
@@ -281,19 +290,19 @@
 }
 
 .dialStop[data-checked="true"] .node::before {
-  width: 18px;
-  height: 18px;
-  border: 2.5px solid var(--accent);
+  width: 19px;
+  height: 19px;
+  border: 2px solid var(--accent);
 }
 
 /* The chosen node keeps a small grey ring inside its accent ring. */
 .dialStop[data-checked="true"] .node::after {
   content: "";
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   box-sizing: border-box;
-  border: 1.5px solid var(--ink-mute);
+  border: 1px solid var(--ink-mute);
   border-radius: 50%;
 }
 
@@ -304,7 +313,7 @@
 }
 
 .readout {
-  margin: 2px 0 0 40px;
+  margin: 7px 0 0 30px;
   min-height: 20px;
   color: var(--accent);
   font-family: var(--font-mono);
