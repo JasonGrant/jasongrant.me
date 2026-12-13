@@ -2,7 +2,8 @@
 
 import { useLocale } from "@/i18n/context";
 import { fill } from "@/i18n/fill";
-import { useEffect, useId, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 import styles from "./ConfigBar.module.css";
 import { useConfig } from "./ConfigProvider";
 import { applyDepth, wordsAtDepth } from "./depth";
@@ -18,12 +19,32 @@ export function DepthDial() {
   const [readout, setReadout] = useState("");
   const [interacted, setInteracted] = useState(false);
 
+  const pathname = usePathname();
+  const counts = useRef<Partial<Record<Depth, number>>>({});
+
+  // Counting a study's words takes long enough to drop a frame, so all three counts are taken
+  // once the page is idle and a change only looks one up.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new page has new words
+  useEffect(() => {
+    counts.current = {};
+    const count = () => {
+      for (const d of [1, 2, 3] as Depth[]) counts.current[d] ??= wordsAtDepth(d, f);
+    };
+    if (!("requestIdleCallback" in window)) {
+      const t = setTimeout(count, 600);
+      return () => clearTimeout(t);
+    }
+    const id = window.requestIdleCallback(count, { timeout: 3000 });
+    return () => window.cancelIdleCallback(id);
+  }, [pathname, f]);
+
   // biome-ignore lint/correctness/useExhaustiveDependencies: f is stable per language
   useEffect(() => {
     applyDepth(state.depth, interacted);
-    const words = wordsAtDepth(state.depth, f);
+    counts.current[state.depth] ??= wordsAtDepth(state.depth, f);
+    const words = counts.current[state.depth] ?? 0;
     setReadout(fill(config.depth.readout, { words: f.number(words), time: f.readingTime(words) }));
-  }, [state.depth, config, interacted]);
+  }, [state.depth, config, interacted, pathname]);
 
   return (
     <div className={styles.dialWrap}>

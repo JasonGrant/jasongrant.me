@@ -2,6 +2,7 @@
 
 import classNames from "classnames";
 import { useEffect, useRef, useState } from "react";
+import { MOTION_EVENT } from "../depthMotion";
 import styles from "./Overlay.module.css";
 
 // The one overlay engine (research R7): a layer over the page column, redrawn on resize,
@@ -51,11 +52,24 @@ export function Overlay({
       if (!raf.current) raf.current = requestAnimationFrame(draw);
     };
     schedule();
+    // The page glides to a new depth with transforms, which no observer reports: follow it.
+    let until = 0;
+    const follow = () => {
+      schedule();
+      if (performance.now() < until) requestAnimationFrame(follow);
+    };
+    const onMotion = (e: Event) => {
+      until = performance.now() + (e as CustomEvent<number>).detail + 50;
+      follow();
+    };
+    document.addEventListener(MOTION_EVENT, onMotion);
     window.addEventListener("resize", schedule);
     window.addEventListener("scroll", schedule, { passive: true, capture: true });
     const mo = new MutationObserver(schedule);
     mo.observe(document.body, { childList: true, subtree: true, attributes: true });
     return () => {
+      until = 0;
+      document.removeEventListener(MOTION_EVENT, onMotion);
       window.removeEventListener("resize", schedule);
       window.removeEventListener("scroll", schedule, true);
       mo.disconnect();

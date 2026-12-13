@@ -3,8 +3,9 @@
 // Authors tag blocks with data-depth="1|2|3" (1 reads on its own). Every level is in the
 // HTML. A page opens at level 2: with scripting on (html.js), globals.css hides level 3 from
 // first paint, so nothing shifts when the page loads. For any other stop this module sets
-// html[data-depth-max] and eases the height. Without scripting nothing is hidden (FR-010). Depth is not stored.
+// html[data-depth-max]; depthMotion.ts eases the page to its new shape. Without scripting nothing is hidden (FR-010). Depth is not stored.
 
+import { cancelClose, closeDepth, openDepth } from "./depthMotion";
 import type { Depth } from "./types";
 
 const ATTR = "data-depth-max";
@@ -48,64 +49,21 @@ export function wordsAtDepth(depth: Depth, f: { wordCount: (t: string) => number
   return wordsIn(clone, f);
 }
 
-function isVisible(el: HTMLElement): boolean {
-  return el.getClientRects().length > 0;
-}
-
-/** Applies a depth to the page, easing blocks open or shut unless motion is reduced. */
+/** Applies a depth to the page, easing the change unless motion is reduced (depthMotion.ts). */
 export function applyDepth(depth: Depth, animate: boolean): void {
   const html = document.documentElement;
   const current = Number(html.getAttribute(ATTR) ?? DEFAULT_DEPTH) as Depth;
+  cancelClose();
   if (current === depth) return;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const blocks = blocksBetween(Math.min(current, depth), Math.max(current, depth));
-
   const set = () => {
     if (depth === DEFAULT_DEPTH) html.removeAttribute(ATTR);
     else html.setAttribute(ATTR, String(depth));
   };
-
-  if (!animate || reduce) {
+  if (!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     set();
     return;
   }
-
-  if (depth > current) {
-    set();
-    for (const el of blocks) {
-      if (el.hasAttribute("data-inline") || !isVisible(el)) continue;
-      const h = el.getBoundingClientRect().height;
-      el.animate(
-        [
-          { height: "0px", opacity: 0, overflow: "hidden", offset: 0 },
-          { height: `${h}px`, opacity: 0, overflow: "hidden", offset: 0.44 },
-          { height: `${h}px`, opacity: 1, overflow: "hidden", offset: 1 },
-        ],
-        { duration: 720, easing: "ease" },
-      );
-    }
-    return;
-  }
-
-  // Closing: fade out, then collapse, then hide.
-  const running = blocks.filter((el) => !el.hasAttribute("data-inline") && isVisible(el));
-  if (running.length === 0) {
-    set();
-    return;
-  }
-  const anims = running.map((el) => {
-    const h = el.getBoundingClientRect().height;
-    return el.animate(
-      [
-        { height: `${h}px`, opacity: 1, overflow: "hidden", offset: 0 },
-        { height: `${h}px`, opacity: 0, overflow: "hidden", offset: 0.55 },
-        { height: "0px", opacity: 0, overflow: "hidden", offset: 1 },
-      ],
-      { duration: 720, easing: "ease", fill: "forwards" },
-    );
-  });
-  Promise.all(anims.map((a) => a.finished.catch(() => undefined))).then(() => {
-    set();
-    for (const a of anims) a.cancel();
-  });
+  const blocks = blocksBetween(Math.min(current, depth), Math.max(current, depth));
+  if (depth > current) openDepth(blocks, set);
+  else closeDepth(blocks, set);
 }

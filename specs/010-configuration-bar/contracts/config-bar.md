@@ -45,7 +45,12 @@ live. The Contrast Checker and Ascent URLs must be confirmed as public before th
 
 ## Motion
 
-- Dial thumb and fill: 400ms ease. Depth blocks: height 320ms, then opacity 400ms.
+- Dial: the line fills and the node grows in 200ms, the second stretch 100ms after the first.
+- Depth: 400ms in all, either way (`depthMotion.ts`). The layout changes once, then what stays
+  glides from its old place to its new one with transforms. Text that joins fades in over the last
+  220ms; text that leaves fades in the first 120ms, then the page closes over 280ms. Nothing
+  animates height. On a scrolled page, what is at the top of the window stays there. A new choice
+  mid-motion carries on from where things are.
 - Theme colors: 180ms.
 - All of it instant under `prefers-reduced-motion: reduce`.
 

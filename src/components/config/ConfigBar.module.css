@@ -258,12 +258,29 @@
   background: var(--rule-strong);
 }
 
-/* The line is highlighted from the first stop down to the chosen one. */
-.dial[data-stop="2"] .dialStop:first-of-type::before,
-.dial[data-stop="3"] .dialStop:not(:last-of-type)::before {
+/* The highlight grows down the line to the chosen stop, one stretch after the other, and draws
+   back up the same way. */
+.dialStop:not(:last-of-type)::after {
+  content: "";
+  position: absolute;
   left: 8px;
+  top: 10.5px;
   width: 3px;
+  height: 100%;
   background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dial[data-stop="2"] .dialStop:first-of-type::after,
+.dial[data-stop="3"] .dialStop:not(:last-of-type)::after {
+  transform: none;
+}
+
+.dial[data-stop="3"] .dialStop:nth-of-type(2)::after,
+.dial[data-stop="1"] .dialStop:first-of-type::after {
+  transition-delay: 100ms;
 }
 
 .stopText {
@@ -290,6 +307,7 @@
   height: 27px;
   margin: -3px 0 -3px -4px;
   border-radius: 50%;
+  transition: background-color 200ms ease;
 }
 
 .node::before {
@@ -300,6 +318,7 @@
   border: 1px solid var(--ink-mute);
   border-radius: 50%;
   background: var(--bg-elev);
+  transition: width 200ms ease, height 200ms ease, border-color 200ms ease;
 }
 
 .dialStop[data-checked="true"] {
@@ -318,7 +337,7 @@
 }
 
 /* The chosen node keeps a small grey ring inside its accent ring. */
-.dialStop[data-checked="true"] .node::after {
+.node::after {
   content: "";
   position: absolute;
   width: 9px;
@@ -326,6 +345,12 @@
   box-sizing: border-box;
   border: 1px solid var(--ink-mute);
   border-radius: 50%;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.dialStop[data-checked="true"] .node::after {
+  opacity: 1;
 }
 
 .dialStop:has(input:focus-visible) .node,
@@ -404,7 +429,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .knob,
-  .switch {
+  .switch,
+  .dialStop::after,
+  .node,
+  .node::before,
+  .node::after {
     transition: none;
   }
 }

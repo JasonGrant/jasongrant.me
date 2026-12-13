@@ -198,6 +198,11 @@ that changes. Studies set a level for each paragraph with `bodyDepth`, by positi
 source, so translations must keep the paragraph count. Facts come from Cortex and Jason's resume of
 December 2026; a claim that neither supports is not on the page.
 
+**Changed 2026-12-12 (3): motion.** Each block used to animate its own height for 720ms, and text
+added inside a paragraph did not animate, so up to 76% of the movement landed in one frame. The
+page now moves as one with transforms (first, last, invert, play). Measured over 24 changes on
+three pages, no frame carries more than 16% of the movement, and all of it ends within 400ms.
+
 ## R7. Overlay engine
 
 **Decision**: One absolutely positioned overlay above the page column, redrawn on resize, scroll
