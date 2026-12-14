@@ -23,7 +23,7 @@ export const callVoicemailCards = {
   "p-9": "I built the component myself in the week I published the proposal.",
   "the-result": "The result",
   "p-10":
-    "The cards are live. A second team, beyond the one that asked, has started using them. I have no usage or task numbers yet.",
+    "The call card shipped in November 2026. A second team, beyond the one that asked, has started using the component. The first insurance carrier is due to turn it on in December. I have no usage or task numbers yet.",
   "what-i-would-do-next-time": "What I would do next time",
   "p-11":
     "Publish the shared rule first. We agreed how to mark AI while the card was being built, so a second team could have built on something that was still moving. A second team choosing the component is what I want from a shared part. The rules it depends on should be settled by then.",

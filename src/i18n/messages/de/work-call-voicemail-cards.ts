@@ -25,7 +25,7 @@ export const callVoicemailCards = {
     "Ich habe die Komponente selbst gebaut, in der Woche, in der ich den Vorschlag veröffentlichte.",
   "the-result": "Das Ergebnis",
   "p-10":
-    "Die Karten sind live. Ein zweites Team, zusätzlich zu dem, das danach gefragt hatte, hat begonnen, sie zu nutzen. Zahlen zur Nutzung oder zu Aufgaben habe ich noch nicht.",
+    "Die Anrufkarte wurde im November 2026 ausgeliefert. Ein zweites Team, zusätzlich zu dem, das danach gefragt hatte, hat begonnen, die Komponente zu nutzen. Der erste Versicherer soll sie im Dezember aktivieren. Zahlen zur Nutzung oder zu Aufgaben habe ich noch nicht.",
   "what-i-would-do-next-time": "Fürs nächste Mal",
   "p-11":
     "Die gemeinsame Regel zuerst veröffentlichen. Wir einigten uns darauf, wie KI gekennzeichnet wird, während die Karte schon gebaut wurde. Ein zweites Team hätte also auf etwas aufbauen können, das sich noch bewegte. Dass sich ein zweites Team für die Komponente entscheidet, ist genau das, was ich mir von einem gemeinsamen Baustein wünsche. Die Regeln, von denen er abhängt, sollten bis dahin feststehen.",

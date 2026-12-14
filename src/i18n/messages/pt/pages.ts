@@ -91,8 +91,8 @@ export const work = {
         (f: Formatter) =>
           `Redesenhei o shell da aplicação para que uma só plataforma possa receber agentes de IA, fluxos de trabalho e parceiros. A navegação passa de ${f.percent(0.1)} da página para ${f.percent(0.025, 1)} quando recolhida. O lançamento para todas as seguradoras é em janeiro de 2027, com uma chave que cada seguradora pode desligar para voltar ao shell anterior.`,
         "Desenhei como os reguladores de sinistros trabalham com agentes de IA, em uma primeira rodada de designs: iniciar um agente na conversa do sinistro, um botão Interromper que o para e alertas para os casos que precisam de uma pessoa.",
-        "Liderei a desativação de duas bibliotecas de componentes legadas em favor de um único sistema de design, e escrevi boa parte do código.",
-        "Refiz as configurações com links diretos, busca e componentes de página reutilizáveis, e construí eu mesmo uma parte significativa. Elas chegaram a todos os clientes em novembro de 2025.",
+        "Liderei a desativação de duas bibliotecas de componentes legadas em favor de um único sistema de design, e escrevi boa parte do código. Migrar a caixa de entrada reduziu em um quarto o que a aplicação baixa ao iniciar.",
+        "Refiz as configurações com links diretos, busca e componentes de página reutilizáveis, e construí eu mesmo uma parte significativa. Elas chegaram a todos os clientes em novembro de 2025. Um ano depois, outros engenheiros tinham construído dois terços das páginas delas sobre o mesmo framework.",
         "Levei o design de mockups estáticos para um protótipo em código: explorar no Figma, decidir no protótipo, finalizar em código de produção os padrões já comprovados.",
         "Construí o protótipo de visão para o fórum de clientes de 2025, reutilizado em mais de 12 apresentações de vendas e que contribuiu para três novos clientes.",
         "Sou responsável por um dos OKRs de produto da empresa: o quanto os supervisores de sinistros conseguem fazer bem o seu trabalho no produto.",

@@ -89,8 +89,8 @@ export const work = {
         (f: Formatter) =>
           `Ho ridisegnato la shell applicativa perché una sola piattaforma possa accogliere agenti IA, workflow e partner. La navigazione passa dal ${f.percent(0.1)} della pagina al ${f.percent(0.025, 1)} quando è compressa. Viene rilasciata a tutti gli assicuratori a gennaio 2027, con un interruttore che ogni assicuratore può riportare indietro.`,
         "Ho progettato il modo in cui i liquidatori lavorano con agenti IA, in una prima serie di design: avviare un agente dal thread del sinistro, un pulsante Interrompi che lo ferma e avvisi per i casi che richiedono una persona.",
-        "Ho guidato il ritiro di due librerie di componenti legacy su un unico design system e ho scritto buona parte del codice.",
-        "Ho rifatto le impostazioni con link diretti, ricerca e componenti di pagina riutilizzabili, e ne ho costruito io stesso una parte significativa. Sono arrivate a tutti i clienti a novembre 2025.",
+        "Ho guidato il ritiro di due librerie di componenti legacy su un unico design system e ho scritto buona parte del codice. Spostare la posta in arrivo ha ridotto di un quarto ciò che l’app scarica all’avvio.",
+        "Ho rifatto le impostazioni con link diretti, ricerca e componenti di pagina riutilizzabili, e ne ho costruito io stesso una parte significativa. Sono arrivate a tutti i clienti a novembre 2025. Un anno dopo, altri ingegneri avevano costruito due terzi delle loro pagine sullo stesso framework.",
         "Ho spostato il design dai mockup statici a un prototipo in codice: si esplora in Figma, si decide nel prototipo e si rifiniscono in codice di produzione i pattern collaudati.",
         "Ho costruito il prototipo di visione per il forum clienti del 2025, riutilizzato in più di 12 presentazioni commerciali e che ha contribuito a tre nuovi clienti.",
         "Sono responsabile di uno degli OKR di prodotto dell’azienda: quanto bene i supervisori dei sinistri riescono a fare il loro lavoro nel prodotto.",

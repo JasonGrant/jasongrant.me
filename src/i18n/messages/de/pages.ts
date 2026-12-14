@@ -93,8 +93,8 @@ export const work = {
         (f: Formatter) =>
           `Die Anwendungs-Shell neu gestaltet, damit eine Plattform KI-Agenten, Workflows und Partner aufnehmen kann. Die Navigation sinkt von ${f.percent(0.1)} der Seite auf ${f.percent(0.025, 1)}, wenn sie eingeklappt ist. Die Shell geht im Januar 2027 an alle Versicherer, mit einem Schalter, den jeder Versicherer wieder zurückstellen kann.`,
         "In ersten Entwürfen gestaltet, wie Sachbearbeiter mit KI-Agenten arbeiten: einen Agenten aus dem Thread des Falls starten, ihn mit einer Schaltfläche unterbrechen und Hinweise auf die Fälle bekommen, die eine Person brauchen.",
-        "Die Ablösung von zwei alten Komponentenbibliotheken durch ein Designsystem geleitet und einen Großteil des Codes selbst geschrieben.",
-        "Die Einstellungen neu gebaut, mit Deep Links, Suche und wiederverwendbaren Seitenkomponenten, und einen erheblichen Teil davon selbst gebaut. Sie erreichten im November 2025 alle Kunden.",
+        "Die Ablösung von zwei alten Komponentenbibliotheken durch ein Designsystem geleitet und einen Großteil des Codes selbst geschrieben. Der Umzug des Posteingangs verringerte den Download beim Start der App um ein Viertel.",
+        "Die Einstellungen neu gebaut, mit Deep Links, Suche und wiederverwendbaren Seitenkomponenten, und einen erheblichen Teil davon selbst gebaut. Sie erreichten im November 2025 alle Kunden. Ein Jahr später hatten andere Engineers zwei Drittel ihrer Seiten auf demselben Framework gebaut.",
         "Das Design von statischen Mockups auf einen Code-Prototyp umgestellt: in Figma erkunden, im Prototyp entscheiden, bewährte Muster im Produktionscode fertigstellen.",
         "Den Visionsprototyp für das Kundenforum 2025 gebaut, in mehr als 12 Vertriebspräsentationen wiederverwendet; er trug zu drei Neukunden bei.",
         "Verantworte eines der Produkt-OKRs des Unternehmens: wie gut Teamleitungen in der Schadenbearbeitung ihre Arbeit im Produkt erledigen können.",

@@ -86,8 +86,8 @@ export const work = {
         (f: Formatter) =>
           `Rediseñé el shell de aplicación para que una sola plataforma pueda asumir agentes de IA, flujos de trabajo y socios. La navegación pasa del ${f.percent(0.1)} de la página al ${f.percent(0.025, 1)} cuando está plegada. Se despliega a todas las aseguradoras en enero de 2027, con un interruptor que cada aseguradora puede volver a desactivar.`,
         "Diseñé cómo trabajan los ajustadores con agentes de IA, en una primera ronda de diseños: iniciar un agente desde el hilo del caso, un botón Interrumpir que lo detiene y avisos para los casos que necesitan a una persona.",
-        "Dirigí el retiro de dos bibliotecas de componentes heredadas en favor de un solo sistema de diseño, y escribí buena parte del código.",
-        "Rehíce los ajustes con enlaces profundos, búsqueda y componentes de página reutilizables, y construí yo mismo una parte importante. Llegaron a todos los clientes en noviembre de 2025.",
+        "Dirigí el retiro de dos bibliotecas de componentes heredadas en favor de un solo sistema de diseño, y escribí buena parte del código. Migrar la bandeja de entrada redujo en una cuarta parte lo que la aplicación descarga al arrancar.",
+        "Rehíce los ajustes con enlaces profundos, búsqueda y componentes de página reutilizables, y construí yo mismo una parte importante. Llegaron a todos los clientes en noviembre de 2025. Un año después, otros ingenieros habían construido dos tercios de sus páginas sobre el mismo framework.",
         "Pasé el diseño de maquetas estáticas a un prototipo en código: explorar en Figma, decidir en el prototipo y terminar los patrones probados en código de producción.",
         "Construí el prototipo de visión para el foro de clientes de 2025, reutilizado en más de 12 presentaciones de ventas y que contribuyó a tres clientes nuevos.",
         "Soy responsable de uno de los OKR de producto de la empresa: qué tan bien pueden hacer su trabajo en el producto los supervisores de siniestros.",

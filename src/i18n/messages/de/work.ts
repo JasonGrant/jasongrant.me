@@ -96,7 +96,7 @@ export const workSection = {
     "call-voicemail-cards": {
       title: "Vom Wildwuchs zu einer gemeinsamen Karte für Sprachinhalte",
       result:
-        "Die Karten für Anrufe und Sprachnachrichten, die ich gestaltet und gebaut habe, sind bei Hi Marley live, und ein zweites Team hat begonnen, sie zu nutzen. Ihre Wirkung hat noch niemand gemessen.",
+        "Die Anrufkarte, die ich gestaltet und gebaut habe, wurde im November 2026 bei Hi Marley ausgeliefert, und ein zweites Team hat begonnen, die Komponente zu nutzen. Der erste Versicherer soll sie im Dezember aktivieren. Ihre Wirkung hat noch niemand gemessen.",
       why: "Sachbearbeiter mussten einen Anruf in einem Fall öffnen und Zusammenfassung, Transkription und Aufnahme sehen können. Die Unterhaltung stellte Sprachinhalte bereits auf vier verschiedene Arten dar.",
       part: "Ich habe die Kartenfamilie gestaltet und die Komponente selbst gebaut. Die Anruffunktion, ihre Daten und die Telefonanbindung gehören anderen Teams.",
     },

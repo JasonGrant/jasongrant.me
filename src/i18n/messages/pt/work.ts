@@ -97,7 +97,7 @@ export const workSection = {
     "call-voicemail-cards": {
       title: "Da dispersão a um só cartão de voz compartilhado",
       result:
-        "Os cartões de ligação e de correio de voz que desenhei e construí estão no ar na Hi Marley, e uma segunda equipe começou a usá-los. Ninguém mediu o efeito deles ainda.",
+        "O cartão de ligação que desenhei e construí foi lançado na Hi Marley em novembro de 2026, e uma segunda equipe começou a usar o componente. A primeira seguradora deve ativá-lo em dezembro. Ninguém mediu o efeito dele ainda.",
       why: "Os peritos precisavam abrir uma ligação em um caso e ver o resumo, a transcrição e a gravação. A conversa já mostrava conteúdo de voz de quatro jeitos diferentes.",
       part: "Desenhei a família de cartões e construí o componente eu mesmo. O recurso de ligações, os dados dele e a integração telefônica são de outras equipes.",
     },

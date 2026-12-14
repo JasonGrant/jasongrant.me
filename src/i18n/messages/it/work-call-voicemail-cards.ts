@@ -24,7 +24,7 @@ export const callVoicemailCards = {
   "p-9": "Ho costruito io stesso il componente nella settimana in cui ho pubblicato la proposta.",
   "the-result": "Il risultato",
   "p-10":
-    "Le schede sono in produzione. Un secondo team, oltre a quello che le aveva chieste, ha iniziato a usarle. Non ho ancora numeri sull’uso o sulle attività.",
+    "La scheda per le chiamate è stata rilasciata a novembre 2026. Un secondo team, oltre a quello che l’aveva chiesta, ha iniziato a usare il componente. Il primo assicuratore dovrebbe attivarla a dicembre. Non ho ancora numeri sull’uso o sulle attività.",
   "what-i-would-do-next-time": "Che cosa farei la prossima volta",
   "p-11":
     "Pubblicare prima la regola condivisa. Ci siamo accordati su come segnalare l’IA mentre la scheda era in costruzione, quindi un secondo team avrebbe potuto costruire su qualcosa che si stava ancora muovendo. Che un secondo team scelga il componente è ciò che voglio da una parte condivisa. Per allora, le regole da cui dipende dovrebbero essere definite.",

@@ -96,7 +96,7 @@ export const workSection = {
     "call-voicemail-cards": {
       title: "De la dispersión a una sola tarjeta de voz compartida",
       result:
-        "Las tarjetas de llamadas y mensajes de voz que diseñé y construí están en producción en Hi Marley, y un segundo equipo ha empezado a usarlas. Nadie ha medido todavía su efecto.",
+        "La tarjeta de llamadas que diseñé y construí se lanzó en Hi Marley en noviembre de 2026, y un segundo equipo ha empezado a usar el componente. La primera aseguradora tiene previsto activarla en diciembre. Nadie ha medido todavía su efecto.",
       why: "Los ajustadores necesitaban abrir una llamada en un caso y ver su resumen, su transcripción y su grabación. La conversación ya mostraba el contenido de voz de cuatro maneras distintas.",
       part: "Diseñé la familia de tarjetas y construí el componente yo mismo. La función de llamadas, sus datos y la integración telefónica son de otros equipos.",
     },

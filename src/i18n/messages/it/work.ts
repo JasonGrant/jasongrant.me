@@ -99,7 +99,7 @@ export const workSection = {
     "call-voicemail-cards": {
       title: "Dalla dispersione a un’unica scheda vocale condivisa",
       result:
-        "Le schede per chiamate e messaggi vocali che ho progettato e costruito sono in produzione a Hi Marley, e un secondo team ha iniziato a usarle. Nessuno ne ha ancora misurato l’effetto.",
+        "La scheda per le chiamate che ho progettato e costruito è stata rilasciata a Hi Marley a novembre 2026, e un secondo team ha iniziato a usare il componente. Il primo assicuratore dovrebbe attivarla a dicembre. Nessuno ne ha ancora misurato l’effetto.",
       why: "I periti avevano bisogno di aprire una chiamata in una pratica e vederne il riepilogo, la trascrizione e la registrazione. La conversazione mostrava già i contenuti vocali in quattro modi diversi.",
       part: "Ho progettato la famiglia di schede e costruito io stesso il componente. La funzione di chiamata, i suoi dati e l’integrazione telefonica sono di altri team.",
     },

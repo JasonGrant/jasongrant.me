@@ -98,8 +98,8 @@ export const work = {
         (f: Formatter) =>
           `Redesigned the application shell so one platform can take on AI agents, workflows and partners. Navigation goes from ${f.percent(0.1)} of the page to ${f.percent(0.025, 1)} when collapsed. It rolls out to all carriers in January 2027, with a switch each carrier can turn back.`,
         "Designed how adjusters work with AI agents, in first-pass designs: starting an agent from the claim’s thread, an Interrupt button that stops it, and alerts for the cases that need a person.",
-        "Led the retirement of two legacy component libraries onto one design system, and wrote much of the code.",
-        "Rebuilt settings with deep links, search and reusable page components, and built a significant amount of it myself. It reached every customer in November 2025.",
+        "Led the retirement of two legacy component libraries onto one design system, and wrote much of the code. Moving the inbox over cut the app’s startup download by a quarter.",
+        "Rebuilt settings with deep links, search and reusable page components, and built a significant amount of it myself. It reached every customer in November 2025. A year later, other engineers had built two-thirds of its pages on the same framework.",
         "Moved design from static mockups to a coded prototype: explore in Figma, decide in the prototype, finish proven patterns in production code.",
         "Built the vision prototype for the 2025 customer forum, reused in 12+ sales presentations and contributing to three new customers.",
         "Own one of the company’s product OKRs, on how well supervisors can do their work in the product.",

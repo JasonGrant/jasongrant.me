@@ -91,8 +91,8 @@ export const work = {
         (f: Formatter) =>
           `J’ai repensé l’app shell pour qu’une seule plateforme puisse accueillir des agents IA, des workflows et des partenaires. La navigation passe de ${f.percent(0.1)} de la page à ${f.percent(0.025, 1)} une fois repliée. Le déploiement auprès de tous les assureurs est prévu en janvier 2027, avec un interrupteur qui permet à chaque assureur de revenir en arrière.`,
         "J’ai conçu la façon dont les gestionnaires travaillent avec des agents IA, dans une première série de designs : lancer un agent depuis le fil du dossier, l’arrêter avec un bouton Interrompre, et signaler les dossiers qui demandent une personne.",
-        "J’ai piloté le retrait de deux bibliothèques de composants héritées au profit d’un seul design system, et j’ai écrit une bonne partie du code.",
-        "J’ai refondu les réglages avec des liens profonds, de la recherche et des composants de page réutilisables, et j’en ai construit une part importante moi-même. Ils ont atteint tous les clients en novembre 2025.",
+        "J’ai piloté le retrait de deux bibliothèques de composants héritées au profit d’un seul design system, et j’ai écrit une bonne partie du code. La migration de la boîte de réception a réduit d’un quart ce que l’application télécharge au démarrage.",
+        "J’ai refondu les réglages avec des liens profonds, de la recherche et des composants de page réutilisables, et j’en ai construit une part importante moi-même. Ils ont atteint tous les clients en novembre 2025. Un an plus tard, d’autres ingénieurs avaient construit les deux tiers de leurs pages sur le même framework.",
         "J’ai fait passer le design de maquettes statiques à un prototype codé : explorer dans Figma, décider dans le prototype, finaliser les modèles éprouvés en code de production.",
         "J’ai construit le prototype de vision du forum clients de 2025, réutilisé dans plus de 12 présentations commerciales et qui a contribué à trois nouveaux clients.",
         "Je porte l’un des OKR produit de l’entreprise : la qualité avec laquelle les superviseurs de sinistres peuvent faire leur travail dans le produit.",

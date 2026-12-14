@@ -1,6 +1,6 @@
 ---
 title: "From Sprawl to One Shared Voice Card"
-result: "The call and voicemail cards I designed and built are live at Hi Marley, and a second team has started using them. Nobody has measured their effect yet."
+result: "The call card I designed and built shipped at Hi Marley in November 2026, and a second team has started using the component. The first insurance carrier is due to turn it on in December. Nobody has measured its effect yet."
 why: "Adjusters needed to open a call on a case and see its summary, transcription and recording. The conversation already drew voice content four different ways."
 part: "I designed the card family and built the component myself. The call feature, its data and the phone integration belong to other teams."
 company: "Hi Marley"
@@ -35,7 +35,7 @@ I built the component myself in the week I published the proposal.
 
 ## The result
 
-The cards are live. A second team, beyond the one that asked, has started using them. I have no usage or task numbers yet.
+The call card shipped in November 2026. A second team, beyond the one that asked, has started using the component. The first insurance carrier is due to turn it on in December. I have no usage or task numbers yet.
 
 ## What I would do next time
 
