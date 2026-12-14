@@ -1,8 +1,7 @@
 # Draft: Constitution amendment v1.6.0 to v2.0.0 (MAJOR)
 
-Not yet applied. Task T001 applies it to `.specify/memory/constitution.md` with a Sync Impact
-Report prepended, before anything in part A merges. Once applied, the constitution is the source
-of truth and this file is the record of the draft.
+Approved by Jason and applied to `.specify/memory/constitution.md` on 2026-12-13 (task T001). The
+constitution is the source of truth, and this file is the record of the draft.
 
 **Bump**: MAJOR. Principle V's "three pages only" and "No portfolio pages" are inverted: `/work`
 becomes a public, linked section. "Founder work is linked directly" becomes "hosted here". The
@@ -201,7 +200,7 @@ page":
 
 Replace the last line with:
 
-> **Version**: 2.0.0 | **Ratified**: 2026-05-11 | **Last Amended**: [the date T001 is applied]
+> **Version**: 2.0.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-13
 
 ## Sync Impact Report (to prepend when committed)
 

@@ -75,8 +75,11 @@ export function CommandPalette() {
   const askArmed = useAskArmed();
   const askOn = useAskJasonEnabled();
   const cfg = useConfig();
-  const { locale, chrome } = useLocale();
-  const paletteItems = useMemo(() => buildPaletteItems(chrome, locale), [chrome, locale]);
+  const { locale, chrome, work } = useLocale();
+  const paletteItems = useMemo(
+    () => buildPaletteItems(chrome, locale, work),
+    [chrome, locale, work],
+  );
 
   const toggle = useCallback(() => setOpen((v) => !v), []);
   const close = useCallback(() => setOpen(false), []);

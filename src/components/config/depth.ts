@@ -34,12 +34,15 @@ function wordsIn(el: Element, f: { wordCount: (t: string) => number }): number {
   return f.wordCount(el.textContent ?? "");
 }
 
-/** Words a visitor would read at this depth: untagged text plus tagged blocks up to it. */
+/** Words a visitor would read at this depth: untagged text plus tagged blocks up to it. Text a
+ *  visitor has to open (a figure's description, a transcript) is not counted. */
 export function wordsAtDepth(depth: Depth, f: { wordCount: (t: string) => number }): number {
   const main = document.querySelector("main");
   if (!main) return 0;
   const clone = main.cloneNode(true) as HTMLElement;
-  for (const n of Array.from(clone.querySelectorAll("[data-translation-note], script, style"))) {
+  for (const n of Array.from(
+    clone.querySelectorAll("[data-translation-note], details > :not(summary), script, style"),
+  )) {
     n.remove();
   }
   // Levels nest (a sentence inside a section), so every deeper block goes, wherever it sits.

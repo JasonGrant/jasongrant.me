@@ -13,6 +13,9 @@ export function Footer({ locale }: { locale: LocaleCode }) {
       className={styles.footer}
       {...inspectable("Footer", "src/components/chrome/Footer.tsx")}
     >
+      <p className={styles.ask}>
+        {c.writeToMe} <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
       <nav className={styles.links} aria-label={c.elsewhere}>
         <a href={site.socials.github} target="_blank" rel="noreferrer">
           GitHub
@@ -23,7 +26,6 @@ export function Footer({ locale }: { locale: LocaleCode }) {
         <a href={site.socials.substack} target="_blank" rel="noreferrer">
           Substack
         </a>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
       </nav>
       <div className={styles.buildCredit}>
         <span>{c.builtBy}</span>

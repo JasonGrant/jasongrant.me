@@ -1,9 +1,9 @@
 import { inspectable } from "@/components/config/inspectable";
 import { SectionLabel } from "@/components/primitives/SectionLabel";
-import { workEntries } from "@/content/work";
+import { roleEntries } from "@/content/roles";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
-import { WorkEntry } from "./WorkEntry";
+import { RoleEntry } from "./RoleEntry";
 import styles from "./WorkShelf.module.css";
 
 export function WorkShelf({ m, f }: { m: Messages; f: Formatter }) {
@@ -18,8 +18,8 @@ export function WorkShelf({ m, f }: { m: Messages; f: Formatter }) {
         <span id="work-heading">{m.home.workHeading}</span>
       </SectionLabel>
       <div className={styles.entries}>
-        {workEntries.map((entry, i) => (
-          <WorkEntry key={entry.id} entry={entry} m={m} f={f} first={i === 0} />
+        {roleEntries.map((entry, i) => (
+          <RoleEntry key={entry.id} entry={entry} m={m} f={f} first={i === 0} />
         ))}
       </div>
     </section>

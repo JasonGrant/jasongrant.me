@@ -3,6 +3,7 @@ import type { DeckEmbedId, DeckFigureRef } from "@/content/deck/types";
 import type { ComponentType } from "react";
 import styles from "./Slide.module.css";
 import { AccordionExampleDeck } from "./embeds/AccordionExampleDeck";
+import { AuditSheetDeck } from "./embeds/AuditSheetDeck";
 import { BuildingHomesGallery } from "./embeds/BuildingHomesGallery";
 import { CareerStrip } from "./embeds/CareerStrip";
 import { DeckEmailFlow } from "./embeds/DeckEmailFlow";
@@ -44,6 +45,7 @@ const EMBEDS: Record<DeckEmbedId, ComponentType> = {
   "initiative-venn": InitiativeVenn,
   "org-map": OrgMap,
   "hiring-timeline": HiringTimeline,
+  "audit-sheet": AuditSheetDeck,
   "i18n-timeline": I18nTimeline,
   "shell-sequencing": ShellSequencing,
   "settings-before-after": SettingsBeforeAfterDeck,
@@ -73,6 +75,7 @@ const EMBED_LABELS: Partial<Record<DeckEmbedId, string>> = {
   "initiative-venn": "Initiative leadership",
   "org-map": "Design org map",
   "hiring-timeline": "Hiring timeline",
+  "audit-sheet": "Audit table",
   "i18n-timeline": "Project timeline",
   "shell-sequencing": "Platform sequencing",
   "settings-before-after": "Settings before and after",

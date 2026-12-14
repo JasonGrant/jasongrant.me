@@ -130,6 +130,10 @@ layout of a catch-all receives the path, so the rail's sections can come from co
 **Rejected**: explicit files for each shape (thirty thin files). Putting `/work` under `(main)`
 (the same URL space split across two folders).
 
+**Confirmed 2026-12-13** (task T004, checked on the real routes rather than a spike): every page is
+static in all three trees, `<html lang>` is right, `/work/internationalization` and `/work/spike`
+keep their own routes, and an unknown path or a draft is a styled 404.
+
 ## R7. One registry
 
 **Decision**: `src/content/work/index.ts` lists every entry with a state of `draft`, `unlisted`
@@ -207,8 +211,9 @@ it. The site appends only the "Answers are written in English" line.
 **Decision**: the copy names four pages. The five-locale tree renders it in its own language:
 `[locale]/layout.tsx`, which has the locale, provides it through a small client context, and
 `[locale]/not-found.tsx` renders `NotFoundPage` from that context, so the static HTML is
-localized. The routing spike (task T004) confirms the layout's params are present when
-`[...missing]` calls `notFound()`.
+localized. Confirmed 2026-12-13: the 404 renders in the tree's language at any depth. As before
+this feature (010, R1), Next renders a not-found page in the browser, so its words are not in
+the first HTML.
 
 **Rationale**: today that file renders English, with a comment that the locale is not known
 there. `ko/not-found.tsx` hard-codes one language, which does not work for five.

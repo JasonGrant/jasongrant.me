@@ -68,16 +68,16 @@ imported studies and by hand for briefs.
 
 | Kind | Fields | Text in catalog |
 |------|--------|-----------------|
-| `heading` | `id`, `level` 2 or 3 | the heading. Level 2 headings feed the section rail |
+| `heading` | `id`, `level` 2 to 4 | the heading. The shallowest level used more than once feeds the section rail |
 | `paragraph` | `id` | one rich string. Markers: `<em>`, `<strong>`, `<code>`, and `<a1>`…`<an>` resolved through `links` |
 | `list` | `id`, `ordered` | one rich string per item |
 | `table` | `id`, column count, header row flag | a caption and a string per cell |
 | `code` | `id`, `lang`, `text` | none. Code is not translated |
-| `quote` | `id` | one rich string per paragraph |
+| `quote` | `id`, `list` when the passage is a bulleted list | one rich string per paragraph or item |
 | `figure` | `id`, `src`, `width`, `height`, `full` | `alt`, `description`, optional `caption` |
 | `gallery` | `id`, `items` (each a figure) | `alt` per item |
 | `video` | `id`, `src`, `poster`, `captions`, `width`, `height` | `title`, `transcript` |
-| `demo` | `id`, `demoId` | per the demo's own strings. Briefs only |
+| `demo` | `id`, `demo`, `recreated` when it shows a rebuilt product screen | per the demo's own strings. Briefs only |
 | `next` | `id`, `href` | the one next step |
 | `rule` | `id` | none |
 
@@ -93,6 +93,9 @@ imported studies and by hand for briefs.
   figure alternatives moved into descriptions, and flattened inline formatting.
 
 ## Text catalogs (`src/i18n/messages/<locale>/work.ts`, `work-<slug>.ts`)
+
+The slice is called `workSection` in the catalog, because `work` already holds the home page's
+roles. Long-form text is collected in `longform.ts` and keyed by registry id.
 
 - `work.ts`: `index` (page copy), `entries[id]` (title, result, why, part), `studio`, `olllo`,
   `wren`, `trail`, `labels` (figure description, recreation label, first published on,
@@ -131,6 +134,8 @@ type PopoverEntry =
 
 ## Changes to existing types
 
+- Client components never import the registry. `ChromeShell` passes them the built entries they may
+  show, so a draft's name never reaches a browser.
 - The home page's role list is renamed so the registry can use the name: `src/content/work.ts`
   becomes `src/content/roles.ts`, its `WorkEntry` type in `src/types/content.ts` becomes
   `RoleEntry`, and the component `src/components/home/WorkEntry.tsx` becomes `RoleEntry.tsx`.

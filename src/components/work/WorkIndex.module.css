@@ -1,0 +1,124 @@
+.h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.lede {
+  margin: var(--sp-5) 0 0;
+  max-width: 620px;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.group {
+  margin-top: var(--sp-8);
+  scroll-margin-top: var(--sp-7);
+}
+
+.groupName {
+  margin: 0;
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  color: var(--ink-mute);
+}
+
+.entries,
+.children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  padding: var(--sp-5) 0;
+}
+
+.entries > .entry + .entry {
+  border-top: 1px solid var(--rule);
+}
+
+.entries > .entry > .name {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.name {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.name a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.name a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.result {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.result + .result {
+  margin-top: var(--sp-2);
+}
+
+.meta {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  color: var(--ink-mute);
+}
+
+.children {
+  margin-top: var(--sp-3);
+  padding-left: var(--sp-5);
+  border-left: 1px solid var(--rule);
+}
+
+.children .entry:last-child {
+  padding-bottom: 0;
+}
+
+.study {
+  padding: var(--sp-2) 0;
+}
+
+.study .name {
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .h1 {
+    font-size: 36px;
+  }
+  .children {
+    padding-left: var(--sp-4);
+  }
+}

@@ -1,7 +1,10 @@
 import { inspectable } from "@/components/config/inspectable";
 import type { Formatter } from "@/i18n/format";
+import type { LocaleCode } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages/en";
 import { rich } from "@/i18n/rich";
+import { releasedHref } from "@/lib/work";
+import Link from "next/link";
 import { Deepening } from "../primitives/Deepening";
 import styles from "./Hero.module.css";
 
@@ -10,18 +13,18 @@ const HEADLINE = {
   dot: (c: React.ReactNode) => <span className={styles.emPunct}>{c}</span>,
 };
 
-const CONTEXT = {
+const context = (locale: LocaleCode) => ({
   marley: (c: React.ReactNode) => <a href="#hi-marley">{c}</a>,
   klaviyo: (c: React.ReactNode) => <a href="#klaviyo">{c}</a>,
   vertex: (c: React.ReactNode) => <a href="#vertex">{c}</a>,
-  hypoth: (c: React.ReactNode) => (
-    <a href="https://hypoth.ai" target="_blank" rel="noreferrer">
-      {c}
-    </a>
-  ),
-};
+  hypoth: (c: React.ReactNode) => {
+    const href = releasedHref("hypoth", locale);
+    return href ? <Link href={href}>{c}</Link> : c;
+  },
+});
 
-export function Hero({ m }: { m: Messages["home"]; f?: Formatter }) {
+export function Hero({ m, f }: { m: Messages["home"]; f: Formatter }) {
+  const map = context(f.code);
   return (
     <section
       className={styles.hero}
@@ -32,7 +35,7 @@ export function Hero({ m }: { m: Messages["home"]; f?: Formatter }) {
         <Deepening parts={m.headline.map((t) => rich(t, HEADLINE))} />
       </h1>
       <p className={styles.context}>
-        <Deepening parts={m.context.map((t) => rich(t, CONTEXT))} />
+        <Deepening parts={m.context.map((t) => rich(t, map))} />
       </p>
     </section>
   );

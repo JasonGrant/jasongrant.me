@@ -39,3 +39,6 @@ next-env.d.ts
 .claude/
 # lighthouse ci reports (local only)
 .lighthouseci/
+
+# Written by scripts/gate-urls.mjs in CI
+lighthouserc.generated.json

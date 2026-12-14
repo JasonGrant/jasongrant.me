@@ -1,11 +1,14 @@
 import { inspectable } from "@/components/config/inspectable";
-import { ArrowOut } from "@/components/primitives/ArrowOut";
+import { OrgName } from "@/components/home/OrgName";
+import { RoleStudies } from "@/components/home/RoleStudies";
 import { MarkTile } from "@/components/primitives/MarkTile";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
 import { type Msg, msg } from "@/i18n/t";
-import type { WorkEntry } from "@/types/content";
+import { releasedHref } from "@/lib/work";
+import type { RoleEntry } from "@/types/content";
 import classNames from "classnames";
+import Link from "next/link";
 import { Fragment } from "react";
 import { Deepening } from "../primitives/Deepening";
 import styles from "./ExperienceEntry.module.css";
@@ -18,7 +21,7 @@ export function ExperienceEntry({
   m,
   f,
   first = false,
-}: { entry: WorkEntry; m: Messages; f: Formatter; first?: boolean }) {
+}: { entry: RoleEntry; m: Messages; f: Formatter; first?: boolean }) {
   const text = m.work.entries[entry.id as keyof Messages["work"]["entries"]];
   const results = text.results as Msg[];
   return (
@@ -33,17 +36,7 @@ export function ExperienceEntry({
       <div className={styles.meta}>
         <span className={styles.org}>
           {entry.mark && <MarkTile mark={entry.mark} title={entry.org} />}
-          {entry.orgHref ? (
-            <a
-              href={entry.orgHref}
-              {...(entry.external ? { target: "_blank", rel: "noreferrer" } : {})}
-            >
-              {entry.org}
-              {entry.external && <ArrowOut />}
-            </a>
-          ) : (
-            entry.org
-          )}
+          <OrgName entry={entry} locale={f.code} />
         </span>
         <span className={styles.role}>{text.role}</span>
         <span className={styles.dates}>
@@ -69,18 +62,17 @@ export function ExperienceEntry({
             );
           })}
         </ul>
+        <RoleStudies group={entry.id} locale={f.code} />
         {entry.experiments && entry.experiments.length > 0 && (
           <div className={styles.experimentsLine} data-depth="2">
             {m.experience.currentExperiments}{" "}
             {entry.experiments.map((exp, i) => {
               const stage = m.work.experiments[exp.id].stage;
+              const href = releasedHref(exp.id, f.code);
               return (
                 <Fragment key={exp.name}>
                   {i > 0 && ", "}
-                  <a href={exp.href} target="_blank" rel="noreferrer">
-                    {exp.name}
-                    <ArrowOut />
-                  </a>{" "}
+                  {href ? <Link href={href}>{exp.name}</Link> : exp.name}{" "}
                   <span className={styles.experimentTag}>
                     {exp.index}
                     {stage && ` · ${stage}`}

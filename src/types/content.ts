@@ -7,17 +7,18 @@ export interface HypothExperiment {
   id: "wren" | "olllo";
   index: string;
   name: string;
-  href: string;
   mark: MarkRef;
   /** No longer running: shown only at the deepest level. */
   closed?: boolean;
 }
 
-export interface WorkEntry {
+export interface RoleEntry {
   id: string;
   org: string;
+  /** The company's own site. */
   orgHref?: string;
-  external?: boolean;
+  /** The page under /work that stands in for a site, by registry id. */
+  orgWork?: "hypoth";
   mark?: MarkRef;
   /** Years only; the visible range is formatted per language. Role, stage and prose live
    *  in the message catalog under work.entries[id]. */

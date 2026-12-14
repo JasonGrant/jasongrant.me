@@ -8,6 +8,7 @@ export const studies = {
     description:
       "Como uma iniciativa de sistema de design flagrou um produto antes de ele ser lançado quebrado em alemão, e as configurações, os formatos e o fluxo de tradução que surgiram dela.",
     role: "Estratégia de Design, Líder de Design, Design na prática, Líder de Pessoas, Responsável pela Iniciativa da Empresa (um de três)",
+    timelineLabel: "Dezembro de 2022 a outubro de 2024",
     milestones: [
       "Início oficial e preparação do sistema de design para i18n",
       "Escolha de fornecedor, frameworks, ferramentas e contratações",
@@ -19,11 +20,11 @@ export const studies = {
       overview: {
         heading: "Visão geral",
         body: [
-          "A Klaviyo passou de apenas inglês a sete idiomas em menos de um ano. Liderei a estratégia de design como um dos três responsáveis pela iniciativa.",
+          "O trabalho foi de uma primeira auditoria, em dezembro de 2022, a sete idiomas no ar em outubro de 2024.",
           [
-            "Por quase dois anos, isso foi uma expectativa informal de ",
+            "Isso foi uma expectativa informal de ",
             { term: "i18n" },
-            " dentro da empresa, até virar uma iniciativa oficial e com verba. Antecipando-se, a equipe de sistemas de design já tinha começado a alinhar o trabalho nos componentes à ",
+            " dentro da empresa, até virar uma iniciativa oficial no quarto trimestre de 2023. Antecipando-se, a equipe de sistemas de design já tinha começado a alinhar o trabalho nos componentes à ",
             { term: "globalization" },
             ", para que, quando a iniciativa fosse oficializada, o produto não partisse do zero.",
           ],
@@ -33,29 +34,25 @@ export const studies = {
       "pre-ipo-audit": {
         heading: "Auditoria pré-IPO",
         body: [
-          "No primeiro trimestre de 2023, antes do IPO, a liderança queria uma linha de base clara de em que pé o produto realmente estava em quatro frentes: desempenho (notas do Lighthouse), adoção do sistema de design, internacionalização e conformidade de acessibilidade.",
-          "A auditoria cobriu 175 páginas do app. Os sites de marketing e de suporte foram avaliados apenas em acessibilidade.",
-          "A internacionalização era uma dessas quatro colunas, e foi ela que deu origem a esta iniciativa: a auditoria mostrou o quanto do produto ainda supunha um só idioma e uma só localidade, e deu à liderança a evidência para financiar o trabalho.",
-        ],
-        imageAlt:
-          "A planilha da auditoria pré-IPO do primeiro trimestre de 2023: uma linha por página do app, com colunas coloridas para adoção do sistema de design, problemas de internacionalização e RTL, violações de acessibilidade e notas de desempenho do Lighthouse.",
-        imageCaption:
-          "A auditoria em si: uma linha por página, com cores para adoção do sistema de design, internacionalização, acessibilidade e desempenho no Lighthouse.",
-      },
-      kickoff: {
-        heading: "Ponto de partida: a auditoria",
-        body: [
+          "Antes do IPO, a liderança queria uma linha de base clara de em que pé o produto estava. A auditoria foi ampliada para todas as superfícies públicas, em quatro frentes: desempenho (notas do Lighthouse), adoção do sistema de design, internacionalização e acessibilidade.",
+          "Ela cobriu 175 páginas do app. Os sites de marketing e de suporte foram avaliados apenas em acessibilidade. A tabela abaixo tem o mesmo formato da original, com páginas e valores inventados.",
+          "Publiquei os resultados em um painel. A internacionalização era uma das quatro frentes, e a auditoria mostrou o quanto do produto ainda supunha um só idioma e uma só localidade.",
           [
-            "Assim que a iniciativa se tornou oficial, fiz uma auditoria da prontidão real do produto. Troquei a interface para alemão com tradução automática e testei a experiência em primeira mão para identificar onde o produto começava a quebrar.",
-          ],
-          "A auditoria revelou problemas de imediato. Botões cortados no meio da palavra. Menus suspensos embutidos em frases que ficavam perdidos quando a frase mudava de ordem. Números que mantinham a formatação dos EUA em qualquer localidade. As conclusões viraram um relatório para a empresa toda, e esse relatório virou o roteiro de trabalho da equipe de design: uma lista concreta de problemas a resolver, não uma lista de melhorias futuras.",
-          [
-            "O restante deste estudo percorre o que saiu dessa lista: as diretrizes que a equipe adotou (baseadas em regras reais e publicadas; experimente as demos abaixo), e as configurações e o fluxo de ",
+            "O restante deste estudo percorre o que saiu dela: as diretrizes que a equipe adotou (baseadas em regras reais e publicadas; experimente as demos abaixo), e as configurações e o fluxo de ",
             { term: "translation" },
             " de que o produto precisava para realmente agir sobre uma ",
             { term: "locale" },
             " escolhida.",
           ],
+        ],
+        midFigure:
+          "Uma tabela de auditoria recriada com dez páginas inventadas. Cada linha mostra a proporção de componentes do sistema de design, o número de problemas de espaçamento da direita para a esquerda, se o texto em alemão era cortado, o número de problemas de acessibilidade e uma nota de desempenho.",
+      },
+      kickoff: {
+        heading: "A primeira auditoria",
+        body: [
+          "Comecei só pelo produto. Troquei a interface para alemão com tradução automática e testei a experiência em primeira mão para identificar onde ela começava a quebrar.",
+          "A auditoria revelou problemas de imediato. Botões cortados no meio da palavra. Menus suspensos embutidos em frases que ficavam perdidos quando a frase mudava de ordem. Números que mantinham a formatação dos EUA em qualquer localidade.",
         ],
       },
       "text-expansion-demo": {
@@ -196,7 +193,7 @@ export const studies = {
             { term: "locale" },
             " em vez do texto de origem.",
           ],
-          "A resposta foi imediata. Na teleconferência de resultados do segundo trimestre de 2024, a Klaviyo apontou a França como o país de maior crescimento em novos negócios naquele trimestre e atribuiu o resultado ao lançamento em francês.",
+          "A resposta foi imediata. Na teleconferência de resultados do segundo trimestre de 2024, a Klaviyo apontou a França como o país de maior crescimento em novos negócios naquele trimestre e ligou a tendência ao lançamento em francês. No mesmo trimestre, o SMS chegou a mais países.",
         ],
         calloutFigure: "65%",
         calloutText:
@@ -207,7 +204,7 @@ export const studies = {
         heading: "Designs da fase 2",
         navLabel: "Designs da fase 2",
         body: [
-          "Com o francês provado, o trabalho se expandiu em duas frentes. Mais cinco idiomas, alemão, português, coreano, espanhol e italiano, foram lançados juntos para chegar a sete até o terceiro trimestre de 2024.",
+          "Com o francês provado, o trabalho se expandiu em duas frentes. Mais cinco idiomas, alemão, português, coreano, espanhol e italiano, foram lançados juntos para chegar a sete em outubro de 2024.",
           [
             "O problema de design maior era a segunda frente: permitir que os clientes localizem o próprio conteúdo para os próprios públicos, e não só a interface do app em que trabalham. O caso mais claro é o e-mail, em que um profissional de marketing escreve uma campanha para uma lista multilíngue e precisa que cada ",
             { term: "translation" },
@@ -229,9 +226,9 @@ export const studies = {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",
               text: "primeiro trimestre de 2025",
             },
-            ".",
+            ". Esses resultados vieram depois da minha saída e são da empresa inteira.",
           ],
-          "Sete idiomas estavam no ar até o terceiro trimestre de 2024, menos de um ano depois de o produto existir só em inglês. As equipes também eram novas: Sistemas de Design, Content Design e Internacionalização foram todas construídas do zero nesse período, junto com o sistema de design Ascent, onde moram as diretrizes acima.",
+          "Sete idiomas estavam no ar em outubro de 2024. As equipes também eram novas: Sistemas de Design, Content Design e Internacionalização foram todas construídas do zero nesse período, junto com o sistema de design Ascent, onde moram as diretrizes acima.",
         ],
         calloutFigure: "~42%",
         calloutText:

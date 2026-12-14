@@ -1,5 +1,5 @@
 import { ExperienceEntry } from "@/components/experience/ExperienceEntry";
-import { workEntries } from "@/content/work";
+import { roleEntries } from "@/content/roles";
 import { createFormatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
 import { getMessages } from "@/i18n/t";
@@ -17,7 +17,7 @@ export function ExperiencePage({ locale }: { locale: LocaleCode }) {
         </p>
       </header>
       <div className={styles.entries}>
-        {workEntries.map((entry, i) => (
+        {roleEntries.map((entry, i) => (
           <ExperienceEntry key={entry.id} entry={entry} m={m} f={f} first={i === 0} />
         ))}
       </div>

@@ -24,6 +24,16 @@ node scripts/import-longform.mjs content-source/olllo/the-honest-post-mortem.md 
   --id olllo/the-honest-post-mortem
 ```
 
+An employer brief has its slug alone as its id. Copy only the approved text into
+`content-source/<company>/`, with `result`, `why` and `part` in its front matter:
+
+```bash
+node scripts/import-longform.mjs content-source/klaviyo/people-systems.md --id people-systems
+```
+
+`[DEMO: name]` on its own line places a demonstration from
+`src/components/work/demos/registry.ts`. `--all` imports every study and brief again.
+
 It writes the structure module under `src/content/work/hypoth/olllo/`, the English text module
 `src/i18n/messages/en/work-olllo-<slug>.ts`, and converted images under `public/work/hypoth/olllo/<slug>/`. It
 prints every place it flattened nested inline formatting and every image it could not size.
@@ -115,7 +125,7 @@ One pull request per study.
 
 ## Switching a domain
 
-Order: wrenpod.com first, then hypoth.ai and getolllo.com together. The second step waits for
+Order: wrenpod.com and getolllo.com at launch, then hypoth.ai. The second step waits for
 the first, and for the moved pages to be found in search (contracts/redirects.md), or for thirty
 days after part A is released, whichever comes first.
 

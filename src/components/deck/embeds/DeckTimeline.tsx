@@ -17,7 +17,7 @@ export function DeckTimeline({ milestones }: { milestones: readonly DeckMileston
   return (
     <div className={styles.timeline} role="list" aria-label="Project timeline">
       {milestones.map((m, i) => (
-        <div className={styles.item} role="listitem" key={`${m.quarter}-${m.year}`}>
+        <div className={styles.item} role="listitem" key={m.title}>
           <span className={styles.year} aria-hidden={!m.showYear}>
             {m.showYear ? m.year : " "}
           </span>

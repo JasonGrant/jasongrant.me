@@ -22,7 +22,6 @@ export const config = {
     label: "Dónde lo he usado: {row}",
     public: "público",
     unlisted: "no listado hoy",
-    moves: "pasa a hypoth.ai",
     whereLabel: "Dónde lo usé",
     moreLabel: "Leer más",
   },
@@ -40,26 +39,22 @@ export const config = {
     depth: {
       heading: "Contar una misma historia con la extensión que tiene el lector.",
       where: "Este sitio. Cada página abre con el resultado y te deja bajar una capa más.",
-      more: [{ kind: "unlisted", label: "Internacionalización en Klaviyo" }],
+      more: [{ kind: "work", id: "internationalization" }],
     },
     theme: {
       heading: "Arquitectura de tokens: una sola fuente de verdad, muchas superficies.",
       where:
-        "Klaviyo: Ascent, unos 1,000 tokens de diseño. Hypoth: un solo sistema de diseño para web y nativo.",
+        "Klaviyo: Ascent, unos 1000 tokens de diseño. Hypoth: un solo sistema de diseño para web y nativo.",
       more: [
-        {
-          kind: "link",
-          label: "Sistema de diseño para web y nativo",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/design-system-across-web-and-native" },
+        { kind: "work", id: "ascent-design-system" },
       ],
     },
     language: {
       heading: "Diseñar un producto para que funcione en cada idioma en que se publica.",
       where:
-        "Klaviyo. Como uno de tres responsables, lideré la estrategia de diseño del lanzamiento que llevó el producto de solo inglés a siete idiomas en menos de un año, y formé desde cero el equipo de diseño de Internacionalización. La lista de aquí son esos siete.",
-      more: [{ kind: "unlisted", label: "Internacionalización en Klaviyo" }],
+        "Klaviyo. Como uno de tres responsables, lideré la estrategia de diseño del lanzamiento que llevó el producto de solo inglés a siete idiomas, y formé desde cero el equipo de diseño de Internacionalización. La lista de aquí son esos siete.",
+      more: [{ kind: "work", id: "internationalization" }],
     },
     accessibility: {
       heading: "Diseñar para personas que leen, ven y navegan de otra manera.",
@@ -75,8 +70,11 @@ export const config = {
     inspect: {
       heading: "Sistemas de diseño: componentes, tokens y las reglas entre ellos.",
       where:
-        "Klaviyo: PM fundador, diseñador y arquitecto de sistemas del sistema de diseño Ascent, con unos 1,000 tokens y más de 50 componentes nuevos. Hi Marley: dos bibliotecas de componentes heredadas retiradas en favor de un solo sistema de diseño.",
-      more: [{ kind: "unlisted", label: "Evolución del App Shell" }],
+        "Klaviyo: PM fundador, diseñador y arquitecto de sistemas del sistema de diseño Ascent, con unos 1000 tokens y más de 50 componentes nuevos. Hi Marley: dos bibliotecas de componentes heredadas retiradas en favor de un solo sistema de diseño.",
+      more: [
+        { kind: "work", id: "ascent-design-system" },
+        { kind: "work", id: "app-shell" },
+      ],
     },
     gates: {
       heading: "Mantener la calidad de ingeniería como regla de publicación.",
@@ -84,25 +82,13 @@ export const config = {
         "Este sitio. Una versión debe obtener 95+ en Lighthouse en cada página principal y pasar axe con cero infracciones.",
       more: [
         { kind: "link", label: "Colofón", href: "/colophon", local: true },
-        {
-          kind: "link",
-          label: "Arquitectura y tecnología",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/architecture-and-technology" },
       ],
     },
     ask: {
       heading: "Construir una interfaz de IA y controlar lo que puede decir.",
-      where: "Hypoth. Construí yo solo dos productos de IA y llevé ambos a beta.",
-      more: [
-        {
-          kind: "link",
-          label: "Oficio en productos de IA",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
-      ],
+      where: "Hypoth. Diseñé y desarrollé dos productos de IA y llevé ambos a beta.",
+      more: [{ kind: "work", id: "olllo/ai-product-craft" }],
     },
   },
   dock: {

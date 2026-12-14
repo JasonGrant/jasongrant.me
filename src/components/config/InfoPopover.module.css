@@ -144,7 +144,7 @@
   white-space: nowrap;
 }
 
-.badge[data-kind="link"][data-moves="false"] {
+.badge[data-public="true"] {
   border-color: var(--accent);
   color: var(--accent);
 }

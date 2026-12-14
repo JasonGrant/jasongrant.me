@@ -24,7 +24,6 @@ export const config = {
     label: "Où je m’en suis servi : {row}",
     public: "public",
     unlisted: "non listé aujourd’hui",
-    moves: "migre vers hypoth.ai",
     whereLabel: "Où je l’ai utilisé",
     moreLabel: "En savoir plus",
   },
@@ -43,26 +42,22 @@ export const config = {
       heading: "Raconter une même histoire à la longueur dont le lecteur dispose.",
       where:
         "Ce site. Chaque page s’ouvre sur le résultat et permet de descendre d’un niveau à la fois.",
-      more: [{ kind: "unlisted", label: "L’internationalisation chez Klaviyo" }],
+      more: [{ kind: "work", id: "internationalization" }],
     },
     theme: {
-      heading: "Architecture de tokens : une seule source de vérité, plusieurs surfaces.",
+      heading: "Architecture de tokens : une seule source de vérité, plusieurs surfaces.",
       where:
-        "Klaviyo : Ascent, environ 1 000 design tokens. Hypoth : un seul design system pour le web et le natif.",
+        "Klaviyo : Ascent, environ 1 000 design tokens. Hypoth : un seul design system pour le web et le natif.",
       more: [
-        {
-          kind: "link",
-          label: "Un design system pour le web et le natif",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/design-system-across-web-and-native" },
+        { kind: "work", id: "ascent-design-system" },
       ],
     },
     language: {
       heading: "Concevoir un produit pour qu’il fonctionne dans chaque langue où il est livré.",
       where:
-        "Klaviyo. L’un des trois porteurs de l’initiative, j’ai dirigé la stratégie de design du lancement qui a fait passer le produit de l’anglais seul à sept langues en moins d’un an, et j’ai monté l’équipe de design de l’internationalisation à partir de zéro. La liste ici reprend ces sept langues.",
-      more: [{ kind: "unlisted", label: "L’internationalisation chez Klaviyo" }],
+        "Klaviyo. L’un des trois porteurs de l’initiative, j’ai dirigé la stratégie de design du lancement qui a fait passer le produit de l’anglais seul à sept langues, et j’ai monté l’équipe de design de l’internationalisation à partir de zéro. La liste ici reprend ces sept langues.",
+      more: [{ kind: "work", id: "internationalization" }],
     },
     accessibility: {
       heading: "Concevoir pour les personnes qui lisent, voient et naviguent autrement.",
@@ -70,16 +65,19 @@ export const config = {
       more: [
         {
           kind: "link",
-          label: "Étude de cas : Contrast Checker",
+          label: "Étude de cas : Contrast Checker",
           href: "https://mrjasongrant.substack.com/p/case-study-contrast-checker",
         },
       ],
     },
     inspect: {
-      heading: "Design systems : composants, tokens et règles qui les relient.",
+      heading: "Design systems : composants, tokens et règles qui les relient.",
       where:
-        "Klaviyo : PM fondateur, designer et architecte de systèmes du design system Ascent, environ 1 000 tokens et plus de 50 nouveaux composants. Hi Marley : deux bibliothèques de composants héritées retirées au profit d’un seul design system.",
-      more: [{ kind: "unlisted", label: "L’évolution de l’app shell" }],
+        "Klaviyo : PM fondateur, designer et architecte de systèmes du design system Ascent, environ 1 000 tokens et plus de 50 nouveaux composants. Hi Marley : deux bibliothèques de composants héritées retirées au profit d’un seul design system.",
+      more: [
+        { kind: "work", id: "ascent-design-system" },
+        { kind: "work", id: "app-shell" },
+      ],
     },
     gates: {
       heading: "Tenir la qualité d’ingénierie comme règle de mise en production.",
@@ -87,20 +85,13 @@ export const config = {
         "Ce site. Une version doit obtenir 95 ou plus à Lighthouse sur chaque page principale et zéro violation avec axe.",
       more: [
         { kind: "link", label: "Colophon", href: "/colophon", local: true },
-        {
-          kind: "link",
-          label: "Architecture et technologie",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/architecture-and-technology" },
       ],
     },
     ask: {
       heading: "Construire une interface d’IA et contrôler ce qu’elle dira.",
-      where: "Hypoth. J’ai construit seul deux produits d’IA et les ai menés jusqu’à la bêta.",
-      more: [
-        { kind: "link", label: "L’art des produits d’IA", href: "https://hypoth.ai/", moves: true },
-      ],
+      where: "Hypoth. J’ai conçu et développé deux produits d’IA et les ai menés jusqu’à la bêta.",
+      more: [{ kind: "work", id: "olllo/ai-product-craft" }],
     },
   },
   dock: {
@@ -134,7 +125,7 @@ export const config = {
     whatIDid: "Ce que j’ai fait",
     modes: {
       cvd: "Vision des couleurs",
-      zoom: "Zoom 200 %",
+      zoom: "Zoom 200 %",
       contrast: "Plus de contraste",
       kbd: "Clavier",
       sr: "Lecteur d’écran",

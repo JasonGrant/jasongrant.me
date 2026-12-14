@@ -7,7 +7,10 @@ export const chrome = {
   portraitAlt: "Jason Grant",
   openPalette: "명령 팔레트 열기",
   paletteTrigger: "⌘K — 명령 팔레트 열기",
+  nav: { label: "주요 메뉴", work: "작업" },
   sectionNav: "섹션 내비게이션",
+  /** Before the address in the footer. */
+  writeToMe: "디자인과 코드가 만나는 지점에서 무언가를 만들고 계신다면 연락 주세요:",
   elsewhere: "다른 곳에서",
   sourceOnGithub: "GitHub 소스",
   builtBy: "제가 디자인하고 Claude Code로 만들었습니다 · ",
@@ -58,9 +61,6 @@ export const chrome = {
       github: "GitHub",
       linkedin: "LinkedIn",
       substack: "Substack",
-      hypoth: "Hypoth.ai",
-      wren: "Wren",
-      olllo: "Olllo",
       email: "Jason에게 이메일",
       resume: "이력서 다운로드",
       ask: "Jason에게 묻기",
@@ -80,7 +80,7 @@ export const chrome = {
     code: "404",
     headline: "이 페이지는 존재하지 않습니다.",
     intro:
-      "링크가 옮겨졌을 가능성이 큽니다. 이 사이트에는 홈, 경력, 글의 세 페이지와 콜로폰이 있습니다.",
+      "링크가 옮겨졌을 가능성이 큽니다. 이 사이트에는 홈, 작업, 경력, 글의 네 페이지와 콜로폰이 있습니다.",
     back: "← 홈으로",
   },
   translationNote: {

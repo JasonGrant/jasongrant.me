@@ -35,6 +35,17 @@ const nextConfig = {
     viewTransition: true,
     optimizeCss: true,
   },
+  // AVIF first, WebP for browsers without it (feature 011, plan decision D5).
+  // The Korean fonts are display: optional, so they are only used when they come straight from the
+  // browser's cache. Their addresses carry a hash (scripts/build-ko-fonts.mjs), so they can stay.
+  headers: async () => [
+    {
+      source: "/fonts/ko/:file*",
+      has: [{ type: "query", key: "v" }],
+      headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+    },
+  ],
+  images: { formats: ["image/avif", "image/webp"] },
   env,
 };
 

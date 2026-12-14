@@ -1,0 +1,138 @@
+.frame {
+  margin: var(--sp-5) 0 0;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--rf-border);
+  background: var(--rf-bg-elev);
+}
+
+.badge {
+  color: var(--rf-ink-soft);
+}
+
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--rf-ink-mute);
+  border-radius: 13px;
+  background: var(--rf-bg);
+  cursor: pointer;
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--rf-ink-mute);
+  transition: transform 140ms ease;
+}
+
+.switch[aria-checked="true"] {
+  border-color: var(--rf-accent);
+  background: var(--rf-accent);
+}
+
+.switch[aria-checked="true"] .knob {
+  background: #fff;
+  transform: translateX(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knob {
+    transition: none;
+  }
+}
+
+/* The two designs differ in height. Holding the taller one keeps the page still. */
+.screen {
+  min-height: 352px;
+  padding: 18px;
+}
+
+/* The study's body styles give paragraphs margins of their own. */
+.frame .screen p {
+  margin: 0;
+  color: var(--rf-ink);
+}
+
+.frame .screen p.title {
+  margin-bottom: 14px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.rows,
+.compact {
+  margin: 0;
+}
+
+.rows > div {
+  display: grid;
+  grid-template-columns: minmax(96px, 1fr) 2fr;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rf-border);
+}
+
+.rows > div:last-child {
+  border-bottom: 0;
+}
+
+.screen dt {
+  color: var(--rf-ink-soft);
+}
+
+.screen dd {
+  margin: 0;
+  color: var(--rf-ink);
+}
+
+.next {
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid var(--rf-border-strong);
+  border-radius: var(--rf-radius-sm);
+  background: var(--rf-bg);
+}
+
+.frame .next p.nextLabel {
+  color: var(--rf-accent);
+  font-weight: 500;
+}
+
+.frame .next p.nextText {
+  margin: 2px 0 6px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.frame .next p.nextWhy {
+  color: var(--rf-ink-soft);
+}
+
+.compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}

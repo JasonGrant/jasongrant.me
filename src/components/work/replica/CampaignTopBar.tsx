@@ -1,5 +1,4 @@
 import classNames from "classnames";
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { FiArrowLeft, FiSettings } from "react-icons/fi";
 import styles from "./CampaignTopBar.module.css";
@@ -32,13 +31,8 @@ export function CampaignTopBar({
     <header className={styles.topbar}>
       <div className={styles.brand}>
         {showBack ? <FiArrowLeft className={styles.back} aria-hidden="true" /> : null}
-        <Image
-          src="/trademarks/klaviyo-mark.png"
-          alt="Klaviyo"
-          width={95}
-          height={29}
-          className={styles.logo}
-        />
+        {/* No logo or product mark in a recreation (spec FR-036). */}
+        <span className={styles.logo} aria-hidden="true" />
         <span className={styles.campaign}>{campaign}</span>
       </div>
 

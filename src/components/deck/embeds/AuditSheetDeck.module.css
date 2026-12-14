@@ -1,0 +1,13 @@
+/* The study's table at stage size. The stage scales as one piece, so sizes are in stage pixels. */
+.sheet {
+  width: 100%;
+}
+
+.sheet table {
+  font-size: 26px;
+}
+
+.sheet th,
+.sheet td {
+  padding: 10px 24px;
+}

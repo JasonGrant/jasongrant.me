@@ -49,6 +49,8 @@ const source = {
   conversation: "Conversation",
   jumpToLatest: "Jump to latest",
   didntSend: "Didn't send",
+  from: "From",
+  opensInNewTab: "(opens in new tab)",
   sources: "Sources for this answer",
   announce: {
     verificationNeeded: "Verification needed",

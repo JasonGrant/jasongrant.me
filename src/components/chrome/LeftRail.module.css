@@ -41,6 +41,10 @@
   transform: translateX(-4px);
   transition: opacity 0.25s ease, transform 0.25s ease;
   white-space: nowrap;
+  /* A long section name is cut short before it reaches the page column. */
+  max-width: calc((100vw - var(--bar-w, 0px) - var(--measure)) / 2 + 56px - 40px - 46px - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .link:hover .label,

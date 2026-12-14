@@ -8,10 +8,10 @@ import type { StudyText } from "@/content/studies/localize";
 // Walkthrough captions and narration are prose and are translated. The recreated product
 // screens, concept demos and figures inside the studies are not (spec Non-Goals) and render
 // with lang="en".
-export const studies: Record<"internationalization" | "app-shell", StudyText> = {
+export const studies = {
   internationalization: extractStudyText(internationalizationStudy),
   "app-shell": extractStudyText(appShellStudy),
-};
+} satisfies Record<string, StudyText>;
 
 export const glossary = extractGlossaryText();
 

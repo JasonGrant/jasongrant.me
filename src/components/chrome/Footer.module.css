@@ -8,6 +8,22 @@
   gap: 16px;
 }
 
+.ask {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.ask a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;

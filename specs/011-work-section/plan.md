@@ -67,7 +67,8 @@ No NEEDS CLARIFICATION items remain. Seven decisions made at planning were settl
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Checked against constitution v1.6.0. The feature does not pass v1.6.0 and is not meant to: the
+Checked against constitution v1.6.0, then in force. v2.0.0 was approved and applied on
+2026-12-13. The feature did not pass v1.6.0 and was not meant to: the
 spec calls for a MAJOR amendment. The draft is [amendment-draft.md](./amendment-draft.md). Task
 T001 ratifies it, and nothing in part A merges before it.
 
@@ -226,7 +227,7 @@ Each step leaves the site releasable. Parts match FR-061.
    been told (FR-020), flip the index, the studio, Olllo and the six studies to `released`.
    Wren's page follows as soon as its copy is settled.
 10. **Redirects.** Generate the Cloudflare list and rules from the table, and Jason enters them.
-    Switch wrenpod.com when Wren's page is live, then hypoth.ai and getolllo.com once the moved
+    Switch wrenpod.com and getolllo.com when their pages are live, then hypoth.ai once the moved
     pages are indexed. Run the live check before and after each switch.
 11. **Part B.** Klaviyo studies, one release each, starting with internationalization.
 12. **Part C.** Hi Marley studies. App Shell waits for the rollout and a first result.

@@ -1,6 +1,5 @@
 import type { SidebarBreakAnchorId } from "@/content/studies/types";
 import classNames from "classnames";
-import Image from "next/image";
 import {
   FiBarChart2,
   FiBell,
@@ -40,13 +39,8 @@ export function KlaviyoAppScreen({ broken }: { broken: boolean }) {
   return (
     <div className={classNames("replicaFrame", styles.app)} lang={broken ? "de" : "en"}>
       <header className={styles.topbar}>
-        <Image
-          src="/trademarks/klaviyo-mark.png"
-          alt="Klaviyo"
-          width={95}
-          height={29}
-          className={styles.logo}
-        />
+        {/* No logo or product mark in a recreation (spec FR-036). */}
+        <span className={styles.logo} aria-hidden="true" />
         <span className={styles.search}>
           <FiSearch aria-hidden="true" />
           {t("Search for someone…", "Nach jemandem suchen…")}

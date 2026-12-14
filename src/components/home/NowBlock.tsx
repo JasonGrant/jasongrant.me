@@ -3,6 +3,8 @@ import { site } from "@/content/site";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
 import { rich } from "@/i18n/rich";
+import { releasedHref } from "@/lib/work";
+import Link from "next/link";
 import styles from "./NowBlock.module.css";
 
 const external = (href: string) => (c: React.ReactNode) => (
@@ -12,17 +14,22 @@ const external = (href: string) => (c: React.ReactNode) => (
 );
 
 /** The depth each line of `home.now` joins at. */
-const NOW_DEPTH = [1, 2, 2, 3, 3];
+const NOW_DEPTH = [1, 2, 2, 3];
 
 export function NowBlock({
   m,
   chrome,
   f,
 }: { m: Messages["home"]; chrome: Messages["chrome"]; f: Formatter }) {
+  const page = (id: "hypoth" | "olllo" | "wren") => (c: React.ReactNode) => {
+    const href = releasedHref(id, f.code);
+    return href ? <Link href={href}>{c}</Link> : c;
+  };
   const map = {
     "hi-marley": (c: React.ReactNode) => <a href="#hi-marley">{c}</a>,
-    wren: external("https://wrenpod.com"),
-    olllo: external("https://hypoth.ai/olllo"),
+    wren: page("wren"),
+    olllo: page("olllo"),
+    hypoth: page("hypoth"),
     substack: external(site.socials.substack),
   };
   return (

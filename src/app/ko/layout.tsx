@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { FirstLoadOnly } from "@/components/shell/HtmlCarry";
 import { KoreanFonts } from "@/components/shell/KoreanFonts";
 import { RootShell } from "@/components/shell/RootShell";
+import { KO_FONTS_VERSION, KO_FONT_FILES } from "@/components/shell/koFontFiles";
 import { baseMetadata } from "@/lib/metadata";
 import type { Metadata, Viewport } from "next";
 
@@ -22,6 +23,12 @@ export const viewport: Viewport = {
   themeColor: "#15120D",
 };
 
+// For a returning visitor whose browser holds every file: turn the web fonts on and preload all of
+// them together. Each typeface is two files, and without the preload one could arrive in time and
+// the other not, which leaves a heading in two typefaces. The faces are display: optional, so a
+// file that is late is skipped for this view and nothing moves.
+const PRE_PAINT = `try{if(localStorage.getItem("jg.kofonts")==="${KO_FONTS_VERSION}"){document.documentElement.classList.add("ko-fonts");${JSON.stringify(KO_FONT_FILES)}.forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href=f;document.head.appendChild(l)})}}catch(e){}`;
+
 const FONT_CSS = readFileSync(join(process.cwd(), "public/fonts/ko/ko.css"), "utf8");
 
 export default function KoreanLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -33,8 +40,7 @@ export default function KoreanLayout({ children }: Readonly<{ children: React.Re
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, runs before first paint
           dangerouslySetInnerHTML={{
-            __html:
-              'try{if(localStorage.getItem("jg.kofonts"))document.documentElement.classList.add("ko-fonts")}catch(e){}',
+            __html: PRE_PAINT,
           }}
         />
       </FirstLoadOnly>

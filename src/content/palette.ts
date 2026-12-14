@@ -1,6 +1,7 @@
 import type { LocaleCode } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages/en";
 import { localizedPath } from "@/i18n/paths";
+import type { ClientWorkEntry } from "@/lib/work";
 import type { CommandPaletteItem } from "@/types/content";
 import { site } from "./site";
 
@@ -15,6 +16,7 @@ const ASK_BUILT =
 export function buildPaletteItems(
   chrome: Messages["chrome"],
   locale: LocaleCode,
+  work: readonly ClientWorkEntry[],
 ): CommandPaletteItem[] {
   const p = chrome.palette;
   const nav = (label: string, path: string): CommandPaletteItem => ({
@@ -23,6 +25,17 @@ export function buildPaletteItems(
     hint: p.hints.page,
     action: { kind: "navigate", href: localizedPath(locale, path) },
   });
+  // Pages under /work, when released. Studies are reached through the index, not from here.
+  const workPages = work
+    .filter((e) => e.inPalette)
+    .map(
+      (e): CommandPaletteItem => ({
+        group: "Navigate",
+        label: e.id === "work" ? chrome.nav.work : e.title,
+        hint: p.hints.page,
+        action: { kind: "navigate", href: e.href },
+      }),
+    );
   const ext = (label: string, href: string): CommandPaletteItem => ({
     group: "External",
     label,
@@ -49,15 +62,14 @@ export function buildPaletteItems(
     // Navigate: page-level only. In-page anchor jumps were removed because labels like
     // "Selected work" and "Experience" are too easy to confuse and miss-click.
     nav(p.items.home, "/"),
+    ...workPages.slice(0, 1),
     nav(p.items.experience, "/experience"),
     nav(p.items.writing, "/writing"),
     nav(p.items.colophon, "/colophon"),
+    ...workPages.slice(1),
     ext(p.items.github, site.socials.github),
     ext(p.items.linkedin, site.socials.linkedin),
     ext(p.items.substack, site.socials.substack),
-    ext(p.items.hypoth, "https://hypoth.ai/"),
-    ext(p.items.wren, "https://wrenpod.com"),
-    ext(p.items.olllo, "https://www.hypoth.ai/olllo"),
     {
       group: "Meta",
       label: p.items.email,

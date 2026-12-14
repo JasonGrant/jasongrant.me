@@ -1,0 +1,136 @@
+.pair {
+  display: grid;
+  gap: var(--sp-6) var(--sp-5);
+  margin: var(--sp-5) 0 0;
+}
+
+@media (min-width: 620px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.variant {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: 0;
+  min-width: 0;
+}
+
+.caption {
+  display: grid;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+}
+
+.name {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.outcome {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--ink-mute);
+}
+
+.pair .card {
+  flex: 1;
+  padding: 18px;
+}
+
+/* The study's body styles give lists and paragraphs margins and markers of their own. */
+.pair .card p.cardTitle {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--rf-ink);
+}
+
+.pair .card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair .card li.usage {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.usageName {
+  font-weight: 500;
+  color: var(--rf-ink);
+}
+
+.usageCount {
+  color: var(--rf-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--rf-border-strong);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.fill[data-state="ok"] {
+  background: #2f6fd0;
+}
+
+.fill[data-state="close"] {
+  background: #d9a514;
+}
+
+.fill[data-state="full"] {
+  background: var(--rf-danger);
+}
+
+.usageState {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--rf-ink-soft);
+}
+
+.pair .card .features li {
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rf-border);
+  color: var(--rf-ink);
+}
+
+.button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border-radius: var(--rf-radius-sm);
+  background: var(--rf-accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+.control {
+  display: grid;
+  gap: var(--sp-2);
+  font-size: var(--fs-meta);
+  color: var(--ink-soft);
+}
+
+.control input {
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}

@@ -1,0 +1,212 @@
+.demo {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-5) 0 0;
+}
+
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--fs-meta);
+  color: var(--ink-soft);
+}
+
+.states legend {
+  margin-bottom: var(--sp-1);
+  padding: 0;
+  color: var(--ink);
+}
+
+.states label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.states input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* The states differ in height. A minimum keeps the text below from jumping far. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 330px;
+  padding: 18px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.meta {
+  color: var(--rf-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The study's body styles give paragraphs and lists margins and markers of their own. */
+.demo .card p {
+  margin: 0;
+  color: var(--rf-ink);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--rf-radius-sm);
+  background: #f3effb;
+}
+
+.summary svg {
+  margin-top: 2px;
+  fill: #6a45b8;
+}
+
+.demo .card p.notice {
+  padding: 12px 14px;
+  border: 1px dashed var(--rf-border-strong);
+  border-radius: var(--rf-radius-sm);
+  color: var(--rf-ink-soft);
+}
+
+.player {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.player input {
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  accent-color: var(--rf-accent);
+}
+
+.play {
+  min-width: 72px;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--rf-radius-sm);
+  background: var(--rf-accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.play:hover {
+  background: var(--rf-accent-hover);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+
+.label {
+  font-weight: 500;
+}
+
+.more {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rf-accent);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.demo .card .lines {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo .card .lines[data-open] {
+  padding: 8px;
+  border-radius: var(--rf-radius-sm);
+  background: var(--rf-bg-elev);
+}
+
+.demo .card .lines li {
+  margin: 0;
+  padding: 0;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--rf-ink);
+  font: inherit;
+  text-align: left;
+}
+
+button.line {
+  cursor: pointer;
+}
+
+button.line:hover {
+  background: var(--rf-accent-soft);
+}
+
+.line[aria-current="true"] {
+  background: var(--rf-accent-tint);
+}
+
+.when {
+  color: var(--rf-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.line[aria-current="true"] .when {
+  color: var(--rf-ink);
+}
+
+.who {
+  font-weight: 500;
+}
+
+.demo .note {
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--ink-mute);
+}

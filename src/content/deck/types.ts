@@ -31,6 +31,7 @@ export type DeckOnlyEmbedId =
   | "settings-before-after" // before/after side by side: settings IA
   | "outreach-before-after" // before/after side by side: outreach/bulk messaging
   | "inbox-before-after" // before/after side by side: case Details panel
+  | "audit-sheet" // the redrawn audit table, shared with the i18n study
   | "i18n-timeline" // MilestoneTimeline over the i18n study's milestones
   | "settings-cascade" // SettingsPanel(org) + SettingsPanel(personal) on one slide
   | "email-flow"; // EmailTranslationFlow

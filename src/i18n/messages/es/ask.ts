@@ -64,6 +64,8 @@ export const ask = {
   conversation: "Conversación",
   jumpToLatest: "Ir al último",
   didntSend: "No se envió",
+  from: "De",
+  opensInNewTab: "(se abre en una pestaña nueva)",
   sources: "Fuentes de esta respuesta",
   announce: {
     verificationNeeded: "Se necesita verificación",

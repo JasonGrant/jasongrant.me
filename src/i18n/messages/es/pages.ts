@@ -3,7 +3,7 @@ import type * as En from "../en/pages";
 
 export const site = {
   jobTitle: "Director de Diseño de Producto y Operaciones",
-  bio: "Jason Grant es un líder de ingeniería de diseño: un líder sénior de diseño de producto que envía código a producción. Dirige el diseño de producto en Hi Marley y fundó Hypoth, un estudio de productos de IA. Antes lideró equipos de diseño en Klaviyo y Vertex Pharmaceuticals, donde construyó equipos de diseño desde cero.",
+  bio: "Jason Grant es un líder de ingeniería de diseño: un líder sénior de diseño de producto que envía código a producción. Dirige el diseño de producto en Hi Marley y fundó Hypoth, un estudio donde construyó dos productos de IA. Antes lideró equipos de diseño en Klaviyo y Vertex Pharmaceuticals, donde construyó equipos de diseño desde cero.",
   siteTitle: "jasongrant.me",
   expertise: [
     "Ingeniería de diseño",
@@ -23,9 +23,9 @@ export const meta = {
     title: "Jason Grant — líder de diseño que envía código a producción",
     description: site.bio,
     ogDescription:
-      "Director de Diseño de Producto y Operaciones en Hi Marley. Fundador de Hypoth, un estudio de productos de IA. Escribe Designing Forward en Substack.",
+      "Director de Diseño de Producto y Operaciones en Hi Marley. Fundador de Hypoth, un estudio donde construyó dos productos de IA. Escribe Designing Forward en Substack.",
     twitterDescription:
-      "Director de Diseño de Producto y Operaciones en Hi Marley. Fundador de Hypoth, un estudio de productos de IA.",
+      "Director de Diseño de Producto y Operaciones en Hi Marley. Fundador de Hypoth, un estudio donde construyó dos productos de IA.",
   },
   experience: {
     title: "Experiencia",
@@ -53,20 +53,19 @@ export const meta = {
 export const home = {
   headline: [
     "Soy un líder de diseño que <em>envía código a producción</em><dot>.</dot>",
-    "Dirijo el diseño en Hi Marley y fundé <em>Hypoth</em><dot>,</dot> un estudio de productos de IA.",
+    "Lidero el diseño en Hi Marley y fundé <em>Hypoth</em><dot>,</dot> donde construí dos productos de IA.",
     "He formado equipos de diseño en tres empresas, y sigo haciendo el trabajo.",
   ],
   context: [
     "Marco la dirección, lidero al equipo y construyo el producto junto con ingeniería.",
     "En <marley>Hi Marley</marley> estoy reconstruyendo por etapas una plataforma de siniestros de seguros y diseñando cómo trabajan los ajustadores con agentes de IA. Antes lideré equipos de diseño en <klaviyo>Klaviyo</klaviyo>, donde la organización de diseño pasó de 12 a 80 personas, y en <vertex>Vertex</vertex>, donde fui la primera contratación de UX.",
-    "Superviso a diseñadores desde 2015, con hasta 15 personas a mi cargo. Fuera del trabajo dirijo <hypoth>Hypoth</hypoth>, donde escribo primero la pregunta y lanzo en pequeño: una app está en beta y cerré otra con un análisis posterior público.",
+    "Dirijo a diseñadores desde 2015, con hasta 15 personas a mi cargo directo. De 2025 a 2026 dirigí <hypoth>Hypoth</hypoth>, donde primero escribía la pregunta y lanzaba en pequeño. Llevé dos productos de IA a beta, cerré ambos y publiqué lo que me enseñó el primero.",
   ],
   now: [
-    "dirigiendo el diseño en <hi-marley>Hi Marley</hi-marley>",
-    "construyendo <wren>Wren</wren> en Hypoth",
+    "liderando el diseño en <hi-marley>Hi Marley</hi-marley>",
     "escribiendo <substack>Designing Forward</substack> en Substack",
-    "preparando un nuevo shell de aplicación para todas las aseguradoras en enero de 2027",
-    "cerré <olllo>Olllo</olllo> y publiqué por qué",
+    "cerré <hypoth>Hypoth</hypoth>; los casos de estudio de <olllo>Olllo</olllo> ahora están aquí",
+    "preparando un nuevo app shell para todas las aseguradoras en enero de 2027",
   ],
   updated: (f: Formatter) => `Actualizado ${f.monthYear(2026, 12)}`,
   workHeading: "Trabajo destacado",
@@ -86,24 +85,26 @@ export const work = {
       results: [
         (f: Formatter) =>
           `Rediseñé el shell de aplicación para que una sola plataforma pueda asumir agentes de IA, flujos de trabajo y socios. La navegación pasa del ${f.percent(0.1)} de la página al ${f.percent(0.025, 1)} cuando está plegada. Se despliega a todas las aseguradoras en enero de 2027, con un interruptor que cada aseguradora puede volver a desactivar.`,
-        "Diseñé una IA de la que los ajustadores siguen siendo responsables: delegación desde el hilo del siniestro, una interrupción con un clic y devolución de los casos que necesitan a una persona.",
+        "Diseñé cómo trabajan los ajustadores con agentes de IA, en una primera ronda de diseños: iniciar un agente desde el hilo del caso, un botón Interrumpir que lo detiene y avisos para los casos que necesitan a una persona.",
         "Dirigí el retiro de dos bibliotecas de componentes heredadas en favor de un solo sistema de diseño, y escribí buena parte del código.",
-        "Reconstruí los ajustes con enlaces profundos, búsqueda y componentes de página reutilizables, y construí yo mismo la mayor parte. Llegó a todos los clientes en noviembre de 2025.",
+        "Rehíce los ajustes con enlaces profundos, búsqueda y componentes de página reutilizables, y construí yo mismo una parte importante. Llegaron a todos los clientes en noviembre de 2025.",
         "Pasé el diseño de maquetas estáticas a un prototipo en código: explorar en Figma, decidir en el prototipo y terminar los patrones probados en código de producción.",
-        "Construí un prototipo de visión a un año para el foro de clientes de 2025, reutilizado en más de 12 presentaciones de ventas y que contribuyó a tres clientes nuevos.",
-        "Hice crecer el diseño de un diseñador a tres, con una escalera de cinco niveles para tecnólogos de diseño.",
+        "Construí el prototipo de visión para el foro de clientes de 2025, reutilizado en más de 12 presentaciones de ventas y que contribuyó a tres clientes nuevos.",
+        "Soy responsable de uno de los OKR de producto de la empresa: qué tan bien pueden hacer su trabajo en el producto los supervisores de siniestros.",
+        "Hice crecer el equipo de diseño de dos personas a tres, con una escala de cinco niveles para design technologists.",
       ],
     },
     hypoth: {
       role: "Fundador",
       stage: "",
-      skim: "Un estudio de productos de IA.",
-      read: "Cada uno empieza con una pregunta que no puedo sacarme de la cabeza, escrita antes de cualquier código, y luego se lanza en pequeño para ponerla a prueba.",
+      skim: "Un estudio de productos de IA, de 2025 a 2026.",
+      read: "Cada uno empezó con una pregunta que no podía sacarme de la cabeza, escrita antes de cualquier código, y luego salió en pequeño para ponerla a prueba.",
       results: [
-        "Cada producto se especifica primero, luego se construye con IA y se comprueba contra la especificación.",
-        "Los episodios de Wren salen de un pipeline multiagente y un juez de IA los revisa antes de que nadie los escuche.",
-        "Un tercer experimento, una app de Mac sobre la terminal, está en desarrollo temprano.",
-        "Cerré Olllo en mayo de 2026 y publiqué por qué: la gente describía el problema con claridad y no aparecía para hacer el trabajo.",
+        "Cada producto se especificó primero, luego se construyó con IA y se comprobó contra la especificación.",
+        "Los guiones de Wren salían de una cadena de agentes de IA, y un banco de pruebas que construí los puntuaba por tono, fidelidad y frases hechas.",
+        "Decidí parar Olllo en marzo de 2026, lo cerré ese mayo y publiqué por qué: la gente describía el problema con claridad y no aparecía para hacer el trabajo.",
+        "Cerré Wren en diciembre de 2026 porque los números no cuadraban, apagué sus servicios y borré sus datos.",
+        "Construí un tercero, una app de Mac sobre la terminal, hasta el prototipo, y paré cuando Claude Code lo volvió redundante.",
       ],
     },
     klaviyo: {
@@ -112,31 +113,30 @@ export const work = {
       skim: (f: Formatter) =>
         `Construí tres equipos de diseño desde cero y luego tuve la autoridad de calidad de diseño de una organización de ${f.number(80)} personas.`,
       read: (f: Formatter) =>
-        `Incorporé a ${f.number(16)} diseñadores y ${f.number(2)} managers en Sistemas de Diseño, Diseño de Contenido e Internacionalización mientras la organización pasaba de ${f.number(12)} a ${f.number(80)} personas. Tras la salida del VP de Diseño, tomé la decisión final en más de ${f.number(160)} revisiones de diseño en seis meses.`,
+        `Contraté a ${f.number(16)} diseñadores y ${f.number(2)} managers para Design Systems, Content Design e Internacionalización mientras la organización crecía de ${f.number(12)} a ${f.number(80)} personas. Tomé la decisión final en más de ${f.number(160)} revisiones de diseño en la segunda mitad de ${f.number(2024, { useGrouping: false })}.`,
       results: [
         (f: Formatter) =>
           `PM fundador, diseñador y arquitecto del sistema de diseño Ascent: unos ${f.number(1000)} tokens, más de ${f.number(50)} componentes nuevos y el ${f.percent(0.81)} de unos ${f.number(2700)} componentes de formulario heredados sustituido.`,
         (f: Formatter) =>
-          `Dirigí la estrategia de diseño de la internacionalización como uno de tres responsables. El francés salió en ${f.quarter(2, 2024)} y Francia pasó a ser el país de más rápido crecimiento en negocio nuevo, con un aumento de más del ${f.percent(0.65)} en un trimestre. Otros cinco idiomas siguieron en ${f.quarter(3, 2024)}.`,
+          `Lideré la estrategia de diseño de la internacionalización como uno de tres responsables. El francés salió en el ${f.quarter(2, 2024)}, y Francia se convirtió en el país de mayor crecimiento en nuevos negocios, con un alza de más del ${f.percent(0.65)} en un trimestre. Cinco idiomas más siguieron en ${f.monthYear(2024, 10, "long")}.`,
         (f: Formatter) =>
           `Como PM y diseñador de los experimentos de gratuito a de pago, subí un ${f.percent(0.14)} la conversión a ${f.number(7)} días de las cuentas nuevas con una variante, y retiré otra a las dos semanas cuando cayó la activación.`,
         (f: Formatter) =>
-          `El índice de compromiso de mi organización subió del ${f.percent(0.83)} al ${f.percent(0.92)}, ${f.number(22)} puntos por encima del promedio de la empresa.`,
+          `La puntuación de compromiso de mi organización subió del ${f.percent(0.83)} en ${f.number(2023, { useGrouping: false })} al ${f.percent(0.92)} en el otoño de ${f.number(2024, { useGrouping: false })}, ${f.number(22)} puntos por encima del promedio de la empresa. Cinco o seis personas respondieron cada pregunta.`,
         (f: Formatter) =>
           `Reescribí la escalera de carrera, con ${f.number(22)} habilidades en cinco niveles, y la guía de promoción que el equipo directivo de diseño usaba para calibrar.`,
         "Construí yo mismo el sitio de documentación de Ascent: una primera versión en una semana y el sitio completo en dos.",
       ],
     },
     vertex: {
-      role: "Head of Design",
+      role: "Director asociado, UI/UX",
       stage: "Farmacéutica · Cotizada",
       skim: "Primera contratación de UX. Construí el equipo de Experience Design desde cero.",
-      read: "Fundé VIA, el primer sistema de diseño de la empresa, sobre web components, para que una sola fuente sirviera tanto a las apps en Angular como a las de Vue. Trabajé con TI y la dirección de investigación para consolidar herramientas de biología, química y clínica.",
+      read: "Fundé VIA, un sistema de diseño construido sobre web components, para que una sola fuente sirviera a las apps de Angular y de Vue. Trabajé con la dirección de TI y de investigación para consolidar herramientas de biología, química y clínica.",
       results: [
         (f: Formatter) =>
           `Dirigí el diseño como un servicio interno: ${f.number(38)} servicios en seis categorías, un estándar de pruebas de usabilidad y más de ${f.number(100)} proyectos a principios de 2021.`,
-        (f: Formatter) =>
-          `Dirigí la investigación de una nueva plataforma de cribado de alto rendimiento, con ${f.number(20)} personas entrevistadas en tres sedes y una semana acompañando a científicos en su laboratorio, y luego diseñé la app.`,
+        "Lideré la investigación detrás de una nueva plataforma de cribado de alto rendimiento, incluida una semana acompañando a científicos en su laboratorio, y luego diseñé la app.",
         "Dirigí un foro de diseño centrado en las personas abierto a todos los empleados.",
       ],
     },
@@ -144,13 +144,12 @@ export const work = {
   present: "actualidad",
   experiments: {
     wren: {
-      stage: "en beta",
-      description:
-        "Convierte los artículos que guardas en episodios narrados, en iOS, Android y CarPlay.",
+      stage: "cerrado",
+      description: "Convertía los artículos guardados en episodios narrados.",
     },
     olllo: {
       stage: "cerrado",
-      description: "Una reflexión profesional semanal. El análisis posterior es público.",
+      description: "Una reflexión profesional semanal. El post mortem es público.",
     },
   },
 } satisfies typeof En.work;

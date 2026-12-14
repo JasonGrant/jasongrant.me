@@ -28,6 +28,7 @@
     "@types/react": "19.0.1",
     "@types/react-dom": "19.0.2",
     "critters": "^0.0.25",
+    "marked": "^15.0.12",
     "playwright": "^1.60.0",
     "typescript": "5.8.2"
   },

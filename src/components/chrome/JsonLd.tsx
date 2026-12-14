@@ -21,24 +21,25 @@ const person = (locale: LocaleCode) => ({
     name: site.org.himarley.name,
     url: site.org.himarley.url,
   },
-  founder: {
-    "@type": "Organization",
-    name: site.org.hypoth.name,
-    url: site.org.hypoth.url,
-  },
   alumniOf: [
     { "@type": "Organization", name: site.org.klaviyo.name, url: site.org.klaviyo.url },
     { "@type": "Organization", name: site.org.vertex.name, url: site.org.vertex.url },
   ],
   knowsAbout: [...getMessages(locale).site.expertise],
-  sameAs: [
-    site.socials.linkedin,
-    site.socials.github,
-    site.socials.bluesky,
-    site.socials.substack,
-    site.org.hypoth.url,
-  ],
+  sameAs: [site.socials.linkedin, site.socials.github, site.socials.bluesky, site.socials.substack],
 });
+
+// The studio Jason founded and closed. Its page is here, so nothing points at a retired domain.
+const studio = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${site.org.hypoth.url}#organization`,
+  name: site.org.hypoth.name,
+  url: site.org.hypoth.url,
+  founder: { "@id": PERSON_ID },
+  foundingDate: "2025-06",
+  dissolutionDate: "2026-12",
+};
 
 const website = (locale: LocaleCode) => ({
   "@context": "https://schema.org",
@@ -67,6 +68,11 @@ export function JsonLd({ locale }: { locale: LocaleCode }) {
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: required to emit raw JSON-LD without React escaping
         dangerouslySetInnerHTML={{ __html: jsonLdString(website(locale)) }}
+      />
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: required to emit raw JSON-LD without React escaping
+        dangerouslySetInnerHTML={{ __html: jsonLdString(studio) }}
       />
     </>
   );

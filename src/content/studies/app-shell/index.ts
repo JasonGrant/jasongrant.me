@@ -15,7 +15,6 @@ export const appShellStudy: CaseStudy = {
   title: "App Shell Evolution at Hi Marley",
   description:
     "How an accordion-bound insurance platform earned a new application shell, a collapsible nav rail and a rebuilt details bar, without breaking muscle memory for enterprise users.",
-  listed: false,
   company: "Hi Marley",
   role: "Design Lead",
   timelineLabel: "Q3 2026",

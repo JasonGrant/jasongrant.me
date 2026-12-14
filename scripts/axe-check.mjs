@@ -4,8 +4,9 @@ import AxeBuilder from "@axe-core/playwright";
 // version-locked to whatever this script depends on, not the runner's
 // system Chrome. Fails the process on any WCAG 2.1 AA violation.
 import { chromium } from "playwright";
+import { LOCALES, gatePages } from "./gate-urls.mjs";
 
-const ASK = "http://localhost:3000";
+const ASK = process.env.AXE_BASE ?? "http://localhost:3000";
 
 // English also runs these fixed pages: the deck and Ask Jason states have no other language
 // (the deck is untranslated, and the widget's states are played from one scripted stand-in).
@@ -13,12 +14,12 @@ const STATIC_URLS = [
   // Unlisted presentation deck (constitution v1.3.0). "ci" is the CI
   // placeholder for the secret segment (DECK_SLUG=ci at build); the real
   // value never appears in this repo. See specs/008-presentation-deck/.
-  "http://localhost:3000/deck/ci/intro/cover",
-  "http://localhost:3000/deck/ci/internationalization/the-cascade",
-  "http://localhost:3000/deck/ci/internationalization/translation-flow",
-  "http://localhost:3000/deck/ci/app-shell/overview",
-  "http://localhost:3000/deck/ci/app-shell/baseline",
-  "http://localhost:3000/deck/ci/app-shell/outcome",
+  `${ASK}/deck/ci/intro/cover`,
+  `${ASK}/deck/ci/internationalization/the-cascade`,
+  `${ASK}/deck/ci/internationalization/translation-flow`,
+  `${ASK}/deck/ci/app-shell/overview`,
+  `${ASK}/deck/ci/app-shell/baseline`,
+  `${ASK}/deck/ci/app-shell/outcome`,
   // Ask Jason widget (feature 009): the panel open in every state of its spec's FR-030,
   // played from the scripted stand-in (the gate build sets NEXT_PUBLIC_ASK_JASON_API=standin).
   // &fast=1 skips the waiting; the panel marks itself data-ask-settled once it stops moving.
@@ -58,18 +59,9 @@ const STATIC_URLS = [
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
-// Feature 010: every listed page and the two unlisted studies, in every language, in all three
-// themes, in seven states of the configuration bar. 7 x 6 x 3 x 7 = 882 scans. `--locale fr`
-// runs one language's 126 (CI shards by language); with no flag every language runs.
-const LOCALES = ["en", "fr", "de", "es", "pt", "it", "ko"];
-const PAGES = [
-  "",
-  "/experience",
-  "/writing",
-  "/colophon",
-  "/work/internationalization",
-  "/work/app-shell",
-];
+// Every page in the gate list (scripts/gate-urls.mjs, from the work registry), in every language,
+// in all three themes, in seven states of the configuration bar. `--locale fr` runs one language
+// (CI shards by language); with no flag every language runs.
 const THEMES = ["dark", "light", "contrast"];
 // closed: the docked bar hidden; open: the bar showing; then each tab opened from its switch,
 // which are the first four switches in the bar (Language, Accessibility, Inspect, Gates).
@@ -115,7 +107,7 @@ async function scan(page, label) {
 }
 
 for (const locale of locales) {
-  const prefix = locale === "en" ? "" : `/${locale}`;
+  const pages = gatePages(locale);
   for (const theme of THEMES) {
     for (const closed of [true, false]) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -127,8 +119,10 @@ for (const locale of locales) {
         [theme, closed],
       );
       const page = await context.newPage();
-      for (const path of PAGES) {
-        const url = `${ASK}${prefix}${path}`;
+      for (const { path, chrome } of pages) {
+        const url = `${ASK}${path}`;
+        // A page with no site chrome has no bar to open: one scan per theme covers it.
+        if (!chrome && !closed) continue;
         await page.goto(url, { waitUntil: "networkidle" });
         if (closed) {
           await scan(page, `${url} [${locale}, ${theme}, bar closed]`);

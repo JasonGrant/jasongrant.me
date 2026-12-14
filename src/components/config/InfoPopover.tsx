@@ -7,11 +7,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import styles from "./InfoPopover.module.css";
 
 // A popover is the prototype's card: the row's name as a kicker, a heading, where I used it, and
-// "Read more" links. Each link is one of two kinds (FR-003, FR-004, research R14): a link to a public page, or an unlisted study named with a badge and no
-// link. Principle V keeps unlisted studies out of navigation, so they never link.
+// "Read more" entries. An entry is a link to a public page, or a page under /work named by its
+// registry id: a link once it is released, plain text with a badge while it is unlisted, and
+// absent while it is a draft (feature 011, research R9). Navigation never links an unlisted page.
 export type PopoverEntry =
-  | { kind: "link"; label: string; href: string; moves?: boolean; local?: boolean }
-  | { kind: "unlisted"; label: string };
+  | { kind: "link"; label: string; href: string; local?: boolean }
+  | { kind: "work"; id: string };
 
 export type PopoverContent = {
   heading: string;
@@ -27,7 +28,21 @@ const INSET = 12;
 const EDGE = 8;
 
 export function InfoPopover({ row, content }: { row: string; content: PopoverContent }) {
-  const { config, locale } = useLocale();
+  const { config, locale, work } = useLocale();
+  const more = content.more.flatMap((e) => {
+    if (e.kind === "link") {
+      return [
+        {
+          label: e.label,
+          href: e.local ? localizedPath(locale, e.href) : e.href,
+          external: !e.local,
+        },
+      ];
+    }
+    const entry = work.find((w) => w.id === e.id);
+    if (!entry) return [];
+    return [{ label: entry.title, href: entry.released ? entry.href : null, external: false }];
+  });
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -105,34 +120,30 @@ export function InfoPopover({ row, content }: { row: string; content: PopoverCon
         <h3 className={styles.heading}>{content.heading}</h3>
         <p className={styles.label}>{config.info.whereLabel}</p>
         <p className={styles.where}>{content.where}</p>
-        <p className={styles.label}>{config.info.moreLabel}</p>
-        <ul className={styles.more}>
-          {content.more.map((e) => (
-            <li key={e.label} className={styles.entry}>
-              {e.kind === "link" ? (
-                <a
-                  href={e.local ? localizedPath(locale, e.href) : e.href}
-                  {...(e.local ? {} : { target: "_blank", rel: "noreferrer" })}
-                >
-                  {e.label}
-                </a>
-              ) : (
-                <span className={styles.name}>{e.label}</span>
-              )}
-              <span
-                className={styles.badge}
-                data-kind={e.kind}
-                data-moves={e.kind === "link" && e.moves}
-              >
-                {e.kind === "link"
-                  ? e.moves
-                    ? config.info.moves
-                    : config.info.public
-                  : config.info.unlisted}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {more.length > 0 ? (
+          <>
+            <p className={styles.label}>{config.info.moreLabel}</p>
+            <ul className={styles.more}>
+              {more.map((e) => (
+                <li key={e.label} className={styles.entry}>
+                  {e.href ? (
+                    <a
+                      href={e.href}
+                      {...(e.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    >
+                      {e.label}
+                    </a>
+                  ) : (
+                    <span className={styles.name}>{e.label}</span>
+                  )}
+                  <span className={styles.badge} data-public={e.href !== null}>
+                    {e.href ? config.info.public : config.info.unlisted}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
       </div>
     </>
   );

@@ -400,8 +400,8 @@ string, and the language control keeps the visitor on the same page.
 - **FR-025**: The redirects MUST stay in place for at least twelve months, and the three domains
   MUST stay registered for as long as the redirects are wanted.
 - **FR-026**: The wrenpod.com redirect MUST switch first, once FR-020 is met, because its forms
-  mislead visitors today. hypoth.ai and getolllo.com switch only after wrenpod.com has, and
-  only once the moved pages are found in search: a search limited to this site's `/work/hypoth`
+  mislead visitors today. getolllo.com switches with it, because it answers 404 today and its
+  page is released. hypoth.ai switches only after wrenpod.com has, and only once the moved pages are found in search: a search limited to this site's `/work/hypoth`
   section returns the studio page, the Olllo page and at least four of the six studies. If that
   has not happened thirty days after part A is released, they switch anyway.
 - **FR-027**: The Wren sample episode MUST NOT be published, in whole or in part, as audio or as
@@ -631,8 +631,8 @@ string, and the language control keeps the visitor on the same page.
 
 ## Constitution impact
 
-This feature cannot ship under constitution v1.6.0. The amendment is ratified before part A
-merges. It is a MAJOR change (v2.0.0), because it inverts "three pages only" and "no portfolio
+This feature could not ship under constitution v1.6.0. Jason approved the amendment and it was
+applied on 2026-12-13. It is a MAJOR change (v2.0.0), because it inverts "three pages only" and "no portfolio
 pages". The full text is in [amendment-draft.md](./amendment-draft.md), which is the complete
 list. The points below are the ones the spec itself depends on. The draft also covers the
 performance exception, tables and video, typed content, redirects at the DNS provider, gate

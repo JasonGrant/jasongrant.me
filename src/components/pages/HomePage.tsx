@@ -13,7 +13,7 @@ export function HomePage({ locale }: { locale: LocaleCode }) {
   return (
     <>
       <HomeJsonLd locale={locale} />
-      <Hero m={m.home} />
+      <Hero m={m.home} f={f} />
       <NowBlock m={m.home} chrome={m.chrome} f={f} />
       <WorkShelf m={m} f={f} />
       <WritingShelf m={m} f={f} />

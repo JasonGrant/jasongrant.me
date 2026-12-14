@@ -1,0 +1,243 @@
+/* Long-form pages, the studio page and the product pages. Width and padding come from the
+   shell's 720px column. Type stays on the site's four sizes. */
+
+.page {
+  padding-bottom: var(--sp-8);
+}
+
+.title {
+  margin: 0 0 var(--sp-5);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(32px, 8vw, var(--fs-hero));
+  line-height: var(--lh-hero);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.lede {
+  margin: 0 0 var(--sp-4);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.meta {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  color: var(--ink-mute);
+}
+
+/* Sits under a recreated screen, clear of its frame and shadow. */
+.page p.recreated,
+p.recreated {
+  margin: var(--sp-5) 0;
+}
+
+.body {
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+}
+
+.body h2,
+.body h3,
+.body h4 {
+  color: var(--ink);
+  text-wrap: balance;
+  scroll-margin-top: var(--sp-7);
+}
+
+.body h2,
+.body h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.body h2 {
+  margin: var(--sp-6) 0 var(--sp-4);
+  font-style: italic;
+}
+
+.body h3 {
+  margin: var(--sp-8) 0 var(--sp-4);
+}
+
+.body h4 {
+  margin: var(--sp-6) 0 var(--sp-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.body p {
+  margin: 0 0 var(--sp-4);
+  text-wrap: pretty;
+}
+
+.body ul,
+.body ol {
+  margin: 0 0 var(--sp-5);
+  padding-left: 1.2em;
+}
+
+.body ul {
+  list-style: disc;
+}
+
+.body ol {
+  list-style: decimal;
+}
+
+.body li {
+  margin: 0 0 var(--sp-2);
+  padding-left: 0.3em;
+}
+
+.body li::marker {
+  color: var(--accent);
+}
+
+.body strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.body a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.body code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.body hr {
+  margin: var(--sp-7) 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.next {
+  margin-top: var(--sp-7);
+}
+
+/* Studio and product pages */
+
+.section {
+  margin-top: var(--sp-8);
+}
+
+.section h2 {
+  margin: 0 0 var(--sp-5);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+  scroll-margin-top: var(--sp-7);
+}
+
+.section > p {
+  margin: 0 0 var(--sp-4);
+  color: var(--ink-soft);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.section > .after {
+  margin: var(--sp-5) 0 0;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items h3 {
+  margin: 0 0 var(--sp-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.items p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li {
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.rows > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rows h3 {
+  margin: 0 0 var(--sp-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.rows h3 a:hover {
+  color: var(--accent);
+}
+
+.rows h3 a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 4px;
+}
+
+.rows p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.rows p + p {
+  margin-top: var(--sp-2);
+}
+
+.rows .meta {
+  color: var(--ink-mute);
+  line-height: 1.6;
+}

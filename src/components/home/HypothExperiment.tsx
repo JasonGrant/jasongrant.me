@@ -1,11 +1,18 @@
 import { inspectable } from "@/components/config/inspectable";
-import { ArrowOut } from "@/components/primitives/ArrowOut";
 import { MarkTile } from "@/components/primitives/MarkTile";
+import type { LocaleCode } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages/en";
+import { releasedHref } from "@/lib/work";
 import type { HypothExperiment as TExperiment } from "@/types/content";
+import Link from "next/link";
 import styles from "./HypothExperiment.module.css";
 
-export function HypothExperiment({ experiment, m }: { experiment: TExperiment; m: Messages }) {
+export function HypothExperiment({
+  experiment,
+  m,
+  locale,
+}: { experiment: TExperiment; m: Messages; locale: LocaleCode }) {
+  const href = releasedHref(experiment.id, locale);
   const text = m.work.experiments[experiment.id];
   const tag = text.stage ? `${experiment.index} · ${text.stage}` : experiment.index;
   return (
@@ -22,10 +29,7 @@ export function HypothExperiment({ experiment, m }: { experiment: TExperiment; m
       <div className={styles.body}>
         <div className={styles.head}>
           <span className={styles.name}>
-            <a href={experiment.href} target="_blank" rel="noreferrer">
-              {experiment.name}
-              <ArrowOut />
-            </a>
+            {href ? <Link href={href}>{experiment.name}</Link> : experiment.name}
           </span>
           <span className={styles.tag}>{tag}</span>
         </div>

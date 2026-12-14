@@ -14,6 +14,7 @@ import { LocaleProvider } from "@/i18n/context";
 import type { LocaleCode } from "@/i18n/locales";
 import { getMessages } from "@/i18n/t";
 import { ASK_JASON_MODE } from "@/lib/askJasonFlag";
+import { clientWork } from "@/lib/work";
 import classNames from "classnames";
 import styles from "./ChromeShell.module.css";
 
@@ -31,7 +32,13 @@ export function ChromeShell({
 }>) {
   const m = getMessages(locale);
   return (
-    <LocaleProvider locale={locale} chrome={m.chrome} config={m.config} ask={m.ask}>
+    <LocaleProvider
+      locale={locale}
+      chrome={m.chrome}
+      config={m.config}
+      ask={m.ask}
+      work={clientWork(locale)}
+    >
       <ConfigProvider>
         <div className={styles.shell} data-chrome-shell>
           <BackgroundFX />

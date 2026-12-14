@@ -1,7 +1,7 @@
-// Shown for a miss inside the locale tree. The page text is in English because the locale
-// is not known here; the client-rendered shell is the accepted trade-off (research R1).
-import { NotFoundPage } from "@/components/chrome/NotFoundPage";
+import { NotFoundFromContext } from "@/components/chrome/NotFoundContext";
 
+// Shown for a miss inside the locale tree, in that tree's language: a not-found page is given
+// no params, so the layout above it supplies the words.
 export default function NotFound() {
-  return <NotFoundPage locale="en" />;
+  return <NotFoundFromContext />;
 }

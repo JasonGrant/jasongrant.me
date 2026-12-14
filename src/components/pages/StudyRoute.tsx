@@ -1,41 +1,76 @@
 import { ChromeShell } from "@/components/shell/ChromeShell";
+import { LongformPage } from "@/components/work/LongformPage";
+import { ScreensNote } from "@/components/work/ScreensNote";
 import { StudyPage } from "@/components/work/StudyPage";
+import { Trail } from "@/components/work/Trail";
+import { WorkChrome } from "@/components/work/WorkChrome";
+import { DEMO_COMPONENTS } from "@/components/work/demos/registry";
 import { getStudy } from "@/content/studies";
-import { localizeStudy } from "@/content/studies/localize";
+import { type StudyText, localizeStudy } from "@/content/studies/localize";
 import { createFormatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
 import { getMessages } from "@/i18n/t";
+import { builtEntryByPath, entryText, isReleased } from "@/lib/work";
+import { WorkJsonLd } from "@/lib/workJsonLd";
 import { notFound } from "next/navigation";
-
-type StudySlug = "internationalization" | "app-shell";
 
 function localizedStudy(slug: string, locale: LocaleCode) {
   const base = getStudy(slug);
   if (!base) return null;
-  const m = getMessages(locale);
-  const text = m.studies[slug as StudySlug];
+  const texts: Record<string, StudyText | undefined> = getMessages(locale).studies;
+  const text = texts[slug];
   return text ? localizeStudy(base, text) : base;
 }
 
-/** The study page for one language. Unknown slugs 404. */
+/** A study in one language, full or brief. An unknown slug, or one the registry holds back,
+ *  is a 404. */
 export function StudyRoute({ slug, locale }: { slug: string; locale: LocaleCode }) {
+  const entry = builtEntryByPath(`/work/${slug}`);
+  if (entry?.kind === "brief") {
+    return (
+      <>
+        <WorkJsonLd entry={entry} locale={locale} />
+        <LongformPage entry={entry} locale={locale} demos={DEMO_COMPONENTS} />
+      </>
+    );
+  }
   const study = localizedStudy(slug, locale);
-  if (!study) notFound();
+  if (!study || !entry) notFound();
   const m = getMessages(locale);
   return (
-    <StudyPage
-      study={study}
-      ctx={{ glossary: m.glossary, ui: m.study, f: createFormatter(locale) }}
-    />
+    <>
+      <WorkJsonLd entry={entry} locale={locale} />
+      <Trail entry={entry} locale={locale} />
+      <ScreensNote entry={entry} locale={locale} />
+      <StudyPage
+        study={study}
+        top={entryText(entry.id, locale)}
+        ctx={{
+          glossary: m.glossary,
+          ui: m.study,
+          f: createFormatter(locale),
+          locale,
+          released: isReleased(entry),
+        }}
+      />
+    </>
   );
 }
 
-/** The chrome around a study, with the section rail built from the study's prose spine. */
+/** The chrome around a study, with the section rail built from its headings. */
 export function StudyChrome({
   slug,
   locale,
   children,
 }: { slug: string; locale: LocaleCode; children: React.ReactNode }) {
+  const entry = builtEntryByPath(`/work/${slug}`);
+  if (entry?.kind === "brief") {
+    return (
+      <WorkChrome entry={entry} locale={locale}>
+        {children}
+      </WorkChrome>
+    );
+  }
   const study = localizedStudy(slug, locale);
   const sections =
     study?.blocks

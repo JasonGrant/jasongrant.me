@@ -5,7 +5,10 @@ export const chrome = {
   portraitAlt: "Jason Grant",
   openPalette: "Abrir la paleta de comandos",
   paletteTrigger: "⌘K — abrir la paleta de comandos",
+  nav: { label: "Navegación principal", work: "Trabajo" },
   sectionNav: "Navegación de la sección",
+  /** Before the address in the footer. */
+  writeToMe: "Si construyes en la intersección del diseño y el código, escríbeme:",
   elsewhere: "En otros sitios",
   sourceOnGithub: "código en GitHub",
   builtBy: "Diseñado por mí, construido con Claude Code · ",
@@ -60,9 +63,6 @@ export const chrome = {
       github: "GitHub",
       linkedin: "LinkedIn",
       substack: "Substack",
-      hypoth: "Hypoth.ai",
-      wren: "Wren",
-      olllo: "Olllo",
       email: "Escribir a Jason",
       resume: "Descargar currículum",
       ask: "Preguntar a Jason",
@@ -82,7 +82,7 @@ export const chrome = {
     code: "404",
     headline: "Esta página no existe.",
     intro:
-      "Probablemente un enlace que se movió. El sitio tiene tres páginas — inicio, experiencia y escritura — y un colofón.",
+      "Probablemente un enlace que se movió. El sitio tiene cuatro páginas: inicio, trabajo, experiencia y escritura, además de un colofón.",
     back: "← Volver al inicio",
   },
   translationNote: {

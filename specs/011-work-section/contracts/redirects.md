@@ -113,8 +113,10 @@ up), after the switch, and again after any change to the rules.
 
 ## Order of switching
 
-1. wrenpod.com, as soon as the Wren page is released. Its forms mislead visitors today.
-2. hypoth.ai and getolllo.com, only after step 1, and only once the moved pages are found in
+1. wrenpod.com and getolllo.com, as soon as the Wren and Olllo pages are released. wrenpod.com's
+   forms mislead visitors today, and getolllo.com answers 404, so neither has anything to lose
+   (Jason's decision, 2026-12-13).
+2. hypoth.ai, only after step 1, and only once the moved pages are found in
    search: a search limited to this site's `/work/hypoth` section returns the studio page, the
    Olllo page and at least four of the six studies. If that has not happened thirty days after
    part A is released, they switch anyway.
