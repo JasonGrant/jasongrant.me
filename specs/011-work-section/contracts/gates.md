@@ -3,8 +3,8 @@
 ## One source for the lists
 
 `scripts/gate-urls.mjs` prints, from the registry, the URL list for each locale and the band
-for each URL. The two Lighthouse configs, the workflow's per-locale lists and
-`scripts/axe-check.mjs` read it. No list is written by hand. `draft` entries are never in a
+for each URL. The two Lighthouse configs read the English list, and `scripts/axe-check.mjs` reads
+them all. No list is written by hand. `draft` entries are never in a
 list, because no automated check may load a 404. The existing `/work/spike` reference page is a
 registry entry of kind `reference`, `unlisted`, English only.
 
@@ -25,9 +25,10 @@ CLS is 0 on every page. The home page's desktop LCP bound is unchanged.
 
 ## Coverage
 
-Every built page is gated in English, in every color mode. In each other language every built
-page is gated too, with one exception (plan decision D3, confirmed by Jason on 2026-12-13, and
-written into the constitution amendment):
+Lighthouse runs in English only (Jason, 2026-12-14; constitution v2.1.0). axe runs on every built
+page in English, in every color mode. In each other language axe runs on every built page too,
+with one exception (plan decision D3, confirmed by Jason on 2026-12-13, and written into the
+constitution amendment):
 
 | Template | Pages | Outside English |
 |----------|-------|-----------------|

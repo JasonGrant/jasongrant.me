@@ -48,8 +48,8 @@ one run by hand against the live hosts (`scripts/check-redirects.mjs`). Manual k
 for the three old domains
 **Project Type**: Web (single Next.js app)
 **Performance Goals**: Lighthouse 95+ in all four categories on `/work` and every page under
-`/work/hypoth`, in every locale the gates cover (long-form studies are sampled outside English,
-decision D3). Full interactive studies keep their 90 performance band. Core
+`/work/hypoth`, in English (Jason, 2026-12-14). axe covers every locale, with long-form studies
+sampled outside English (decision D3). Full interactive studies keep their 90 performance band. Core
 pages stay within one point of the baseline taken before the header changes
 **Constraints**: CLS 0, including when Configure appears in the header. No new type size. Flat
 surfaces. The 720px measure for prose, with tables scrolling inside their own wrapper on narrow

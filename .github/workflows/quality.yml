@@ -22,8 +22,9 @@ jobs:
       matrix:
         preset: [mobile, desktop]
         # The pages and the score each must reach come from the work registry
-        # (scripts/gate-urls.mjs). English also runs the deck, on desktop.
-        locale: [en, fr, de, es, pt, it, ko]
+        # (scripts/gate-urls.mjs), plus the deck on desktop. English only, by Jason's decision of
+        # 2026-12-14 (constitution v2.1.0). axe below still runs in every language.
+        locale: [en]
     steps:
       - uses: actions/checkout@v4
 
@@ -33,12 +34,6 @@ jobs:
           cache: npm
 
       - run: npm ci
-
-      # The runner has no Korean font, so it hunts for one letter by letter, which no Korean reader's
-      # device does, and the first view of a Korean page relies on the system's own (KoreanFonts.tsx).
-      - name: Install a Korean system font
-        if: matrix.locale == 'ko'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
 
       # DECK_SLUG=ci: the presentation deck's secret path segment is a
       # placeholder in CI so the gate URLs below never carry the real value.

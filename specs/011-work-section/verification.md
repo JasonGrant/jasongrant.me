@@ -135,11 +135,14 @@ Korean from 0.959 to 0.944, on a slower machine than before. Two causes:
   from the structured data (the page shows them) and the Korean font rules, which only a second visit
   uses: they now wait in `localStorage` with the fonts.
 - **The runner had no Korean font**, so it searched for a fallback letter by letter. No Korean reader's
-  device does that, and the first view relies on the system font by design. The Korean job now
-  installs one. The score it must reach is the same.
+  device does that, and the first view relies on the system font by design.
 
 The Korean font files are also fetched one at a time, two seconds after the page loads, not four at
 once.
+
+The same day Jason limited Lighthouse to English, so only the English pages must reach the score
+(constitution v2.1.0). axe still runs in all seven languages. These changes stay, because they make
+the pages lighter for readers.
 
 Splitting hydration with Suspense was tried and dropped: no gain, and it turned 404s into 200s.
 

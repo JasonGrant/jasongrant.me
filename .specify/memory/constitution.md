@@ -1,6 +1,25 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 2.0.0 → 2.1.0
+Rationale: MINOR. Lighthouse is measured in English only (Jason, 2026-12-14). The score each
+  page must reach does not change, no principle is removed, and code that complied still does.
+  Localized pages share their English page's template, code and images; what differs is prose.
+
+Modified principles:
+  - II. Performance Budget: new named exception for localized URLs.
+Modified sections:
+  - Workflow & Quality Gates: gates 4 and 5 run in English; gates 3 and 7 still run in every
+    shipped locale.
+
+Added sections: None. Removed sections: None. Removed rules: None.
+Templates requiring updates:
+  - .github/workflows/quality.yml, specs/011-work-section/contracts/gates.md and plan.md.
+
+Deferred / TODO: None.
+==================
+PRIOR REPORT (v2.0.0)
+==================
 Version change: 1.6.0 → 2.0.0
 Rationale: MAJOR. Admits the Work section (feature 011). Principle V's page limit and its ban
   on portfolio pages are inverted: /work is a listed page and a public section. Founder work is
@@ -528,6 +547,11 @@ Performance **90 or higher**, Accessibility and Best Practices 95+, SEO `off`
 `/deck` routes and for no other route. Every other gate (axe, keyboard,
 screen reader, reduced motion, visual, TypeScript, Biome) applies in full.
 
+Named exception — Localized URLs: Lighthouse is measured on the English URL of each page. A
+localized page shares its template, code and images, so it is built to the same budget, and its
+own score is not a gate. Accessibility is different: the axe scan runs in every shipped locale
+(Principle I).
+
 Concrete requirements:
 
 - Cumulative Layout Shift (CLS) MUST be 0 on all pages. Fonts MUST be
@@ -983,17 +1007,18 @@ reference in any page's HTML or first-load scripts (`off`: anywhere in the build
 output). Scores on the core pages MUST stay within one point of the pre-widget
 run.
 
-Every localized URL of a changed page is a changed page. Gates 3, 4, 5 and 7
+Every localized URL of a changed page is a changed page. Gates 3 and 7
 run across all shipped locales and color modes; gate 3 also runs with the
-configuration bar open and with each bottom-bar tab open. The Ask Jason bundle
+configuration bar open and with each bottom-bar tab open. Gates 4 and 5 run on
+the English URL only (Principle II). The Ask Jason bundle
 check also asserts that no configuration-bar row for the widget is present in
 `off` or `private` first-load HTML.
 
 The URL lists and bands for the gates are generated from the work registry. An entry in the
 draft state is in no list. As an exception to the paragraph above, long-form studies under
 `/work/hypoth`, which share one template and differ only in prose, are gated in full in
-English; in each other locale, gates 3, 4, 5 and 7 run on one such study, named in the gate
-configuration. Every other page is gated in every locale.
+English; in each other locale, gates 3 and 7 run on one such study, named in the gate
+configuration. For every other page, gates 3 and 7 run in every locale.
 
 If a Lighthouse score drops below 95 on any category, the change MUST NOT
 ship. Either fix the regression or revert. Negotiating the gate downward
@@ -1038,4 +1063,4 @@ the audit.
 context, refer to `CLAUDE.md` and the active rebuild plan referenced from
 it. Those documents MUST defer to this constitution where they overlap.
 
-**Version**: 2.0.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-13
+**Version**: 2.1.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-14

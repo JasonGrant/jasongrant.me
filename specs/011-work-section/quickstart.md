@@ -86,7 +86,7 @@ The check is run by hand and is not part of CI. It makes real requests and follo
    themes.
 6. axe reports zero violations on every page in the gate list, in three themes, with the bar
    open and with each bottom-bar tab open.
-7. Lighthouse meets the bands in contracts/gates.md on mobile and desktop, and CLS is 0.
+7. Lighthouse meets the bands in contracts/gates.md on mobile and desktop, in English, and CLS is 0.
 8. The six existing pages score within one point of `baseline.md`.
 9. The bundle check still passes for the `off` and `private` builds.
 10. Keyboard: header links, Configure, the trail, a table's scroll wrapper, a figure
@@ -100,7 +100,7 @@ The check is run by hand and is not part of CI. It makes real requests and follo
     clipped header label.
 14. No page says a product is live, in beta or open to sign-ups. No page shows an address other
     than the one on jasongrant.me.
-15. The constitution is at v2.0.0.
+15. The constitution is at v2.1.0.
 
 ## Releasing a study (parts B, C, D)
 
