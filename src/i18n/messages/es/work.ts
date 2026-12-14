@@ -94,7 +94,7 @@ export const workSection = {
       part: "Definí el modelo, construí el prototipo y escribí yo mismo una parte importante del front-end de la configuración.",
     },
     "call-voicemail-cards": {
-      title: "Una sola tarjeta para cada llamada",
+      title: "De la dispersión a una sola tarjeta de voz compartida",
       result:
         "Las tarjetas de llamadas y mensajes de voz que diseñé y construí están en producción en Hi Marley, y un segundo equipo ha empezado a usarlas. Nadie ha medido todavía su efecto.",
       why: "Los ajustadores necesitaban abrir una llamada en un caso y ver su resumen, su transcripción y su grabación. La conversación ya mostraba el contenido de voz de cuatro maneras distintas.",

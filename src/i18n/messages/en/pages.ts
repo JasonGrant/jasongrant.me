@@ -233,7 +233,7 @@ export const writingPage = {
 export const colophon = {
   title: "Colophon",
   p1: "I designed this site and build it with Claude Code. It runs on Next.js 15 (App Router) and React 19, with plain CSS modules and CSS custom properties. No design-system library, no CSS-in-JS, no build step beyond Next.js itself. Hosted on <vercel>Vercel</vercel>.",
-  p2: "Three typefaces, served via <code>next/font/google</code> with the Latin subset only. <petrona>Petrona</petrona> carries display italic; body and UI use <funnel>Funnel Sans</funnel>; metadata and small labels use <dmmono>DM Mono</dmmono>.",
+  p2: "Three typefaces, served via <code>next/font/local</code> with the Latin subset only. <petrona>Petrona</petrona> carries display italic; body and UI use <funnel>Funnel Sans</funnel>; metadata and small labels use <dmmono>DM Mono</dmmono>.",
   p3: "Source on <github>GitHub</github>. View source on any page for the build-credit comment at the top of <codehead>head</codehead>.",
   framework: "Framework",
   frameworkValue: "Next.js 15 · React 19 · TypeScript 5.8",

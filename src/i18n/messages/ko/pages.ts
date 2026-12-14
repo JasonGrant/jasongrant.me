@@ -226,7 +226,7 @@ export const writingPage = {
 export const colophon = {
   title: "콜로폰",
   p1: "이 사이트는 제가 디자인하고 Claude Code로 만듭니다. Next.js 15(App Router)와 React 19로 돌아가며, 순수 CSS 모듈과 CSS 커스텀 프로퍼티를 씁니다. 디자인 시스템 라이브러리도, CSS-in-JS도 없고, Next.js 자체 외의 빌드 단계도 없습니다. 호스팅은 <vercel>Vercel</vercel>입니다.",
-  p2: "서체 세 가지를 라틴 서브셋만 골라 <code>next/font/google</code>로 제공합니다. <petrona>Petrona</petrona>는 디스플레이 이탤릭을, 본문과 UI는 <funnel>Funnel Sans</funnel>를, 메타데이터와 작은 라벨은 <dmmono>DM Mono</dmmono>를 씁니다.",
+  p2: "서체 세 가지를 라틴 서브셋만 골라 <code>next/font/local</code>로 제공합니다. <petrona>Petrona</petrona>는 디스플레이 이탤릭을, 본문과 UI는 <funnel>Funnel Sans</funnel>를, 메타데이터와 작은 라벨은 <dmmono>DM Mono</dmmono>를 씁니다.",
   p3: "소스는 <github>GitHub</github>에 있습니다. 어느 페이지든 소스 보기로 <codehead>head</codehead> 맨 위의 빌드 크레딧 주석을 볼 수 있습니다.",
   framework: "프레임워크",
   frameworkValue: "Next.js 15 · React 19 · TypeScript 5.8",

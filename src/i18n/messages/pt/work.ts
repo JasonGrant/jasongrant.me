@@ -95,7 +95,7 @@ export const workSection = {
       part: "Defini o modelo, construí o protótipo e escrevi eu mesmo uma parte significativa do front-end das configurações.",
     },
     "call-voicemail-cards": {
-      title: "Um só cartão para cada ligação",
+      title: "Da dispersão a um só cartão de voz compartilhado",
       result:
         "Os cartões de ligação e de correio de voz que desenhei e construí estão no ar na Hi Marley, e uma segunda equipe começou a usá-los. Ninguém mediu o efeito deles ainda.",
       why: "Os peritos precisavam abrir uma ligação em um caso e ver o resumo, a transcrição e a gravação. A conversa já mostrava conteúdo de voz de quatro jeitos diferentes.",

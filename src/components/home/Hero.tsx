@@ -4,7 +4,9 @@ import type { Formatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages/en";
 import { rich } from "@/i18n/rich";
+import { petrona as petronaUpright } from "@/lib/petronaUpright";
 import { releasedHref } from "@/lib/work";
+import classNames from "classnames";
 import { Deepening } from "../primitives/Deepening";
 import styles from "./Hero.module.css";
 
@@ -27,7 +29,7 @@ export function Hero({ m, f }: { m: Messages["home"]; f: Formatter }) {
   const map = context(f.code);
   return (
     <section
-      className={styles.hero}
+      className={classNames(styles.hero, petronaUpright.variable)}
       id="top"
       {...inspectable("Hero", "src/components/home/Hero.tsx")}
     >

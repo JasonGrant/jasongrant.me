@@ -105,6 +105,26 @@ studies. Lists that used a dash as a marker use a bullet.
 Checked again: axe 311 scans with no violations, the palette and links by mouse and keyboard, the
 header at 378 layouts, and no layout shift in seven languages with and without scrollbars.
 
+## After the mobile Spanish job failed, 2026-12-14
+
+One page scored 94 where the gate asks for 95. Every page was within a point of it, and the slowest
+runner decided which one fell under. The gate did not change. What did:
+
+1. **Fonts come from the repository** (`src/fonts`, through `next/font/local`). Next used to ask
+   Google for them twice in each build. When the two answers differed, the names no longer matched and
+   a typeface went missing with no error. One local build lost Funnel Sans that way. The live site was
+   checked and had all three. `scripts/patch-next-font.mjs` is no longer needed and is gone.
+2. **The upright heading font loads up front only on pages that show it.** Experience, Writing, Colophon
+   and the short studies load three font files, not four.
+3. **Each page carries its own styles** (`inlineCss`, `cssChunking: false`). They were five files that
+   had to arrive first, and the build had merged the long studies' styles into the short ones.
+4. **Less work at start-up.** The background glow runs only while the mouse moves, the word count waits
+   until the page is idle, and the language tools are made when first used.
+
+Style order can change what wins, so every kind of page was compared with the earlier build: 65 pairs,
+and 28 more with something open. One rule depended on the order, the deck's audit table, and it now
+doesn't. Its last row had been cut off. Pages reached by a click match pages opened directly.
+
 ## By hand
 
 | Check | Result |

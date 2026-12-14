@@ -94,7 +94,7 @@ export const workSection = {
       part: "Ich habe das Modell festgelegt, den Prototyp gebaut und einen erheblichen Teil des Frontends der Einstellungen selbst geschrieben.",
     },
     "call-voicemail-cards": {
-      title: "Eine Karte für jeden Anruf",
+      title: "Vom Wildwuchs zu einer gemeinsamen Karte für Sprachinhalte",
       result:
         "Die Karten für Anrufe und Sprachnachrichten, die ich gestaltet und gebaut habe, sind bei Hi Marley live, und ein zweites Team hat begonnen, sie zu nutzen. Ihre Wirkung hat noch niemand gemessen.",
       why: "Sachbearbeiter mussten einen Anruf in einem Fall öffnen und Zusammenfassung, Transkription und Aufnahme sehen können. Die Unterhaltung stellte Sprachinhalte bereits auf vier verschiedene Arten dar.",

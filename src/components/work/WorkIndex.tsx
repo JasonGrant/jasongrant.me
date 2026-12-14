@@ -5,6 +5,7 @@ import { createFormatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/paths";
 import { getMessages } from "@/i18n/t";
+import { petrona as petronaUpright } from "@/lib/petronaUpright";
 import { childrenOf, entryText, isReleased, releasedByGroup } from "@/lib/work";
 import styles from "./WorkIndex.module.css";
 
@@ -63,7 +64,7 @@ export function WorkIndex({ locale }: { locale: LocaleCode }) {
   const { index: t, groups } = getMessages(locale).workSection;
   return (
     <>
-      <header>
+      <header className={petronaUpright.variable}>
         <h1 className={styles.h1}>{t.title}</h1>
         <p className={styles.lede}>
           {t.lede} <span data-depth="3">{t.more}</span>

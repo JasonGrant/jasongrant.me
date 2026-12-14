@@ -96,7 +96,7 @@ export const workSection = {
       part: "I set the model, built the prototype, and wrote a significant amount of the settings front end myself.",
     },
     "call-voicemail-cards": {
-      title: "One Card for Every Call",
+      title: "From Sprawl to One Shared Voice Card",
       result:
         "The call and voicemail cards I designed and built are live at Hi Marley, and a second team has started using them. Nobody has measured their effect yet.",
       why: "Adjusters needed to open a call on a case and see its summary, transcription and recording. The conversation already drew voice content four different ways.",

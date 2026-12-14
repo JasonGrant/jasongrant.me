@@ -4,6 +4,8 @@ import { fill } from "@/i18n/fill";
 import { createFormatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
 import { getMessages } from "@/i18n/t";
+import { petrona as petronaUpright } from "@/lib/petronaUpright";
+import classNames from "classnames";
 import styles from "./LongformPage.module.css";
 import { Trail } from "./Trail";
 import { workLink } from "./richText";
@@ -18,7 +20,7 @@ export function StudioPage({ entry, locale }: { entry: WorkEntry; locale: Locale
       to: f.monthYear(p.to.year, p.to.month, "long"),
     });
   return (
-    <article className={styles.page}>
+    <article className={classNames(styles.page, petronaUpright.variable)}>
       <Trail entry={entry} locale={locale} />
       <h1 className={styles.title}>{t.headline}</h1>
       <p className={styles.lede}>{t.intro[0]}</p>

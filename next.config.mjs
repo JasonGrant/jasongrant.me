@@ -34,6 +34,12 @@ const nextConfig = {
   experimental: {
     viewTransition: true,
     optimizeCss: true,
+    // Puts each page's styles in the page. They were five files that had to arrive before
+    // anything could paint (feature 011).
+    inlineCss: true,
+    // Off, or the build merges unrelated styles into shared files: the long studies' styles ended up
+    // on every short one. With the styles in the page, the number of files doesn't matter.
+    cssChunking: false,
   },
   // AVIF first, WebP for browsers without it (feature 011, plan decision D5).
   // The Korean fonts are display: optional, so they are only used when they come straight from the

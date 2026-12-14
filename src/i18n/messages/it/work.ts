@@ -97,7 +97,7 @@ export const workSection = {
       part: "Ho definito il modello, costruito il prototipo e scritto io stesso una parte significativa del front-end delle impostazioni.",
     },
     "call-voicemail-cards": {
-      title: "Una sola scheda per ogni chiamata",
+      title: "Dalla dispersione a un’unica scheda vocale condivisa",
       result:
         "Le schede per chiamate e messaggi vocali che ho progettato e costruito sono in produzione a Hi Marley, e un secondo team ha iniziato a usarle. Nessuno ne ha ancora misurato l’effetto.",
       why: "I periti avevano bisogno di aprire una chiamata in una pratica e vederne il riepilogo, la trascrizione e la registrazione. La conversazione mostrava già i contenuti vocali in quattro modi diversi.",

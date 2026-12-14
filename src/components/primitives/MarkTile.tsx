@@ -99,11 +99,18 @@ function OllloIcon() {
 }
 
 function WrenBird() {
-  // /public/wren-mark.png — the Wren brand mark (bird in a speech bubble).
-  // 128×128 PNG, Retina-safe headroom for the 22px chip. Uses <img> rather
-  // than next/image because the chip is too small for that pipeline to pay off.
+  // /public/wren-mark.png, the Wren brand mark (bird in a speech bubble), at the size a 22px chip
+  // needs. Uses <img> rather than next/image, which would bring its script to every page.
   return (
-    <img src="/wren-mark.png" alt="" width="128" height="128" aria-hidden="true" decoding="async" />
+    <img
+      src="/_next/image?url=%2Fwren-mark.png&w=64&q=75"
+      alt=""
+      width="64"
+      height="64"
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+    />
   );
 }
 

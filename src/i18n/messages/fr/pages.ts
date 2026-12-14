@@ -224,7 +224,7 @@ export const writingPage = {
 export const colophon = {
   title: "Colophon",
   p1: "J’ai conçu ce site et je le construis avec Claude Code. Il tourne sur Next.js 15 (App Router) et React 19, avec des modules CSS et propriétés CSS personnalisées. Pas de bibliothèque de design system, pas de CSS-in-JS, aucune étape de build au-delà de Next.js lui-même. Hébergé sur <vercel>Vercel</vercel>.",
-  p2: "Trois polices, servies via <code>next/font/google</code> avec le seul sous-ensemble latin. <petrona>Petrona</petrona> porte l’italique d’affichage ; le texte et l’interface utilisent <funnel>Funnel Sans</funnel> ; les métadonnées et les petites étiquettes utilisent <dmmono>DM Mono</dmmono>.",
+  p2: "Trois polices, servies via <code>next/font/local</code> avec le seul sous-ensemble latin. <petrona>Petrona</petrona> porte l’italique d’affichage ; le texte et l’interface utilisent <funnel>Funnel Sans</funnel> ; les métadonnées et les petites étiquettes utilisent <dmmono>DM Mono</dmmono>.",
   p3: "Code source sur <github>GitHub</github>. Affichez le code source de n’importe quelle page pour voir le commentaire de crédit de build en haut de <codehead>head</codehead>.",
   framework: "Framework",
   frameworkValue: "Next.js 15 · React 19 · TypeScript 5.8",

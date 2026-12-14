@@ -96,7 +96,7 @@ export const workSection = {
       part: "J’ai défini le modèle, construit le prototype et écrit moi-même une part importante du front-end des réglages.",
     },
     "call-voicemail-cards": {
-      title: "Une seule carte pour chaque appel",
+      title: "De la dispersion à une seule carte vocale partagée",
       result:
         "Les cartes d’appel et de messagerie vocale que j’ai conçues et construites sont en production chez Hi Marley, et une deuxième équipe a commencé à s’en servir. Personne n’a encore mesuré leur effet.",
       why: "Les gestionnaires de sinistres avaient besoin d’ouvrir un appel dans un dossier et d’en voir le résumé, la transcription et l’enregistrement. La conversation affichait déjà les contenus vocaux de quatre façons différentes.",

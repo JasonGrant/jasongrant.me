@@ -49,11 +49,18 @@ export function createFormatter(code: LocaleCode): Formatter {
   if (hit) return hit;
   const locale = getLocale(code);
   const tag = locale.ogLocale.replace("_", "-");
-  const segmenter =
-    typeof Intl !== "undefined" && "Segmenter" in Intl
-      ? new Intl.Segmenter(tag, { granularity: "word" })
-      : null;
-  const plurals = new Intl.PluralRules(tag);
+  // Both load language data, which takes tens of milliseconds on a slow phone. Every page makes a
+  // formatter as it starts up, so they wait until something counts words or picks a plural.
+  let segmenter: Intl.Segmenter | null | undefined;
+  const wordSegmenter = () => {
+    segmenter ??= "Segmenter" in Intl ? new Intl.Segmenter(tag, { granularity: "word" }) : null;
+    return segmenter;
+  };
+  let plurals: Intl.PluralRules | undefined;
+  const pluralRules = () => {
+    plurals ??= new Intl.PluralRules(tag);
+    return plurals;
+  };
 
   const f: Formatter = {
     tag,
@@ -75,7 +82,7 @@ export function createFormatter(code: LocaleCode): Formatter {
       }`,
     list: (items, style = "conjunction") =>
       new Intl.ListFormat(tag, { style: "long", type: style }).format(items),
-    plural: (n, forms) => forms[plurals.select(n)] ?? forms.other,
+    plural: (n, forms) => forms[pluralRules().select(n)] ?? forms.other,
     unit: (value, unit, display = "short") =>
       new Intl.NumberFormat(tag, { style: "unit", unit, unitDisplay: display }).format(value),
     currency: (value, currency) =>
@@ -85,9 +92,10 @@ export function createFormatter(code: LocaleCode): Formatter {
     quarter: (q, year) => locale.quarter(q, year),
     quarterShort: (q) => locale.quarterShort(q),
     wordCount: (text) => {
-      if (segmenter) {
+      const words = wordSegmenter();
+      if (words) {
         let n = 0;
-        for (const part of segmenter.segment(text)) if (part.isWordLike) n++;
+        for (const part of words.segment(text)) if (part.isWordLike) n++;
         return n;
       }
       return text.split(/\s+/).filter(Boolean).length;

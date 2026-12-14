@@ -1,6 +1,6 @@
 import type * as En from "../en/work-call-voicemail-cards";
 
-// One Card for Every Call in Italian. Machine translation of the English file of the same name.
+// From Sprawl to One Shared Voice Card in Italian. Machine translation of the English file of the same name.
 export const callVoicemailCards = {
   "the-problem": "Il problema",
   "p-1":

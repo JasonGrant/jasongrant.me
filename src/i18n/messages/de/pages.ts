@@ -227,7 +227,7 @@ export const writingPage = {
 export const colophon = {
   title: "Kolophon",
   p1: "Ich habe diese Website gestaltet und baue sie mit Claude Code. Sie läuft auf Next.js 15 (App Router) und React 19, mit einfachen CSS-Modulen und CSS Custom Properties. Keine Designsystem-Bibliothek, kein CSS-in-JS, kein Build-Schritt außer Next.js selbst. Gehostet auf <vercel>Vercel</vercel>.",
-  p2: "Drei Schriften, über <code>next/font/google</code> ausgeliefert, nur mit lateinischem Zeichensatz. <petrona>Petrona</petrona> setzt die kursive Auszeichnung, Fließtext und Oberfläche nutzen <funnel>Funnel Sans</funnel>, Metadaten und kleine Beschriftungen <dmmono>DM Mono</dmmono>.",
+  p2: "Drei Schriften, über <code>next/font/local</code> ausgeliefert, nur mit lateinischem Zeichensatz. <petrona>Petrona</petrona> setzt die kursive Auszeichnung, Fließtext und Oberfläche nutzen <funnel>Funnel Sans</funnel>, Metadaten und kleine Beschriftungen <dmmono>DM Mono</dmmono>.",
   p3: "Quellcode auf <github>GitHub</github>. Auf jeder Seite zeigt „Quelltext anzeigen“ den Build-Hinweis am Anfang von <codehead>head</codehead>.",
   framework: "Framework",
   frameworkValue: "Next.js 15 · React 19 · TypeScript 5.8",

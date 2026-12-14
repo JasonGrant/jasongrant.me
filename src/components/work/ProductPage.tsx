@@ -5,7 +5,9 @@ import { fill } from "@/i18n/fill";
 import { createFormatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
 import { getMessages } from "@/i18n/t";
+import { petrona as petronaUpright } from "@/lib/petronaUpright";
 import { childrenOf, entryText, isBuilt } from "@/lib/work";
+import classNames from "classnames";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import styles from "./LongformPage.module.css";
@@ -132,7 +134,7 @@ export function ProductPage({ entry, locale }: Props) {
   const Body = entry.id === "olllo" ? OllloBody : WrenBody;
   const f = createFormatter(locale);
   return (
-    <article className={styles.page}>
+    <article className={classNames(styles.page, petronaUpright.variable)}>
       <Trail entry={entry} locale={locale} />
       <h1 className={styles.title}>{t.headline}</h1>
       <p className={styles.lede}>{t.intro[0]}</p>
