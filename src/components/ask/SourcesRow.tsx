@@ -1,9 +1,9 @@
 "use client";
 
 import { ArrowOut } from "@/components/primitives/ArrowOut";
+import { SiteLink } from "@/components/primitives/SiteLink";
 import { useLocale } from "@/i18n/context";
 import { localizedPath } from "@/i18n/paths";
-import Link from "next/link";
 import styles from "./ask.module.css";
 import { useAskText } from "./text";
 import type { Source } from "./wire";
@@ -49,9 +49,13 @@ export function SourcesRow({ sources }: { sources: Source[] }) {
         const path = internalPath(source.url);
         if (path) {
           return (
-            <Link key={source.entry_id} href={localizedPath(locale, path)} className={styles.pill}>
+            <SiteLink
+              key={source.entry_id}
+              href={localizedPath(locale, path)}
+              className={styles.pill}
+            >
               {source.title}
-            </Link>
+            </SiteLink>
           );
         }
         return (

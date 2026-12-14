@@ -1,5 +1,4 @@
-import "@/components/work/replica/replica-tokens.css";
-import { StudyChrome } from "@/components/pages/StudyRoute";
+import { BriefChrome } from "@/components/pages/BriefRoute";
 
 // Case-study routes reuse the primary site chrome (TopBar wordmark + ⌘K + portrait, LeftRail
 // jump-nav, CommandPalette, Footer, BackgroundFX) so a study reads as part of jasongrant.me,
@@ -14,8 +13,8 @@ export default async function WorkStudyLayout({
 }) {
   const { slug } = await params;
   return (
-    <StudyChrome slug={slug} locale="en">
+    <BriefChrome slug={slug} locale="en">
       {children}
-    </StudyChrome>
+    </BriefChrome>
   );
 }

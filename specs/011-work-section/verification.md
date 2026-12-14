@@ -79,6 +79,32 @@ The deck shows a redrawn audit table with invented values. Two images left the d
 Not done: VoiceOver (T104), Lighthouse in French, Spanish, Portuguese and Italian (CI runs it), and
 the five-person reading test (after launch).
 
+## After the first CI run, 2026-12-14
+
+Four Lighthouse jobs failed on the pull request. Each had a cause on the site, so the gate did not
+change.
+
+| Job | Cause | Fix |
+|---|---|---|
+| Desktop, English | The step dots in a deck slide were under 24px once the stage was scaled down. An image removed from that slide had hidden it in the average | Larger targets in both deck steppers |
+| Desktop, Portuguese | The word count under the Depth dial wrapped to a second line where the bar's scrollbar takes up room, and moved the rows below it (0.0017) | The count stays on one line |
+| Mobile, Portuguese and Italian | Every page was within a point of the bar, and the slowest runner fell under it | The four changes below |
+
+1. `SiteLink` fetches a linked page when someone points at, focuses or touches the link. Before, each
+   page fetched every page it linked to while it was loading.
+2. The two full studies have routes of their own, so a short study no longer loads their styles.
+3. The command palette's window loads once the page is idle.
+4. The portrait asks for a 64 or 128 pixel image and no longer needs `next/image`.
+
+Page weight before the text appears, compressed: Experience 285 to 250 KB, a short study 281 to
+247 KB. Median mobile score in Portuguese here: 95 to 96 on the pages that failed.
+
+Also changed: case studies on Experience are a list, one to a line, and Hypoth shows its six Olllo
+studies. Lists that used a dash as a marker use a bullet.
+
+Checked again: axe 311 scans with no violations, the palette and links by mouse and keyboard, the
+header at 378 layouts, and no layout shift in seven languages with and without scrollbars.
+
 ## By hand
 
 | Check | Result |

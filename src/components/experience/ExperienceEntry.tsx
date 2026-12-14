@@ -2,13 +2,13 @@ import { inspectable } from "@/components/config/inspectable";
 import { OrgName } from "@/components/home/OrgName";
 import { RoleStudies } from "@/components/home/RoleStudies";
 import { MarkTile } from "@/components/primitives/MarkTile";
+import { SiteLink } from "@/components/primitives/SiteLink";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
 import { type Msg, msg } from "@/i18n/t";
 import { releasedHref } from "@/lib/work";
 import type { RoleEntry } from "@/types/content";
 import classNames from "classnames";
-import Link from "next/link";
 import { Fragment } from "react";
 import { Deepening } from "../primitives/Deepening";
 import styles from "./ExperienceEntry.module.css";
@@ -72,7 +72,7 @@ export function ExperienceEntry({
               return (
                 <Fragment key={exp.name}>
                   {i > 0 && ", "}
-                  {href ? <Link href={href}>{exp.name}</Link> : exp.name}{" "}
+                  {href ? <SiteLink href={href}>{exp.name}</SiteLink> : exp.name}{" "}
                   <span className={styles.experimentTag}>
                     {exp.index}
                     {stage && ` · ${stage}`}

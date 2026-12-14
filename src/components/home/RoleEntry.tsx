@@ -55,7 +55,8 @@ export function RoleEntry({ entry, m, f, first = false }: Props) {
             return <li key={t.slice(0, 40)}>{t}</li>;
           })}
         </ul>
-        <RoleStudies group={entry.id} locale={f.code} />
+        {/* The studio lists its products here instead. Their studies are on the Experience page. */}
+        {entry.experiments ? null : <RoleStudies group={entry.id} locale={f.code} />}
         {entry.experiments && entry.experiments.length > 0 && (
           <div className={styles.sublist} data-depth="2">
             <div className={styles.sublistLabel}>{m.home.currentExperiments}</div>

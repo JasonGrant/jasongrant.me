@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import "../replica/replica-tokens.css";
 import styles from "./PrototypeFlag.module.css";
 
 // One screen of a coded prototype, with the flag that switches a new design on and off. Recreated

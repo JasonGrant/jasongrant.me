@@ -1,10 +1,10 @@
 import { inspectable } from "@/components/config/inspectable";
 import { MarkTile } from "@/components/primitives/MarkTile";
+import { SiteLink } from "@/components/primitives/SiteLink";
 import type { LocaleCode } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages/en";
 import { releasedHref } from "@/lib/work";
 import type { HypothExperiment as TExperiment } from "@/types/content";
-import Link from "next/link";
 import styles from "./HypothExperiment.module.css";
 
 export function HypothExperiment({
@@ -29,7 +29,7 @@ export function HypothExperiment({
       <div className={styles.body}>
         <div className={styles.head}>
           <span className={styles.name}>
-            {href ? <Link href={href}>{experiment.name}</Link> : experiment.name}
+            {href ? <SiteLink href={href}>{experiment.name}</SiteLink> : experiment.name}
           </span>
           <span className={styles.tag}>{tag}</span>
         </div>

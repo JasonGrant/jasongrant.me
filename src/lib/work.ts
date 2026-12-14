@@ -73,11 +73,22 @@ export function releasedHref(id: WorkEntryId, locale: LocaleCode): string | unde
   return e && isReleased(e) ? localizedPath(locale, e.path) : undefined;
 }
 
-/** A company's released studies, newest first. */
-export function releasedStudies(group: string): RegisteredEntry[] {
-  return releasedByGroup()
-    .filter((g) => g.group === group && g.group !== "hypoth")
-    .flatMap((g) => g.entries);
+/** A company's released studies, newest first. The studio's are inside its products, so they come
+ *  one list per product, with the product they belong to. */
+export function releasedStudies(
+  group: string,
+): { product?: RegisteredEntry; studies: RegisteredEntry[] }[] {
+  if (group !== "hypoth") {
+    const studies = releasedByGroup().find((g) => g.group === group)?.entries ?? [];
+    return studies.length > 0 ? [{ studies }] : [];
+  }
+  return releasedEntries()
+    .filter((e) => e.kind === "product")
+    .map((product) => ({
+      product,
+      studies: childrenOf(product.id).filter((e) => isReleased(e) && e.kind === "longform"),
+    }))
+    .filter((g) => g.studies.length > 0);
 }
 
 /** What client components may know about an entry: never anything about a draft. */

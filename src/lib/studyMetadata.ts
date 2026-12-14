@@ -9,10 +9,10 @@ import { builtEntryByPath, isBuilt } from "@/lib/work";
 import { workMetadata, workSearchMetadata } from "@/lib/workMetadata";
 import type { Metadata } from "next";
 
-/** Every built study directly under /work, full or brief. */
-export function studySlugs(): { slug: string }[] {
+/** Every built short study. The two full ones have routes of their own. */
+export function briefSlugs(): { slug: string }[] {
   return workEntries
-    .filter((e) => isBuilt(e) && (e.kind === "full" || e.kind === "brief"))
+    .filter((e) => isBuilt(e) && e.kind === "brief")
     .map((e) => ({ slug: e.path.slice("/work/".length) }));
 }
 

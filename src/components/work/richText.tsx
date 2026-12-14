@@ -1,7 +1,7 @@
+import { SiteLink } from "@/components/primitives/SiteLink";
 import { localizedPath } from "@/i18n/paths";
 import { type RichMap, rich } from "@/i18n/rich";
 import { builtEntryByPath } from "@/lib/work";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { BlockCtx } from "./blocks/ctx";
 
@@ -10,7 +10,7 @@ import type { BlockCtx } from "./blocks/ctx";
 export function workLink(href: string, ctx: Pick<BlockCtx, "locale">, children: ReactNode) {
   if (href.startsWith("/")) {
     if (href.startsWith("/work") && !builtEntryByPath(href)) return <>{children}</>;
-    return <Link href={localizedPath(ctx.locale, href)}>{children}</Link>;
+    return <SiteLink href={localizedPath(ctx.locale, href)}>{children}</SiteLink>;
   }
   return (
     <a href={href} target="_blank" rel="noopener noreferrer">

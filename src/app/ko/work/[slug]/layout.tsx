@@ -1,5 +1,4 @@
-import "@/components/work/replica/replica-tokens.css";
-import { StudyChrome } from "@/components/pages/StudyRoute";
+import { BriefChrome } from "@/components/pages/BriefRoute";
 
 export default async function KoreanStudyLayout({
   children,
@@ -7,8 +6,8 @@ export default async function KoreanStudyLayout({
 }: { children: React.ReactNode; params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   return (
-    <StudyChrome slug={slug} locale="ko">
+    <BriefChrome slug={slug} locale="ko">
       {children}
-    </StudyChrome>
+    </BriefChrome>
   );
 }

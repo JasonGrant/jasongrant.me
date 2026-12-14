@@ -1,10 +1,10 @@
 import { inspectable } from "@/components/config/inspectable";
+import { SiteLink } from "@/components/primitives/SiteLink";
 import { site } from "@/content/site";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
 import { rich } from "@/i18n/rich";
 import { releasedHref } from "@/lib/work";
-import Link from "next/link";
 import styles from "./NowBlock.module.css";
 
 const external = (href: string) => (c: React.ReactNode) => (
@@ -23,7 +23,7 @@ export function NowBlock({
 }: { m: Messages["home"]; chrome: Messages["chrome"]; f: Formatter }) {
   const page = (id: "hypoth" | "olllo" | "wren") => (c: React.ReactNode) => {
     const href = releasedHref(id, f.code);
-    return href ? <Link href={href}>{c}</Link> : c;
+    return href ? <SiteLink href={href}>{c}</SiteLink> : c;
   };
   const map = {
     "hi-marley": (c: React.ReactNode) => <a href="#hi-marley">{c}</a>,

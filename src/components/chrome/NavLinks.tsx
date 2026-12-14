@@ -1,8 +1,8 @@
 "use client";
 
+import { SiteLink } from "@/components/primitives/SiteLink";
 import { useLocale } from "@/i18n/context";
 import { localizedPath, splitLocalePath } from "@/i18n/paths";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /** The header's page links, with the current section marked. Work appears once its page is
@@ -26,12 +26,12 @@ export function NavLinks({ className }: { className?: string }) {
           const inside = path.startsWith(`${href}/`);
           return (
             <li key={href}>
-              <Link
+              <SiteLink
                 href={localizedPath(locale, href)}
                 aria-current={here ? "page" : inside ? "true" : undefined}
               >
                 {label}
-              </Link>
+              </SiteLink>
             </li>
           );
         })}

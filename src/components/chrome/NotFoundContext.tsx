@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { SiteLink } from "@/components/primitives/SiteLink";
 import { createContext, useContext } from "react";
 import styles from "./NotFoundPage.module.css";
 
@@ -30,9 +30,9 @@ export function NotFoundView({ text }: { text: NotFoundText }) {
       <p className={styles.code}>{text.code}</p>
       <h1 className={styles.headline}>{text.headline}</h1>
       <p className={styles.intro}>{text.intro}</p>
-      <Link href={text.home} className={styles.back}>
+      <SiteLink href={text.home} className={styles.back}>
         {text.back}
-      </Link>
+      </SiteLink>
     </main>
   );
 }

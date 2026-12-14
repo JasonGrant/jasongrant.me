@@ -40,22 +40,6 @@
   color: var(--accent);
 }
 
-.studies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin: 12px 0 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--ink-mute);
-}
-
-.studies a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .role {
   font-family: var(--font-body);
   font-size: 13.5px;
@@ -123,9 +107,14 @@
 .detail {
   margin: 12px 0 0;
   padding-left: 18px;
+  list-style: disc; /* reset.css zeroes ul/ol list-style globally */
   color: var(--ink-soft);
   font-size: var(--fs-meta);
   line-height: 1.6;
+}
+
+.detail li::marker {
+  color: var(--ink-mute);
 }
 
 .detail li + li {

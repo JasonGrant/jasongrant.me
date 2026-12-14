@@ -1,3 +1,4 @@
+import { SiteLink } from "@/components/primitives/SiteLink";
 import type { WorkEntry } from "@/content/work/types";
 import { fill } from "@/i18n/fill";
 import { createFormatter } from "@/i18n/format";
@@ -5,7 +6,6 @@ import type { LocaleCode } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/paths";
 import { getMessages } from "@/i18n/t";
 import { childrenOf, entryText, isReleased, releasedByGroup } from "@/lib/work";
-import Link from "next/link";
 import styles from "./WorkIndex.module.css";
 
 function Entry({
@@ -23,7 +23,7 @@ function Entry({
   return (
     <li className={nested ? styles.study : styles.entry}>
       <Tag className={styles.name}>
-        <Link href={localizedPath(locale, entry.path)}>{text.title}</Link>
+        <SiteLink href={localizedPath(locale, entry.path)}>{text.title}</SiteLink>
       </Tag>
       {/* A study inside a product adds its line at Read; everything else shows its result at Skim. */}
       <p className={styles.result} data-depth={nested ? 2 : undefined}>

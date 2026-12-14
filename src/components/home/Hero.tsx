@@ -1,10 +1,10 @@
 import { inspectable } from "@/components/config/inspectable";
+import { SiteLink } from "@/components/primitives/SiteLink";
 import type { Formatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages/en";
 import { rich } from "@/i18n/rich";
 import { releasedHref } from "@/lib/work";
-import Link from "next/link";
 import { Deepening } from "../primitives/Deepening";
 import styles from "./Hero.module.css";
 
@@ -19,7 +19,7 @@ const context = (locale: LocaleCode) => ({
   vertex: (c: React.ReactNode) => <a href="#vertex">{c}</a>,
   hypoth: (c: React.ReactNode) => {
     const href = releasedHref("hypoth", locale);
-    return href ? <Link href={href}>{c}</Link> : c;
+    return href ? <SiteLink href={href}>{c}</SiteLink> : c;
   },
 });
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import "../replica/replica-tokens.css";
 import styles from "./VoiceCard.module.css";
 
 // One call card, with its longer transcription and its three incomplete states. Recreated for the

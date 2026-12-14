@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import "../replica/replica-tokens.css";
 import styles from "./FreeToPaidVariants.module.css";
 
 // The two experiments from the free-to-paid study, side by side. Recreated for the study: an
