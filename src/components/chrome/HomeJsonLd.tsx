@@ -6,10 +6,6 @@ import { getMessages } from "@/i18n/t";
 
 const PERSON_ID = `${site.baseURL}/#person`;
 
-function blurbFor(locale: LocaleCode, href: string): string | undefined {
-  return getMessages(locale).writing.blurbs[href.split("/").pop() ?? ""];
-}
-
 // ProfilePage signals to crawlers + LLMs that "/" is the canonical profile
 // page for the Person entity emitted in the site-wide JsonLd. Per schema.org,
 // ProfilePage's mainEntity links the page to the entity it profiles.
@@ -29,7 +25,7 @@ const profilePage = (locale: LocaleCode) => ({
 // ItemList of the curated Selected Writing shelf. Each item is a full Article
 // with author back-reference to the Person. URLs point to the Substack
 // canonical via mainEntityOfPage so Google + LLMs treat Substack as the
-// authoritative copy.
+// authoritative copy. No descriptions: the page shows them, and everything here is sent twice.
 const selectedArticles = (locale: LocaleCode) => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -47,7 +43,6 @@ const selectedArticles = (locale: LocaleCode) => ({
         datePublished: w.isoDate,
         author: { "@id": PERSON_ID },
         mainEntityOfPage: w.href,
-        ...(blurbFor(locale, w.href) ? { description: blurbFor(locale, w.href) } : {}),
       },
     })),
 });

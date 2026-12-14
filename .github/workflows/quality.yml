@@ -34,6 +34,12 @@ jobs:
 
       - run: npm ci
 
+      # The runner has no Korean font, so it hunts for one letter by letter, which no Korean reader's
+      # device does, and the first view of a Korean page relies on the system's own (KoreanFonts.tsx).
+      - name: Install a Korean system font
+        if: matrix.locale == 'ko'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
       # DECK_SLUG=ci: the presentation deck's secret path segment is a
       # placeholder in CI so the gate URLs below never carry the real value.
       # The Ask Jason widget is measured switched on, against its scripted stand-in

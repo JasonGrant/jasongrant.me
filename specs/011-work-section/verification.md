@@ -125,6 +125,27 @@ Style order can change what wins, so every kind of page was compared with the ea
 and 28 more with something open. One rule depended on the order, the deck's audit table, and it now
 doesn't. Its last row had been cut off. Pages reached by a click match pages opened directly.
 
+## Korean, 2026-12-14
+
+Those changes lifted six languages on GitHub's runners (mean mobile score up to 0.963) and dropped
+Korean from 0.959 to 0.944, on a slower machine than before. Two causes:
+
+- **Page size.** HTML arrives in bursts of about 15, 29 and 58 KB, and each costs a round trip. With
+  its styles inside, Korean Writing was 46 KB compressed and now is 43. Out went article descriptions
+  from the structured data (the page shows them) and the Korean font rules, which only a second visit
+  uses: they now wait in `localStorage` with the fonts.
+- **The runner had no Korean font**, so it searched for a fallback letter by letter. No Korean reader's
+  device does that, and the first view relies on the system font by design. The Korean job now
+  installs one. The score it must reach is the same.
+
+The Korean font files are also fetched one at a time, two seconds after the page loads, not four at
+once.
+
+Splitting hydration with Suspense was tried and dropped: no gain, and it turned 404s into 200s.
+
+Home is the heaviest page for this gate, at 44 to 48 KB. If it fails again, the text for the
+configuration panels (about 2 KB) can load with the panels.
+
 ## By hand
 
 | Check | Result |

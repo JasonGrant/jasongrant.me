@@ -26,24 +26,28 @@ export function KoreanFonts() {
     let cancelled = false;
     const run = async () => {
       try {
-        await Promise.all(
-          KO_FONT_FILES.map((f) =>
-            fetch(f, { cache: "force-cache", priority: "low" } as RequestInit),
-          ),
-        );
-        if (!cancelled) localStorage.setItem("jg.kofonts", KO_FONTS_VERSION);
+        // One at a time: they are for the next page, so they must not compete with this one.
+        for (const f of KO_FONT_FILES) {
+          if (cancelled) return;
+          await fetch(f, { cache: "force-cache", priority: "low" } as RequestInit);
+        }
+        const rules = await fetch(`/fonts/ko/ko.css?v=${KO_FONTS_VERSION}`);
+        if (cancelled || !rules.ok) return;
+        localStorage.setItem("jg.kofonts.css", await rules.text());
+        localStorage.setItem("jg.kofonts", KO_FONTS_VERSION);
       } catch {
         // offline or blocked: the system fonts keep working
       }
     };
+    let timer = 0;
     const start = () => {
-      if ("requestIdleCallback" in window) window.requestIdleCallback(run);
-      else setTimeout(run, 1500);
+      timer = window.setTimeout(run, 2000);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => {
       cancelled = true;
+      clearTimeout(timer);
       window.removeEventListener("load", start);
     };
   }, []);
