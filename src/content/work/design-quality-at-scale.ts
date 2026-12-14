@@ -74,13 +74,17 @@ export const designQualityAtScale: Longform = {
       id: "p-11",
     },
     {
+      kind: "paragraph",
+      id: "p-12",
+    },
+    {
       kind: "heading",
       id: "what-i-would-do-next-time",
       level: 2,
     },
     {
       kind: "paragraph",
-      id: "p-12",
+      id: "p-13",
     },
   ],
   links: {},

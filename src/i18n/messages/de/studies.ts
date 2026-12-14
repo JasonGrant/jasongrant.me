@@ -225,6 +225,14 @@ export const studies = {
         body: [
           "Die Internationalisierung kam als Fundament, nicht als Feature, und die Ergebnisse bauten von dort aufeinander auf.",
           [
+            "Der Umsatz außerhalb von Nord- und Südamerika stieg von etwa 31 % des Gesamtumsatzes vor dem Börsengang auf 35 % im Jahr 2025. Im November 2024 nannte ",
+            {
+              href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+              text: "die Finanzchefin lokale Sprachen",
+            },
+            " „einen wichtigen Türöffner, um mehr Unternehmen auf unsere Plattform zu bringen“.",
+          ],
+          [
             "Frankreich, Deutschland und Spanien steigerten ihr Neugeschäft im ",
             {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",

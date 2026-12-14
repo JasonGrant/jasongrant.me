@@ -214,6 +214,14 @@ export const studies = {
         body: [
           "국제화는 기능이 아니라 토대로 출시되었고, 그 성과는 이후 복리로 쌓였습니다.",
           [
+            "미주 이외 지역의 매출은 상장 전 Klaviyo 전체의 약 31%에서 2025년 35%로 늘었습니다. 2024년 11월 ",
+            {
+              href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+              text: "CFO는 현지 언어 지원을",
+            },
+            " “더 많은 기업을 우리 플랫폼으로 데려오는 중요한 돌파구”라고 말했습니다.",
+          ],
+          [
             "프랑스, 독일, 스페인은 ",
             {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",

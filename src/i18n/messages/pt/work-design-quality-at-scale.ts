@@ -46,10 +46,12 @@ export const designQualityAtScale = {
   "p-9":
     "A terceira versão tornou a revisão obrigatória no início e no fim de cada projeto. Revisei e aprovei mais de 160 designs no segundo semestre de 2024. O checklist continuou em uso depois de deixar de ser uma barreira.",
   "p-10":
-    "A evidência de que isso ajudou é, em grande parte, o que as pessoas me disseram. Produto, design e engenharia se sentiam mais apoiados e tinham um caminho claro para o sucesso. Os gerentes tinham mais clareza sobre como orientar os designers quando revisavam trabalhos em andamento nas reuniões 1:1.",
+    "As equipes recebiam a resposta na própria revisão. Se um design precisava de mais trabalho, elas costumavam voltar em alguns dias, ou em cerca de uma semana quando o trabalho era complexo, para uma checagem informal. Então podiam seguir em frente com confiança.",
   "p-11":
+    "A evidência de que isso ajudou é, em grande parte, o que as pessoas me disseram. Produto, design e engenharia se sentiam mais apoiados e tinham um caminho claro para o sucesso. Os gerentes tinham mais clareza sobre como orientar os designers quando revisavam trabalhos em andamento nas reuniões 1:1.",
+  "p-12":
     "Eis o que isso não mostra. Não existe uma medição da qualidade de design antes e depois, e uma contagem de revisões não diz nada sobre o produto ter ou não melhorado.",
   "what-i-would-do-next-time": "O que eu faria da próxima vez",
-  "p-12":
+  "p-13":
     "Medir a qualidade antes de mudar o processo, para ter com o que comparar depois. A resistência também me ensinou a separar um padrão do jeito como ele é aplicado. As pessoas se opuseram a um formulário. O padrão sobreviveu.",
 } satisfies typeof En.designQualityAtScale;

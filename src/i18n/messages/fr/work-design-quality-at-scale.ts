@@ -46,10 +46,12 @@ export const designQualityAtScale = {
   "p-9":
     "La troisième version a rendu la revue obligatoire au début et à la fin de chaque projet. J’ai passé en revue et approuvé plus de 160 designs au second semestre 2024. La checklist a continué de servir après avoir cessé d’être un point de contrôle.",
   "p-10":
-    "Ce qui indique que cela a aidé, c’est surtout ce que les gens m’ont dit. Le produit, le design et l’ingénierie se sentaient mieux soutenus et avaient un chemin clair vers la réussite. Les managers savaient mieux comment guider les designers quand ils passaient en revue le travail en cours pendant leurs 1:1.",
+    "Les équipes avaient leur réponse pendant la revue elle-même. Si un design demandait plus de travail, elles revenaient en général quelques jours plus tard, ou au bout d’une semaine environ pour un travail complexe, pour une vérification informelle. Elles pouvaient alors avancer en confiance.",
   "p-11":
+    "Ce qui indique que cela a aidé, c’est surtout ce que les gens m’ont dit. Le produit, le design et l’ingénierie se sentaient mieux soutenus et avaient un chemin clair vers la réussite. Les managers savaient mieux comment guider les designers quand ils passaient en revue le travail en cours pendant leurs 1:1.",
+  "p-12":
     "Voici ce que cela ne montre pas. Il n’existe aucune mesure de la qualité du design avant et après, et un nombre de revues ne dit rien d’une éventuelle amélioration du produit.",
   "what-i-would-do-next-time": "Ce que je ferais la prochaine fois",
-  "p-12":
+  "p-13":
     "Mesurer la qualité avant de changer le processus, pour avoir ensuite un point de comparaison. Les résistances m’ont aussi appris à séparer un standard de la façon dont il est appliqué. Les gens contestaient un formulaire. Le standard, lui, a survécu.",
 } satisfies typeof En.designQualityAtScale;

@@ -45,10 +45,12 @@ export const designQualityAtScale = {
   "p-9":
     "La tercera versión hizo obligatoria la revisión al inicio y al final de cada proyecto. Revisé y aprobé más de 160 diseños en la segunda mitad de 2024. La lista de verificación siguió en uso después de dejar de ser un control.",
   "p-10":
-    "La evidencia de que ayudó es, sobre todo, lo que me dijo la gente. Producto, diseño e ingeniería se sentían más respaldados y tenían un camino claro hacia el éxito. Los managers tenían más claro cómo orientar a los diseñadores cuando revisaban trabajo en curso en sus 1:1.",
+    "Los equipos recibían su respuesta en la propia revisión. Si un diseño necesitaba más trabajo, solían volver en unos días, o en cerca de una semana si el trabajo era complejo, para una comprobación informal. Entonces podían avanzar con confianza.",
   "p-11":
+    "La evidencia de que ayudó es, sobre todo, lo que me dijo la gente. Producto, diseño e ingeniería se sentían más respaldados y tenían un camino claro hacia el éxito. Los managers tenían más claro cómo orientar a los diseñadores cuando revisaban trabajo en curso en sus 1:1.",
+  "p-12":
     "Esto es lo que no demuestra. No hay una medición de la calidad de diseño antes y después, y un conteo de revisiones no dice nada sobre si el producto mejoró.",
   "what-i-would-do-next-time": "Lo que haría la próxima vez",
-  "p-12":
+  "p-13":
     "Medir la calidad antes de cambiar el proceso, para tener después con qué comparar. La resistencia también me enseñó a separar un estándar de la forma en que se aplica. La gente se oponía a un formulario. El estándar sobrevivió.",
 } satisfies typeof En.designQualityAtScale;

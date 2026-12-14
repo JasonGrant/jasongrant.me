@@ -376,9 +376,19 @@ export const internationalizationStudy: CaseStudy = {
       //   prompted this pass.
       // - Country new business: France/Germany/Spain each >100% YoY in Q1 2025,
       //   stated on the Q1 2025 earnings call.
-      bodyDepth: [2, 1, 2],
+      // - Share outside the Americas: 30.7% in H1 2023 (IPO prospectus), 35.1% in 2025 (10-K).
+      // - The CFO's quote: prepared remarks, Q3 2024 call (2024-11-06), checked 2026-12-14.
+      bodyDepth: [2, 2, 1, 2],
       body: [
         "Internationalization shipped as a foundation, not a feature, and the results compounded from there.",
+        [
+          "Revenue outside the Americas went from about 31% of Klaviyo’s total before its IPO to 35% in 2025. In November 2024, ",
+          {
+            href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+            text: "the CFO called local languages",
+          },
+          " “an important unlock to bring more companies onto our platform.”",
+        ],
         [
           "France, Germany, and Spain each grew new business more than 100% year over year in ",
           {

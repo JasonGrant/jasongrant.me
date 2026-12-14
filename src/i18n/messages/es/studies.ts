@@ -225,6 +225,14 @@ export const studies = {
         body: [
           "La internacionalización salió como una base, no como una función, y los resultados se fueron acumulando.",
           [
+            "Los ingresos fuera del continente americano pasaron de cerca del 31% del total de Klaviyo antes de su salida a bolsa al 35% en 2025. En noviembre de 2024, ",
+            {
+              href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+              text: "la directora financiera llamó a los idiomas locales",
+            },
+            " «una llave importante para traer más empresas a nuestra plataforma».",
+          ],
+          [
             "Francia, Alemania y España crecieron en nuevos negocios más de un 100% interanual en el ",
             {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",

@@ -46,10 +46,12 @@ export const designQualityAtScale = {
   "p-9":
     "Mit der dritten Version wurde das Review am Anfang und am Ende jedes Projekts Pflicht. In der zweiten Jahreshälfte 2024 habe ich mehr als 160 Entwürfe geprüft und freigegeben. Die Checkliste blieb auch dann in Gebrauch, als sie kein Kontrollpunkt mehr war.",
   "p-10":
-    "Der Beleg dafür, dass es geholfen hat, ist vor allem das, was die Leute mir sagten. Produktmanagement, Design und Engineering fühlten sich besser unterstützt und hatten einen klaren Weg zum Erfolg. Führungskräften war klarer, wie sie Designer anleiten sollten, wenn sie in ihren 1:1-Gesprächen laufende Arbeiten durchgingen.",
+    "Die Teams bekamen ihre Antwort im Review selbst. Brauchte ein Entwurf mehr Arbeit, kamen sie meist innerhalb weniger Tage, bei komplexer Arbeit nach etwa einer Woche, für eine informelle Prüfung zurück. Dann konnten sie mit Sicherheit weitermachen.",
   "p-11":
+    "Der Beleg dafür, dass es geholfen hat, ist vor allem das, was die Leute mir sagten. Produktmanagement, Design und Engineering fühlten sich besser unterstützt und hatten einen klaren Weg zum Erfolg. Führungskräften war klarer, wie sie Designer anleiten sollten, wenn sie in ihren 1:1-Gesprächen laufende Arbeiten durchgingen.",
+  "p-12":
     "Was das nicht zeigt: Es gibt keine Vorher-nachher-Messung der Designqualität, und die Zahl der Reviews sagt nichts darüber aus, ob das Produkt besser wurde.",
   "what-i-would-do-next-time": "Fürs nächste Mal",
-  "p-12":
+  "p-13":
     "Die Qualität messen, bevor sich der Prozess ändert, damit es hinterher etwas zum Vergleichen gibt. Der Widerstand hat mich auch gelehrt, einen Standard von der Art zu trennen, wie er angewendet wird. Die Leute wehrten sich gegen ein Formular. Der Standard hat überlebt.",
 } satisfies typeof En.designQualityAtScale;

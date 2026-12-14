@@ -31,7 +31,7 @@ export const fidelityByIntent = {
   "p-6":
     "Lo creé el 14 de febrero de 2025 y el 25 de marzo ya funcionaba en la web. Se ve y se comporta como el producto, con datos inventados. La gente de fuera de diseño puede dejar comentarios directamente en él.",
   "p-7":
-    "Demostró su valor dos veces. Para el foro de clientes de 2025 escribí el guion y construí en él la demo de la visión, entre julio y agosto. Según recuerdo, esa demo se reutilizó en más de 12 presentaciones de ventas y contribuyó a conseguir tres clientes nuevos.",
+    "Demostró su valor dos veces. Para el foro de clientes de 2025 escribí el guion y construí en él la demo de la visión, entre julio y agosto. Esa demo se reutilizó en más de 12 presentaciones de ventas y contribuyó a conseguir tres clientes nuevos.",
   "p-8":
     "La segunda fue la configuración. El prototipo de julio de 2025 tenía una página de inicio con tarjetas y búsqueda, y páginas en las que se entraba con una ruta de navegación. La versión que se construyó en octubre conservó esa estructura. Escribí el plan, del que salió la base, y pasé casi todos los ajustes existentes a componentes nuevos y a un diseño de página nuevo.",
   "who-can-do-this-work": "Quién puede hacer este trabajo",

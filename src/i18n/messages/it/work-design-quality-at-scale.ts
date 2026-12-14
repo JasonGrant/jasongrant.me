@@ -47,10 +47,12 @@ export const designQualityAtScale = {
   "p-9":
     "La terza versione ha reso obbligatoria la revisione all’inizio e alla fine di ogni progetto. Nella seconda metà del 2024 ho revisionato e approvato più di 160 design. La checklist è rimasta in uso anche dopo aver smesso di essere un controllo da superare.",
   "p-10":
-    "Le prove che sia servito sono soprattutto ciò che le persone mi hanno detto. Prodotto, design e ingegneria si sentivano più supportati e avevano un percorso chiaro per riuscire. I manager avevano le idee più chiare su come guidare i designer quando esaminavano il lavoro in corso nei loro 1:1.",
+    "I team avevano la risposta nella revisione stessa. Se un design richiedeva altro lavoro, di solito tornavano entro qualche giorno, o dopo circa una settimana per i lavori complessi, per un controllo informale. A quel punto potevano andare avanti con sicurezza.",
   "p-11":
+    "Le prove che sia servito sono soprattutto ciò che le persone mi hanno detto. Prodotto, design e ingegneria si sentivano più supportati e avevano un percorso chiaro per riuscire. I manager avevano le idee più chiare su come guidare i designer quando esaminavano il lavoro in corso nei loro 1:1.",
+  "p-12":
     "Ecco che cosa questo non dimostra. Non esiste una misura della qualità del design prima e dopo, e il numero di revisioni non dice affatto se il prodotto sia migliorato.",
   "what-i-would-do-next-time": "Cosa farei la prossima volta",
-  "p-12":
+  "p-13":
     "Misurare la qualità prima di cambiare il processo, così dopo c’è qualcosa con cui fare il confronto. Le resistenze mi hanno anche insegnato a separare uno standard dal modo in cui lo si applica. Le persone hanno contestato un modulo. Lo standard è sopravvissuto.",
 } satisfies typeof En.designQualityAtScale;

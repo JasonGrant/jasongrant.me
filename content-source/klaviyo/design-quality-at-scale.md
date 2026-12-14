@@ -39,6 +39,8 @@ I also wrote the rules for announcements inside the product: which pattern to us
 
 The third version made review required at the start and at the end of every project. I reviewed and approved more than 160 designs in the second half of 2024. The checklist stayed in use after it stopped being a gate.
 
+Teams got their answer in the review itself. If a design needed more work, they usually came back within days, or about a week for complex work, for an informal check. Then they could move forward with confidence.
+
 The evidence that it helped is mostly what people told me. Product, design and engineering felt more supported and had a clear path to success. Managers were clearer about how to guide designers when they reviewed work in progress in their 1:1s.
 
 Here is what that doesn’t show. There is no before-and-after measure of design quality, and a count of reviews says nothing about whether the product got better.

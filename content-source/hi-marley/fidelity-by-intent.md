@@ -33,7 +33,7 @@ I created it on February 14, 2025, and it was running on the web by March 25. It
 
 [DEMO: prototype-flag]
 
-It earned its place twice. For the 2025 customer forum I wrote the script and built the vision demo in it over July and August. As I recall, that demo was reused in more than 12 sales presentations and contributed to three new customers.
+It earned its place twice. For the 2025 customer forum I wrote the script and built the vision demo in it over July and August. That demo was reused in more than 12 sales presentations and contributed to three new customers.
 
 The second was settings. The July 2025 prototype had a landing page of cards with search, and pages you drill into with breadcrumbs. The October build kept that structure. I wrote the plan, which gave me the core build, and moved almost every existing setting onto new components and a new layout.
 

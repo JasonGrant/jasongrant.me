@@ -221,6 +221,14 @@ export const studies = {
         body: [
           "A internacionalização foi lançada como uma base, não como um recurso, e os resultados se acumularam a partir daí.",
           [
+            "A receita fora das Américas passou de cerca de 31% do total da Klaviyo antes do IPO para 35% em 2025. Em novembro de 2024, ",
+            {
+              href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+              text: "a CFO chamou os idiomas locais",
+            },
+            " de “uma chave importante para trazer mais empresas para a nossa plataforma”.",
+          ],
+          [
             "França, Alemanha e Espanha cresceram mais de 100% em novos negócios, na comparação anual, no ",
             {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",

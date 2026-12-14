@@ -31,7 +31,7 @@ export const fidelityByIntent = {
   "p-6":
     "Ich habe ihn am 14. Februar 2025 angelegt, und am 25. März lief er im Web. Er sieht aus und verhält sich wie das Produkt, mit erfundenen Daten. Auch Menschen außerhalb des Designs können direkt darin Feedback hinterlassen.",
   "p-7":
-    "Er hat sich zweimal bezahlt gemacht. Für das Kundenforum 2025 schrieb ich im Juli und August das Skript und baute die Visionsdemo darin. Soweit ich mich erinnere, wurde diese Demo in mehr als 12 Verkaufspräsentationen wiederverwendet und trug zu drei neuen Kunden bei.",
+    "Er hat sich zweimal bezahlt gemacht. Für das Kundenforum 2025 schrieb ich im Juli und August das Skript und baute die Visionsdemo darin. Diese Demo wurde in mehr als 12 Verkaufspräsentationen wiederverwendet und trug zu drei neuen Kunden bei.",
   "p-8":
     "Das zweite Mal waren es die Einstellungen. Der Prototyp vom Juli 2025 hatte eine Startseite aus Karten mit Suche und Seiten, in die man mit Breadcrumbs hinabsteigt. Die Version, die im Oktober gebaut wurde, behielt diese Struktur. Ich schrieb den Plan, aus dem der Kern entstand, und zog fast jede bestehende Einstellung auf neue Komponenten und ein neues Layout um.",
   "who-can-do-this-work": "Wer diese Arbeit machen kann",

@@ -226,6 +226,14 @@ export const studies = {
         body: [
           "L’internationalisation a été livrée comme une fondation, pas comme une fonctionnalité, et les résultats se sont cumulés à partir de là.",
           [
+            "Le chiffre d’affaires hors Amériques est passé d’environ 31 % du total de Klaviyo avant son introduction en Bourse à 35 % en 2025. En novembre 2024, ",
+            {
+              href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+              text: "la directrice financière a décrit les langues locales",
+            },
+            " comme « un levier important pour amener plus d’entreprises sur notre plateforme ».",
+          ],
+          [
             "La France, l’Allemagne et l’Espagne ont chacune plus que doublé leurs nouvelles affaires d’une année sur l’autre au ",
             {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",

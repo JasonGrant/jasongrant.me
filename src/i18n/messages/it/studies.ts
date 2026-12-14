@@ -223,6 +223,14 @@ export const studies = {
         body: [
           "L’internazionalizzazione è uscita come fondamenta, non come funzione, e i risultati si sono composti da lì.",
           [
+            "I ricavi fuori dalle Americhe sono passati da circa il 31% del totale di Klaviyo prima della quotazione al 35% nel 2025. A novembre 2024 ",
+            {
+              href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+              text: "la CFO ha definito le lingue locali",
+            },
+            " «una leva importante per portare più aziende sulla nostra piattaforma».",
+          ],
+          [
             "Francia, Germania e Spagna hanno fatto crescere il nuovo business di oltre il 100% su base annua nel ",
             {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",
