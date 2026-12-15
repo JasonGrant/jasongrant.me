@@ -41,8 +41,12 @@ export const fidelityByIntent = {
   "p-10":
     "Die neuen Einstellungen erreichten am 18. November 2025 alle Kunden. Im Plan des Teams für das zweite Quartal 2026 waren 8 von 15 Designarbeiten Prototypen. Das ist der Plan, er zählt nicht, was geliefert wurde.",
   "p-11":
+    "Andere Teams bauen inzwischen auf diesen Einstellungen auf. Ein Jahr nach dem Start hatten andere Engineers zwei Drittel der Einstellungsseiten auf demselben Framework gebaut, und die Versionshinweise hatten 35 neue Einstellungen aus sechs Teams angekündigt. Ein Team baute darauf die Steuerung der Funktionen: 63 Schalter, von denen die Administratoren der Versicherer 20 selbst umstellen können.",
+  "p-12":
+    "Einstellungen, die leichter zu finden sind, brauchen weniger Hilfe. Die Tickets an den Support für Konfigurationsänderungen gingen um etwa ein Drittel zurück, von 24 pro Monat in den drei Monaten vor dem Start auf 17 pro Monat im Jahr danach. Ab April 2026 erhielt der Support 2 Anfragen, Einstellungen zu ändern, die in die App gewandert waren, nach 34 in den acht Monaten davor.",
+  "p-13":
     "Für die Arbeitsweise selbst habe ich keine Vorher-Nachher-Zahl. Sie hat auch eine Grenze: Prototypen sind noch nicht vorgeschrieben, bevor das Unternehmen über eine Investition entscheidet. Deshalb haben sie auf der Roadmap weniger Gewicht, als sie haben könnten.",
   "what-i-would-do-next": "Was ich als Nächstes tun würde",
-  "p-12":
+  "p-14":
     "Der Investitionsentscheidung eine Designphase voranstellen. Ein Prototyp würde prüfen, ob eine Lösung machbar ist, bevor das Geld freigegeben wird. Wenn Design etwas zum Anfassen baut, stellt sich das Unternehmen dahinter.",
 } satisfies typeof En.fidelityByIntent;

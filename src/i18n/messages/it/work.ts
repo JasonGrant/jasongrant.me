@@ -92,7 +92,7 @@ export const workSection = {
     "fidelity-by-intent": {
       title: "Fedeltà secondo l’intento",
       result:
-        "Le nuove impostazioni, costruite sulla struttura di un prototipo in codice, sono arrivate a tutti i clienti di Hi Marley a novembre 2025. Il modo di lavorare che c’è dietro non ha ancora un risultato misurato.",
+        "Le nuove impostazioni, costruite sulla struttura di un prototipo in codice, sono arrivate a tutti i clienti di Hi Marley a novembre 2025. Un anno dopo, altri ingegneri avevano costruito due terzi delle pagine delle impostazioni sullo stesso framework. Il modo di lavorare che c’è dietro non ha ancora un risultato misurato.",
       why: "Con le consegne statiche in Figma gli ingegneri traducevano immagini e gli stakeholder reagivano a schermate. Niente poteva mostrare un flusso reale, con dati e stati.",
       part: "Ho definito il modello, costruito il prototipo e scritto io stesso una parte significativa del front-end delle impostazioni.",
     },

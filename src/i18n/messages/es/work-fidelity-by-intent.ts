@@ -41,8 +41,12 @@ export const fidelityByIntent = {
   "p-10":
     "La nueva configuración llegó a todos los clientes el 18 de noviembre de 2025. En el plan del equipo para el segundo trimestre de 2026, 8 de 15 trabajos de diseño eran prototipos. Ese es el plan, y no cuenta lo que se entregó.",
   "p-11":
+    "Otros equipos construyen ahora sobre esa configuración. Un año después del lanzamiento, otros ingenieros habían construido dos tercios de las páginas de configuración sobre el mismo framework, y las notas de versión habían anunciado 35 ajustes nuevos de seis equipos. Un equipo construyó sobre ella los controles de funciones: 63 interruptores, 20 de los cuales pueden cambiar los propios administradores de las aseguradoras.",
+  "p-12":
+    "Una configuración más fácil de encontrar necesita menos ayuda. Los tickets de cambios de configuración que recibe soporte bajaron cerca de un tercio, de 24 al mes en los tres meses anteriores al lanzamiento a 17 al mes en el año siguiente. Desde abril de 2026, soporte recibió 2 solicitudes para cambiar los ajustes que habían pasado a la aplicación, frente a 34 en los ocho meses anteriores.",
+  "p-13":
     "No tengo una cifra de antes y después para la práctica en sí. También tiene un límite: todavía no se exige un prototipo antes de que la empresa decida invertir, así que pesan menos en la hoja de ruta de lo que podrían.",
   "what-i-would-do-next": "Lo que haría a continuación",
-  "p-12":
+  "p-14":
     "Añadir una etapa de diseño a la decisión de inversión. Un prototipo comprobaría que una solución es viable antes de aprobar el dinero. Cuando diseño hace algo que la gente puede tocar, la empresa se alinea detrás.",
 } satisfies typeof En.fidelityByIntent;

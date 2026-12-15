@@ -89,7 +89,7 @@ export const workSection = {
     "fidelity-by-intent": {
       title: "Fidelidad según la intención",
       result:
-        "Una nueva configuración, construida sobre la estructura de un prototipo en código, llegó a todos los clientes de Hi Marley en noviembre de 2025. La forma de trabajar que hay detrás todavía no tiene un resultado medido.",
+        "Una nueva configuración, construida sobre la estructura de un prototipo en código, llegó a todos los clientes de Hi Marley en noviembre de 2025. Un año después, otros ingenieros habían construido dos tercios de las páginas de configuración sobre el mismo framework. La forma de trabajar que hay detrás todavía no tiene un resultado medido.",
       why: "Con entregas estáticas en Figma, los ingenieros traducían imágenes y los stakeholders reaccionaban a capturas de pantalla. Nada podía mostrar un flujo real con datos y estados.",
       part: "Definí el modelo, construí el prototipo y escribí yo mismo una parte importante del front-end de la configuración.",
     },

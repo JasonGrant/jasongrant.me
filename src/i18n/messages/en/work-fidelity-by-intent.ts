@@ -40,8 +40,12 @@ export const fidelityByIntent = {
   "p-10":
     "The new settings reached every customer on November 18, 2025. In the team’s plan for the second quarter of 2026, 8 of 15 pieces of design work were prototypes. That is the plan, and it doesn’t count what was delivered.",
   "p-11":
+    "Other teams now build on those settings. A year after launch, other engineers had built two-thirds of the settings pages on the same framework, and release notes had announced 35 new settings from six teams. One team built the feature controls on it: 63 switches, 20 of which carrier admins can change themselves.",
+  "p-12":
+    "Settings that are easier to find need less help. Support’s configuration-change tickets fell by about a third, from 24 a month in the three months before launch to 17 a month in the year after. From April 2026, support received 2 requests to change the settings that had moved into the app, down from 34 in the eight months before.",
+  "p-13":
     "I have no before-and-after number for the practice itself. It also has a limit: prototypes aren’t yet required before the company decides to invest, so they pull less weight on the roadmap than they could.",
   "what-i-would-do-next": "What I would do next",
-  "p-12":
+  "p-14":
     "Add a design stage to the investment decision. A prototype would check that a solution is workable before the money is approved. When design makes something people can touch, the company lines up behind it.",
 };

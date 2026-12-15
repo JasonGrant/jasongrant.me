@@ -357,6 +357,8 @@ export const studies = {
           "La shell non è mai stata un obiettivo in sé: era ciò che stava tra la piattaforma e l’espansione: agenti IA, workflow, partner di rete. Nessuno di questi stava dentro un accordion.",
           "L’asticella per il rilascio è volutamente difensiva: nessuna diminuzione della velocità o del successo delle attività per gli utenti esistenti durante la transizione.",
           "Quell’asticella è un obiettivo, non ancora un risultato. I dati prima e dopo arriveranno dal rilascio stesso.",
+          "Il primo passo ha già dei risultati. Un anno dopo il lancio delle nuove impostazioni, altri ingegneri avevano costruito due terzi delle pagine delle impostazioni sullo stesso framework. Spostare la posta in arrivo sulla nuova libreria di componenti ha ridotto il download all’avvio dell’app da 449 KB a 335 KB, compressi.",
+          "Eliminare le vecchie librerie e il vecchio codice delle impostazioni ha tolto circa 250 KB di codice compresso, più di un decimo del codice dell’app. Faceva parte di un’accelerazione più ampia: il download all’avvio è sceso da 4,0 MB a 0,6 MB tra maggio 2025 e dicembre 2026. Le modifiche a font e librerie di componenti valgono circa 1,6 MB di quel calo, e il lavoro dell’ingegneria sui tempi di caricamento la maggior parte del resto.",
         ],
       },
     },

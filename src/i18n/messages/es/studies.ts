@@ -362,6 +362,8 @@ export const studies = {
           "El shell nunca fue un fin en sí mismo; era lo que se interponía entre la plataforma y la expansión: agentes de IA, flujos de trabajo, socios de la red. Ninguno cabía dentro de un acordeón.",
           "El listón del despliegue es deliberadamente defensivo: ninguna caída en la velocidad ni en el éxito de las tareas de los usuarios existentes durante la transición.",
           "Ese listón es una meta, todavía no un resultado. Los datos de antes y después saldrán del propio despliegue.",
+          "El primer paso ya tiene resultados. Un año después del lanzamiento de la nueva configuración, otros ingenieros habían construido dos tercios de las páginas de configuración sobre el mismo framework. Pasar la bandeja de entrada a la nueva biblioteca de componentes redujo la descarga inicial de la aplicación de 449 KB a 335 KB, comprimidos.",
+          "Eliminar las bibliotecas antiguas y el código antiguo de configuración quitó unos 250 KB de código comprimido, más de una décima parte del código de la aplicación. Fue parte de una mejora de velocidad más amplia: la descarga inicial bajó de 4,0 MB a 0,6 MB entre mayo de 2025 y diciembre de 2026. Los cambios en fuentes y bibliotecas de componentes supusieron cerca de 1,6 MB de esa bajada, y el trabajo de ingeniería sobre el tiempo de carga, la mayor parte del resto.",
         ],
       },
     },

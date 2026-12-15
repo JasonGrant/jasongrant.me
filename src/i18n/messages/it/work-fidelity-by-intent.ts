@@ -41,8 +41,12 @@ export const fidelityByIntent = {
   "p-10":
     "Le nuove impostazioni sono arrivate a tutti i clienti il 18 novembre 2025. Nel piano del team per il secondo trimestre del 2026, 8 lavori di design su 15 erano prototipi. Questo è il piano, e non conta ciò che è stato consegnato.",
   "p-11":
+    "Altri team ora costruiscono su quelle impostazioni. Un anno dopo il lancio, altri ingegneri avevano costruito due terzi delle pagine delle impostazioni sullo stesso framework, e le note di rilascio avevano annunciato 35 nuove impostazioni da sei team. Un team ci ha costruito sopra i controlli delle funzionalità: 63 interruttori, 20 dei quali gli amministratori degli assicuratori possono cambiare da soli.",
+  "p-12":
+    "Impostazioni più facili da trovare richiedono meno aiuto. I ticket al supporto per modifiche di configurazione sono scesi di circa un terzo, da 24 al mese nei tre mesi prima del lancio a 17 al mese nell’anno successivo. Da aprile 2026 il supporto ha ricevuto 2 richieste di modifica delle impostazioni passate nell’app, contro 34 negli otto mesi precedenti.",
+  "p-13":
     "Non ho un numero prima e dopo per la pratica in sé. Ha anche un limite: i prototipi non sono ancora richiesti prima che l’azienda decida di investire, quindi sulla roadmap pesano meno di quanto potrebbero.",
   "what-i-would-do-next": "Che cosa farei adesso",
-  "p-12":
+  "p-14":
     "Aggiungere una fase di design alla decisione di investimento. Un prototipo verificherebbe che una soluzione è fattibile prima che i soldi vengano approvati. Quando il design fa qualcosa che le persone possono toccare, l’azienda si allinea dietro.",
 } satisfies typeof En.fidelityByIntent;

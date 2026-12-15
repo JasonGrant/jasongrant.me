@@ -1,6 +1,6 @@
 ---
 title: "Fidelity by Intent"
-result: "New settings, built to the structure of a coded prototype, reached every Hi Marley customer in November 2025. The way of working behind them has no measured outcome yet."
+result: "New settings, built to the structure of a coded prototype, reached every Hi Marley customer in November 2025. A year later, other engineers had built two-thirds of the settings pages on the same framework. The way of working behind them has no measured outcome yet."
 why: "Static Figma handoffs meant engineers translated pictures and stakeholders reacted to screenshots. Nothing could show a real flow with data and state."
 part: "I set the model, built the prototype, and wrote a significant amount of the settings front end myself."
 company: "Hi Marley"
@@ -44,6 +44,10 @@ A way of working needs people who can do it. I wrote the hiring framework around
 ## The result
 
 The new settings reached every customer on November 18, 2025. In the team’s plan for the second quarter of 2026, 8 of 15 pieces of design work were prototypes. That is the plan, and it doesn’t count what was delivered.
+
+Other teams now build on those settings. A year after launch, other engineers had built two-thirds of the settings pages on the same framework, and release notes had announced 35 new settings from six teams. One team built the feature controls on it: 63 switches, 20 of which carrier admins can change themselves.
+
+Settings that are easier to find need less help. Support’s configuration-change tickets fell by about a third, from 24 a month in the three months before launch to 17 a month in the year after. From April 2026, support received 2 requests to change the settings that had moved into the app, down from 34 in the eight months before.
 
 I have no before-and-after number for the practice itself. It also has a limit: prototypes aren’t yet required before the company decides to invest, so they pull less weight on the roadmap than they could.
 

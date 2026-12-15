@@ -91,7 +91,7 @@ export const workSection = {
     "fidelity-by-intent": {
       title: "Fidelity by Intent",
       result:
-        "New settings, built to the structure of a coded prototype, reached every Hi Marley customer in November 2025. The way of working behind them has no measured outcome yet.",
+        "New settings, built to the structure of a coded prototype, reached every Hi Marley customer in November 2025. A year later, other engineers had built two-thirds of the settings pages on the same framework. The way of working behind them has no measured outcome yet.",
       why: "Static Figma handoffs meant engineers translated pictures and stakeholders reacted to screenshots. Nothing could show a real flow with data and state.",
       part: "I set the model, built the prototype, and wrote a significant amount of the settings front end myself.",
     },

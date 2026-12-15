@@ -89,7 +89,7 @@ export const workSection = {
     "fidelity-by-intent": {
       title: "Detailtreue nach Zweck",
       result:
-        "Neue Einstellungen, gebaut nach der Struktur eines Code-Prototyps, erreichten im November 2025 alle Kunden von Hi Marley. Für die Arbeitsweise dahinter gibt es noch kein gemessenes Ergebnis.",
+        "Neue Einstellungen, gebaut nach der Struktur eines Code-Prototyps, erreichten im November 2025 alle Kunden von Hi Marley. Ein Jahr später hatten andere Engineers zwei Drittel der Einstellungsseiten auf demselben Framework gebaut. Für die Arbeitsweise dahinter gibt es noch kein gemessenes Ergebnis.",
       why: "Bei statischen Figma-Übergaben übersetzten Engineers Bilder, und Stakeholder reagierten auf Screenshots. Nichts konnte einen echten Ablauf mit Daten und Zuständen zeigen.",
       part: "Ich habe das Modell festgelegt, den Prototyp gebaut und einen erheblichen Teil des Frontends der Einstellungen selbst geschrieben.",
     },

@@ -359,6 +359,8 @@ export const studies = {
           "Die Shell war nie für sich genommen das Ziel; sie war das, was zwischen der Plattform und der Erweiterung stand: KI-Agenten, Workflows, Netzwerkpartner. Nichts davon passt in ein Akkordeon.",
           "Die Messlatte für den Rollout ist bewusst defensiv: kein Rückgang bei Aufgabengeschwindigkeit oder Aufgabenerfolg für bestehende Nutzer während des Übergangs.",
           "Diese Messlatte ist ein Ziel, noch kein Ergebnis. Die Daten vor und nach der Umstellung liefert der Rollout selbst.",
+          "Der erste Schritt hat bereits Ergebnisse. Ein Jahr nach dem Start der neuen Einstellungen hatten andere Engineers zwei Drittel der Einstellungsseiten auf demselben Framework gebaut. Der Umzug des Posteingangs auf die neue Komponentenbibliothek verringerte den Download beim Start der App von 449 KB auf 335 KB, komprimiert.",
+          "Das Löschen der alten Bibliotheken und des alten Einstellungscodes entfernte rund 250 KB komprimierten Code, mehr als ein Zehntel des App-Codes. Es war Teil einer größeren Beschleunigung: Der Download beim Start sank zwischen Mai 2025 und Dezember 2026 von 4,0 MB auf 0,6 MB. Änderungen an Schriften und Komponentenbibliotheken machten davon rund 1,6 MB aus, die Ladezeit-Arbeit des Engineerings den größten Teil des Rests.",
         ],
       },
     },

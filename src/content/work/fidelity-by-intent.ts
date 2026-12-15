@@ -85,13 +85,21 @@ export const fidelityByIntent: Longform = {
       id: "p-11",
     },
     {
+      kind: "paragraph",
+      id: "p-12",
+    },
+    {
+      kind: "paragraph",
+      id: "p-13",
+    },
+    {
       kind: "heading",
       id: "what-i-would-do-next",
       level: 2,
     },
     {
       kind: "paragraph",
-      id: "p-12",
+      id: "p-14",
     },
   ],
   links: {},

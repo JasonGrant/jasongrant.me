@@ -362,6 +362,8 @@ export const studies = {
           "Le shell n’a jamais été un but en soi ; il se tenait entre la plateforme et son expansion : agents IA, workflows, partenaires du réseau. Aucun d’eux ne tenait dans un accordéon.",
           "Le niveau d’exigence pour le déploiement est volontairement défensif : aucune baisse de la vitesse ni de la réussite des tâches pour les utilisateurs existants pendant la transition.",
           "Ce niveau est un objectif, pas encore un résultat. Les données d’avant et d’après viendront du déploiement lui-même.",
+          "La première étape a déjà des résultats. Un an après le lancement des nouveaux réglages, d’autres ingénieurs avaient construit les deux tiers des pages de réglages sur le même framework. Le passage de la boîte de réception à la nouvelle bibliothèque de composants a réduit le téléchargement au démarrage de l’application de 449 Ko à 335 Ko, compressés.",
+          "La suppression des anciennes bibliothèques et de l’ancien code des réglages a retiré environ 250 Ko de code compressé, soit plus d’un dixième du code de l’application. Cela s’inscrivait dans une accélération plus large : le téléchargement au démarrage est passé de 4,0 Mo à 0,6 Mo entre mai 2025 et décembre 2026. Les changements de polices et de bibliothèques de composants en représentent environ 1,6 Mo, et le travail de l’ingénierie sur le temps de chargement l’essentiel du reste.",
         ],
       },
     },

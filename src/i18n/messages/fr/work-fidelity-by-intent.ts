@@ -41,8 +41,12 @@ export const fidelityByIntent = {
   "p-10":
     "Les nouveaux réglages sont arrivés chez tous les clients le 18 novembre 2025. Dans le plan de l’équipe pour le deuxième trimestre 2026, 8 travaux de design sur 15 étaient des prototypes. C’est le plan, et il ne compte pas ce qui a été livré.",
   "p-11":
+    "D’autres équipes construisent désormais sur ces réglages. Un an après le lancement, d’autres ingénieurs avaient construit les deux tiers des pages de réglages sur le même framework, et les notes de version avaient annoncé 35 nouveaux réglages venus de six équipes. Une équipe y a construit les commandes de fonctionnalités : 63 interrupteurs, dont 20 que les administrateurs des assureurs peuvent changer eux-mêmes.",
+  "p-12":
+    "Des réglages plus faciles à trouver demandent moins d’aide. Les tickets de changement de configuration adressés au support ont baissé d’environ un tiers, de 24 par mois sur les trois mois précédant le lancement à 17 par mois sur l’année suivante. À partir d’avril 2026, le support a reçu 2 demandes de modification des réglages passés dans l’application, contre 34 au cours des huit mois précédents.",
+  "p-13":
     "Je n’ai pas de chiffre avant et après pour la pratique elle-même. Elle a aussi une limite : les prototypes ne sont pas encore exigés avant que l’entreprise décide d’investir, alors ils pèsent moins sur la feuille de route qu’ils ne le pourraient.",
   "what-i-would-do-next": "Ce que je ferais ensuite",
-  "p-12":
+  "p-14":
     "Ajouter une étape de design à la décision d’investissement. Un prototype vérifierait qu’une solution est réalisable avant que l’argent soit approuvé. Quand le design produit quelque chose que l’on peut toucher, l’entreprise se range derrière.",
 } satisfies typeof En.fidelityByIntent;

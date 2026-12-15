@@ -357,6 +357,8 @@ export const studies = {
           "O shell nunca foi o objetivo em si; era o que estava entre a plataforma e a expansão: agentes de IA, fluxos de trabalho, parceiros da rede. Nada disso cabia dentro de um acordeão.",
           "A meta do lançamento é deliberadamente defensiva: nenhuma queda na velocidade nem no sucesso das tarefas dos usuários atuais durante a transição.",
           "Essa meta é um alvo, ainda não um resultado. Os dados de antes e depois virão do próprio lançamento.",
+          "O primeiro passo já tem resultados. Um ano depois do lançamento das novas configurações, outros engenheiros tinham construído dois terços das páginas de configurações sobre o mesmo framework. Passar a caixa de entrada para a nova biblioteca de componentes reduziu o download inicial da aplicação de 449 KB para 335 KB, comprimidos.",
+          "Apagar as bibliotecas antigas e o código antigo das configurações removeu cerca de 250 KB de código comprimido, mais de um décimo do código da aplicação. Isso fez parte de um ganho de velocidade maior: o download inicial caiu de 4,0 MB para 0,6 MB entre maio de 2025 e dezembro de 2026. As mudanças em fontes e bibliotecas de componentes responderam por cerca de 1,6 MB dessa queda, e o trabalho da engenharia no tempo de carregamento, pela maior parte do restante.",
         ],
       },
     },

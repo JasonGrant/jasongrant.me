@@ -90,7 +90,7 @@ export const workSection = {
     "fidelity-by-intent": {
       title: "Fidelidade conforme a intenção",
       result:
-        "As novas configurações, construídas com a estrutura de um protótipo em código, chegaram a todos os clientes da Hi Marley em novembro de 2025. A forma de trabalhar por trás delas ainda não tem resultado medido.",
+        "As novas configurações, construídas com a estrutura de um protótipo em código, chegaram a todos os clientes da Hi Marley em novembro de 2025. Um ano depois, outros engenheiros tinham construído dois terços das páginas de configurações sobre o mesmo framework. A forma de trabalhar por trás delas ainda não tem resultado medido.",
       why: "Com entregas estáticas no Figma, os engenheiros traduziam imagens e os stakeholders reagiam a capturas de tela. Nada conseguia mostrar um fluxo real, com dados e estados.",
       part: "Defini o modelo, construí o protótipo e escrevi eu mesmo uma parte significativa do front-end das configurações.",
     },

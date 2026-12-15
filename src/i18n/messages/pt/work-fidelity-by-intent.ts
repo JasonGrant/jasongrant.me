@@ -41,8 +41,12 @@ export const fidelityByIntent = {
   "p-10":
     "As novas configurações chegaram a todos os clientes em 18 de novembro de 2025. No plano da equipe para o segundo trimestre de 2026, 8 de 15 trabalhos de design eram protótipos. Esse é o plano, e ele não conta o que foi entregue.",
   "p-11":
+    "Outras equipes agora constroem sobre essas configurações. Um ano depois do lançamento, outros engenheiros tinham construído dois terços das páginas de configurações sobre o mesmo framework, e as notas de versão tinham anunciado 35 novas configurações de seis equipes. Uma equipe construiu nele os controles de recursos: 63 chaves, 20 das quais os administradores das seguradoras podem mudar por conta própria.",
+  "p-12":
+    "Configurações mais fáceis de encontrar precisam de menos ajuda. Os tickets de mudança de configuração enviados ao suporte caíram cerca de um terço, de 24 por mês nos três meses antes do lançamento para 17 por mês no ano seguinte. A partir de abril de 2026, o suporte recebeu 2 pedidos para mudar as configurações que tinham passado para a aplicação, contra 34 nos oito meses anteriores.",
+  "p-13":
     "Não tenho um número de antes e depois para a prática em si. Ela também tem um limite: os protótipos ainda não são exigidos antes de a empresa decidir investir, então pesam menos no roadmap do que poderiam.",
   "what-i-would-do-next": "O que eu faria a seguir",
-  "p-12":
+  "p-14":
     "Acrescentar uma etapa de design à decisão de investimento. Um protótipo verificaria se uma solução é viável antes de o dinheiro ser aprovado. Quando o design faz algo que as pessoas podem tocar, a empresa se alinha atrás dele.",
 } satisfies typeof En.fidelityByIntent;
