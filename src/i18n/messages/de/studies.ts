@@ -8,6 +8,7 @@ export const studies = {
     description:
       "Wie eine Initiative im Designsystem ein Produkt rechtzeitig erwischte, bevor es auf Deutsch kaputt ausgeliefert wurde, und welche Einstellungen, Formate und welcher Übersetzungsablauf daraus entstanden.",
     role: "Designstrategie, Design Lead, praktische Designarbeit, People Leader, Verantwortlicher für die Unternehmensinitiative (einer von dreien)",
+    timelineLabel: "Dezember 2022 bis Oktober 2024",
     milestones: [
       "Offizieller Auftakt und i18n-Fähigkeit des Designsystems",
       "Anbieterauswahl, Frameworks, Werkzeuge und Einstellungen",
@@ -19,11 +20,11 @@ export const studies = {
       overview: {
         heading: "Überblick",
         body: [
-          "Klaviyo ging in weniger als einem Jahr von nur Englisch auf sieben Sprachen. Ich habe die Designstrategie als einer von drei Verantwortlichen der Initiative geleitet.",
+          "Die Arbeit reichte von einem ersten Audit im Dezember 2022 bis zu sieben verfügbaren Sprachen im Oktober 2024.",
           [
-            "Fast zwei Jahre lang war das eine informelle ",
+            "Das war zunächst eine informelle ",
             { term: "i18n" },
-            "-Erwartung im Unternehmen, bevor es zur offiziellen, finanzierten Initiative wurde. In Erwartung dessen hatte das Designsystem-Team die Komponentenarbeit bereits auf ",
+            "-Erwartung im Unternehmen, bevor es im Q4 2023 zur offiziellen Initiative wurde. In Erwartung dessen hatte das Designsystem-Team die Komponentenarbeit bereits auf ",
             { term: "globalization" },
             " ausgerichtet, damit das Produkt nicht bei null anfängt, sobald die Initiative offiziell wird.",
           ],
@@ -33,34 +34,30 @@ export const studies = {
       "pre-ipo-audit": {
         heading: "Audit vor dem Börsengang",
         body: [
-          "Im Q1 2023, vor dem Börsengang, wollte die Führung eine klare Ausgangslage: Wie weit war das Produkt tatsächlich in vier Bereichen: Performance (Lighthouse-Werte), Einsatz des Designsystems, Internationalisierung und Barrierefreiheit.",
-          "Das Audit umfasste 175 Seiten der App. Die Marketing- und Support-Websites wurden nur auf Barrierefreiheit bewertet.",
-          "Die Internationalisierung war eine dieser vier Spalten, und sie hat diese Initiative angestoßen: Das Audit zeigte, wie viel im Produkt noch von einer einzigen Sprache und einem einzigen Locale ausging, und gab der Führung die Belege, um die Arbeit zu finanzieren.",
-        ],
-        imageAlt:
-          "Die Audit-Tabelle vor dem Börsengang, Q1 2023: eine Zeile pro App-Seite, mit farbcodierten Spalten für den Einsatz des Designsystems, Probleme bei Internationalisierung und RTL, Verstöße gegen die Barrierefreiheit und Lighthouse-Performance-Werte.",
-        imageCaption:
-          "Das Audit selbst: eine Zeile pro Seite, farbcodiert nach Einsatz des Designsystems, Internationalisierung, Barrierefreiheit und Lighthouse-Performance.",
-      },
-      kickoff: {
-        heading: "Auftakt: das Audit",
-        body: [
+          "Vor dem Börsengang wollte die Führung eine klare Ausgangslage: Wie weit war das Produkt? Das Audit wurde auf alle öffentlich sichtbaren Oberflächen ausgeweitet, in vier Bereichen: Performance (Lighthouse-Werte), Einsatz des Designsystems, Internationalisierung und Barrierefreiheit.",
+          "Es umfasste 175 Seiten der App. Die Marketing- und Support-Websites wurden nur auf Barrierefreiheit bewertet. Die Tabelle unten ist aufgebaut wie das Original, mit erfundenen Seiten und Werten.",
+          "Die Ergebnisse habe ich als Dashboard veröffentlicht. Die Internationalisierung war einer der vier Bereiche, und das Audit zeigte, wie viel im Produkt noch von einer einzigen Sprache und einem einzigen Locale ausging.",
           [
-            "Sobald die Initiative offiziell war, prüfte ich, wie bereit das Produkt wirklich war. Ich stellte die Oberfläche per maschineller Übersetzung auf Deutsch um und testete die Erfahrung selbst, um zu sehen, wo das Produkt auseinanderfiel.",
-          ],
-          "Das Audit brachte sofort Probleme ans Licht. Buttons wurden mitten im Wort abgeschnitten. Dropdowns, die in Sätzen eingebettet waren, blieben verwaist zurück, sobald sich die Satzstellung änderte. Zahlen behielten die US-Formatierung, egal bei welchem Locale. Die Ergebnisse wurden zu einem unternehmensweiten Bericht, und dieser Bericht wurde zur Arbeits-Roadmap des Designteams: konkrete Probleme, die zu lösen waren, statt einer Liste künftiger Verbesserungen.",
-          [
-            "Der Rest dieser Fallstudie zeigt, was aus dieser Mängelliste entstand: die Richtlinien, die das Team übernahm (gestützt auf echte, veröffentlichte Regeln; probieren Sie die Demos unten aus), sowie die Einstellungen und der ",
+            "Der Rest dieser Fallstudie zeigt, was daraus entstand: die Richtlinien, die das Team übernahm (gestützt auf echte, veröffentlichte Regeln; probieren Sie die Demos unten aus), sowie die Einstellungen und der ",
             { term: "translation" },
             "-Ablauf, die das Produkt brauchte, um ein gewähltes ",
             { term: "locale" },
             " tatsächlich umzusetzen.",
           ],
         ],
+        midFigure:
+          "Eine nachgebaute Audit-Tabelle mit zehn erfundenen Seiten. Jede Zeile zeigt den Anteil der Designsystem-Komponenten, die Zahl der Abstandsprobleme bei Rechts-nach-links-Schrift, ob deutscher Text abgeschnitten war, die Zahl der Probleme mit der Barrierefreiheit und einen Performance-Wert.",
+      },
+      kickoff: {
+        heading: "Das erste Audit",
+        body: [
+          "Ich begann nur mit dem Produkt. Ich stellte die Oberfläche per maschineller Übersetzung auf Deutsch um und testete die Erfahrung selbst, um zu sehen, wo sie auseinanderfiel.",
+          "Das Audit brachte sofort Probleme ans Licht. Buttons wurden mitten im Wort abgeschnitten. Dropdowns, die in Sätzen eingebettet waren, blieben verwaist zurück, sobald sich die Satzstellung änderte. Zahlen behielten die US-Formatierung, egal bei welchem Locale.",
+        ],
       },
       "text-expansion-demo": {
         intro: [
-          "Die größte Einzelquelle neuer Bugs. Allein Deutsch kann über 80 % länger werden als der englische Ausgangstext. Eine abgeschnittene Übersetzung sieht nicht nur schlecht aus, sie kann unbemerkt etwas anderes sagen.",
+          "Die größte Einzelquelle neuer Bugs. Allein Deutsch kann über 80 % länger werden als der englische Ausgangstext. Eine abgeschnittene Übersetzung sieht nicht nur schlecht aus, sie kann unbemerkt etwas anderes sagen.",
         ],
         staticCaption:
           "Das englisch-deutsche Textpaar erscheint in voller Breite ohne Kürzung, neben der Tabelle der W3C-Erweiterungsstufen.",
@@ -200,7 +197,7 @@ export const studies = {
             { term: "locale" },
             " folgt statt dem Ausgangstext.",
           ],
-          "Die Reaktion kam sofort. In der Telefonkonferenz zu den Zahlen des Q2 2024 nannte Klaviyo Frankreich das Land mit dem schnellsten Neugeschäftswachstum in diesem Quartal und führte es auf den französischsprachigen Launch zurück.",
+          "Die Reaktion kam sofort. In der Telefonkonferenz zu den Zahlen des Q2 2024 nannte Klaviyo Frankreich das Land mit dem schnellsten Neugeschäftswachstum in diesem Quartal und brachte den Trend mit dem französischsprachigen Launch in Verbindung. Im selben Quartal kam SMS in weitere Länder.",
         ],
         calloutFigure: "65%",
         calloutText:
@@ -211,7 +208,7 @@ export const studies = {
         heading: "Designs der Phase 2",
         navLabel: "Designs Phase 2",
         body: [
-          "Nachdem Französisch sich bewährt hatte, wuchs die Arbeit an zwei Fronten. Fünf weitere Sprachen, Deutsch, Portugiesisch, Koreanisch, Spanisch und Italienisch, wurden gemeinsam ausgebaut, sodass bis Q3 2024 sieben erreicht waren.",
+          "Nachdem Französisch sich bewährt hatte, wuchs die Arbeit an zwei Fronten. Fünf weitere Sprachen, Deutsch, Portugiesisch, Koreanisch, Spanisch und Italienisch, wurden gemeinsam ausgebaut, sodass im Oktober 2024 sieben erreicht waren.",
           [
             "Die größere Designaufgabe war die zweite Front: Kunden sollten ihre eigenen Inhalte für ihr eigenes Publikum lokalisieren können, nicht nur die App-Oberfläche, in der sie arbeiten. Der klarste Fall ist die E-Mail: Eine Marketerin schreibt eine Kampagne für eine mehrsprachige Liste und braucht jede ",
             { term: "translation" },
@@ -228,14 +225,22 @@ export const studies = {
         body: [
           "Die Internationalisierung kam als Fundament, nicht als Feature, und die Ergebnisse bauten von dort aufeinander auf.",
           [
+            "Der Umsatz außerhalb von Nord- und Südamerika stieg von etwa 31 % des Gesamtumsatzes vor dem Börsengang auf 35 % im Jahr 2025. Im November 2024 nannte ",
+            {
+              href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+              text: "die Finanzchefin lokale Sprachen",
+            },
+            " „einen wichtigen Türöffner, um mehr Unternehmen auf unsere Plattform zu bringen“.",
+          ],
+          [
             "Frankreich, Deutschland und Spanien steigerten ihr Neugeschäft im ",
             {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",
               text: "Q1 2025",
             },
-            " jeweils um mehr als 100 % gegenüber dem Vorjahr.",
+            " jeweils um mehr als 100 % gegenüber dem Vorjahr. Diese Ergebnisse kamen nach meinem Weggang und gehören dem ganzen Unternehmen.",
           ],
-          "Bis Q3 2024 waren sieben Sprachen live, weniger als ein Jahr nachdem das Produkt nur Englisch konnte. Auch die Teams waren neu: Design Systems, Content Design und Internationalisierung wurden in diesem Zeitraum alle von null aufgebaut, zusammen mit dem Ascent Design System, in dem die obigen Richtlinien leben.",
+          "Im Oktober 2024 waren sieben Sprachen live. Auch die Teams waren neu: Design Systems, Content Design und Internationalisierung wurden in diesem Zeitraum alle von null aufgebaut, zusammen mit dem Ascent Design System, in dem die obigen Richtlinien leben.",
         ],
         calloutFigure: "~42%",
         calloutText:
@@ -292,7 +297,7 @@ export const studies = {
           "Das Akkordeon war der Hauptanlass, aber auch die Shell hatte Altlasten angesammelt. Der reservierte Platz oben und links auf jeder Seite blieb größtenteils ungenutzt.",
         ],
         list: [
-          "Bei 1800 × 1169 gehen rund 10 % der Seite an die Navigation, auf kleineren Bildschirmen steigt dieser Anteil.",
+          "Bei 1800 × 1169 gehen rund 10 % der Seite an die Navigation, auf kleineren Bildschirmen steigt dieser Anteil.",
           "Die meisten Nutzer haben nur 2 oder 3 Navigationsoptionen, der Platz bleibt weitgehend leer.",
           "Globale Calls-to-Action (CTA) standen neben fallspezifischen.",
           "Das Logo sah klickbar aus, tat aber nichts.",
@@ -301,9 +306,9 @@ export const studies = {
         ],
         subheading: "Nebenproblem",
         midFigure:
-          "Ein schematisches Seitenrechteck, bei dem Top-Leiste und linke Leiste schattiert sind: Die Navigation beansprucht rund 10 % der Seite, gemessen bei 1800×1169.",
+          "Ein schematisches Seitenrechteck, bei dem Top-Leiste und linke Leiste schattiert sind: Die Navigation beansprucht rund 10 % der Seite, gemessen bei 1800×1169.",
         sideFigure:
-          "Eine beschriftete Darstellung des rechten Panels vorher: Details und Manage als die zwei Tabs der Shell, darunter gestapelt echte Bereichszeilen (FNOL, Media, Notes) und ein schattierter Streifen für den tatsächlich verfügbaren Platz, sobald eine Kategorie geöffnet ist: 62 % bei 5 Kategorien. Ein segmentiertes Steuerelement (JavaScript erforderlich) lässt Besucher die Zahl der Kategorien auf 7, 8 oder 9 erhöhen, und der verfügbare Anteil sinkt jeweils: 40 %, 30 %, 19 %.",
+          "Eine beschriftete Darstellung des rechten Panels vorher: Details und Manage als die zwei Tabs der Shell, darunter gestapelt echte Bereichszeilen (FNOL, Media, Notes) und ein schattierter Streifen für den tatsächlich verfügbaren Platz, sobald eine Kategorie geöffnet ist: 62 % bei 5 Kategorien. Ein segmentiertes Steuerelement (JavaScript erforderlich) lässt Besucher die Zahl der Kategorien auf 7, 8 oder 9 erhöhen, und der verfügbare Anteil sinkt jeweils: 40 %, 30 %, 19 %.",
       },
       "options-explored": {
         heading: "Untersuchte Optionen",
@@ -350,10 +355,13 @@ export const studies = {
       outcome: {
         heading: "Ergebnis",
         body: [
-          "Die Navigation sinkt von rund 10 % der Seite auf 2,5 %, wenn sie eingeklappt ist. Die neue Shell geht im Januar 2027 an alle Versicherer, mit einem Schalter, den die Administratoren jedes Versicherers wieder zurückstellen können.",
+          "Die Navigation sinkt von rund 10 % der Seite auf 2,5 %, wenn sie eingeklappt ist. Die neue Shell geht im Januar 2027 an alle Versicherer, mit einem Schalter, den die Administratoren jedes Versicherers wieder zurückstellen können.",
           "Die Shell war nie für sich genommen das Ziel; sie war das, was zwischen der Plattform und der Erweiterung stand: KI-Agenten, Workflows, Netzwerkpartner. Nichts davon passt in ein Akkordeon.",
           "Die Messlatte für den Rollout ist bewusst defensiv: kein Rückgang bei Aufgabengeschwindigkeit oder Aufgabenerfolg für bestehende Nutzer während des Übergangs.",
           "Diese Messlatte ist ein Ziel, noch kein Ergebnis. Die Daten vor und nach der Umstellung liefert der Rollout selbst.",
+          "Der erste Schritt hat bereits Ergebnisse. Ein Jahr nach dem Start der neuen Einstellungen hatten andere Engineers zwei Drittel der Einstellungsseiten auf demselben Framework gebaut. Der Umzug des Posteingangs auf die neue Komponentenbibliothek verringerte den Download beim Start der App von 449 KB auf 335 KB, komprimiert.",
+          "Das Löschen der alten Bibliotheken und des alten Einstellungscodes entfernte rund 250 KB komprimierten Code, mehr als ein Zehntel des App-Codes. Es war Teil einer größeren Beschleunigung: Der Download beim Start sank zwischen Mai 2025 und Dezember 2026 von 4,0 MB auf 0,6 MB. Änderungen an Schriften und Komponentenbibliotheken machten davon rund 1,6 MB aus, die Ladezeit-Arbeit des Engineerings den größten Teil des Rests.",
+          "Im Lighthouse-Test des Teams vom Juli 2025 lud der Hauptinhalt des Posteingangs in 1,9 Sekunden statt in 5,4. Das kam aus dem Ladezeit-Projekt des Engineerings, zu dem auch das Ausdünnen der alten Komponentenbibliothek gehörte.",
         ],
       },
     },

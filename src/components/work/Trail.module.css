@@ -1,0 +1,33 @@
+.trail {
+  margin-bottom: var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--ink-mute);
+}
+
+.trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trail li {
+  padding: var(--sp-1) 0;
+}
+
+.trail li + li::before {
+  content: "/";
+  margin-right: var(--sp-2);
+  color: var(--ink-mute);
+}
+
+.trail a {
+  color: var(--ink-soft);
+}
+
+.trail a:hover {
+  color: var(--accent);
+}

@@ -37,19 +37,14 @@
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.row {
   display: grid;
-  grid-template-columns: 18px 1fr;
-  align-items: baseline;
+  gap: 2px;
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc; /* reset.css zeroes ul/ol list-style globally */
 }
 
-.row::before {
-  content: "—";
+.row::marker {
   color: var(--ink-mute);
 }
 

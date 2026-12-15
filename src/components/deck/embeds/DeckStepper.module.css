@@ -76,8 +76,9 @@
 .dot {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  /* Still 24px across once the stage is scaled down to a laptop's width. */
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: none;
   background: transparent;

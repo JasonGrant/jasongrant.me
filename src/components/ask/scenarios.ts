@@ -15,7 +15,7 @@ export const STANDIN_HEALTH: Health = {
   chat: "ok",
   voice: "off",
   disclosure:
-    "You're talking with an AI trained on Jason Grant's writing. It speaks as Jason, but it isn't him.",
+    "You're talking with an AI that answers from Jason Grant's writing and work history. It speaks as Jason, but it isn't him.",
   notice: "Your questions are kept for 30 days to improve the answers.",
   limits: { input_chars: 500, turns: 10, voice_plays: 5 },
   build: { corpus_commit: "standin", built_at: "2026-11-01T00:00:00.000Z", api_version: 1 },

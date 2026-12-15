@@ -1,0 +1,31 @@
+.studies {
+  margin: 0;
+}
+
+.label {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc; /* reset.css zeroes ul/ol list-style globally */
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.list li::marker {
+  color: var(--ink-mute);
+}
+
+.list a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -8,6 +8,7 @@ export const studies = {
     description:
       "Comment une initiative de design system a repéré un produit sur le point d’être livré cassé en allemand, et les réglages, formats et flux de traduction qui en sont nés.",
     role: "Stratégie de design, Design Lead, design en pratique, responsable d’équipe, porteur d’initiative d’entreprise (l’un des trois)",
+    timelineLabel: "Décembre 2022 à octobre 2024",
     milestones: [
       "Lancement officiel et préparation du design system à l’i18n",
       "Choix du prestataire, frameworks, outils et recrutement",
@@ -19,11 +20,11 @@ export const studies = {
       overview: {
         heading: "Vue d’ensemble",
         body: [
-          "Klaviyo est passé de l’anglais seul à sept langues en moins d’un an. J’ai dirigé la stratégie de design, comme l’un des trois porteurs de l’initiative.",
+          "Le travail est allé d’un premier audit, en décembre 2022, à sept langues disponibles en octobre 2024.",
           [
             "C’était une attente informelle d’",
             { term: "i18n" },
-            " dans l’entreprise depuis près de deux ans avant de devenir une initiative officielle et financée. Par anticipation, l’équipe du design system avait déjà commencé à orienter le travail sur les composants vers la ",
+            " dans l’entreprise avant de devenir une initiative officielle au quatrième trimestre 2023. Par anticipation, l’équipe du design system avait déjà commencé à orienter le travail sur les composants vers la ",
             { term: "globalization" },
             ", pour que le produit ne parte pas de zéro le jour où l’initiative deviendrait officielle.",
           ],
@@ -33,34 +34,30 @@ export const studies = {
       "pre-ipo-audit": {
         heading: "Audit avant l’IPO",
         body: [
-          "Au premier trimestre 2023, avant l’IPO, la direction voulait un état des lieux clair de l’avancement réel du produit sur quatre fronts : la performance (scores Lighthouse), l’adoption du design system, l’internationalisation et la conformité en accessibilité.",
-          "L’audit a porté sur 175 pages de l’application. Les sites marketing et support n’ont été notés que sur l’accessibilité.",
-          "L’internationalisation était l’une de ces quatre colonnes, et c’est ce qui a lancé cette initiative : l’audit a montré à quel point le produit supposait encore une seule langue et un seul pays, et a donné à la direction les éléments pour financer le travail.",
-        ],
-        imageAlt:
-          "Le tableur de l’audit d’avant l’IPO du premier trimestre 2023 : une ligne par page de l’application, avec des colonnes colorées pour l’adoption du design system, l’internationalisation et les problèmes RTL, les violations d’accessibilité et les scores de performance Lighthouse.",
-        imageCaption:
-          "L’audit lui-même : une ligne par page, codée par couleur selon l’adoption du design system, l’internationalisation, l’accessibilité et la performance Lighthouse.",
-      },
-      kickoff: {
-        heading: "Lancement : l’audit",
-        body: [
+          "Avant l’IPO, la direction voulait un état des lieux clair de l’avancement du produit. L’audit a été étendu à toutes les surfaces publiques, sur quatre fronts : la performance (scores Lighthouse), l’adoption du design system, l’internationalisation et l’accessibilité.",
+          "Il a porté sur 175 pages de l’application. Les sites marketing et support n’ont été notés que sur l’accessibilité. Le tableau ci-dessous a la même forme que l’original, avec des pages et des valeurs inventées.",
+          "J’ai publié les résultats sous forme de tableau de bord. L’internationalisation était l’un des quatre fronts, et l’audit a montré à quel point le produit supposait encore une seule langue et un seul pays.",
           [
-            "Dès que l’initiative est devenue officielle, j’ai audité l’état de préparation réel du produit. J’ai basculé l’interface en allemand par traduction automatique et testé l’expérience moi-même pour repérer où le produit commençait à se casser.",
-          ],
-          "L’audit a fait remonter des problèmes tout de suite. Des boutons tronqués au milieu d’un mot. Des menus déroulants intégrés dans des phrases, qui se retrouvaient isolés quand la phrase changeait d’ordre. Des nombres qui gardaient le format américain, quelle que soit la langue. Les constats sont devenus un rapport pour toute l’entreprise, et ce rapport est devenu la feuille de route de l’équipe de design : une liste concrète de problèmes à résoudre plutôt qu’une liste d’améliorations futures.",
-          [
-            "La suite de cette étude présente ce qui est sorti de cette liste : les règles adoptées par l’équipe (fondées sur des normes réelles et publiées ; essayez les démos ci-dessous), et les réglages et le flux de ",
+            "La suite de cette étude présente ce qui en est sorti : les règles adoptées par l’équipe (fondées sur des normes réelles et publiées ; essayez les démos ci-dessous), et les réglages et le flux de ",
             { term: "translation" },
             " dont le produit avait besoin pour agir réellement selon une ",
             { term: "locale" },
             " choisie.",
           ],
         ],
+        midFigure:
+          "Un tableau d’audit recréé, avec dix pages inventées. Chaque ligne donne la part de composants du design system, le nombre de problèmes d’espacement de droite à gauche, si du texte était coupé en allemand, le nombre de problèmes d’accessibilité et un score de performance.",
+      },
+      kickoff: {
+        heading: "Le premier audit",
+        body: [
+          "J’ai commencé par le produit seul. J’ai basculé l’interface en allemand par traduction automatique et testé l’expérience moi-même pour repérer où elle commençait à se casser.",
+          "L’audit a fait remonter des problèmes tout de suite. Des boutons tronqués au milieu d’un mot. Des menus déroulants intégrés dans des phrases, qui se retrouvaient isolés quand la phrase changeait d’ordre. Des nombres qui gardaient le format américain, quelle que soit la langue.",
+        ],
       },
       "text-expansion-demo": {
         intro: [
-          "La première source de nouveaux bugs, de loin. L’allemand seul peut être plus long de 80 % ou plus que la chaîne anglaise d’origine. Une traduction tronquée n’est pas seulement laide : elle peut dire autre chose sans que personne ne le remarque.",
+          "La première source de nouveaux bugs, de loin. L’allemand seul peut être plus long de 80 % ou plus que la chaîne anglaise d’origine. Une traduction tronquée n’est pas seulement laide : elle peut dire autre chose sans que personne ne le remarque.",
         ],
         staticCaption:
           "La paire de chaînes anglais/allemand s’affiche en pleine largeur, sans troncature, à côté du tableau des paliers d’expansion du W3C.",
@@ -201,7 +198,7 @@ export const studies = {
             { term: "locale" },
             " plutôt que la chaîne d’origine.",
           ],
-          "La réponse a été immédiate. Lors de sa conférence de résultats du deuxième trimestre 2024, Klaviyo a cité la France comme son pays à la croissance la plus rapide en nouvelles affaires ce trimestre-là, et attribué cette croissance au lancement en français.",
+          "La réponse a été immédiate. Lors de sa conférence de résultats du deuxième trimestre 2024, Klaviyo a cité la France comme son pays à la croissance la plus rapide en nouvelles affaires ce trimestre-là, et relié cette tendance au lancement en français. Le même trimestre, l’offre SMS s’est étendue à d’autres pays.",
         ],
         calloutFigure: "65%",
         calloutText:
@@ -212,7 +209,7 @@ export const studies = {
         heading: "Conceptions de la phase 2",
         navLabel: "Conceptions de la phase 2",
         body: [
-          "Le français validé, le travail s’est étendu sur deux fronts. Cinq langues de plus, l’allemand, le portugais, le coréen, l’espagnol et l’italien, ont été déployées ensemble pour atteindre sept au troisième trimestre 2024.",
+          "Le français validé, le travail s’est étendu sur deux fronts. Cinq langues de plus, l’allemand, le portugais, le coréen, l’espagnol et l’italien, ont été déployées ensemble pour atteindre sept en octobre 2024.",
           [
             "Le problème de design le plus vaste était le second front : permettre aux clients de localiser leur propre contenu pour leurs propres publics, et pas seulement l’interface de l’application. Le cas le plus net est l’e-mail, où un marketeur rédige une campagne pour une liste multilingue et doit garder chaque ",
             { term: "translation" },
@@ -229,14 +226,22 @@ export const studies = {
         body: [
           "L’internationalisation a été livrée comme une fondation, pas comme une fonctionnalité, et les résultats se sont cumulés à partir de là.",
           [
+            "Le chiffre d’affaires hors Amériques est passé d’environ 31 % du total de Klaviyo avant son introduction en Bourse à 35 % en 2025. En novembre 2024, ",
+            {
+              href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+              text: "la directrice financière a décrit les langues locales",
+            },
+            " comme « un levier important pour amener plus d’entreprises sur notre plateforme ».",
+          ],
+          [
             "La France, l’Allemagne et l’Espagne ont chacune plus que doublé leurs nouvelles affaires d’une année sur l’autre au ",
             {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",
               text: "premier trimestre 2025",
             },
-            ".",
+            ". Ces résultats sont venus après mon départ et appartiennent à toute l’entreprise.",
           ],
-          "Sept langues étaient disponibles au troisième trimestre 2024, moins d’un an après un produit uniquement en anglais. Les équipes étaient nouvelles aussi : Design Systems, Content Design et Internationalisation ont toutes été bâties à partir de zéro sur cette période, avec le design system Ascent où vivent les règles ci-dessus.",
+          "Sept langues étaient disponibles en octobre 2024. Les équipes étaient nouvelles aussi : Design Systems, Content Design et Internationalisation ont toutes été bâties à partir de zéro sur cette période, avec le design system Ascent où vivent les règles ci-dessus.",
         ],
         calloutFigure: "~42%",
         calloutText:
@@ -295,7 +300,7 @@ export const studies = {
           "L’accordéon était le besoin principal, mais le shell avait aussi accumulé de la dette. L’espace réservé en haut et à gauche de chaque page était en grande partie inutilisé.",
         ],
         list: [
-          "Environ 10 % de la page est consacré à la navigation à 1800 × 1169, une proportion qui augmente sur les écrans plus petits.",
+          "Environ 10 % de la page est consacré à la navigation à 1800 × 1169, une proportion qui augmente sur les écrans plus petits.",
           "La plupart des utilisateurs n’ont que 2 ou 3 options de navigation, ce qui laisse beaucoup d’espace inutilisé.",
           "Les appels à l’action (CTA) globaux côtoyaient ceux propres à un dossier.",
           "Le logo avait l’air cliquable mais ne faisait rien.",
@@ -304,9 +309,9 @@ export const studies = {
         ],
         subheading: "Problème secondaire",
         midFigure:
-          "Un schéma de page avec la barre du haut et le rail de gauche grisés, montrant que la navigation occupait environ 10 % de la page, mesurée à 1800×1169.",
+          "Un schéma de page avec la barre du haut et le rail de gauche grisés, montrant que la navigation occupait environ 10 % de la page, mesurée à 1800×1169.",
         sideFigure:
-          "Une illustration annotée du panneau de droite avant : Détails et Gérer comme les deux onglets du shell, de vraies lignes de section (FNOL, Médias, Notes) empilées en dessous, et une bande grisée montrant l’espace réellement disponible quand une catégorie est ouverte : 62 %, pour 5 catégories. Un contrôle segmenté (JavaScript requis) permet de passer le nombre de catégories à 7, 8 ou 9, et la part disponible baisse à chaque fois : 40 %, 30 %, 19 %.",
+          "Une illustration annotée du panneau de droite avant : Détails et Gérer comme les deux onglets du shell, de vraies lignes de section (FNOL, Médias, Notes) empilées en dessous, et une bande grisée montrant l’espace réellement disponible quand une catégorie est ouverte : 62 %, pour 5 catégories. Un contrôle segmenté (JavaScript requis) permet de passer le nombre de catégories à 7, 8 ou 9, et la part disponible baisse à chaque fois : 40 %, 30 %, 19 %.",
       },
       "options-explored": {
         heading: "Options étudiées",
@@ -315,7 +320,7 @@ export const studies = {
       },
       "options-explored-figure": {
         staticDescription:
-          "Trois options étudiées, chacune avec une description, une liste d’avantages, une liste d’inconvénients, une grille de cinq critères de réussite et un schéma. Accordéon défilant : avantages, familier, changement d’ingénierie minimal, toutes les catégories visibles ; inconvénients, déplier/replier décale le contenu, actions mêlées au contenu ; ne remplit que « toutes les catégories visibles ». Boutons de navigation verticaux : avantages, pleine hauteur du panneau, aucun décalage de mise en page, libellés clairs ; inconvénients, les libellés concurrencent le contenu quand les catégories se multiplient, pas d’endroit séparé pour les actions ; remplit « aucun décalage de mise en page », « toutes les catégories visibles » et « pleine hauteur du panneau ». Menu déroulant au niveau du titre : avantages, interface minimale, fonctionne avec n’importe quel nombre, un seul contrôle à apprendre ; inconvénients, masque la liste complète des catégories, pastilles invisibles tant qu’il n’est pas ouvert ; remplit « aucun décalage de mise en page », « actions séparées », « tient au-delà de 20 catégories » et « pleine hauteur du panneau ». Aucune des trois ne remplissait tous les critères.",
+          "Trois options étudiées, chacune avec une description, une liste d’avantages, une liste d’inconvénients, une grille de cinq critères de réussite et un schéma. Accordéon défilant : avantages, familier, changement d’ingénierie minimal, toutes les catégories visibles ; inconvénients, déplier/replier décale le contenu, actions mêlées au contenu ; ne remplit que « toutes les catégories visibles ». Boutons de navigation verticaux : avantages, pleine hauteur du panneau, aucun décalage de mise en page, libellés clairs ; inconvénients, les libellés concurrencent le contenu quand les catégories se multiplient, pas d’endroit séparé pour les actions ; remplit « aucun décalage de mise en page », « toutes les catégories visibles » et « pleine hauteur du panneau ». Menu déroulant au niveau du titre : avantages, interface minimale, fonctionne avec n’importe quel nombre, un seul contrôle à apprendre ; inconvénients, masque la liste complète des catégories, pastilles invisibles tant qu’il n’est pas ouvert ; remplit « aucun décalage de mise en page », « actions séparées », « tient au-delà de 20 catégories » et « pleine hauteur du panneau ». Aucune des trois ne remplissait tous les critères.",
       },
       "design-handoff": {
         heading: "Transmission du design",
@@ -353,10 +358,13 @@ export const studies = {
       outcome: {
         heading: "Résultat",
         body: [
-          "La navigation passe d’environ 10 % de la page à 2,5 % une fois repliée. Le nouveau shell sera déployé auprès de tous les assureurs en janvier 2027, avec un interrupteur que les administrateurs de chaque assureur peuvent rebasculer.",
+          "La navigation passe d’environ 10 % de la page à 2,5 % une fois repliée. Le nouveau shell sera déployé auprès de tous les assureurs en janvier 2027, avec un interrupteur que les administrateurs de chaque assureur peuvent rebasculer.",
           "Le shell n’a jamais été un but en soi ; il se tenait entre la plateforme et son expansion : agents IA, workflows, partenaires du réseau. Aucun d’eux ne tenait dans un accordéon.",
           "Le niveau d’exigence pour le déploiement est volontairement défensif : aucune baisse de la vitesse ni de la réussite des tâches pour les utilisateurs existants pendant la transition.",
           "Ce niveau est un objectif, pas encore un résultat. Les données d’avant et d’après viendront du déploiement lui-même.",
+          "La première étape a déjà des résultats. Un an après le lancement des nouveaux réglages, d’autres ingénieurs avaient construit les deux tiers des pages de réglages sur le même framework. Le passage de la boîte de réception à la nouvelle bibliothèque de composants a réduit le téléchargement au démarrage de l’application de 449 Ko à 335 Ko, compressés.",
+          "La suppression des anciennes bibliothèques et de l’ancien code des réglages a retiré environ 250 Ko de code compressé, soit plus d’un dixième du code de l’application. Cela s’inscrivait dans une accélération plus large : le téléchargement au démarrage est passé de 4,0 Mo à 0,6 Mo entre mai 2025 et décembre 2026. Les changements de polices et de bibliothèques de composants en représentent environ 1,6 Mo, et le travail de l’ingénierie sur le temps de chargement l’essentiel du reste.",
+          "Dans le test Lighthouse de l’équipe en juillet 2025, le contenu principal de la boîte de réception s’est chargé en 1,9 seconde, contre 5,4 auparavant. Ce gain vient du projet de l’ingénierie sur le temps de chargement, qui comprenait l’allègement de l’ancienne bibliothèque de composants.",
         ],
       },
     },

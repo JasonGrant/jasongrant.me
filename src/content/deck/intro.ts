@@ -74,7 +74,7 @@ export const introSection: DeckSection = {
                 "Weeks roll up into quarterly and yearly summaries automatically",
               ],
             },
-            { label: "Status", text: "In active use, refining toward a public launch." },
+            { label: "Status", text: "Closed May 2026." },
           ],
         },
         {
@@ -150,7 +150,7 @@ export const introSection: DeckSection = {
         },
       ],
       staticDescription:
-        "What I'm building now. From renovating houses to shipping software, end to end, with AI. Three columns, each with screenshots: olllo, shown as a Friday reflection thread turning a described login-bug fix into a structured STAR story: a weekly reflection app that replaces the yearly performance review, three prompts, five minutes, every Friday, rolling up into automatic quarterly and yearly summaries; in active use, refining toward a public launch. wren, shown as four mobile screens: the queue, the now-playing screen, a generated episode's script, and episode history: it turns saved articles and newsletters into a personalized weekly podcast, saved via email, the iOS share sheet, or a Chrome extension, with four tonal styles and nine voices; currently in private beta. wayshell, shown as a file tree, a diff view, and a Help panel listing shell commands with plain-language descriptions: a terminal with the structure of an IDE, built for PMs and designers working directly in a real codebase, pairing a live AI conversation with everyday shell commands; in active use on this deck's own codebase.",
+        "What I'm building now. From renovating houses to shipping software, end to end, with AI. Three columns, each with screenshots: olllo, shown as a Friday reflection thread turning a described login-bug fix into a structured STAR story: a weekly reflection app that replaces the yearly performance review, three prompts, five minutes, every Friday, rolling up into automatic quarterly and yearly summaries; closed in May 2026. wren, shown as four mobile screens: the queue, the now-playing screen, a generated episode's script, and episode history: it turns saved articles and newsletters into a personalized weekly podcast, saved via email, the iOS share sheet, or a Chrome extension, with four tonal styles and nine voices; currently in private beta. wayshell, shown as a file tree, a diff view, and a Help panel listing shell commands with plain-language descriptions: a terminal with the structure of an IDE, built for PMs and designers working directly in a real codebase, pairing a live AI conversation with everyday shell commands; in active use on this deck's own codebase.",
     },
     {
       template: "content",

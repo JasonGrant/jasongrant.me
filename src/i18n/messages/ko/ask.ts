@@ -57,6 +57,8 @@ export const ask = {
   conversation: "대화",
   jumpToLatest: "최신으로 이동",
   didntSend: "전송되지 않음",
+  from: "출처",
+  opensInNewTab: "(새 탭에서 열림)",
   sources: "이 답변의 출처",
   announce: {
     verificationNeeded: "확인이 필요합니다",

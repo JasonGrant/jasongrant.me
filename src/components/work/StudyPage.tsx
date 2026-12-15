@@ -1,6 +1,6 @@
 import { GlossaryChip } from "@/components/work/GlossaryChip";
+import { RecreationLabel } from "@/components/work/RecreationLabel";
 import { MilestoneTimeline } from "@/components/work/Timeline";
-import { AccordionExample } from "@/components/work/app-shell/AccordionExample";
 import { ContextStrip } from "@/components/work/app-shell/ContextStrip";
 import { DesignHandoffScreens } from "@/components/work/app-shell/DesignHandoffScreens";
 import { NavFootprintBefore } from "@/components/work/app-shell/NavFootprintBefore";
@@ -8,14 +8,10 @@ import { OptionsExplored } from "@/components/work/app-shell/OptionsExplored";
 import { RiskTiers } from "@/components/work/app-shell/RiskTiers";
 import { ShellAfterScreen } from "@/components/work/app-shell/ShellAfterScreen";
 import { ShellBeforeScreens } from "@/components/work/app-shell/ShellBeforeScreens";
-import { FlagsRuleDemo } from "@/components/work/demos/FlagsRuleDemo";
-import { FormattingDemo } from "@/components/work/demos/FormattingDemo";
-import { LanguageBreakDemo } from "@/components/work/demos/LanguageBreakDemo";
-import { TextExpansionDemo } from "@/components/work/demos/TextExpansionDemo";
-import { WordOrderDemo } from "@/components/work/demos/WordOrderDemo";
-import { Player } from "@/components/work/player/Player";
+import { DEMO_COMPONENTS } from "@/components/work/demos/registry";
+import { AuditSheet } from "@/components/work/figures/AuditSheet";
+import { AccordionExample, EmailTranslationFlow, Player } from "@/components/work/lazy";
 import { reduceSettingsSteps } from "@/components/work/player/stepReducer";
-import { EmailTranslationFlow } from "@/components/work/replica/EmailTranslationFlow";
 import type { GlossaryText } from "@/content/studies/localize";
 import type {
   CaseStudy,
@@ -32,8 +28,10 @@ import type {
   TextRun,
   WalkthroughSegment,
 } from "@/content/studies/types";
+import type { EntryText } from "@/content/work/types";
 import { fill } from "@/i18n/fill";
 import type { Formatter } from "@/i18n/format";
+import type { LocaleCode } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages/en";
 import Image from "next/image";
 import type { ComponentType } from "react";
@@ -44,6 +42,9 @@ export interface StudyCtx {
   glossary: GlossaryText;
   ui: Messages["study"];
   f: Formatter;
+  locale: LocaleCode;
+  /** A released study labels the product screens it recreates (spec FR-036). */
+  released: boolean;
 }
 
 // Which depth shows a block (research R6): the overview and the closing result read on their
@@ -53,17 +54,6 @@ function depthOf(block: ContentBlock): 1 | 2 | 3 {
   if (block.kind !== "prose") return 3;
   return block.id === "overview" || block.id === "impact" || block.id === "outcome" ? 1 : 2;
 }
-
-const DEMO_COMPONENTS: Record<
-  DemoId,
-  ComponentType<{ annotationLinks?: Record<string, string> }>
-> = {
-  "language-break": LanguageBreakDemo,
-  "text-expansion": TextExpansionDemo,
-  "word-order": WordOrderDemo,
-  formatting: FormattingDemo,
-  "flags-rule": FlagsRuleDemo,
-};
 
 // App Shell study (feature 007) figures — static recreations + annotated
 // diagrams. Each reads its data from the shared fixture / constants, so the
@@ -77,6 +67,7 @@ const FIGURE_COMPONENTS: Record<FigureId, ComponentType> = {
   "design-handoff": DesignHandoffScreens,
   "shell-after": ShellAfterScreen,
   "risk-tiers": RiskTiers,
+  "audit-sheet": AuditSheet,
 };
 
 function renderRun(run: TextRun, key: number, ctx: StudyCtx) {
@@ -179,6 +170,9 @@ function ProseBlock({
             <MidFigure />
           </div>
           <p className={styles.srOnly}>{block.midFigure?.staticDescription}</p>
+          {block.midFigure?.figure === "audit-sheet" ? (
+            <RecreationLabel locale={ctx.locale} />
+          ) : null}
         </div>
       ) : null}
       {block.list ? (
@@ -322,6 +316,7 @@ function WalkthroughBlock({
         {block.title}
       </h2>
       <Player segment={block} orgSelectedLanguages={orgSelectedLanguages} ui={ctx.ui.player} />
+      {ctx.released ? <RecreationLabel locale={ctx.locale} /> : null}
     </section>
   );
 }
@@ -353,7 +348,7 @@ function FigureSection({ block, ctx }: { block: FigureBlock; ctx: StudyCtx }) {
   );
 }
 
-function EmailFlowSection({ block }: { block: EmailFlowBlock }) {
+function EmailFlowSection({ block, ctx }: { block: EmailFlowBlock; ctx: StudyCtx }) {
   return (
     <section
       id={block.id}
@@ -367,11 +362,21 @@ function EmailFlowSection({ block }: { block: EmailFlowBlock }) {
       <div lang="en">
         <EmailTranslationFlow />
       </div>
+      {ctx.released ? <RecreationLabel locale={ctx.locale} /> : null}
     </section>
   );
 }
 
-export function StudyPage({ study, ctx }: { study: CaseStudy; ctx: StudyCtx }) {
+export function StudyPage({
+  study,
+  ctx,
+  top,
+}: {
+  study: CaseStudy;
+  ctx: StudyCtx;
+  /** The result-first opening, for a study that has one (contracts/work-content.md). */
+  top?: EntryText;
+}) {
   // FR-021 continuity: the email segment offers exactly the languages the
   // org-settings segment's narrative ends up with — computed once from
   // content, independent of a visitor's live progress in either player.
@@ -401,6 +406,13 @@ export function StudyPage({ study, ctx }: { study: CaseStudy; ctx: StudyCtx }) {
     <article className={styles.page}>
       <p className={styles.eyebrow}>{ctx.ui.caseStudy}</p>
       <h1 className={styles.title}>{study.title}</h1>
+      {top?.why && top.part
+        ? [top.result, top.why, top.part].map((line) => (
+            <p key={line} className={styles.lede}>
+              {line}
+            </p>
+          ))
+        : null}
       <div className={styles.metaRows}>
         <span className={styles.metaLabel}>{ctx.ui.company}</span>
         <span>{study.company}</span>
@@ -418,7 +430,8 @@ export function StudyPage({ study, ctx }: { study: CaseStudy; ctx: StudyCtx }) {
         if (block.kind === "demo") return <DemoBlock key={block.id} block={block} ctx={ctx} />;
         if (block.kind === "figure")
           return <FigureSection key={block.id} block={block} ctx={ctx} />;
-        if (block.kind === "email-flow") return <EmailFlowSection key={block.id} block={block} />;
+        if (block.kind === "email-flow")
+          return <EmailFlowSection key={block.id} block={block} ctx={ctx} />;
         return (
           <WalkthroughBlock
             key={block.id}

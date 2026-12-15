@@ -1,4 +1,6 @@
 import { getStudy } from "@/content/studies";
+import { workEntries } from "@/content/work";
+import { workSection } from "@/i18n/messages/en/work";
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
@@ -84,7 +86,8 @@ function card(display: string, sub: string, eyebrow: string) {
         }}
       >
         <div>{sub}</div>
-        <div style={{ color: "oklch(0.78 0.10 195)" }}>Jason Grant</div>
+        {/* The accent, oklch(0.78 0.10 195), as hex: the card renderer cannot read oklch. */}
+        <div style={{ color: "#5ECBCB" }}>Jason Grant</div>
       </div>
     </div>,
     SIZE,
@@ -103,6 +106,16 @@ export async function GET(request: Request) {
     if (study) {
       return card(study.title, `Case study · ${study.company}`, "jasongrant.me");
     }
+  }
+
+  // Pages under /work, by registry id. A draft has no card.
+  const workId = searchParams.get("work");
+  const entry = workEntries.find((e) => e.id === workId && e.state !== "draft");
+  if (entry) {
+    const entries: Record<string, { title: string }> = workSection.entries;
+    const title = entries[entry.id]?.title;
+    const sub = entry.published ? "Case study · Hypoth" : "Case studies · Hypoth · Olllo";
+    if (title) return card(title, sub, "jasongrant.me");
   }
 
   const page = parsePage(searchParams.get("page"));

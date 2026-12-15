@@ -1,0 +1,15 @@
+/* The study's table at stage size. The stage scales as one piece, so sizes are in stage pixels. */
+.sheet {
+  width: 100%;
+}
+
+.sheet table {
+  font-size: 26px;
+}
+
+/* More specific than the study's own rule, so the order the files load in doesn't matter. At this
+   size all ten rows fit. */
+.sheet table th,
+.sheet table td {
+  padding: 8px 16px;
+}

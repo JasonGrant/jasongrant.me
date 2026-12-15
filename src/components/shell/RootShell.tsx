@@ -2,6 +2,7 @@ import { HeadComment } from "@/components/chrome/HeadComment";
 import { JsonLd } from "@/components/chrome/JsonLd";
 import type { LocaleCode } from "@/i18n/locales";
 import { dmMono, funnelSans, petrona } from "@/lib/fonts";
+import { petrona as petronaLater } from "@/lib/petronaLater";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import classNames from "classnames";
@@ -18,7 +19,13 @@ export function RootShell({
   return (
     <html
       lang={locale}
-      className={classNames(petrona.variable, funnelSans.variable, dmMono.variable, className)}
+      className={classNames(
+        petrona.variable,
+        petronaLater.variable,
+        funnelSans.variable,
+        dmMono.variable,
+        className,
+      )}
       // The presentation deck's Stage component (feature 008) mutates this
       // element's class list and --deck-scale style before hydration, to
       // scale its 16:9 stage with zero layout shift on first paint. That is

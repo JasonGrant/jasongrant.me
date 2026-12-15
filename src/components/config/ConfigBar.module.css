@@ -33,44 +33,16 @@
   z-index: 21;
 }
 
-.configure {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 18;
-  padding: 8px 14px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--bg-elev);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  cursor: pointer;
-}
-
-.configure:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 /* Docked from 1100px: the bar is on screen from the first paint, its width reserved by --bar-w
-   in the shell's CSS. The Configure button appears only when the visitor has hidden it. */
+   in the shell's CSS. The header's Configure button shows only when the visitor has hidden it. */
 @media (min-width: 1100px) {
   .bar {
     display: block;
     width: 296px;
   }
 
-  .configure {
-    display: none;
-  }
-
   :global(html[data-bar="hidden"]) .bar {
     display: none;
-  }
-
-  :global(html[data-bar="hidden"]) .configure {
-    display: inline-block;
   }
 }
 
@@ -324,6 +296,9 @@
 .readout {
   margin: 12px 0 0 30px;
   min-height: 20px;
+  /* Filled in after loading. A second line would push the rows below it down, which happened in
+     Portuguese wherever the bar's scrollbar takes up room. */
+  white-space: nowrap;
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: var(--fs-meta);

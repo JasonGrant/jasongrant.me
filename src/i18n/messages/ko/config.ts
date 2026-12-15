@@ -24,7 +24,6 @@ export const config = {
     label: "활용 사례: {row}",
     public: "공개",
     unlisted: "현재 비공개",
-    moves: "hypoth.ai로 이동 예정",
     whereLabel: "활용한 곳",
     moreLabel: "더 읽기",
   },
@@ -42,26 +41,22 @@ export const config = {
     depth: {
       heading: "하나의 이야기를 독자에게 맞는 길이로 전달합니다.",
       where: "이 사이트입니다. 모든 페이지는 결과로 시작하고, 한 겹 더 깊이 들어갈 수 있게 합니다.",
-      more: [{ kind: "unlisted", label: "Klaviyo의 국제화" }],
+      more: [{ kind: "work", id: "internationalization" }],
     },
     theme: {
       heading: "토큰 아키텍처: 하나의 기준에서 여러 화면으로.",
       where:
         "Klaviyo: 약 1,000개의 디자인 토큰으로 이루어진 Ascent. Hypoth: 웹과 네이티브를 아우르는 하나의 디자인 시스템.",
       more: [
-        {
-          kind: "link",
-          label: "웹과 네이티브를 아우르는 디자인 시스템",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/design-system-across-web-and-native" },
+        { kind: "work", id: "ascent-design-system" },
       ],
     },
     language: {
       heading: "제품이 출시되는 모든 언어에서 제대로 동작하도록 설계합니다.",
       where:
-        "Klaviyo입니다. 세 명의 오너 중 한 명으로서, 영어 전용이던 제품을 1년 안에 일곱 개 언어로 확장한 출시의 디자인 전략을 이끌었고, 국제화 디자인 팀을 처음부터 만들었습니다. 여기에 나열된 언어가 그 일곱 개입니다.",
-      more: [{ kind: "unlisted", label: "Klaviyo의 국제화" }],
+        "Klaviyo입니다. 세 명의 오너 중 한 명으로서, 영어 전용이던 제품을 일곱 개 언어로 확장한 출시의 디자인 전략을 이끌었고, 국제화 디자인 팀을 처음부터 만들었습니다. 여기에 나열된 언어가 그 일곱 개입니다.",
+      more: [{ kind: "work", id: "internationalization" }],
     },
     accessibility: {
       heading: "읽고, 보고, 탐색하는 방식이 다른 사람들을 위해 설계합니다.",
@@ -78,7 +73,10 @@ export const config = {
       heading: "디자인 시스템: 컴포넌트, 토큰, 그 사이의 규칙.",
       where:
         "Klaviyo: Ascent 디자인 시스템의 초기 PM, 디자이너, 시스템 아키텍트로서 약 1,000개의 토큰과 50개 이상의 새 컴포넌트를 만들었습니다. Hi Marley: 두 개의 레거시 컴포넌트 라이브러리를 하나의 디자인 시스템으로 정리했습니다.",
-      more: [{ kind: "unlisted", label: "앱 셸 진화" }],
+      more: [
+        { kind: "work", id: "ascent-design-system" },
+        { kind: "work", id: "app-shell" },
+      ],
     },
     gates: {
       heading: "엔지니어링 품질을 릴리스 규칙으로 지킵니다.",
@@ -86,20 +84,13 @@ export const config = {
         "이 사이트입니다. 릴리스하려면 모든 주요 페이지에서 Lighthouse 95점 이상을 받고 axe 위반이 0건이어야 합니다.",
       more: [
         { kind: "link", label: "콜로폰", href: "/colophon", local: true },
-        {
-          kind: "link",
-          label: "아키텍처와 기술",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/architecture-and-technology" },
       ],
     },
     ask: {
       heading: "AI 인터페이스를 만들고, AI가 말할 내용을 통제합니다.",
-      where: "Hypoth입니다. AI 프로덕트 두 개를 혼자 만들어 둘 다 베타까지 가져갔습니다.",
-      more: [
-        { kind: "link", label: "AI 프로덕트 크래프트", href: "https://hypoth.ai/", moves: true },
-      ],
+      where: "Hypoth입니다. 두 개의 AI 제품을 직접 디자인하고 개발해 모두 베타까지 이끌었습니다.",
+      more: [{ kind: "work", id: "olllo/ai-product-craft" }],
     },
   },
   dock: {

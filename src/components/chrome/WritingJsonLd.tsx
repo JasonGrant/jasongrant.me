@@ -7,11 +7,8 @@ const PERSON_ID = `${site.baseURL}/#person`;
 
 // ItemList of every published article, in publish-date-descending order
 // (matches the visible Archive on the page). Each entry is a full Article
-// with author back-reference and Substack canonical URL.
-function blurbFor(locale: LocaleCode, href: string): string | undefined {
-  return getMessages(locale).writing.blurbs[href.split("/").pop() ?? ""];
-}
-
+// with author back-reference and Substack canonical URL. No descriptions: the page shows them, and
+// everything here is sent twice, once as HTML and once as React's data.
 const allArticles = (locale: LocaleCode) => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -30,7 +27,6 @@ const allArticles = (locale: LocaleCode) => ({
         datePublished: w.isoDate,
         author: { "@id": PERSON_ID },
         mainEntityOfPage: w.href,
-        ...(blurbFor(locale, w.href) ? { description: blurbFor(locale, w.href) } : {}),
       },
     })),
 });

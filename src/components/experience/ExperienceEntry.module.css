@@ -82,24 +82,18 @@
 }
 
 .bullets {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 10px;
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc; /* reset.css zeroes ul/ol list-style globally */
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.6;
   color: var(--ink-soft);
 }
 
-.bullet {
-  display: grid;
-  grid-template-columns: 14px 1fr;
-  gap: 4px;
-  align-items: baseline;
-}
-
-.bullet::before {
-  content: "—";
+.bullet::marker {
   color: var(--ink-mute);
 }
 

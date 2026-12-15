@@ -1,15 +1,17 @@
-import { site } from "@/content/site";
 import { LOCALES } from "@/i18n/locales";
 import { absoluteUrl } from "@/i18n/paths";
+import { releasedEntries } from "@/lib/work";
 import type { MetadataRoute } from "next";
 
-// The four listed pages in all seven languages: 28 URLs, each with the seven alternates and
-// x-default. Unlisted study routes and their translations stay out (FR-018).
-const PAGES: {
+// The four fixed pages and every released page under /work, in all seven languages, each with
+// the seven alternates and x-default. Draft and unlisted pages stay out (constitution v2.0.0).
+interface Page {
   path: string;
   changeFrequency: "weekly" | "monthly" | "yearly";
   priority: number;
-}[] = [
+}
+
+const PAGES: readonly Page[] = [
   { path: "/", changeFrequency: "monthly", priority: 1 },
   { path: "/experience", changeFrequency: "monthly", priority: 0.8 },
   { path: "/writing", changeFrequency: "weekly", priority: 0.8 },
@@ -18,7 +20,14 @@ const PAGES: {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return PAGES.flatMap(({ path, changeFrequency, priority }) => {
+  const work = releasedEntries().map(
+    (e): Page => ({
+      path: e.path,
+      changeFrequency: e.kind === "index" ? "monthly" : "yearly",
+      priority: e.kind === "index" ? 0.9 : 0.7,
+    }),
+  );
+  return [...PAGES, ...work].flatMap(({ path, changeFrequency, priority }) => {
     const languages: Record<string, string> = {};
     for (const l of LOCALES) languages[l.code] = absoluteUrl(l.code, path);
     languages["x-default"] = absoluteUrl("en", path);

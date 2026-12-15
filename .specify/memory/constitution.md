@@ -1,6 +1,60 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 2.0.0 → 2.1.0
+Rationale: MINOR. Lighthouse is measured in English only (Jason, 2026-12-14). The score each
+  page must reach does not change, no principle is removed, and code that complied still does.
+  Localized pages share their English page's template, code and images; what differs is prose.
+
+Modified principles:
+  - II. Performance Budget: new named exception for localized URLs.
+Modified sections:
+  - Workflow & Quality Gates: gates 4 and 5 run in English; gates 3 and 7 still run in every
+    shipped locale.
+
+Added sections: None. Removed sections: None. Removed rules: None.
+Templates requiring updates:
+  - .github/workflows/quality.yml, specs/011-work-section/contracts/gates.md and plan.md.
+
+Deferred / TODO: None.
+==================
+PRIOR REPORT (v2.0.0)
+==================
+Version change: 1.6.0 → 2.0.0
+Rationale: MAJOR. Admits the Work section (feature 011). Principle V's page limit and its ban
+  on portfolio pages are inverted: /work is a listed page and a public section. Founder work is
+  hosted, not linked. The sibling-coherence rule is removed with the sibling sites. The
+  fictional-brand requirement for a listed study is replaced by "no logo or product mark,
+  labelled as a recreation". Pages that complied under 1.6.0 still comply; one obligation is
+  new (redirects from the retired domains).
+
+Modified principles:
+  - II. Performance Budget: the /work/[slug] exception becomes "full interactive studies";
+    SEO is asserted on any released /work page and off on any unlisted one.
+  - IV. Design-Engineer Craft: study exceptions rescoped to study and product pages under
+    /work; new exception for figures, tables, galleries and self-hosted video; Configure is a
+    header control.
+  - V. Content Discipline (retitled): four listed pages; the Work section and its three
+    states; founder work hosted; own-product screens allowed; code-activity counts barred as
+    evidence in new copy; hreflang on indexable pages; Ask Jason answers from public writing
+    and the public work record; rationale rewritten.
+Modified sections:
+  - Stack & Delivery Constraints: typed content modules beside MDX; redirects from retired
+    domains at the DNS provider.
+  - Workflow & Quality Gates: redirect check replaces the external-cleanup paragraph; gate
+    lists come from the registry; sampling for long-form studies outside English.
+
+Added sections: None. Removed rules: sibling-property coherence; the external-cleanup release
+  conditions.
+Templates requiring updates:
+  - specs/011-work-section/spec.md and plan.md cite v2.0.0 once applied.
+  - CLAUDE.md SPECKIT block points at feature 011 and v2.0.0.
+  - lighthouserc.*.json, quality.yml, scripts/axe-check.mjs read the generated lists.
+
+Deferred / TODO: None.
+==================
+PRIOR REPORT (v1.6.0)
+==================
 Version change: 1.5.0 → 1.6.0
 Rationale: MINOR. Admits the configuration bar and full-site localization
   (feature 010). Adds one named exception to Principle IV, widens its
@@ -477,13 +531,12 @@ Every shipped page MUST score 95 or higher on all four Lighthouse categories
 (Performance, Accessibility, Best Practices, SEO) in a production build,
 verified before any release that changes user-visible code.
 
-Named exception — Interactive case-study routes (`/work/[slug]`): these
-unlisted, noindexed routes recreate full third-party product UIs (a campaign
-builder, an email editor, a translation flow) and carry far more markup and CSS
-than the three core pages. On these routes the **Performance** category target
-is relaxed to **90 or higher**; Accessibility and Best Practices stay 95+, SEO
-is `off` (per the noindex resolution in v1.2.1), and CLS MUST remain 0. Every
-other route holds the full 95+ bar on all four categories.
+Named exception — Full interactive studies: study pages that recreate full third-party
+product UIs carry far more markup and CSS than the listed pages. On these pages the
+**Performance** target is **90 or higher**; Accessibility and Best Practices stay 95+, and
+CLS MUST remain 0. On any page under `/work`, of any kind, SEO is asserted at 95+ while the
+page is released and is `off` while it is unlisted, because an unlisted page is `noindex` by
+design. Every other route holds the full 95+ bar on all four categories.
 
 Named exception — Unlisted presentation deck (`/deck/[secret]`, see the
 Principle V exception): the deck is a desktop-first presentation surface whose
@@ -493,6 +546,11 @@ Performance **90 or higher**, Accessibility and Best Practices 95+, SEO `off`
 (noindex), and CLS MUST remain 0. The mobile Lighthouse profile is exempt for
 `/deck` routes and for no other route. Every other gate (axe, keyboard,
 screen reader, reduced motion, visual, TypeScript, Biome) applies in full.
+
+Named exception — Localized URLs: Lighthouse is measured on the English URL of each page. A
+localized page shares its template, code and images, so it is built to the same budget, and its
+own score is not a gate. Accessibility is different: the axe scan runs in every shipped locale
+(Principle I).
 
 Concrete requirements:
 
@@ -599,8 +657,8 @@ Banned (MUST NOT ship):
   hovers still applies to every other interactive element.
 
 **Named exception — Scripted demonstrations (case-study player)**: Within
-the interactive case-study player on `/work/[slug]` routes (see the
-Principle V exception), scripted demonstration sequences MAY animate
+the interactive case-study player on study and product pages under `/work` (see the
+Principle V Work section rules), scripted demonstration sequences MAY animate
 UI-state transitions IF AND ONLY IF all of the following hold:
 
 - (a) Motion begins only after explicit user initiation via a clearly
@@ -622,10 +680,11 @@ UI-state transitions IF AND ONLY IF all of the following hold:
   case-study routes. Every sitewide ban above stays in force everywhere
   else, including the rest of the case-study page surrounding the player.
 
-**Named exception — Replica craft (`.replicaFrame` on `/work/[slug]`)**:
+**Named exception — Replica craft (`.replicaFrame` on study and product pages
+under `/work`)**:
 Interactive case studies recreate real SaaS products (see the Principle V
-unlisted-case-studies exception). Inside a `.replicaFrame` on a `/work/[slug]`
-route ONLY, the sitewide flat-styling bans are lifted so the recreation can
+Work section rules). Inside a `.replicaFrame` on a
+study or product page under `/work` ONLY, the sitewide flat-styling bans are lifted so the recreation can
 carry the depth real product UI depends on: drop shadows, gradients, layered
 elevation, and richer borders MAY ship — IF AND ONLY IF all of the following
 hold:
@@ -646,7 +705,8 @@ This is the one place on jasongrant.me where the editorial-restraint bans
 yield, precisely because the content is a depicted product rather than the
 site's own surface. It supersedes spec 002's FR-013a.
 
-**Named exception — Breakout demonstrations (`/work/[slug]`)**: On interactive
+**Named exception — Breakout demonstrations (study and product pages under
+`/work`)**: On interactive
 case-study routes, the interactive demonstration blocks (concept demos and the
 walkthrough player) MAY exceed the ~640–720px content measure and break out to
 a wider bounded width — IF AND ONLY IF:
@@ -657,13 +717,23 @@ a wider bounded width — IF AND ONLY IF:
   and within a bounded page width — it is a wider figure, not a full-bleed
   band, and never forces horizontal page scroll (the mobile no-scroll rule
   still holds).
-- (c) It applies only on `/work/[slug]`. Everywhere else — and for all prose —
+- (c) It applies only on study and product pages under `/work`. Everywhere else — and for all prose —
   the single-column ~640–720px measure stays in force.
 
 Recreated product UI (a settings app, an email editor) needs room to read like
 the real thing; a demonstration crushed into the reading measure reads as a
 screenshot, not a working interface. This is the layout counterpart to the
 motion and replica-craft exceptions.
+
+**Named exception — Figures, tables and galleries (`/work`)**: on pages under `/work`,
+
+- (a) a figure MAY sit on a plate with a fixed light ground and a single hairline border, in
+  every color mode, so a chart drawn for a light page stays legible. No shadow.
+- (b) a set of still images MAY be laid out as a grid inside one figure. Nothing in it moves.
+- (c) a table or a code sample wider than the measure scrolls inside its own labelled,
+  focusable wrapper. The page never scrolls sideways, and prose keeps the measure.
+- (d) a self-hosted video MAY ship with visible controls, a poster, captions and a
+  transcript. It loads nothing until the visitor asks and never plays on its own.
 
 **Named exception — Presentation stage (`/deck/[secret]`)**: On the unlisted
 presentation-deck route (see the Principle V exception), slides render inside
@@ -725,7 +795,7 @@ IF AND ONLY IF all of the following hold:
 
 **Named exception — Configuration bar** (feature 010): On the pages that carry
 the site chrome (not the deck), a right-hand configuration bar, a bottom bar
-with tabs, information popovers and one floating Configure button MAY ship, IF
+with tabs, information popovers and one Configure button in the header row MAY ship, IF
 AND ONLY IF all of the following hold:
 
 - (a) *Chrome, not content*: the page column keeps the ~640–720px
@@ -765,69 +835,62 @@ motion-prefs-safe craft texture that warms the surface without performing.
 The opacity ceiling and reduced-motion guard are the bright lines — anything
 louder is a violation, not an interpretation.
 
-### V. Content Discipline & Network Coherence
+### V. Content Discipline
 
-Content structure MUST follow the rebuild plan: three pages only — Home (`/`),
-Experience (`/experience`), Writing (`/writing`) — plus an optional
-`/colophon`. No portfolio pages, no `/about`, no `/contact`. Unlisted
-interactive case-study routes under `/work/[slug]` and the unlisted
-presentation deck under `/deck/[secret]` are permitted solely under the named
-exceptions below. Localized variants of permitted routes, under `/{locale}/…`
-for the locales listed in `src/i18n/locales.ts`, are the same pages in another
-language and do not count toward the page limit. Each carries `lang`,
-`hreflang` alternates and, when machine translated, a visible note linking to
-the English original. A route that is unlisted in English is unlisted in every
-locale. `/deck` is not localized.
+Content structure: four listed pages, Home (`/`), Work (`/work`), Experience
+(`/experience`) and Writing (`/writing`), plus an optional `/colophon`. No
+`/about`, no `/contact`. `/work` is a public section: an index, and under it
+case studies and the record of founder work, all governed by the Work section
+rules below. The unlisted presentation deck under `/deck/[secret]` is
+permitted solely under its named exception. Localized variants of permitted
+routes, under `/{locale}/…` for the locales listed in `src/i18n/locales.ts`,
+are the same pages in another language and do not count toward the page limit.
+Each carries `lang` and, when machine translated, a visible note linking to
+the English original. Each indexable page also carries `hreflang` alternates.
+A route that is unlisted in English is unlisted in every locale. `/deck` is
+not localized.
 
 Required:
 
-- Operator work (Hi Marley, Klaviyo, Vertex) is described with quantified
-  outcomes; proprietary screens MUST NOT be published. Founder work
-  (Hypoth, Wren, Olllo) is linked directly.
+- Operator work (Hi Marley, Klaviyo, Vertex) is described with quantified outcomes;
+  proprietary screens MUST NOT be published. Founder work (Hypoth, Olllo, Wren) is hosted
+  under `/work/hypoth`, in the past tense, with the dates each product ran. Real screens,
+  video and marketing images of Jason's own products MAY be shown, and MUST NOT show another
+  person's name, address, saved content or other personal data.
 - The Home `Now` block MUST carry an "Updated [Month Year]" line and SHOULD
   be refreshed monthly. Stale dates are a content bug.
 - Writing entries link out to Substack. Mirroring posts into MDX requires
   an explicit reason (SEO, offline reading, reader experience).
-- Visual language MUST stay coherent with sibling properties (hypoth.ai,
-  wrenpod.com): same typography family, compatible color treatment, same
-  restraint rules. Diverging requires deliberate justification recorded in
-  the PR.
 - A downloadable resume PDF remains the long-form artifact for recruiters;
   the Experience page is the public-facing chronological proof.
+- In new copy, counts of commits, pull requests or lines of code MUST NOT be presented as
+  evidence of a result. A study with no measured outcome says so.
 
-**Named exception — Unlisted interactive case studies (`/work/[slug]`)**:
-Interactive case-study routes MAY ship under `/work/[slug]` without
-violating the page-count rule, IF AND ONLY IF all of the following hold:
+**Work section (`/work`)**: pages under `/work` MAY nest up to three levels. Each entry is in
+one of three states:
 
-- *Soft-unlisted by default*: each route is excluded from the sitemap,
-  carries `noindex` robots metadata, and is not linked from primary
-  navigation. Reach is by direct URL. The "no portfolio pages" rule above
-  governs the listed, navigable IA — an unlisted case study joins that IA
-  only through the deliberate publicizing step below. Site chrome that appears
-  on every page (for example the configuration bar's information popovers)
-  counts as navigation: it MAY name an unlisted study and MUST NOT link to it.
-- *Fully gated*: every case-study route is a shipped page for the purposes
-  of the Workflow & Quality Gates — Lighthouse 95+ in all four categories
-  on mobile and desktop, axe zero violations, CLS 0, and the manual
-  keyboard/screen-reader/visual passes all apply without exception.
-- *Recreated content, sanitized data*: all product UI shown is a
-  purpose-built recreation (never an actual proprietary screenshot), and
-  every value in it is fictional. Because these routes are unlisted and
-  noindexed — outside the public, crawlable IA — a recreation MAY carry the
-  real operator's branding (logo, product chrome) to show the work in its
-  true context. Actual proprietary screenshots, pixels, and real customer
-  data still MUST NOT be published, with one narrow exception on these
-  unlisted routes: the content owner MAY include a real artifact of their own
-  work (for example, an internal audit) when they have explicitly cleared it
-  for public release AND it carries no third-party personal data or customer
-  PII. If a study is later
-  surfaced under *Deliberate publicizing* below, its recreations MUST first be
-  re-sanitized to a fictional brand, and any owner-cleared real artifact MUST
-  be re-reviewed for the wider audience.
-- *Deliberate publicizing*: an individual case study MAY later be linked
-  and/or indexed as a per-study content decision recorded in the PR that
-  makes the change. The default for every new study remains unlisted and
-  noindexed.
+- *Draft*: not built. Its address returns 404. Anything whose copy the content owner has not
+  approved stays here.
+- *Unlisted*: built, excluded from the sitemap, `noindex`, and linked from no navigation
+  surface. Reach is by direct URL. Site chrome that appears on every page counts as
+  navigation: it MAY name an unlisted study and MUST NOT link to it.
+- *Released*: built, indexable, in the sitemap and linked. Releasing an entry is a per-entry
+  content decision recorded in the PR that makes the change, and rests on claims the content
+  owner has approved. The approval record is kept outside this public repository.
+
+All of the following hold in every state that is built:
+
+- *Fully gated*: every page is a shipped page for the Workflow & Quality Gates.
+- *Recreated content for operator work*: product UI is a purpose-built recreation, never a
+  proprietary screenshot, and every value in it is fictional. An unlisted study MAY carry the
+  operator's real branding. A released study's recreations carry no logo or product mark of
+  the operator and are labelled as recreations where they appear; the operator MAY be named in
+  the prose.
+- *Real artifacts*: the content owner MAY include a real artifact of their own work when they
+  have cleared it for release and it carries no third-party personal data or customer PII. It
+  is reviewed again before the study is released.
+- *No customer or colleague identities*: no customer data, no colleague's name, and no
+  customer's name unless the operator names that customer publicly.
 
 **Named exception — Unlisted presentation deck (`/deck/[secret]`)**: One
 slideshow presenting the intro and the unlisted case studies in a leadership
@@ -848,24 +911,24 @@ page-count rule, IF AND ONLY IF all of the following hold:
 - *Same content rules, by reference*: every slide reuses material already
   permitted on `/work/[slug]` — recreated product UI with fictional data,
   owner-cleared real artifacts, real operator branding on unlisted routes —
-  and every content rule of the unlisted-case-studies exception above applies
+  and every content rule the Work section sets for an unlisted study applies
   to the deck unchanged. The deck introduces no new proprietary material.
 - *Fully gated*: the deck is a shipped page for the Workflow & Quality Gates,
   measured as the Principle II deck exception describes (desktop profile
-  only). The *Deliberate publicizing* step does not apply — the deck is never
+  only). The Work section's release step does not apply — the deck is never
   listed or indexed.
 
 **Note — Ask Jason widget** (feature 009): the chat widget is not a page. It adds
 no route, appears in no navigation or sitemap, and does not change the
-three-page IA. It speaks as Jason only from his public writing through the chat
+listed pages. It speaks as Jason only from his public writing and the public record of his work through the chat
 API, discloses that it is an AI in its header at all times, and ships behind a
 build-time flag (`NEXT_PUBLIC_ASK_JASON`: `off`, `private`, `on`) whose `off`
 state ships no widget code, no entry point and no third-party script.
 
-Rationale: The information architecture and content rules are load-bearing
-for the positioning. Adding a portfolio page, an `/about`, or a `/contact`
-dilutes the spike and signals participation in a generic personal-site
-trend rather than the design-engineering-leader spike.
+Rationale: The information architecture and content rules are load-bearing for the
+positioning. An `/about` or a `/contact` dilutes the spike and signals a generic personal
+site. The Work section is admitted because proof one click from home is the positioning:
+every entry opens with its result, and nothing unapproved is reachable.
 
 ## Stack & Delivery Constraints
 
@@ -875,6 +938,8 @@ The shipped stack is constrained to support Principles I, II, and IV:
   changing the framework requires a constitution amendment.
 - **Hosting**: Vercel. Vercel Analytics and Speed Insights are the only
   approved analytics/RUM tools (they are non-blocking and already installed).
+  Permanent redirects from retired domains MAY be served by rules at the DNS provider. The table
+  they are built from is kept in this repository.
 - **Styling**: Sass and/or vanilla CSS with custom properties for design
   tokens is acceptable. Tailwind v4 is also acceptable. Either choice MUST
   preserve a single source of truth for color, spacing, and type tokens.
@@ -882,7 +947,7 @@ The shipped stack is constrained to support Principles I, II, and IV:
   third-party font CDNs on the critical path. Locale-specific fonts (for
   example Korean) MAY be loaded only on that locale's routes, through
   `next/font`, with `display: "optional"`.
-- **Content**: MDX for any on-site authored content. Substack RSS or a
+- **Content**: MDX or typed content modules for on-site authored content. Substack RSS or a
   manually curated list is acceptable for the Writing page.
 - **Repository**: Public on GitHub. The repo itself is part of the
   credibility surface; dependencies, configuration, and code SHOULD reward
@@ -942,20 +1007,26 @@ reference in any page's HTML or first-load scripts (`off`: anywhere in the build
 output). Scores on the core pages MUST stay within one point of the pre-widget
 run.
 
-Every localized URL of a changed page is a changed page. Gates 3, 4, 5 and 7
+Every localized URL of a changed page is a changed page. Gates 3 and 7
 run across all shipped locales and color modes; gate 3 also runs with the
-configuration bar open and with each bottom-bar tab open. The Ask Jason bundle
+configuration bar open and with each bottom-bar tab open. Gates 4 and 5 run on
+the English URL only (Principle II). The Ask Jason bundle
 check also asserts that no configuration-bar row for the widget is present in
 `off` or `private` first-load HTML.
+
+The URL lists and bands for the gates are generated from the work registry. An entry in the
+draft state is in no list. As an exception to the paragraph above, long-form studies under
+`/work/hypoth`, which share one template and differ only in prose, are gated in full in
+English; in each other locale, gates 3 and 7 run on one such study, named in the gate
+configuration. For every other page, gates 3 and 7 run in every locale.
 
 If a Lighthouse score drops below 95 on any category, the change MUST NOT
 ship. Either fix the regression or revert. Negotiating the gate downward
 is not permitted; amending the gate requires a constitution amendment.
 
-External cleanup items listed in Section 7 of the rebuild plan
-(Hypoth → `hypoth.ai` DNS, Hypoth founder framing reconciliation, outbound
-link verification, Substack tagline) MUST be resolved before the rebuilt
-homepage is shared with any targeted recruiter or peer leader.
+Known addresses on retired domains (hypoth.ai, wrenpod.com, getolllo.com) MUST answer with a
+single permanent redirect to their page on this site, confirmed by
+`scripts/check-redirects.mjs` before and after each domain is switched.
 
 ## Governance
 
@@ -992,4 +1063,4 @@ the audit.
 context, refer to `CLAUDE.md` and the active rebuild plan referenced from
 it. Those documents MUST defer to this constitution where they overlap.
 
-**Version**: 1.6.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-11
+**Version**: 2.1.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-14

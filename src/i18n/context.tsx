@@ -1,5 +1,6 @@
 "use client";
 
+import type { ClientWorkEntry } from "@/lib/work";
 import { createContext, useContext, useMemo } from "react";
 import { type Formatter, createFormatter } from "./format";
 import type { LocaleCode } from "./locales";
@@ -13,6 +14,8 @@ export interface LocaleContextValue {
   chrome: Messages["chrome"];
   config: Messages["config"];
   ask: Messages["ask"];
+  /** Built entries under /work, with the title and address in this language. */
+  work: readonly ClientWorkEntry[];
   formatter: Formatter;
 }
 
@@ -25,17 +28,19 @@ export function LocaleProvider({
   chrome,
   config,
   ask,
+  work,
   children,
 }: {
   locale: LocaleCode;
   chrome: Messages["chrome"];
   config: Messages["config"];
   ask: Messages["ask"];
+  work: readonly ClientWorkEntry[];
   children: React.ReactNode;
 }) {
   const value = useMemo(
-    () => ({ locale, chrome, config, ask, formatter: createFormatter(locale) }),
-    [locale, chrome, config, ask],
+    () => ({ locale, chrome, config, ask, work, formatter: createFormatter(locale) }),
+    [locale, chrome, config, ask, work],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

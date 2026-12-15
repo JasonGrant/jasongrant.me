@@ -1,5 +1,7 @@
 import "@/styles/globals.css";
 
+import { NotFoundProvider } from "@/components/chrome/NotFoundContext";
+import { notFoundText } from "@/components/chrome/NotFoundPage";
 import { RootShell } from "@/components/shell/RootShell";
 import { PREFIXED_LOCALE_CODES, isPrefixedLocaleCode } from "@/i18n/locales";
 import { baseMetadata } from "@/lib/metadata";
@@ -35,5 +37,9 @@ export default async function LocaleLayout({
 }: Readonly<{ children: React.ReactNode; params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   const code = isPrefixedLocaleCode(locale) ? locale : "en";
-  return <RootShell locale={code}>{children}</RootShell>;
+  return (
+    <RootShell locale={code}>
+      <NotFoundProvider text={notFoundText(code)}>{children}</NotFoundProvider>
+    </RootShell>
+  );
 }

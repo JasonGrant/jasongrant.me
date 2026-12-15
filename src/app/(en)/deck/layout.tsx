@@ -1,5 +1,7 @@
 import "@/components/work/replica/replica-tokens.css";
 import "@/components/deck/deck-global.css";
+import { petrona as petronaUpright } from "@/lib/petronaUpright";
+import classNames from "classnames";
 import type { Metadata } from "next";
 import styles from "./layout.module.css";
 
@@ -18,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function DeckLayout({ children }: { children: React.ReactNode }) {
-  return <main className={styles.main}>{children}</main>;
+  return <main className={classNames(styles.main, petronaUpright.variable)}>{children}</main>;
 }

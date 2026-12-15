@@ -1,0 +1,197 @@
+/* Blocks for pages under /work (constitution v2.0.0, "Figures, tables and galleries"). Flat:
+   one hairline, no shadows. Prose keeps the measure; a wide table or code sample scrolls
+   inside its own wrapper, so the page never scrolls sideways. */
+
+.figure {
+  margin: var(--sp-6) 0;
+}
+
+/* The charts were drawn for a light page. The plate's ground is fixed in all three themes, so
+   they read the same everywhere. */
+.plate {
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fdfcf9;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figcaption {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-meta);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.caption {
+  margin: 0 0 var(--sp-2);
+}
+
+.figureTools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-5);
+}
+
+.figureTools a {
+  flex: none;
+  padding: var(--sp-1) 0;
+}
+
+.details {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.details summary {
+  width: fit-content;
+  padding: var(--sp-1) 0;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.details summary:hover {
+  color: var(--accent);
+}
+
+.details p {
+  margin: var(--sp-2) 0 0;
+}
+
+.figcaption a,
+.gallery a:hover {
+  color: var(--accent);
+}
+
+.figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.scroller {
+  margin: var(--sp-6) 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.table th,
+.table td {
+  padding: var(--sp-3) var(--sp-5) var(--sp-3) 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.table thead th {
+  border-bottom-color: var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--ink-mute);
+}
+
+/* A short value stays on one line. A phrase wraps, so no column is pushed out of sight. */
+.table tbody td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.table tbody td[data-phrase] {
+  min-width: 15ch;
+  white-space: normal;
+}
+
+.code {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.quote {
+  margin: var(--sp-5) 0;
+  padding-left: var(--sp-5);
+  border-left: 1px solid var(--accent);
+  color: var(--ink-soft);
+}
+
+.quote p {
+  margin: 0 0 var(--sp-3);
+}
+
+.quote :last-child {
+  margin-bottom: 0;
+}
+
+.quote ul {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galleryWide {
+  display: grid;
+  gap: var(--sp-5);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery a,
+.galleryWide a {
+  display: block;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gallery a:hover,
+.galleryWide a:hover {
+  border-color: var(--accent);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--bg-elev);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

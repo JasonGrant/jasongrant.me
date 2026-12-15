@@ -17,7 +17,7 @@ Do not run `next build` while `next dev --turbopack` is running; they share `.ne
 
 ```bash
 node scripts/translate.mjs            # all locales
-node scripts/translate.mjs --only ko  # one locale
+node scripts/translate.mjs --locale ko  # one locale
 npx tsc --noEmit                      # fails on any missing or misspelled key
 ```
 

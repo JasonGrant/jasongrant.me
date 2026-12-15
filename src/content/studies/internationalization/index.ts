@@ -15,9 +15,10 @@ export const internationalizationStudy: CaseStudy = {
   title: "Internationalization at Klaviyo",
   description:
     "How a design-system initiative caught a product before it shipped broken in German, and the settings, formats, and translation flow that came out of it.",
-  listed: false,
   company: "Klaviyo",
   role: "Design Strategy, Design Lead, Hands-on Design, People Leader, Company Initiative Owner (one of three)",
+  // From the first audit. The milestones below start at the official kickoff.
+  timelineLabel: "December 2022 to October 2024",
   milestones: [
     {
       quarter: "Q4",
@@ -38,7 +39,7 @@ export const internationalizationStudy: CaseStudy = {
       label: "Cross-engineering support for the French launch",
     },
     {
-      quarter: "Q3",
+      quarter: "Q4",
       year: 2024,
       showYear: false,
       label: "Five more languages: German, Portuguese, Korean, Spanish, Italian",
@@ -59,11 +60,11 @@ export const internationalizationStudy: CaseStudy = {
       timelineDepth: 2,
       bodyDepth: [1, 3, 2],
       body: [
-        "Klaviyo went from English only to seven languages in under a year. I led the design strategy as one of the initiative’s three owners.",
+        "The work ran from a first audit in December 2022 to seven live languages in October 2024.",
         [
           "This had been an informal, ",
           { term: "i18n" },
-          " expectation inside the company for nearly two years before it became an official, funded initiative. In anticipation, the design systems team had already started aligning component work toward ",
+          " expectation inside the company before it became an official initiative in Q4 2023. In anticipation, the design systems team had already started aligning component work toward ",
           { term: "globalization" },
           ", so that whenever the initiative went official, the product wouldn't be starting from zero.",
         ],
@@ -72,26 +73,8 @@ export const internationalizationStudy: CaseStudy = {
     },
     {
       kind: "prose",
-      id: "pre-ipo-audit",
-      heading: "Pre-IPO audit",
-      image: {
-        src: "/work/pre-ipo-audit.png",
-        alt: "The Q1 2023 pre-IPO audit spreadsheet: one row per app page, with color-coded columns for design-system adoption, internationalization and RTL issues, accessibility violations, and Lighthouse performance scores.",
-        caption:
-          "The audit itself: one row per page, color-coded across design-system adoption, internationalization, accessibility, and Lighthouse performance.",
-        width: 4032,
-        height: 2138,
-      },
-      body: [
-        "In Q1 2023, ahead of the IPO, leadership wanted a clear baseline of how far along the product actually was on four fronts: performance (Lighthouse scores), design-system adoption, internationalization, and accessibility compliance.",
-        "The audit covered 175 pages of the app. The marketing and support sites were scored for accessibility only.",
-        "Internationalization was one of those four columns, and it is what set up this initiative: the audit showed how much of the product still assumed one language and one locale, and gave leadership the evidence to fund the work.",
-      ],
-    },
-    {
-      kind: "prose",
       id: "kickoff",
-      heading: "Kickoff: the audit",
+      heading: "The first audit",
       embedDemo: "language-break",
       embedDemoLinks: {
         truncation: "text-expansion-demo",
@@ -99,12 +82,25 @@ export const internationalizationStudy: CaseStudy = {
         formatting: "formatting-demo",
       },
       body: [
+        "I started with the product alone. I switched the interface to German using machine translation and tested the experience firsthand to identify where it began to break down.",
+        "The audit surfaced issues immediately. Buttons truncated mid-word. Dropdowns embedded inside sentences stranded themselves when the sentence reordered. Numbers kept US formatting regardless of locale.",
+      ],
+    },
+    {
+      kind: "prose",
+      id: "pre-ipo-audit",
+      heading: "Pre-IPO audit",
+      midFigure: {
+        figure: "audit-sheet",
+        staticDescription:
+          "A recreated audit table with ten invented pages. Each row has a share of design-system components, a count of right-to-left spacing problems, whether text was cut off in German, a count of accessibility issues and a performance score.",
+      },
+      body: [
+        "Ahead of the IPO, leadership wanted a clear baseline of how far along the product was. The audit was expanded to every public-facing surface, on four fronts: performance (Lighthouse scores), design-system adoption, internationalization, and accessibility.",
+        "It covered 175 pages of the app. The marketing and support sites were scored for accessibility only. The table below has the same shape as the real one, with invented pages and values.",
+        "I published the results as a dashboard. Internationalization was one of the four fronts, and the audit showed how much of the product still assumed one language and one locale.",
         [
-          "As soon as the initiative became official, I ran an audit of the product’s actual readiness. I switched the interface to German using machine translation and tested the experience firsthand to identify where the product began to break down.",
-        ],
-        "The audit surfaced issues immediately. Buttons truncated mid-word. Dropdowns embedded inside sentences stranded themselves when the sentence reordered. Numbers kept US formatting regardless of locale. The findings became a company-wide report, and that report became the design team’s working roadmap, a concrete set of issues to resolve rather than a list of future enhancements.",
-        [
-          "The rest of this study walks through what came out of that punch list: the guidelines the team adopted (grounded in real, published rules; try the demos below), and the settings and ",
+          "The rest of this study walks through what came out of it: the guidelines the team adopted (grounded in real, published rules; try the demos below), and the settings and ",
           { term: "translation" },
           " flow the product needed to actually act on a chosen ",
           { term: "locale" },
@@ -338,7 +334,7 @@ export const internationalizationStudy: CaseStudy = {
           { term: "locale" },
           " instead of the source string.",
         ],
-        "The response was immediate. On its Q2 2024 earnings call, Klaviyo named France its fastest-growing country in new business that quarter and credited the French-language launch.",
+        "The response was immediate. On its Q2 2024 earnings call, Klaviyo named France its fastest-growing country in new business that quarter and tied the trend to the French-language launch. SMS expanded to more countries the same quarter.",
       ],
       callout: {
         figure: "65%",
@@ -355,7 +351,7 @@ export const internationalizationStudy: CaseStudy = {
       heading: "Phase 2 Designs",
       navLabel: "Phase 2 designs",
       body: [
-        "With French proven, the work expanded on two fronts. Five more languages, German, Portuguese, Korean, Spanish, and Italian, scaled together to reach seven by Q3 2024.",
+        "With French proven, the work expanded on two fronts. Five more languages, German, Portuguese, Korean, Spanish, and Italian, scaled together to reach seven in October 2024.",
         [
           "The larger design problem was the second front: letting customers localize their own content for their own audiences, not just the app interface they worked in. The clearest case is email, where a marketer writes one campaign for a multilingual list and needs every ",
           { term: "translation" },
@@ -380,18 +376,28 @@ export const internationalizationStudy: CaseStudy = {
       //   prompted this pass.
       // - Country new business: France/Germany/Spain each >100% YoY in Q1 2025,
       //   stated on the Q1 2025 earnings call.
-      bodyDepth: [2, 1, 2],
+      // - Share outside the Americas: 30.7% in H1 2023 (IPO prospectus), 35.1% in 2025 (10-K).
+      // - The CFO's quote: prepared remarks, Q3 2024 call (2024-11-06), checked 2026-12-14.
+      bodyDepth: [2, 2, 1, 2],
       body: [
         "Internationalization shipped as a foundation, not a feature, and the results compounded from there.",
+        [
+          "Revenue outside the Americas went from about 31% of Klaviyo’s total before its IPO to 35% in 2025. In November 2024, ",
+          {
+            href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+            text: "the CFO called local languages",
+          },
+          " “an important unlock to bring more companies onto our platform.”",
+        ],
         [
           "France, Germany, and Spain each grew new business more than 100% year over year in ",
           {
             href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",
             text: "Q1 2025",
           },
-          ".",
+          ". Those results came after I left and belong to the whole company.",
         ],
-        "Seven languages were live by Q3 2024, less than a year after the product was English-only. The teams were new too: Design Systems, Content Design, and Internationalization were all built from zero across this window, alongside the Ascent design system the guidelines above live in.",
+        "Seven languages were live in October 2024. The teams were new too: Design Systems, Content Design, and Internationalization were all built from zero across this window, alongside the Ascent design system the guidelines above live in.",
       ],
       callout: {
         figure: "~42%",

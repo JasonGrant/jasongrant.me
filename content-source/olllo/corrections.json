@@ -1,0 +1,80 @@
+[
+  {
+    "id": "F10",
+    "study": "architecture-and-technology",
+    "from": "with 40+ shipped features across",
+    "to": "with 38 shipped features across"
+  },
+  {
+    "id": "F10",
+    "study": "the-honest-post-mortem",
+    "from": "40+ numbered feature branches shipped",
+    "to": "38 numbered feature branches shipped"
+  },
+  {
+    "id": "F11",
+    "study": "ai-product-craft",
+    "from": "in four months of operation: none",
+    "to": "in three months of operation: none"
+  },
+  {
+    "id": "F12",
+    "study": "ai-product-craft",
+    "from": "twelve questions across five themes in three minutes was running twenty-five questions about goals",
+    "to": "twelve questions across six themes in three minutes was running twenty-one, fourteen of them about goals"
+  },
+  {
+    "id": "F13",
+    "study": "architecture-and-technology",
+    "from": "Nine apps, twenty-one packages",
+    "to": "Nine apps, twenty packages"
+  },
+  {
+    "id": "F13",
+    "study": "architecture-and-technology",
+    "from": "Nine Apps, Twenty-One Packages",
+    "to": "Nine Apps, Twenty Packages"
+  },
+  {
+    "id": "F14",
+    "study": "culture-as-code",
+    "from": "Three slots tagged ALWAYS",
+    "to": "Four slots tagged ALWAYS"
+  },
+  {
+    "id": "F15",
+    "study": "ai-product-craft",
+    "from": "1,024 tokens, $0.010, 2× retry",
+    "to": "1,024 tokens, $0.010, 3× retry"
+  },
+  {
+    "id": "F15",
+    "study": "ai-product-craft",
+    "from": "Claude Sonnet 4.5 primary, Claude Haiku 3.5 fallback, t=0.5, 4,096 tokens, $0.100, 2× retry",
+    "to": "Claude Sonnet 4.5 primary, Gemini 2.0 Flash fallback, t=0.5, 4,096 tokens, $0.100, 3× retry"
+  },
+  {
+    "id": "F16",
+    "study": "architecture-and-technology",
+    "from": "on top of twenty-one shared packages grouped",
+    "to": "on top of twenty shared packages grouped"
+  },
+  {
+    "id": "F16",
+    "study": "architecture-and-technology",
+    "from": "operational (analytics, seo, workflow-utils, next-config-shared)",
+    "to": "operational (analytics, seo, workflow-utils)"
+  },
+  {
+    "id": "F17",
+    "study": "architecture-and-technology",
+    "from": "Claude Haiku 4.5 (fast/cheap), Claude Sonnet 4.5 (default tier), Claude Opus 4 (deep reasoning)",
+    "to": "Claude Haiku 3.5 (fast/cheap), Claude Sonnet 4.5 (default tier), Claude Opus 4.5 (deep reasoning)"
+  },
+  {
+    "id": "F18",
+    "study": "the-honest-post-mortem",
+    "from": "price ranked sixth of seven",
+    "to": "price ranked last of seven"
+  }
+]

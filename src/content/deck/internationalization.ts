@@ -37,7 +37,7 @@ export const internationalizationSection: DeckSection = {
       layout: "figure",
       figure: { kind: "embed", embed: "i18n-timeline" },
       staticDescription:
-        "Sequencing judgment: internationalization was a known future need before it was a funded cross-company initiative. A six-beat timeline: Q1 2022, Debt, removing blockers like multiple frameworks, inconsistent design-system adoption, and components not built for localization; Q4 2023, Audit, the audit and design-system i18n enablement; Q1 2024, Plan, vendor selection, frameworks, tools, and hiring; Q2 2024, Launch, cross-engineering support for the French launch; Q3 2024, Expand, five more languages (German, Portuguese, Korean, Spanish, Italian); and Q4 2024, Empower, customers localizing for their own customers. French alone first, then five languages together: proving the model once and amortizing everything learned across the batch.",
+        "Sequencing judgment: internationalization was a known future need before it was a funded cross-company initiative. A six-beat timeline: Q1 2022, Debt, removing blockers like multiple frameworks, inconsistent design-system adoption, and components not built for localization; Q4 2023, Audit, the audit and design-system i18n enablement; Q1 2024, Plan, vendor selection, frameworks, tools, and hiring; Q2 2024, Launch, cross-engineering support for the French launch; Q4 2024, Expand, five more languages (German, Portuguese, Korean, Spanish, Italian); and Q4 2024, Empower, customers localizing for their own customers. French alone first, then five languages together: proving the model once and amortizing everything learned across the batch.",
     },
     {
       template: "content",
@@ -46,23 +46,15 @@ export const internationalizationSection: DeckSection = {
       kicker: "Internationalization › The audit as change management",
       headline: "Pre-IPO audit",
       layout: "figure",
-      figure: {
-        kind: "image",
-        image: {
-          src: "/work/pre-ipo-audit.png",
-          alt: "The Q1 2023 pre-IPO audit spreadsheet: one row per app page, with color-coded columns for design-system adoption, internationalization and RTL issues, accessibility violations, and Lighthouse performance scores.",
-          width: 4032,
-          height: 2138,
-          stageFraction: 0.85,
-        },
-      },
+      figure: { kind: "embed", embed: "audit-sheet" },
+      caption: "Redrawn with invented pages and values.",
       body: [
         [
           "Scored every page on four fronts: performance, design-system adoption, internationalization, and accessibility.",
         ],
       ],
       staticDescription:
-        "Pre-IPO audit: scored every page on four fronts: performance, design-system adoption, internationalization, and accessibility. A screenshot shows the Q1 2023 audit spreadsheet, with color-coded columns for design-system adoption, internationalization and RTL issues, accessibility violations, and Lighthouse performance scores.",
+        "Pre-IPO audit: scored every page on four fronts: performance, design-system adoption, internationalization, and accessibility. A redrawn table stands in for the audit spreadsheet. It has ten invented pages, one per row, with columns for design-system adoption, right-to-left spacing, text cut off in German, accessibility, and performance.",
     },
     {
       template: "content",
@@ -188,19 +180,7 @@ export const internationalizationSection: DeckSection = {
       title: "Customer conversations",
       kicker: "Internationalization › Supporting expansion",
       headline: "Supporting expansion.",
-      layout: "text-figure",
-      figureAlign: "end",
-      figure: {
-        kind: "image",
-        image: {
-          src: "/work/ben-brophy-linkedin-post.png",
-          alt: "Ben Brophy's public LinkedIn post: 'Watching the growth of Smart Translation is thrilling — Klaviyo sent over a million translated messages every day last week.'",
-          width: 1068,
-          height: 1742,
-          stageFraction: 0.35,
-          rounded: true,
-        },
-      },
+      layout: "statement",
       body: [
         [
           "Ben (design) and Iti (PM) met directly with new French customers, and kept talking with country-success teams in France and Germany, both about how localization was landing and about those customers' own need to localize for ",
@@ -213,7 +193,7 @@ export const internationalizationSection: DeckSection = {
         "Qualitative is typically from customer champions, what PMs heard directly, and support tickets",
       ],
       staticDescription:
-        "Customer conversations: Ben, design, and Iti, PM, met directly with new French customers and kept talking with country-success teams in France and Germany, both about how localization was landing and about those customers' own need to localize for their customers. Klaviyo runs quantitative-first: Heap dashboards tracked localized-market usage against existing benchmarks, while qualitative is typically from customer champions, what PMs heard directly, and support tickets. Beside the text, right-aligned, Ben's public LinkedIn post: thrilled at Smart Translation's growth, noting Klaviyo sent over a million translated messages a day the week before.",
+        "Customer conversations: Ben, design, and Iti, PM, met directly with new French customers and kept talking with country-success teams in France and Germany, both about how localization was landing and about those customers' own need to localize for their customers. Klaviyo runs quantitative-first: Heap dashboards tracked localized-market usage against existing benchmarks, while qualitative is typically from customer champions, what PMs heard directly, and support tickets.",
     },
     {
       template: "content",

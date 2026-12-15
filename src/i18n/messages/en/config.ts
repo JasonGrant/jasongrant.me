@@ -23,7 +23,6 @@ export const config = {
     label: "Where I used this: {row}",
     public: "public",
     unlisted: "unlisted today",
-    moves: "moves here with hypoth.ai",
     whereLabel: "Where I used it",
     moreLabel: "Read more",
   },
@@ -41,26 +40,22 @@ export const config = {
     depth: {
       heading: "Telling one story at the length the reader has.",
       where: "This site. Every page opens with the result and lets you go one layer down.",
-      more: [{ kind: "unlisted", label: "Internationalization at Klaviyo" }],
+      more: [{ kind: "work", id: "internationalization" }],
     },
     theme: {
       heading: "Token architecture: one source of truth, many surfaces.",
       where:
         "Klaviyo: Ascent, roughly 1,000 design tokens. Hypoth: one design system across web and native.",
       more: [
-        {
-          kind: "link",
-          label: "Design system across web and native",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/design-system-across-web-and-native" },
+        { kind: "work", id: "ascent-design-system" },
       ],
     },
     language: {
       heading: "Designing a product to work in every language it ships in.",
       where:
-        "Klaviyo. As one of three owners, I led design strategy for the launch that took the product from English-only to seven languages in under a year, and built the Internationalization design team from zero. The list here is those seven.",
-      more: [{ kind: "unlisted", label: "Internationalization at Klaviyo" }],
+        "Klaviyo. As one of three owners, I led design strategy for the launch that took the product from English-only to seven languages, and built the Internationalization design team from zero. The list here is those seven.",
+      more: [{ kind: "work", id: "internationalization" }],
     },
     accessibility: {
       heading: "Designing for people who read, see and navigate differently.",
@@ -77,7 +72,10 @@ export const config = {
       heading: "Design systems: components, tokens and the rules between them.",
       where:
         "Klaviyo: founding PM, designer and systems architect for the Ascent Design System, roughly 1,000 tokens and 50+ new components. Hi Marley: two legacy component libraries retired onto one design system.",
-      more: [{ kind: "unlisted", label: "App Shell Evolution" }],
+      more: [
+        { kind: "work", id: "ascent-design-system" },
+        { kind: "work", id: "app-shell" },
+      ],
     },
     gates: {
       heading: "Holding engineering quality as a release rule.",
@@ -85,18 +83,13 @@ export const config = {
         "This site. A release has to score 95+ on Lighthouse for every main page and pass axe with zero violations.",
       more: [
         { kind: "link", label: "Colophon", href: "/colophon", local: true },
-        {
-          kind: "link",
-          label: "Architecture and technology",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/architecture-and-technology" },
       ],
     },
     ask: {
       heading: "Building an AI interface and controlling what it will say.",
-      where: "Hypoth. I built two AI products solo and took both to beta.",
-      more: [{ kind: "link", label: "AI product craft", href: "https://hypoth.ai/", moves: true }],
+      where: "Hypoth. I designed and engineered two AI products and took both to beta.",
+      more: [{ kind: "work", id: "olllo/ai-product-craft" }],
     },
   },
   dock: {

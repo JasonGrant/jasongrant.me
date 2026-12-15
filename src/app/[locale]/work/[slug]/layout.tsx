@@ -1,5 +1,4 @@
-import "@/components/work/replica/replica-tokens.css";
-import { StudyChrome } from "@/components/pages/StudyRoute";
+import { BriefChrome } from "@/components/pages/BriefRoute";
 import { isPrefixedLocaleCode } from "@/i18n/locales";
 import { notFound } from "next/navigation";
 
@@ -13,8 +12,8 @@ export default async function LocaleStudyLayout({
   const { locale, slug } = await params;
   if (!isPrefixedLocaleCode(locale)) notFound();
   return (
-    <StudyChrome slug={slug} locale={locale}>
+    <BriefChrome slug={slug} locale={locale}>
       {children}
-    </StudyChrome>
+    </BriefChrome>
   );
 }

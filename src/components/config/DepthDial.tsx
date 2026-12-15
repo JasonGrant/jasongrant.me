@@ -21,29 +21,41 @@ export function DepthDial() {
 
   const pathname = usePathname();
   const counts = useRef<Partial<Record<Depth, number>>>({});
+  const depth = useRef(state.depth);
+  depth.current = state.depth;
 
-  // Counting a study's words takes long enough to drop a frame, so all three counts are taken
-  // once the page is idle and a change only looks one up.
+  const show = (words: number) =>
+    setReadout(fill(config.depth.readout, { words: f.number(words), time: f.readingTime(words) }));
+
+  // Counting a study's words takes long enough to drop a frame, and at load it would hold up the
+  // moment the page starts to respond. So it waits until the page is idle: this depth first, to
+  // fill the readout, then the other two, so a change only looks one up.
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new page has new words
   useEffect(() => {
     counts.current = {};
-    const count = () => {
-      for (const d of [1, 2, 3] as Depth[]) counts.current[d] ??= wordsAtDepth(d, f);
+    let id = 0;
+    const later = (run: () => void) => {
+      id = window.requestIdleCallback
+        ? window.requestIdleCallback(run, { timeout: 2000 })
+        : window.setTimeout(run, 400);
     };
-    if (!("requestIdleCallback" in window)) {
-      const t = setTimeout(count, 600);
-      return () => clearTimeout(t);
-    }
-    const id = window.requestIdleCallback(count, { timeout: 3000 });
-    return () => window.cancelIdleCallback(id);
-  }, [pathname, f]);
+    const count = (d: Depth) => {
+      counts.current[d] ??= wordsAtDepth(d, f);
+      if (d === depth.current) show(counts.current[d] ?? 0);
+    };
+    later(() => {
+      count(depth.current);
+      later(() => ([1, 2, 3] as Depth[]).forEach(count));
+    });
+    return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id));
+  }, [pathname, f, config]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: f is stable per language
   useEffect(() => {
     applyDepth(state.depth, interacted);
+    if (!interacted && counts.current[state.depth] === undefined) return;
     counts.current[state.depth] ??= wordsAtDepth(state.depth, f);
-    const words = counts.current[state.depth] ?? 0;
-    setReadout(fill(config.depth.readout, { words: f.number(words), time: f.readingTime(words) }));
+    show(counts.current[state.depth] ?? 0);
   }, [state.depth, config, interacted, pathname]);
 
   return (

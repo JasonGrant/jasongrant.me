@@ -1,31 +1,37 @@
 import { site } from "@/content/site";
-import { getStudy, studies } from "@/content/studies";
+import { getStudy } from "@/content/studies";
+import type { StudyText } from "@/content/studies/localize";
+import { workEntries } from "@/content/work";
 import { type LocaleCode, getLocale } from "@/i18n/locales";
-import { absoluteUrl, localizedPath } from "@/i18n/paths";
+import { absoluteUrl } from "@/i18n/paths";
 import { getMessages } from "@/i18n/t";
+import { builtEntryByPath, isBuilt } from "@/lib/work";
+import { workMetadata, workSearchMetadata } from "@/lib/workMetadata";
 import type { Metadata } from "next";
 
-export function studySlugs(): { slug: string }[] {
-  return studies.map((s) => ({ slug: s.slug }));
+/** Every built short study. The two full ones have routes of their own. */
+export function briefSlugs(): { slug: string }[] {
+  return workEntries
+    .filter((e) => isBuilt(e) && e.kind === "brief")
+    .map((e) => ({ slug: e.path.slice("/work/".length) }));
 }
 
-type StudySlug = "internationalization" | "app-shell";
-
-/** Head tags for a study in one language. Unlisted studies stay noindex in every language. */
+/** Head tags for a study in one language. An unlisted study is noindex in every one. */
 export function studyMetadata(slug: string, locale: LocaleCode): Metadata {
+  const entry = builtEntryByPath(`/work/${slug}`);
+  if (entry?.kind === "brief") return workMetadata(entry.path, locale);
   const study = getStudy(slug);
-  if (!study) return {};
-  const text = getMessages(locale).studies[slug as StudySlug];
+  if (!study || !entry) return {};
+  const texts: Record<string, StudyText | undefined> = getMessages(locale).studies;
+  const text = texts[slug];
   const title = text?.title ?? study.title;
   const description = text?.description ?? study.description;
   const ogImage = `/api/og?study=${study.slug}`;
   return {
     title,
     description,
-    // Derived from `listed`, the single flip point FR-003 requires. Every study ships
-    // unlisted, so this is noindex and nofollow in every language.
-    robots: study.listed ? { index: true, follow: true } : { index: false, follow: false },
-    alternates: { canonical: localizedPath(locale, `/work/${study.slug}`) },
+    // Robots, canonical and language alternates follow the entry's state in the registry.
+    ...workSearchMetadata(entry, locale),
     openGraph: {
       title,
       description,

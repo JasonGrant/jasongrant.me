@@ -25,7 +25,6 @@ export const config = {
     label: "Wo ich das eingesetzt habe: {row}",
     public: "öffentlich",
     unlisted: "heute nicht gelistet",
-    moves: "zieht mit hypoth.ai um",
     whereLabel: "Wo ich es eingesetzt habe",
     moreLabel: "Mehr lesen",
   },
@@ -44,27 +43,23 @@ export const config = {
       heading: "Eine Geschichte in der Länge erzählen, die der Leser hat.",
       where:
         "Diese Website. Jede Seite beginnt mit dem Ergebnis und lässt Sie eine Ebene tiefer gehen.",
-      more: [{ kind: "unlisted", label: "Internationalisierung bei Klaviyo" }],
+      more: [{ kind: "work", id: "internationalization" }],
     },
     theme: {
       heading: "Token-Architektur: eine einzige Quelle der Wahrheit, viele Oberflächen.",
       where:
         "Klaviyo: Ascent, rund 1.000 Design-Tokens. Hypoth: ein Design System für Web und Native.",
       more: [
-        {
-          kind: "link",
-          label: "Design System für Web und Native",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/design-system-across-web-and-native" },
+        { kind: "work", id: "ascent-design-system" },
       ],
     },
     language: {
       heading:
         "Ein Produkt so gestalten, dass es in jeder Sprache funktioniert, in der es erscheint.",
       where:
-        "Klaviyo. Als einer von drei Verantwortlichen habe ich die Design-Strategie für den Launch geleitet, der das Produkt in unter einem Jahr von nur Englisch auf sieben Sprachen brachte, und das Design-Team für Internationalisierung von null aufgebaut. Die Liste hier sind diese sieben.",
-      more: [{ kind: "unlisted", label: "Internationalisierung bei Klaviyo" }],
+        "Klaviyo. Als einer von drei Verantwortlichen habe ich die Design-Strategie für den Launch geleitet, der das Produkt von nur Englisch auf sieben Sprachen brachte, und das Design-Team für Internationalisierung von null aufgebaut. Die Liste hier sind diese sieben.",
+      more: [{ kind: "work", id: "internationalization" }],
     },
     accessibility: {
       heading: "Gestalten für Menschen, die anders lesen, sehen und navigieren.",
@@ -81,7 +76,10 @@ export const config = {
       heading: "Design Systems: Komponenten, Tokens und die Regeln dazwischen.",
       where:
         "Klaviyo: Gründungs-PM, Designer und Systemarchitekt für das Ascent Design System, rund 1.000 Tokens und über 50 neue Komponenten. Hi Marley: zwei alte Komponentenbibliotheken auf ein Designsystem abgelöst.",
-      more: [{ kind: "unlisted", label: "App-Shell-Evolution" }],
+      more: [
+        { kind: "work", id: "ascent-design-system" },
+        { kind: "work", id: "app-shell" },
+      ],
     },
     gates: {
       heading: "Technische Qualität als Release-Regel durchsetzen.",
@@ -89,25 +87,14 @@ export const config = {
         "Diese Website. Ein Release muss auf jeder Hauptseite Lighthouse 95+ erreichen und axe ohne Verstöße bestehen.",
       more: [
         { kind: "link", label: "Kolophon", href: "/colophon", local: true },
-        {
-          kind: "link",
-          label: "Architektur und Technologie",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
+        { kind: "work", id: "olllo/architecture-and-technology" },
       ],
     },
     ask: {
       heading: "Eine KI-Oberfläche bauen und steuern, was sie sagen wird.",
-      where: "Hypoth. Ich habe zwei KI-Produkte allein gebaut und beide bis zur Beta gebracht.",
-      more: [
-        {
-          kind: "link",
-          label: "Handwerk bei KI-Produkten",
-          href: "https://hypoth.ai/",
-          moves: true,
-        },
-      ],
+      where:
+        "Hypoth. Ich habe zwei KI-Produkte gestaltet und entwickelt und beide bis zur Beta gebracht.",
+      more: [{ kind: "work", id: "olllo/ai-product-craft" }],
     },
   },
   dock: {
@@ -141,7 +128,7 @@ export const config = {
     whatIDid: "Was ich getan habe",
     modes: {
       cvd: "Farbsehen",
-      zoom: "200 % Zoom",
+      zoom: "200 % Zoom",
       contrast: "Mehr Kontrast",
       kbd: "Tastatur",
       sr: "Screenreader",

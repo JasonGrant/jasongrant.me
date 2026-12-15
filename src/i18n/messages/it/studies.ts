@@ -8,6 +8,7 @@ export const studies = {
     description:
       "Come un’iniziativa di design system ha fermato un prodotto prima che uscisse rotto in tedesco, e le impostazioni, i formati e il flusso di traduzione che ne sono nati.",
     role: "Strategia di design, Design Lead, design operativo, People Leader, responsabile di un’iniziativa aziendale (uno di tre)",
+    timelineLabel: "Dicembre 2022 – ottobre 2024",
     milestones: [
       "Avvio ufficiale e abilitazione i18n del design system",
       "Scelta del fornitore, framework, strumenti e assunzioni",
@@ -19,11 +20,11 @@ export const studies = {
       overview: {
         heading: "Panoramica",
         body: [
-          "Klaviyo è passata dal solo inglese a sette lingue in meno di un anno. Ho guidato la strategia di design come uno dei tre responsabili dell’iniziativa.",
+          "Il lavoro è andato da un primo audit, a dicembre 2022, a sette lingue attive a ottobre 2024.",
           [
-            "Per quasi due anni era stata un’aspettativa informale di ",
+            "All’inizio era un’aspettativa informale di ",
             { term: "i18n" },
-            " dentro l’azienda, prima di diventare un’iniziativa ufficiale e finanziata. In previsione, il team del design system aveva già iniziato ad allineare il lavoro sui componenti alla ",
+            " dentro l’azienda, prima di diventare un’iniziativa ufficiale nel Q4 2023. In previsione, il team del design system aveva già iniziato ad allineare il lavoro sui componenti alla ",
             { term: "globalization" },
             ", così che, quando l’iniziativa fosse diventata ufficiale, il prodotto non partisse da zero.",
           ],
@@ -33,29 +34,25 @@ export const studies = {
       "pre-ipo-audit": {
         heading: "Audit pre-IPO",
         body: [
-          "Nel Q1 2023, in vista dell’IPO, la leadership voleva una base chiara di dove fosse davvero il prodotto su quattro fronti: prestazioni (punteggi Lighthouse), adozione del design system, internazionalizzazione e conformità all’accessibilità.",
-          "L’audit ha coperto 175 pagine dell’app. I siti di marketing e di supporto sono stati valutati solo per l’accessibilità.",
-          "L’internazionalizzazione era una di quelle quattro colonne ed è ciò che ha dato il via a questa iniziativa: l’audit ha mostrato quanta parte del prodotto presupponeva ancora una sola lingua e un solo locale, e ha dato alla leadership le prove per finanziare il lavoro.",
-        ],
-        imageAlt:
-          "Il foglio di calcolo dell’audit pre-IPO del Q1 2023: una riga per ogni pagina dell’app, con colonne colorate per adozione del design system, internazionalizzazione e problemi RTL, violazioni di accessibilità e punteggi di prestazioni Lighthouse.",
-        imageCaption:
-          "L’audit stesso: una riga per pagina, con colori per adozione del design system, internazionalizzazione, accessibilità e prestazioni Lighthouse.",
-      },
-      kickoff: {
-        heading: "Avvio: l’audit",
-        body: [
+          "In vista dell’IPO, la leadership voleva una base chiara di dove fosse il prodotto. L’audit è stato esteso a tutte le superfici pubbliche, su quattro fronti: prestazioni (punteggi Lighthouse), adozione del design system, internazionalizzazione e accessibilità.",
+          "Ha coperto 175 pagine dell’app. I siti di marketing e di supporto sono stati valutati solo per l’accessibilità. La tabella qui sotto ha la stessa forma di quella reale, con pagine e valori inventati.",
+          "Ho pubblicato i risultati in una dashboard. L’internazionalizzazione era uno dei quattro fronti, e l’audit ha mostrato quanta parte del prodotto presupponeva ancora una sola lingua e un solo locale.",
           [
-            "Appena l’iniziativa è diventata ufficiale, ho fatto un audit dello stato reale del prodotto. Ho portato l’interfaccia in tedesco con la traduzione automatica e ho provato l’esperienza in prima persona per capire dove il prodotto iniziava a rompersi.",
-          ],
-          "L’audit ha portato subito a galla i problemi. Pulsanti troncati a metà parola. Menu a tendina inseriti nelle frasi rimasti isolati quando la frase cambiava ordine. Numeri che mantenevano il formato statunitense a prescindere dal locale. I risultati sono diventati un rapporto per tutta l’azienda, e quel rapporto è diventato la tabella di marcia del team di design: un elenco concreto di problemi da risolvere, non un elenco di miglioramenti futuri.",
-          [
-            "Il resto di questo studio racconta che cosa è uscito da quell’elenco: le linee guida adottate dal team (basate su regole reali e pubblicate; provate le demo qui sotto), e le impostazioni e il flusso di ",
+            "Il resto di questo studio racconta che cosa ne è uscito: le linee guida adottate dal team (basate su regole reali e pubblicate; provate le demo qui sotto), e le impostazioni e il flusso di ",
             { term: "translation" },
             " di cui il prodotto aveva bisogno per agire davvero su un ",
             { term: "locale" },
             " scelto.",
           ],
+        ],
+        midFigure:
+          "Una tabella di audit ricreata con dieci pagine inventate. Ogni riga mostra la quota di componenti del design system, il numero di problemi di spaziatura da destra a sinistra, se il testo tedesco veniva tagliato, il numero di problemi di accessibilità e un punteggio di prestazioni.",
+      },
+      kickoff: {
+        heading: "Il primo audit",
+        body: [
+          "Ho iniziato solo dal prodotto. Ho portato l’interfaccia in tedesco con la traduzione automatica e ho provato l’esperienza in prima persona per capire dove iniziava a rompersi.",
+          "L’audit ha portato subito a galla i problemi. Pulsanti troncati a metà parola. Menu a tendina inseriti nelle frasi rimasti isolati quando la frase cambiava ordine. Numeri che mantenevano il formato statunitense a prescindere dal locale.",
         ],
       },
       "text-expansion-demo": {
@@ -198,7 +195,7 @@ export const studies = {
             { term: "locale" },
             " invece della stringa di partenza.",
           ],
-          "La risposta è stata immediata. Nella conference call sui risultati del Q2 2024, Klaviyo ha indicato la Francia come il paese in più rapida crescita per nuovo business in quel trimestre, attribuendo il merito al lancio in francese.",
+          "La risposta è stata immediata. Nella conference call sui risultati del Q2 2024, Klaviyo ha indicato la Francia come il paese in più rapida crescita per nuovo business in quel trimestre, collegando la tendenza al lancio in francese. Nello stesso trimestre gli SMS sono arrivati in altri paesi.",
         ],
         calloutFigure: "65%",
         calloutText:
@@ -209,7 +206,7 @@ export const studies = {
         heading: "Design della fase 2",
         navLabel: "Design della fase 2",
         body: [
-          "Con il francese dimostrato, il lavoro si è esteso su due fronti. Altre cinque lingue, tedesco, portoghese, coreano, spagnolo e italiano, sono arrivate insieme, per un totale di sette entro il Q3 2024.",
+          "Con il francese dimostrato, il lavoro si è esteso su due fronti. Altre cinque lingue, tedesco, portoghese, coreano, spagnolo e italiano, sono arrivate insieme, per un totale di sette a ottobre 2024.",
           [
             "Il problema di design più grande era il secondo fronte: permettere ai clienti di localizzare i propri contenuti per il proprio pubblico, non solo l’interfaccia dell’app in cui lavoravano. Il caso più chiaro è l’email, dove un marketer scrive una campagna per una lista multilingue e ha bisogno che ogni ",
             { term: "translation" },
@@ -226,14 +223,22 @@ export const studies = {
         body: [
           "L’internazionalizzazione è uscita come fondamenta, non come funzione, e i risultati si sono composti da lì.",
           [
+            "I ricavi fuori dalle Americhe sono passati da circa il 31% del totale di Klaviyo prima della quotazione al 35% nel 2025. A novembre 2024 ",
+            {
+              href: "https://www.fool.com/earnings/call-transcripts/2024/11/07/klaviyo-kvyo-q3-2024-earnings-call-transcript/",
+              text: "la CFO ha definito le lingue locali",
+            },
+            " «una leva importante per portare più aziende sulla nostra piattaforma».",
+          ],
+          [
             "Francia, Germania e Spagna hanno fatto crescere il nuovo business di oltre il 100% su base annua nel ",
             {
               href: "https://finance.yahoo.com/news/klaviyo-inc-kvyo-q1-2025-072159084.html",
               text: "Q1 2025",
             },
-            ".",
+            ". Questi risultati sono arrivati dopo la mia uscita e appartengono all’intera azienda.",
           ],
-          "Sette lingue erano attive entro il Q3 2024, a meno di un anno da quando il prodotto era solo in inglese. Anche i team erano nuovi: Design Systems, Content Design e Internazionalizzazione sono stati costruiti da zero in questo arco di tempo, insieme al design system Ascent in cui vivono le linee guida di cui sopra.",
+          "Sette lingue erano attive a ottobre 2024. Anche i team erano nuovi: Design Systems, Content Design e Internazionalizzazione sono stati costruiti da zero in questo arco di tempo, insieme al design system Ascent in cui vivono le linee guida di cui sopra.",
         ],
         calloutFigure: "~42%",
         calloutText:
@@ -258,7 +263,7 @@ export const studies = {
       overview: {
         heading: "Panoramica",
         body: [
-          "Il pannello accanto a ogni sinistro era un accordion, e ogni nuova funzione toglieva spazio ai dettagli del sinistro stesso. Ho ridisegnato la shell applicativa perché una sola piattaforma potesse accogliere agenti AI, workflow e partner.",
+          "Il pannello accanto a ogni sinistro era un accordion, e ogni nuova funzione toglieva spazio ai dettagli del sinistro stesso. Ho ridisegnato la shell applicativa perché una sola piattaforma potesse accogliere agenti IA, workflow e partner.",
           "Il motivo del cambiamento non era estetico. La vecchia shell limitava quanto il prodotto potesse crescere.",
           "Ho progettato e specificato la shell, costruito un prototipo in codice dell’intero sistema e pianificato il rilascio e la misurazione. Team di ingegneria separati l’hanno realizzata.",
         ],
@@ -277,14 +282,14 @@ export const studies = {
       "shell-before": {
         caption: "La shell a inizio 2025, schermate reali da un account demo interno.",
         staticDescription:
-          "Cinque schermate reali della shell applicativa di Hi Marley com’era a inizio 2025, scorribili con i controlli Indietro/Avanti: la posta in arrivo e la scheda Dettagli; la scheda Dettagli in modalità modifica; la scheda Gestisci, con partecipanti e visibilità della pratica; la sezione Media, con un singolo messaggio vocale con trascrizione AI; e la finestra Crea pratica, che si apre come dialogo sull’intera shell. In tutte e cinque, il pannello destro offre solo due schede, Dettagli e Gestisci, con ogni altro tipo di informazione in competizione per lo stesso spazio.",
+          "Cinque schermate reali della shell applicativa di Hi Marley com’era a inizio 2025, scorribili con i controlli Indietro/Avanti: la posta in arrivo e la scheda Dettagli; la scheda Dettagli in modalità modifica; la scheda Gestisci, con partecipanti e visibilità della pratica; la sezione Media, con un singolo messaggio vocale con trascrizione IA; e la finestra Crea pratica, che si apre come dialogo sull’intera shell. In tutte e cinque, il pannello destro offre solo due schede, Dettagli e Gestisci, con ogni altro tipo di informazione in competizione per lo stesso spazio.",
       },
       problem: {
         heading: "Il problema: il limite dell’accordion",
         body: [
           [
             "Il pannello destro della posta in arrivo usava un accordion. Ogni nuova capacità voluta dalla piattaforma ",
-            { em: "(assistenti AI, integrazioni con partner, workflow, funzioni enterprise)" },
+            { em: "(assistenti IA, integrazioni con partner, workflow, funzioni enterprise)" },
             " avrebbe richiesto un’altra sezione dell’accordion, e ogni aggiunta sottraeva spazio verticale ai dati. Sugli schermi più piccoli le intestazioni potevano riempire il pannello senza lasciare nulla ai dati, senza alcuna alternativa.",
           ],
           "L’accordion era l’esigenza principale, ma anche la shell aveva accumulato debito. Lo spazio riservato in alto e a sinistra di ogni pagina era in gran parte inutilizzato.",
@@ -349,9 +354,12 @@ export const studies = {
         heading: "Risultato",
         body: [
           "La navigazione passa da circa il 10% della pagina al 2,5% quando è compressa. La nuova shell viene rilasciata a tutti gli assicuratori a gennaio 2027, con un interruttore che gli amministratori di ogni assicuratore possono riportare indietro.",
-          "La shell non è mai stata un obiettivo in sé: era ciò che stava tra la piattaforma e l’espansione: agenti AI, workflow, partner di rete. Nessuno di questi stava dentro un accordion.",
+          "La shell non è mai stata un obiettivo in sé: era ciò che stava tra la piattaforma e l’espansione: agenti IA, workflow, partner di rete. Nessuno di questi stava dentro un accordion.",
           "L’asticella per il rilascio è volutamente difensiva: nessuna diminuzione della velocità o del successo delle attività per gli utenti esistenti durante la transizione.",
           "Quell’asticella è un obiettivo, non ancora un risultato. I dati prima e dopo arriveranno dal rilascio stesso.",
+          "Il primo passo ha già dei risultati. Un anno dopo il lancio delle nuove impostazioni, altri ingegneri avevano costruito due terzi delle pagine delle impostazioni sullo stesso framework. Spostare la posta in arrivo sulla nuova libreria di componenti ha ridotto il download all’avvio dell’app da 449 KB a 335 KB, compressi.",
+          "Eliminare le vecchie librerie e il vecchio codice delle impostazioni ha tolto circa 250 KB di codice compresso, più di un decimo del codice dell’app. Faceva parte di un’accelerazione più ampia: il download all’avvio è sceso da 4,0 MB a 0,6 MB tra maggio 2025 e dicembre 2026. Le modifiche a font e librerie di componenti valgono circa 1,6 MB di quel calo, e il lavoro dell’ingegneria sui tempi di caricamento la maggior parte del resto.",
+          "Nel test Lighthouse del team di luglio 2025, il contenuto principale della posta in arrivo si è caricato in 1,9 secondi, contro 5,4. Il risultato viene dal progetto dell’ingegneria sui tempi di caricamento, che comprendeva lo snellimento della vecchia libreria di componenti.",
         ],
       },
     },

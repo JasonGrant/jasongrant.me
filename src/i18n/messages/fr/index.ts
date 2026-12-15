@@ -2,8 +2,10 @@ import type { Messages } from "../en";
 import { ask } from "./ask";
 import { chrome } from "./chrome";
 import { config } from "./config";
+import { longform } from "./longform";
 import { colophon, experience, home, meta, site, work, writing, writingPage } from "./pages";
 import { glossary, studies, study } from "./studies";
+import { workSection } from "./work";
 
 export const messages = {
   chrome,
@@ -14,6 +16,8 @@ export const messages = {
   meta,
   home,
   work,
+  workSection,
+  longform,
   writing,
   experience,
   writingPage,

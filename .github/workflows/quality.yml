@@ -21,9 +21,10 @@ jobs:
       fail-fast: false
       matrix:
         preset: [mobile, desktop]
-        # English runs the committed URL list (listed pages, studies, the deck); each other
-        # language runs its six URLs, so 42 localized URLs are scored per preset (feature 010).
-        locale: [en, fr, de, es, pt, it, ko]
+        # The pages and the score each must reach come from the work registry
+        # (scripts/gate-urls.mjs), plus the deck on desktop. English only, by Jason's decision of
+        # 2026-12-14 (constitution v2.1.0). axe below still runs in every language.
+        locale: [en]
     steps:
       - uses: actions/checkout@v4
 
@@ -47,26 +48,16 @@ jobs:
 
       - name: Run Lighthouse CI (${{ matrix.preset }}, ${{ matrix.locale }})
         run: |
-          if [ "${{ matrix.locale }}" = "en" ]; then
-            npx --yes @lhci/cli@0.14.x autorun --config=./lighthouserc.${{ matrix.preset }}.json
-          else
-            L=${{ matrix.locale }}
-            npx --yes @lhci/cli@0.14.x autorun --config=./lighthouserc.${{ matrix.preset }}.json \
-              --collect.url=http://localhost:3000/$L \
-              --collect.url=http://localhost:3000/$L/experience \
-              --collect.url=http://localhost:3000/$L/writing \
-              --collect.url=http://localhost:3000/$L/colophon \
-              --collect.url=http://localhost:3000/$L/work/internationalization \
-              --collect.url=http://localhost:3000/$L/work/app-shell
-          fi
+          node scripts/gate-urls.mjs --preset ${{ matrix.preset }} --locale ${{ matrix.locale }} > lighthouserc.generated.json
+          npx --yes @lhci/cli@0.14.x autorun --config=./lighthouserc.generated.json
 
   axe:
     name: axe-core WCAG 2.1 AA (${{ matrix.locale }})
     strategy:
       fail-fast: false
       matrix:
-        # 882 scans in all: 7 languages x 6 pages x 3 themes x 7 states (full depth, bar closed, open and
-        # each of the four tabs). English also runs the deck and the Ask Jason states.
+        # Every page in the gate list x 3 themes x 7 states (full depth, bar closed, open and each
+        # of the four tabs). English also runs the deck and the Ask Jason states.
         locale: [en, fr, de, es, pt, it, ko]
     # Pinned: ubuntu-latest became Ubuntu 26.04 in October 2026 and Playwright
     # 1.60 cannot install Chromium's dependencies there. 24.04 keeps the
@@ -106,6 +97,51 @@ jobs:
 
       - name: Run axe-core via Playwright against all routes
         run: node scripts/axe-check.mjs --locale ${{ matrix.locale }}
+
+  # Content and navigation agree with the work registry, moved studies say what their sources say,
+  # and nothing in the header overlaps at any width (feature 011, contracts/gates.md).
+  work-checks:
+    name: Work registry, content and header
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          DECK_SLUG: ci
+          NEXT_PUBLIC_ASK_JASON: "on"
+          NEXT_PUBLIC_ASK_JASON_API: standin
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+
+      - run: node scripts/check-work-registry.mjs
+
+      - run: node scripts/check-longform.mjs --build
+
+      - run: node scripts/check-translations.mjs --quiet
+
+      - name: Redirect files match their table
+        run: node redirects/build.mjs && git diff --exit-code redirects/
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start Next.js
+        run: |
+          npm run start > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://localhost:3000; then echo "ready"; exit 0; fi
+            sleep 1
+          done
+          echo "server failed to start"; cat server.log; exit 1
+
+      - run: node scripts/check-header.mjs
 
   # Proves the Ask Jason build flag: with it off the build carries no widget code, no
   # entry bar and no Turnstile reference; in private mode the public page and its first-load

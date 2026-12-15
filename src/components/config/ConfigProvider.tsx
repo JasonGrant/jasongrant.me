@@ -5,6 +5,7 @@ import type { LocaleCode } from "@/i18n/locales";
 import { localizedPath, splitLocalePath } from "@/i18n/paths";
 import { useRouter } from "next/navigation";
 import {
+  type RefObject,
   createContext,
   useContext,
   useEffect,
@@ -213,6 +214,8 @@ function reducer(s: ConfigState, a: Action): ConfigState {
 
 export interface ConfigApi {
   state: ConfigState;
+  /** The header's Configure button. Focus returns to it when the bar closes. */
+  configureRef: RefObject<HTMLButtonElement | null>;
   setDepth: (d: Depth) => void;
   setTheme: (t: Theme) => void;
   setLang: (on: boolean) => void;
@@ -346,7 +349,9 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
     if (window.matchMedia("(max-width: 767px)").matches) dispatch({ type: "min", min: true });
   }, [state.chatOpen]);
 
-  const actions = useMemo<Omit<ConfigApi, "state" | "nextLocale" | "resumed">>(() => {
+  const actions = useMemo<
+    Omit<ConfigApi, "state" | "nextLocale" | "resumed" | "configureRef">
+  >(() => {
     // The same route in another language, in place: the page keeps its scroll position.
     const goTo = (code: LocaleCode) => {
       const { path } = splitLocalePath(window.location.pathname);
@@ -409,9 +414,10 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
     };
   }, [locale, router]);
 
+  const configureRef = useRef<HTMLButtonElement | null>(null);
   const nextLocale = switching ? target : null;
   const value = useMemo<ConfigApi>(
-    () => ({ ...actions, state, nextLocale, resumed }),
+    () => ({ ...actions, state, nextLocale, resumed, configureRef }),
     [actions, state, nextLocale, resumed],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

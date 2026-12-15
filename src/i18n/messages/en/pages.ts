@@ -6,7 +6,7 @@ import type { Formatter } from "../../format";
 
 export const site = {
   jobTitle: "Director, Product Design & Operations",
-  bio: "Jason Grant is a design engineering leader: a senior product design leader who ships production code. He leads product design at Hi Marley and founded Hypoth, a studio for AI products. Previously led design teams at Klaviyo and Vertex Pharmaceuticals, where he built design teams from zero.",
+  bio: "Jason Grant is a design engineering leader: a senior product design leader who ships production code. He leads product design at Hi Marley and founded Hypoth, a studio where he built two AI products. Previously led design teams at Klaviyo and Vertex Pharmaceuticals, where he built design teams from zero.",
   siteTitle: "jasongrant.me",
   expertise: [
     "Design engineering",
@@ -26,9 +26,9 @@ export const meta = {
     title: "Jason Grant — design leader who ships production code",
     description: site.bio,
     ogDescription:
-      "Director, Product Design & Operations at Hi Marley. Founder of Hypoth, an AI products studio. Writing Designing Forward on Substack.",
+      "Director, Product Design & Operations at Hi Marley. Founder of Hypoth, a studio where he built two AI products. Writing Designing Forward on Substack.",
     twitterDescription:
-      "Director, Product Design & Operations at Hi Marley. Founder of Hypoth, an AI products studio.",
+      "Director, Product Design & Operations at Hi Marley. Founder of Hypoth, a studio where he built two AI products.",
   },
   experience: {
     title: "Experience",
@@ -60,21 +60,20 @@ export const home = {
   // [Skim, + Read, + Everything]
   headline: [
     "I’m a design leader who <em>ships production code</em><dot>.</dot>",
-    "I lead design at Hi Marley and founded <em>Hypoth</em><dot>,</dot> an AI products studio.",
+    "I lead design at Hi Marley and founded <em>Hypoth</em><dot>,</dot> where I built two AI products.",
     "I’ve built design teams at three companies, and I still do the work.",
   ],
   context: [
     "I set the direction, lead the team, and build the product alongside engineering.",
     "At <marley>Hi Marley</marley> I’m rebuilding an insurance claims platform in stages and designing how adjusters work with AI agents. Before that I led design teams at <klaviyo>Klaviyo</klaviyo>, where the design org grew from 12 to 80, and at <vertex>Vertex</vertex>, where I was the first UX hire.",
-    "I’ve managed designers since 2015, with up to 15 direct reports. Outside work I run <hypoth>Hypoth</hypoth>, where I write the question first and ship small: one app is in beta, and I closed another with a public post-mortem.",
+    "I’ve managed designers since 2015, with up to 15 direct reports. From 2025 to 2026 I ran <hypoth>Hypoth</hypoth>, where I wrote the question first and shipped small. I took two AI products to beta, closed both, and published what the first one taught.",
   ],
   // Depth of each line: NOW_DEPTH in NowBlock.tsx.
   now: [
     "leading design @ <hi-marley>Hi Marley</hi-marley>",
-    "building <wren>Wren</wren> @ Hypoth",
     "writing <substack>Designing Forward</substack> on Substack",
+    "closed <hypoth>Hypoth</hypoth>; the <olllo>Olllo</olllo> case studies now live here",
     "getting a new application shell ready for every carrier in January 2027",
-    "closed <olllo>Olllo</olllo> and published why",
   ],
   updated: (f: Formatter) => `Updated ${f.monthYear(2026, 12)}`,
   workHeading: "Selected work",
@@ -98,24 +97,26 @@ export const work = {
       results: [
         (f: Formatter) =>
           `Redesigned the application shell so one platform can take on AI agents, workflows and partners. Navigation goes from ${f.percent(0.1)} of the page to ${f.percent(0.025, 1)} when collapsed. It rolls out to all carriers in January 2027, with a switch each carrier can turn back.`,
-        "Designed AI that adjusters stay accountable for: delegation from the claim’s thread, a one-click interrupt, and hand-back of the cases that need a person.",
-        "Led the retirement of two legacy component libraries onto one design system, and wrote much of the code.",
-        "Rebuilt settings with deep links, search and reusable page components, and built most of it myself. It reached every customer in November 2025.",
+        "Designed how adjusters work with AI agents, in first-pass designs: starting an agent from the claim’s thread, an Interrupt button that stops it, and alerts for the cases that need a person.",
+        "Led the retirement of two legacy component libraries onto one design system, and wrote much of the code. Moving the inbox over cut the app’s startup download by a quarter.",
+        "Rebuilt settings with deep links, search and reusable page components, and built a significant amount of it myself. It reached every customer in November 2025. A year later, other engineers had built two-thirds of its pages on the same framework.",
         "Moved design from static mockups to a coded prototype: explore in Figma, decide in the prototype, finish proven patterns in production code.",
-        "Built a year-out vision prototype for the 2025 customer forum, reused in 12+ sales presentations and contributing to three new customers.",
-        "Grew design from one designer to three, with a five-level design technologist ladder.",
+        "Built the vision prototype for the 2025 customer forum, reused in 12+ sales presentations and contributing to three new customers.",
+        "Own one of the company’s product OKRs, on how well supervisors can do their work in the product.",
+        "Grew the design team from two people to three, with a five-level design technologist ladder.",
       ],
     },
     hypoth: {
       role: "Founder",
       stage: "",
-      skim: "A studio for AI products.",
-      read: "Each one starts with a question I can’t stop thinking about, written down before any code, then ships small to test it.",
+      skim: "A studio for AI products, 2025 to 2026.",
+      read: "Each one started with a question I couldn’t stop thinking about, written down before any code, then shipped small to test it.",
       results: [
-        "Every product is specified first, then built with AI and checked against the spec.",
-        "Wren’s episodes come from a multi-agent pipeline and are checked by an AI judge before anyone hears them.",
-        "A third experiment, a Mac app about the terminal, is in early development.",
-        "Closed Olllo in May 2026 and published why: people described the problem clearly and didn’t show up to do the work.",
+        "Every product was specified first, then built with AI and checked against the spec.",
+        "Wren’s scripts came from a pipeline of AI agents, and a benchmark I built scored them on tone, faithfulness and stock phrases.",
+        "Decided to stop Olllo in March 2026, closed it that May, and published why: people described the problem clearly and didn’t show up to do the work.",
+        "Closed Wren in December 2026 because the numbers didn’t work, shut down its services and deleted its data.",
+        "Built a third, a Mac app about the terminal, to a prototype and stopped when Claude Code made it redundant.",
       ],
     },
     klaviyo: {
@@ -124,31 +125,30 @@ export const work = {
       skim: (f: Formatter) =>
         `Built three design teams from zero, then held design quality authority for an ${f.number(80)}-person design org.`,
       read: (f: Formatter) =>
-        `Hired ${f.number(16)} designers and ${f.number(2)} managers into Design Systems, Content Design and Internationalization while the org grew from ${f.number(12)} to ${f.number(80)}. After the VP of Design left, I made the final call on more than ${f.number(160)} design reviews in six months.`,
+        `Hired ${f.number(16)} designers and ${f.number(2)} managers into Design Systems, Content Design and Internationalization while the org grew from ${f.number(12)} to ${f.number(80)}. I made the final call on more than ${f.number(160)} design reviews in the second half of ${f.number(2024, { useGrouping: false })}.`,
       results: [
         (f: Formatter) =>
           `Founding product manager, designer and architect of the Ascent design system: about ${f.number(1000)} tokens, ${f.number(50)}+ new components, and ${f.percent(0.81)} of about ${f.number(2700)} legacy form components replaced.`,
         (f: Formatter) =>
-          `Led design strategy for internationalization as one of three owners. French shipped in ${f.quarter(2, 2024)}, and France became the fastest-growing country for new business, up more than ${f.percent(0.65)} in a quarter. Five more languages followed by ${f.quarter(3, 2024)}.`,
+          `Led design strategy for internationalization as one of three owners. French shipped in ${f.quarter(2, 2024)}, and France became the fastest-growing country for new business, up more than ${f.percent(0.65)} in a quarter. Five more languages followed in ${f.monthYear(2024, 10, "long")}.`,
         (f: Formatter) =>
           `As PM and designer of the free-to-paid experiments, lifted ${f.number(7)}-day conversion for new accounts by ${f.percent(0.14)} with one variant, and pulled another after two weeks when activation fell.`,
         (f: Formatter) =>
-          `My org’s engagement score rose from ${f.percent(0.83)} to ${f.percent(0.92)}, ${f.number(22)} points above the company average.`,
+          `My org’s engagement score rose from ${f.percent(0.83)} in ${f.number(2023, { useGrouping: false })} to ${f.percent(0.92)} in fall ${f.number(2024, { useGrouping: false })}, ${f.number(22)} points above the company average. Five or six people answered each question.`,
         (f: Formatter) =>
           `Rewrote the career ladder, ${f.number(22)} skills across five levels, and the promotion guidance the design leadership team used to calibrate.`,
         "Built the Ascent documentation site myself: a first version in one week, the full site in two.",
       ],
     },
     vertex: {
-      role: "Head of Design",
+      role: "Associate Director, UI/UX",
       stage: "Pharma · Public",
       skim: "First UX hire. Built the Experience Design team from zero.",
-      read: "Founded VIA, the company’s first design system, on web components, so one source served both Angular and Vue apps. Worked with IT and research leadership to consolidate tools across biology, chemistry and clinical work.",
+      read: "Founded VIA, a design system built on web components, so one source served both Angular and Vue apps. Worked with IT and research leadership to consolidate tools across biology, chemistry and clinical work.",
       results: [
         (f: Formatter) =>
           `Ran design as an in-house service: ${f.number(38)} services in six categories, a usability-testing standard, and more than ${f.number(100)} projects by early 2021.`,
-        (f: Formatter) =>
-          `Led the research behind a new high-throughput screening platform, with ${f.number(20)} people interviewed at three sites and a week shadowing scientists in their lab, then designed the app.`,
+        "Led the research behind a new high-throughput screening platform, including a week shadowing scientists in their lab, then designed the app.",
         "Ran a human-centered design forum open to every employee.",
       ],
     },
@@ -156,9 +156,8 @@ export const work = {
   present: "present",
   experiments: {
     wren: {
-      stage: "in beta",
-      description:
-        "Turns the articles you save into narrated episodes, on iOS, Android and CarPlay.",
+      stage: "closed",
+      description: "Turned the articles you saved into narrated episodes.",
     },
     olllo: {
       stage: "closed",
@@ -234,7 +233,7 @@ export const writingPage = {
 export const colophon = {
   title: "Colophon",
   p1: "I designed this site and build it with Claude Code. It runs on Next.js 15 (App Router) and React 19, with plain CSS modules and CSS custom properties. No design-system library, no CSS-in-JS, no build step beyond Next.js itself. Hosted on <vercel>Vercel</vercel>.",
-  p2: "Three typefaces, served via <code>next/font/google</code> with the Latin subset only. <petrona>Petrona</petrona> carries display italic; body and UI use <funnel>Funnel Sans</funnel>; metadata and small labels use <dmmono>DM Mono</dmmono>.",
+  p2: "Three typefaces, served via <code>next/font/local</code> with the Latin subset only. <petrona>Petrona</petrona> carries display italic; body and UI use <funnel>Funnel Sans</funnel>; metadata and small labels use <dmmono>DM Mono</dmmono>.",
   p3: "Source on <github>GitHub</github>. View source on any page for the build-credit comment at the top of <codehead>head</codehead>.",
   framework: "Framework",
   frameworkValue: "Next.js 15 · React 19 · TypeScript 5.8",

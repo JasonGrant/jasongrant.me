@@ -1,9 +1,9 @@
-import { StudyRoute } from "@/components/pages/StudyRoute";
-import { studyMetadata, studySlugs } from "@/lib/studyMetadata";
+import { BriefRoute } from "@/components/pages/BriefRoute";
+import { briefSlugs, studyMetadata } from "@/lib/studyMetadata";
 import type { Metadata } from "next";
 
 export function generateStaticParams() {
-  return studySlugs();
+  return briefSlugs();
 }
 
 export async function generateMetadata({
@@ -15,5 +15,5 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  return <StudyRoute slug={slug} locale="ko" />;
+  return <BriefRoute slug={slug} locale="ko" />;
 }

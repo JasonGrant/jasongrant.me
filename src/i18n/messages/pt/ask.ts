@@ -67,6 +67,8 @@ const translated = {
   conversation: "Conversa",
   jumpToLatest: "Ir para a mais recente",
   didntSend: "Não enviada",
+  from: "De",
+  opensInNewTab: "(abre em nova aba)",
   sources: "Fontes desta resposta",
   announce: {
     verificationNeeded: "Verificação necessária",

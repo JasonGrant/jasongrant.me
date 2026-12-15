@@ -23,6 +23,15 @@
   overflow-wrap: break-word;
 }
 
+.lede {
+  max-width: var(--measure, 64ch);
+  margin: 0 0 var(--sp-4);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
 .metaRows {
   display: grid;
   grid-template-columns: 100px 1fr;

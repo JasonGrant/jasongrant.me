@@ -8,7 +8,7 @@ export const site = {
   // Citable third-person summary used in JSON-LD Person.description and as the
   // default page meta description. Kept tight (one short paragraph) so an LLM
   // can lift it verbatim per GEO research.
-  bio: "Jason Grant is a design engineering leader: a senior product design leader who ships production code. He leads product design at Hi Marley and founded Hypoth, a studio for AI products. Previously led design teams at Klaviyo and Vertex Pharmaceuticals, where he built design organizations from zero.",
+  bio: "Jason Grant is a design engineering leader: a senior product design leader who ships production code. He leads product design at Hi Marley and founded Hypoth, a studio where he built two AI products. Previously led design teams at Klaviyo and Vertex Pharmaceuticals, where he built design teams from zero.",
 
   jobTitle: "Director, Product Design & Operations",
 
@@ -29,7 +29,7 @@ export const site = {
   // Companies referenced in structured data.
   org: {
     himarley: { name: "Hi Marley", url: "https://www.himarley.com/" },
-    hypoth: { name: "Hypoth", url: "https://hypoth.ai/" },
+    hypoth: { name: "Hypoth", url: "https://jasongrant.me/work/hypoth" },
     klaviyo: { name: "Klaviyo", url: "https://www.klaviyo.com/" },
     vertex: { name: "Vertex Pharmaceuticals", url: "https://www.vrtx.com/" },
   },

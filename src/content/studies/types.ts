@@ -223,7 +223,10 @@ export type AppShellFigureId =
   | "risk-tiers"; // high / medium / low positional-memory illustration (beat 4)
 
 /** Widen this union as future studies add figures. */
-export type FigureId = AppShellFigureId;
+export type FigureId =
+  | AppShellFigureId
+  /** Internationalization study: ten invented rows in the shape of the real audit. */
+  | "audit-sheet";
 
 export interface FigureBlock {
   kind: "figure";
@@ -258,8 +261,6 @@ export interface CaseStudy {
   slug: string;
   title: string;
   description: string;
-  /** Always false at ship (FR-002). The single flip point for FR-003. */
-  listed: boolean;
   company: string;
   role: string;
   /** Optional override for the meta row's Timeline value; defaults to the
