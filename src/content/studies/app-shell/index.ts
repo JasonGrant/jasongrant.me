@@ -8,7 +8,7 @@ import type { CaseStudy } from "../types";
 // this public repository. All product UI on the page is recreated with
 // fictional, sanitized data (Northwind Mutual, Ironline Auto Auctions, invented
 // people); no real screenshot, partner name, staff name, URL, or version ships.
-// The first-step results in Outcome (settings pages, startup download, code removed) come
+// The first-step results in Outcome (settings pages, startup download, code removed, load time) come
 // from his impact reports of December 14, 2026, kept in the same private storage.
 // Hi Marley's own branding is permitted here under the unlisted-case-studies
 // exception. The change-aversion citations are public.
@@ -182,8 +182,9 @@ export const appShellStudy: CaseStudy = {
         "That bar is a target, not yet a result. The before-and-after data will come from the rollout itself.",
         "The first step already has results. A year after the new settings launched, other engineers had built two-thirds of the settings pages on the same framework. Moving the inbox to the new component library cut the app’s startup download from 449 KB to 335 KB, compressed.",
         "Deleting the old libraries and the old settings code removed about 250 KB of compressed code, more than a tenth of the app’s code. It was part of a larger speed-up: the startup download fell from 4.0 MB to 0.6 MB between May 2025 and December 2026. Font and component library changes took about 1.6 MB of that, and engineering’s load-time work took most of the rest.",
+        "In the team’s Lighthouse test of July 2025, the inbox’s main content loaded in 1.9 seconds, down from 5.4. That came from engineering’s load-time project, which included trimming the old component library.",
       ],
-      bodyDepth: [1, 2, 2, 3, 2, 3],
+      bodyDepth: [1, 2, 2, 3, 2, 3, 3],
     },
   ],
 };

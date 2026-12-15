@@ -364,6 +364,7 @@ export const studies = {
           "Ese listón es una meta, todavía no un resultado. Los datos de antes y después saldrán del propio despliegue.",
           "El primer paso ya tiene resultados. Un año después del lanzamiento de la nueva configuración, otros ingenieros habían construido dos tercios de las páginas de configuración sobre el mismo framework. Pasar la bandeja de entrada a la nueva biblioteca de componentes redujo la descarga inicial de la aplicación de 449 KB a 335 KB, comprimidos.",
           "Eliminar las bibliotecas antiguas y el código antiguo de configuración quitó unos 250 KB de código comprimido, más de una décima parte del código de la aplicación. Fue parte de una mejora de velocidad más amplia: la descarga inicial bajó de 4,0 MB a 0,6 MB entre mayo de 2025 y diciembre de 2026. Los cambios en fuentes y bibliotecas de componentes supusieron cerca de 1,6 MB de esa bajada, y el trabajo de ingeniería sobre el tiempo de carga, la mayor parte del resto.",
+          "En la prueba de Lighthouse del equipo de julio de 2025, el contenido principal de la bandeja de entrada cargó en 1,9 segundos, frente a 5,4. Eso salió del proyecto de ingeniería sobre el tiempo de carga, que incluía aligerar la antigua biblioteca de componentes.",
         ],
       },
     },

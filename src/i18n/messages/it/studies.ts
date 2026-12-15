@@ -359,6 +359,7 @@ export const studies = {
           "Quell’asticella è un obiettivo, non ancora un risultato. I dati prima e dopo arriveranno dal rilascio stesso.",
           "Il primo passo ha già dei risultati. Un anno dopo il lancio delle nuove impostazioni, altri ingegneri avevano costruito due terzi delle pagine delle impostazioni sullo stesso framework. Spostare la posta in arrivo sulla nuova libreria di componenti ha ridotto il download all’avvio dell’app da 449 KB a 335 KB, compressi.",
           "Eliminare le vecchie librerie e il vecchio codice delle impostazioni ha tolto circa 250 KB di codice compresso, più di un decimo del codice dell’app. Faceva parte di un’accelerazione più ampia: il download all’avvio è sceso da 4,0 MB a 0,6 MB tra maggio 2025 e dicembre 2026. Le modifiche a font e librerie di componenti valgono circa 1,6 MB di quel calo, e il lavoro dell’ingegneria sui tempi di caricamento la maggior parte del resto.",
+          "Nel test Lighthouse del team di luglio 2025, il contenuto principale della posta in arrivo si è caricato in 1,9 secondi, contro 5,4. Il risultato viene dal progetto dell’ingegneria sui tempi di caricamento, che comprendeva lo snellimento della vecchia libreria di componenti.",
         ],
       },
     },

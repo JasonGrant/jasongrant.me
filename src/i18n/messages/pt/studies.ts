@@ -359,6 +359,7 @@ export const studies = {
           "Essa meta é um alvo, ainda não um resultado. Os dados de antes e depois virão do próprio lançamento.",
           "O primeiro passo já tem resultados. Um ano depois do lançamento das novas configurações, outros engenheiros tinham construído dois terços das páginas de configurações sobre o mesmo framework. Passar a caixa de entrada para a nova biblioteca de componentes reduziu o download inicial da aplicação de 449 KB para 335 KB, comprimidos.",
           "Apagar as bibliotecas antigas e o código antigo das configurações removeu cerca de 250 KB de código comprimido, mais de um décimo do código da aplicação. Isso fez parte de um ganho de velocidade maior: o download inicial caiu de 4,0 MB para 0,6 MB entre maio de 2025 e dezembro de 2026. As mudanças em fontes e bibliotecas de componentes responderam por cerca de 1,6 MB dessa queda, e o trabalho da engenharia no tempo de carregamento, pela maior parte do restante.",
+          "No teste de Lighthouse da equipe em julho de 2025, o conteúdo principal da caixa de entrada carregou em 1,9 segundo, contra 5,4 antes. Isso veio do projeto da engenharia sobre o tempo de carregamento, que incluía enxugar a antiga biblioteca de componentes.",
         ],
       },
     },
