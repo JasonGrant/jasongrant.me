@@ -16,7 +16,7 @@
     },
     {
       "id": "film",
-      "title": "A film that plays when clicked",
+      "title": "film",
       "films": [
         "film"
       ]
@@ -35,16 +35,16 @@
       "bytes": 3656
     },
     {
-      "file": "9b17342b6069.webp",
-      "sha256": "9b17342b6069bf95b3c5a24ab33aeca6f2b79a84ce03d05b2652f4610910e7fa",
-      "contentType": "image/webp",
-      "bytes": 4222
-    },
-    {
       "file": "687bac54ebc3.mp4",
       "sha256": "687bac54ebc314f7bdec8a2c20dbf25ea4bdda62a8e27f5cd6f0c536951c78c3",
       "contentType": "video/mp4",
       "bytes": 14636
+    },
+    {
+      "file": "9b17342b6069.webp",
+      "sha256": "9b17342b6069bf95b3c5a24ab33aeca6f2b79a84ce03d05b2652f4610910e7fa",
+      "contentType": "image/webp",
+      "bytes": 4222
     }
   ],
   "source": {
@@ -53,6 +53,11 @@
     "readAt": "2026-12-15T12:00:00Z"
   },
   "report": {
-    "removed": []
+    "removed": [
+      {
+        "slide": "cover",
+        "what": "speaker notes"
+      }
+    ]
   }
 }

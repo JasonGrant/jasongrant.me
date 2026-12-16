@@ -25,7 +25,11 @@ function kind(): StoreKind {
   return v === "blob" || v === "fixture" ? v : "none";
 }
 
-const FIXTURE_ROOT = path.join(process.cwd(), "src", "content", "decks-example");
+// DECK_FIXTURE_ROOT points the fixture store at another folder in the same layout, such as one
+// that scripts/deck-publish.mjs --store-dir wrote during a rehearsal. Never set in production,
+// where DECK_STORE=fixture is refused anyway.
+const FIXTURE_ROOT =
+  process.env.DECK_FIXTURE_ROOT || path.join(process.cwd(), "src", "content", "decks-example");
 const REVALIDATE_SECONDS = 60;
 
 function blobUrl(key: string): string {

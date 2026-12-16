@@ -106,3 +106,57 @@ Layout shift on the first slide is **0**.
    named `media`.
 6. **With `DECK_STORE` unset there are no decks.** Production keeps deploying before Jason's
    store setup (T006). Only `fixture` is refused in production.
+
+## US2: publishing (2026-12-15)
+
+**Converter** (`scripts/lib/deck-convert.mjs`). The fixture is now produced by it:
+- The fictional sources, in Claude's artifact format, are in `src/content/decks-example/source/`.
+- Publishing them with `--store-dir … --version fixture` wrote `src/content/decks-example/decks/`.
+- `check-decks.mjs` passes on that output.
+
+What the converter did to the fictional design deck:
+- The font names (`Petrona`, `'DM Mono'`, `'Funnel Sans'`) now point at the site's font
+  variables.
+- `/_blob/<id>` became the deck's protected media addresses.
+- The film `<img data-video>` became a click-to-play button.
+- `deck.css` is scoped to `.company-deck`.
+- Speaker notes were removed and reported.
+- Pictures gained `width`, `height`, `loading` and `decoding`.
+
+**Publish rehearsal** against a production build serving a scratch store
+(`DECK_FIXTURE_ROOT`, `--store-dir`, `--base http://localhost:3100`):
+
+| Step | Result |
+|---|---|
+| First publish of a new fictional company | Published, and the check passed (door, 4 slides, 3 files) in under a second. Well inside SC-002. |
+| Republish with a changed slide | The check passed. An existing unlock still opens the deck and sees the revised text. |
+| `--new-passphrase` | Generation bumped. The old unlock is sent to the door. The check passed with the new passphrase. |
+| `retire`, with its check | The slides show the retired notice and the media answers 404. The check passed. |
+| `restore` | The door is live again. |
+| A passphrase already used at the company | Refused: "That passphrase already opens design-lead." Nothing written. |
+| Reserved company `owner` | Refused. Nothing written. |
+| Check against an unreachable site | Reported as FAILED, with the reason. Exit code 2. |
+| History copy (`manifest.json`, `media.json`) | Holds no passphrase, salt or hash |
+
+**Bug found and fixed:** two publishes within the same second got the same version name, so
+the second overwrote the first. On the Blob store, `allowOverwrite: false` would have failed
+halfway through. Version names now never repeat.
+
+**Leak check** (`scripts/check-deck-leaks.mjs`): passes on the repository's 1,016 tracked files.
+A planted `{"format": "company-deck/1"}` file fails it. It now runs in CI.
+
+**Not yet done:**
+- T033, the rehearsal against a real private Blob store. It needs the store and the four deck
+  variables in the Hypoth team (quickstart §1 steps 4–5). The Blob SDK path (`put`, `get` and
+  `head` with `access: "private"`) hasn't run yet.
+- `~/Repos/cortex/decks/README.md` and `.gitignore` are written but not committed. Cortex is on
+  the `site-011-klaviyo-facts` branch, so they wait for Jason to say where.
+
+## Vercel transfer (2026-12-15, Jason)
+
+- `jasongrant-me` is now in the Hypoth team (`hypoth-ai`), with `jasongrant.me`,
+  `www.jasongrant.me` (308 to the apex) and its deployments.
+- Its environment variable names are all present (checked with the CLI, names only).
+- `cortex-chat` is still in the Hobby team.
+- The analytics query API still answers "Web Analytics not found", for page views as well as
+  events. Web Analytics probably needs switching on again for the project in its new team.

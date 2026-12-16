@@ -60,7 +60,7 @@ in this repository, and never put one in a commit message, a PR or a CI log. Use
 - [X] T005 [P] Add `DECK_STORE=fixture`, `DECK_COOKIE_SECRET=ci-placeholder-not-a-secret-000000`
   and `DECK_OWNER_SECRET=ci-owner` to every build step's `env` in
   `.github/workflows/quality.yml`, beside the existing `DECK_SLUG: ci`.
-- [ ] T006 Jason, outside the code, at any time before T033, does `quickstart.md` §1 steps 1–5:
+- [ ] T006 *(2026-12-15: `jasongrant-me` was moved to the Hypoth team. Still to do: move `cortex-chat`, create the Blob store, add the deck variables, and switch Web Analytics back on.)* Jason, outside the code, at any time before T033, does `quickstart.md` §1 steps 1–5:
   - transfer `jasongrant-me` to the Pro team, then `cortex-chat`, and check each;
   - create the private Blob store;
   - add `DECK_STORE`, `DECK_BLOB_BASE`, `DECK_COOKIE_SECRET` and `DECK_OWNER_SECRET` for
@@ -293,7 +293,7 @@ private storage, with no deploy and no repository change.
 
 Confirm the update appears within two minutes and `git status` shows no change.
 
-- [ ] T029 [P] [US2] Create `scripts/lib/deck-convert.mjs`. It exports
+- [X] T029 [P] [US2] Create `scripts/lib/deck-convert.mjs`. It exports
   `convertDeck({ sourceDir, company, role })`, which returns `{ manifest, css, slides: Map,
   media: [], report }`, following research R8 steps 1–7:
   - **Sanitize** with `sanitize-html`, using the allowlist in R8. Record every removed tag and
@@ -309,7 +309,7 @@ Confirm the update appears within two minutes and `git status` shows no change.
   - **Scope `deck.css`:** `:root` and `body` → `.company-deck`, `section` → `.company-deck
     .slide`.
   - **Titles:** the first `h1`–`h3` text, else the slide id.
-- [ ] T030 [US2] Create `scripts/deck-publish.mjs` (depends on T008, T029 and T002), with the
+- [X] T030 [US2] Create `scripts/deck-publish.mjs` (depends on T008, T029 and T002), with the
   `publish`, `retire`, `restore` and `list` commands, exactly as `contracts/publish.md`:
   - **Loading.** Load `.env.decks.local` without printing it. Read the passphrase from
     `DECK_PASSPHRASE` or a hidden TTY prompt, never from an argument.
@@ -323,7 +323,7 @@ Confirm the update appears within two minutes and `git status` shows no change.
     instead of Blob, for rehearsals against a fixture copy.
 
   The script must never print the salt, the hash or the token.
-- [ ] T031 [P] [US2] Create `scripts/check-deck-leaks.mjs`, per `contracts/gates.md`. Run
+- [X] T031 [P] [US2] Create `scripts/check-deck-leaks.mjs`, per `contracts/gates.md`. Run
   `git ls-files` and fail when any of these holds:
   - a file outside `src/content/decks-example/` contains `company-deck/1` or
     `company-deck-registry/1`;
@@ -331,7 +331,7 @@ Confirm the update appears within two minutes and `git status` shows no change.
   - `.gitignore` lacks `.env*.local`.
 
   Add it to `.github/workflows/quality.yml` before the build.
-- [ ] T032 [US2] Regenerate the fixture through the converter:
+- [X] T032 [US2] *(The converter's output is now the fixture; its fictional sources are in `src/content/decks-example/source/`.)* Regenerate the fixture through the converter:
   - write the fictional `design-lead` source in the artifact format (`deck.json`, `deck.css`,
     `slides/*.html` and `media/`) to a scratch folder, outside the repo;
   - run `deck-publish.mjs publish --store-dir` into a temporary copy, and diff the result against
@@ -345,7 +345,7 @@ Confirm the update appears within two minutes and `git status` shows no change.
   - change the passphrase with `--new-passphrase`, and confirm old unlocks end.
 
   Record the timings (SC-002) in `verification.md`. Delete the fictional entries afterwards.
-- [ ] T034 [US2] Add "Publishing a deck" to `specs/012-company-decks/quickstart.md` §3. Note what
+- [ ] T034 [US2] *(The quickstart is updated. The Cortex README is written and waiting to be committed: Cortex is on the `site-011-klaviyo-facts` branch.)* Add "Publishing a deck" to `specs/012-company-decks/quickstart.md` §3. Note what
   T032 and T033 changed, especially reading media in parts with `read_asset` and checking sha256.
   Create `~/Repos/cortex/decks/README.md`, explaining the folder (source, manifest, media list;
   never the passphrase or hash) and linking the quickstart. That file is in the private repo, so

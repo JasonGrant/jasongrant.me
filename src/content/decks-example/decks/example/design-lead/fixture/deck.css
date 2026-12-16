@@ -4,7 +4,10 @@
   --ink-soft: #a39c8b;
   --ink-mute: #908a7b;
   --accent: #5ecbcb;
-  font-family: var(--font-funnel-sans), Arial, sans-serif;
+}
+
+.company-deck {
+  font-family:var(--font-funnel-sans), Arial, sans-serif;
   color: #ece3cf;
 }
 

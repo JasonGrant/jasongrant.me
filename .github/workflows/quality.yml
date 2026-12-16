@@ -134,8 +134,10 @@ jobs:
       - run: node scripts/check-work-registry.mjs
 
       # Company decks (feature 012): passphrase normalization, cookie signing and the fictional
-      # fixture's registry and manifests.
+      # fixture's registry and manifests; and no real deck or store token in the repository.
       - run: node --experimental-strip-types scripts/check-decks.mjs
+
+      - run: node scripts/check-deck-leaks.mjs
 
       - run: node scripts/check-longform.mjs --build
 

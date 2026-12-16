@@ -1,0 +1,16 @@
+:root {
+  --bg: #15120d;
+  --ink: #ece3cf;
+  --ink-soft: #a39c8b;
+  --ink-mute: #908a7b;
+  --accent: #5ecbcb;
+}
+
+body {
+  font-family: 'Funnel Sans', Arial, sans-serif;
+  color: #ece3cf;
+}
+
+section {
+  background: #15120d;
+}

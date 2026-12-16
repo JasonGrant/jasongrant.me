@@ -1,0 +1,455 @@
+// Company decks (feature 012, research R8): turns a Claude slide artifact, exported to a folder,
+// into the site's publish format. Used by scripts/deck-publish.mjs; never at runtime.
+//
+// The source folder, as a Claude session writes it (specs/012-company-decks/quickstart.md §3):
+//   deck.json             the artifact's project/deck.json
+//   deck.css              the artifact's project/deck.css (optional)
+//   slides/<id>.html      one <section> per slide, as in the artifact
+//   media/<blob id>.<ext> every /_blob/<id> the slides use, read with read_asset
+//   artifact.json         { "artifact": "<url>", "artifactVersion": "<id>", "readAt": "<ISO>" }
+//
+// Everything in the source is treated as data. Slide markup passes an allowlist sanitizer;
+// speaker notes are dropped (they are private); fonts must be ones the site hosts; films only
+// ever play on a click.
+
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import sanitizeHtml from "sanitize-html";
+
+export class ConvertError extends Error {}
+
+const SLIDE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+const BLOB_RE = /\/_blob\/([A-Za-z0-9_-]{8,64})/g;
+
+// The site's three typefaces, by the family names Claude's slide format uses.
+const HOSTED = new Map([
+  ["petrona", "var(--font-petrona)"],
+  ["dm mono", "var(--font-dm-mono)"],
+  ["funnel sans", "var(--font-funnel-sans)"],
+]);
+// Families that need no download: fallbacks and generic names stay as written.
+const LOCAL = new Set(
+  [
+    "georgia",
+    "arial",
+    "helvetica",
+    "helvetica neue",
+    "times new roman",
+    "times",
+    "courier new",
+    "courier",
+    "menlo",
+    "monaco",
+    "consolas",
+    "system-ui",
+    "-apple-system",
+    "blinkmacsystemfont",
+    "ui-monospace",
+    "ui-sans-serif",
+    "ui-serif",
+    "serif",
+    "sans-serif",
+    "monospace",
+    "inherit",
+  ].map((s) => s.toLowerCase()),
+);
+
+const MIME = {
+  webp: "image/webp",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  svg: "image/svg+xml",
+  mp4: "video/mp4",
+};
+
+function sniffExt(bytes) {
+  const b = bytes;
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "png";
+  if (b[0] === 0xff && b[1] === 0xd8) return "jpg";
+  if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") return "webp";
+  if (b.toString("ascii", 0, 3) === "GIF") return "gif";
+  if (b.toString("ascii", 4, 8) === "ftyp") return "mp4";
+  if (/^\s*(<\?xml|<svg)/.test(b.toString("utf8", 0, 200))) return "svg";
+  return null;
+}
+
+/** "font-family: 'DM Mono', monospace" → "font-family: var(--font-dm-mono), monospace". */
+export function rewriteFontFamily(value, where) {
+  return value
+    .split(",")
+    .map((raw) => {
+      const name = raw.trim().replace(/^['"]|['"]$/g, "");
+      const key = name.toLowerCase();
+      if (!name) return null;
+      if (key.startsWith("var(")) return raw.trim();
+      if (HOSTED.has(key)) return HOSTED.get(key);
+      if (LOCAL.has(key)) return /\s/.test(name) ? `"${name}"` : name;
+      throw new ConvertError(
+        `${where}: the font "${name}" isn't hosted by the site. Use Petrona, DM Mono or Funnel Sans.`,
+      );
+    })
+    .filter(Boolean)
+    .join(", ");
+}
+
+/** Rewrites font families and refuses url() in one style declaration list. */
+export function rewriteStyle(style, where) {
+  if (/url\s*\(|expression\s*\(|@import/i.test(style)) {
+    throw new ConvertError(`${where}: styles may not load anything (url(), @import).`);
+  }
+  return style.replace(/font-family\s*:\s*([^;]+)/gi, (_m, v) => {
+    return `font-family:${rewriteFontFamily(v.replace(/!important/i, "").trim(), where)}`;
+  });
+}
+
+/** Scopes the deck's shared CSS to .company-deck. Plain rules only. */
+export function scopeCss(css) {
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, "").trim();
+  if (!text) return "";
+  if (/@/.test(text))
+    throw new ConvertError("deck.css: at-rules (@media, @import…) aren't supported.");
+  const out = [];
+  for (const chunk of text.split("}")) {
+    if (!chunk.trim()) continue;
+    const brace = chunk.indexOf("{");
+    if (brace < 0 || chunk.indexOf("{", brace + 1) >= 0) {
+      throw new ConvertError("deck.css: only plain rules are supported.");
+    }
+    const selectors = chunk
+      .slice(0, brace)
+      .split(",")
+      .map((sel) => sel.trim())
+      .filter(Boolean)
+      .map((sel) => {
+        if (sel === ":root" || sel === "body" || sel === "html") return ".company-deck";
+        if (sel.startsWith(":root ") || sel.startsWith("body ")) {
+          return `.company-deck ${sel.slice(sel.indexOf(" ") + 1)}`;
+        }
+        return `.company-deck ${sel}`;
+      });
+    const decls = rewriteStyle(chunk.slice(brace + 1).trim(), "deck.css");
+    out.push(`${selectors.join(",\n")} {\n  ${decls.replace(/;\s*/g, ";\n  ").trim()}\n}`);
+  }
+  return `${out.join("\n\n")}\n`;
+}
+
+function attrsOf(tag) {
+  const attrs = {};
+  for (const m of tag.matchAll(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
+    if (m.index === 0) continue; // the tag name
+    attrs[m[1]] = m[2] ?? m[3] ?? m[4] ?? "";
+  }
+  return attrs;
+}
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function textOf(html) {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const SVG_TAGS = [
+  "svg",
+  "g",
+  "path",
+  "rect",
+  "circle",
+  "ellipse",
+  "line",
+  "polyline",
+  "polygon",
+  "defs",
+  "linearGradient",
+  "radialGradient",
+  "stop",
+  "clipPath",
+  "title",
+  "desc",
+  "animate",
+  "animateTransform",
+  "set",
+];
+const SVG_ATTRS = [
+  "viewBox",
+  "xmlns",
+  "width",
+  "height",
+  "fill",
+  "fill-opacity",
+  "fill-rule",
+  "stroke",
+  "stroke-width",
+  "stroke-linecap",
+  "stroke-linejoin",
+  "stroke-dasharray",
+  "stroke-opacity",
+  "opacity",
+  "d",
+  "x",
+  "y",
+  "x1",
+  "y1",
+  "x2",
+  "y2",
+  "cx",
+  "cy",
+  "r",
+  "rx",
+  "ry",
+  "points",
+  "transform",
+  "offset",
+  "stop-color",
+  "stop-opacity",
+  "gradientUnits",
+  "gradientTransform",
+  "clip-path",
+  "preserveAspectRatio",
+  "attributeName",
+  "from",
+  "to",
+  "values",
+  "dur",
+  "begin",
+  "repeatCount",
+  "type",
+];
+
+function sanitize(html, where) {
+  return sanitizeHtml(html, {
+    allowedTags: [
+      "section",
+      "div",
+      "p",
+      "h1",
+      "h2",
+      "h3",
+      "ul",
+      "ol",
+      "li",
+      "b",
+      "i",
+      "u",
+      "strong",
+      "em",
+      "span",
+      "br",
+      "a",
+      "img",
+      "button",
+      "table",
+      "thead",
+      "tbody",
+      "tr",
+      "th",
+      "td",
+      "hr",
+      "pre",
+      ...SVG_TAGS,
+    ],
+    allowedAttributes: {
+      "*": ["style", "id", "class", "lang", "dir", "role", "aria-*"],
+      a: ["href"],
+      img: ["src", "alt", "width", "height", "loading", "decoding"],
+      button: ["type", "data-film", "data-film-name"],
+      th: ["colspan"],
+      td: ["colspan"],
+      ...Object.fromEntries(SVG_TAGS.map((t) => [t, SVG_ATTRS])),
+    },
+    allowedSchemes: ["https"],
+    allowedSchemesAppliedToAttributes: ["href", "src"],
+    allowProtocolRelative: false,
+    parser: { lowerCaseTags: false, lowerCaseAttributeNames: false },
+    transformTags: {
+      "*": (tagName, attribs) => {
+        if (attribs.style) attribs.style = rewriteStyle(attribs.style, where);
+        return { tagName, attribs };
+      },
+    },
+  });
+}
+
+/** Read a source folder and return the publish bundle. Throws ConvertError on anything unsafe. */
+export function convertDeck({ sourceDir, company, role }) {
+  const deckJsonPath = path.join(sourceDir, "deck.json");
+  if (!existsSync(deckJsonPath)) throw new ConvertError(`No deck.json in ${sourceDir}`);
+  const deck = JSON.parse(readFileSync(deckJsonPath, "utf8"));
+  if ((deck.size ?? "16:9") !== "16:9") throw new ConvertError("Only 16:9 decks are supported.");
+
+  const slideDir = path.join(sourceDir, "slides");
+  const files = existsSync(slideDir)
+    ? readdirSync(slideDir)
+        .filter((f) => f.endsWith(".html"))
+        .map((f) => f.slice(0, -5))
+    : [];
+  const order = Array.isArray(deck.order) ? deck.order : [];
+  const ids = [...order, ...files.filter((f) => !order.includes(f)).sort()];
+  if (ids.length === 0) throw new ConvertError("The deck has no slides.");
+
+  const mediaDir = path.join(sourceDir, "media");
+  const mediaFiles = existsSync(mediaDir) ? readdirSync(mediaDir) : [];
+  const media = new Map(); // blob id → { file, sha256, contentType, bytes, srcPath }
+  const mediaFor = (blobId, where) => {
+    if (media.has(blobId)) return media.get(blobId);
+    const name = mediaFiles.find((f) => f === blobId || f.startsWith(`${blobId}.`));
+    if (!name) throw new ConvertError(`${where}: /_blob/${blobId} has no file in media/.`);
+    const srcPath = path.join(mediaDir, name);
+    const bytes = readFileSync(srcPath);
+    const ext = (name.includes(".") ? name.slice(name.lastIndexOf(".") + 1) : sniffExt(bytes))
+      ?.toLowerCase()
+      .replace("jpeg", "jpg");
+    if (!ext || !MIME[ext])
+      throw new ConvertError(`${where}: /_blob/${blobId} isn't an image or MP4.`);
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    const entry = {
+      file: `${sha256.slice(0, 12)}.${ext}`,
+      sha256,
+      contentType: MIME[ext],
+      bytes: statSync(srcPath).size,
+      srcPath,
+    };
+    media.set(blobId, entry);
+    return entry;
+  };
+  const mediaUrl = (entry) => `/deck/${company}/${role}/media/${entry.file}`;
+
+  const removed = [];
+  const slides = [];
+  let first = true;
+
+  for (const id of ids) {
+    if (!SLIDE_ID_RE.test(id) || id === "media") {
+      throw new ConvertError(`Slide id "${id}" can't be used in an address.`);
+    }
+    const file = path.join(slideDir, `${id}.html`);
+    if (!existsSync(file)) throw new ConvertError(`Slide "${id}" is in the order but has no file.`);
+    let html = readFileSync(file, "utf8").trim();
+    const where = `slide "${id}"`;
+
+    const open = /^<section\b[^>]*>/i.exec(html);
+    if (!open || !/<\/section>\s*$/i.test(html)) {
+      throw new ConvertError(`${where}: expected exactly one <section>.`);
+    }
+    if (/\shidden(\s|=|>)/i.test(open[0])) {
+      removed.push({ slide: id, what: "slide skipped: it is hidden in the artifact" });
+      continue;
+    }
+    if (/<x-(embed|shape|icon|connector)\b/i.test(html)) {
+      const what = /<x-(embed|shape|icon|connector)\b/i.exec(html)[0].slice(1);
+      throw new ConvertError(
+        `${where}: <${what}> isn't supported on the site. Use an image instead.`,
+      );
+    }
+    if (/data-artifact=/i.test(html))
+      throw new ConvertError(`${where}: live artifacts aren't supported.`);
+
+    const notes = (html.match(/<aside\b[\s\S]*?<\/aside>/gi) ?? []).length;
+    if (notes) {
+      html = html.replace(/<aside\b[\s\S]*?<\/aside>/gi, "");
+      removed.push({ slide: id, what: "speaker notes" });
+    }
+    for (const [re, what] of [
+      [/<script\b/gi, "script"],
+      [/<iframe\b/gi, "iframe"],
+      [/<object\b/gi, "object"],
+      [/<canvas\b/gi, "canvas"],
+      [/\son[a-z]+\s*=/gi, "event handler attribute"],
+      [/javascript:/gi, "javascript: link"],
+      [/data-crop=/gi, "picture crop (data-crop); the picture shows uncropped"],
+    ]) {
+      const n = (html.match(re) ?? []).length;
+      if (n) removed.push({ slide: id, what: `${what} ×${n}` });
+    }
+
+    // Films: <img data-video=…> → a button that plays only on a click (research R8.4).
+    const films = [];
+    html = html.replace(/<img\b[^>]*\bdata-video=[^>]*>/gi, (tag) => {
+      const a = attrsOf(tag);
+      const video = /\/_blob\/([A-Za-z0-9_-]+)/.exec(a["data-video"] ?? "");
+      const still = /\/_blob\/([A-Za-z0-9_-]+)/.exec(a["data-video-still"] ?? a.src ?? "");
+      if (!video || !still) throw new ConvertError(`${where}: a film needs /_blob/ addresses.`);
+      if ((a["data-video-start"] ?? "click") !== "click") {
+        removed.push({ slide: id, what: "film set to start by itself; it now plays on a click" });
+      }
+      const name = films.length ? `${id}-${films.length + 1}` : id;
+      films.push(name);
+      const label = a.alt ? `Play film: ${a.alt}` : "Play film";
+      const style = `${a.style ?? ""}; padding:0; border:0; background:none; cursor:pointer`;
+      const filmUrl = mediaUrl(mediaFor(video[1], where));
+      const stillUrl = mediaUrl(mediaFor(still[1], where));
+      return [
+        `<button type="button" class="deck-film" data-film="${filmUrl}"`,
+        ` data-film-name="${esc(name)}" aria-label="${esc(label)}" style="${esc(style)}">`,
+        `<img src="${stillUrl}" alt="" style="display:block; width:100%; height:100%; object-fit:cover">`,
+        "</button>",
+      ].join("");
+    });
+
+    // Pictures: /_blob/<id> → the deck's protected media address.
+    html = html.replace(BLOB_RE, (_m, blobId) => mediaUrl(mediaFor(blobId, where)));
+    if (/src\s*=\s*["']?project\//i.test(html)) {
+      throw new ConvertError(
+        `${where}: pictures from a design system folder must be uploaded to the artifact.`,
+      );
+    }
+
+    html = sanitize(html, where);
+
+    // Size every picture up front (no layout shift) and load all but the first slide's lazily.
+    html = html.replace(/<img\b([^>]*)>/gi, (tag, rest) => {
+      const a = attrsOf(tag);
+      let extra = "";
+      const w = /(?:^|;)\s*width\s*:\s*(\d+)px/i.exec(a.style ?? "");
+      const h = /(?:^|;)\s*height\s*:\s*(\d+)px/i.exec(a.style ?? "");
+      if (!a.width && w) extra += ` width="${w[1]}"`;
+      if (!a.height && h) extra += ` height="${h[1]}"`;
+      if (!a.loading && !first) extra += ' loading="lazy"';
+      if (!a.decoding) extra += ' decoding="async"';
+      if (a.alt === undefined) {
+        removed.push({ slide: id, what: 'a picture with no description; given alt=""' });
+        extra += ' alt=""';
+      }
+      return `<img${rest.replace(/\s*\/$/, "")}${extra}>`;
+    });
+
+    const heading = /<h([123])\b[^>]*>([\s\S]*?)<\/h\1>/i.exec(html);
+    const title = (heading ? textOf(heading[2]) : "") || id;
+    slides.push({ id, title: title.slice(0, 300), films, html: `${html}\n` });
+    first = false;
+  }
+
+  if (slides.length === 0) throw new ConvertError("Every slide is hidden.");
+
+  const cssPath = path.join(sourceDir, "deck.css");
+  const css = existsSync(cssPath) ? scopeCss(readFileSync(cssPath, "utf8")) : "";
+
+  const artifactPath = path.join(sourceDir, "artifact.json");
+  const source = existsSync(artifactPath)
+    ? JSON.parse(readFileSync(artifactPath, "utf8"))
+    : { artifact: "unknown", artifactVersion: "unknown", readAt: new Date().toISOString() };
+
+  return {
+    title: typeof deck.title === "string" ? deck.title : "",
+    slides,
+    css,
+    media: [...media.values()],
+    source: {
+      artifact: String(source.artifact ?? "unknown"),
+      artifactVersion: String(source.artifactVersion ?? "unknown"),
+      readAt: String(source.readAt ?? new Date().toISOString()),
+    },
+    report: { removed },
+  };
+}

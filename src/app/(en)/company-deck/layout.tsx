@@ -1,5 +1,5 @@
 import "@/components/company-deck/slide-base.css";
-import { petrona as petronaUpright } from "@/lib/petronaUpright";
+import { petronaBoth } from "@/components/company-deck/petronaBoth";
 import type { Metadata } from "next";
 import styles from "./layout.module.css";
 
@@ -24,5 +24,5 @@ export const metadata: Metadata = {
 };
 
 export default function CompanyDeckLayout({ children }: { children: React.ReactNode }) {
-  return <main className={`${styles.main} ${petronaUpright.variable}`}>{children}</main>;
+  return <main className={`${styles.main} ${petronaBoth.variable}`}>{children}</main>;
 }

@@ -20,6 +20,17 @@ npm run deck:publish -- publish \
 
 - **The passphrase** comes from `DECK_PASSPHRASE` if it's set, otherwise from a hidden TTY
   prompt. It's never taken as an argument.
+- **Options added while building:**
+  - `--store-dir <path>` writes to a local folder in the store layout. Used for rehearsals and
+    the fixture, with `DECK_FIXTURE_ROOT` pointing a dev server at the same folder.
+  - `--history-dir <path>` sets where `manifest.json` and `media.json` go. The default is the
+    folder holding `--source`.
+  - `--version fixture` fixes the version name, for the fixture only.
+  - `--no-check` skips the check.
+  - `--base <url>` sets where the check runs. The check is skipped with `--store-dir` unless
+    `--base` is given.
+- **Version names never repeat.** If one already exists, the script waits a second and takes the
+  next.
 - **Republishing.** For an existing deck, leave out `--kind` and the passphrase prompt to keep
   them. Pass `--new-passphrase` to change the passphrase, which bumps `generation` and ends
   existing unlocks.
@@ -63,8 +74,8 @@ npm run deck:publish -- restore --company <company> --role <role>
 ```
 
 - These flip `status` in the registry.
-- `retire` then checks that the slide addresses answer 410 and that the media answers 404 within
-  2 minutes.
+- `retire` then checks, within 2 minutes, that the first slide shows the retired notice (with
+  status 200, as built) and that the media answers 404.
 - Media and versions stay in the store, so restoring is instant. Delete them by hand only if
   Jason asks.
 
