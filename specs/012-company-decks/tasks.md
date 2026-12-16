@@ -564,7 +564,7 @@ instead of from Washington. Jason chose to load them at the door too, outside th
 - [X] T058 *(Done 2026-12-16.)* Run Biome and TypeScript. Run `scripts/check-decks.mjs` and
   `scripts/check-deck-leaks.mjs`. Search the whole diff for any real company, role, tagline or
   passphrase, and confirm there are none.
-- [ ] T059 Open the PR for `012-company-decks`. In it:
+- [X] T059 *(Done 2026-12-16: description rewritten, PR #20 marked ready. VoiceOver and the visual side-by-side from T057 listed as not blocking.)* Open the PR for `012-company-decks`. In it:
   - fill the template's gate section from `verification.md`;
   - state that T001's amendment is included;
   - state that the production-only checks (T046, T060, T063) follow the merge.
