@@ -452,3 +452,34 @@ Playwright can't pinch, so a real phone should still try it once, with the manua
 - axe at a laptop size: 0 violations on 11 pages.
 - `tsc`, Biome on the changed files, and `check-decks` pass.
 
+## US7: retiring and restoring (2026-12-16, T052–T053)
+
+**`restore` gained a check.** It waits up to 2 minutes for the door to show the passphrase field
+and the first slide, without an unlock, to redirect to the door. Before, only `retire` was
+checked.
+
+**Locally, against the fixture** (the fixture folder has the store's layout, so the commands ran
+with `--store-dir`; the registry was put back afterwards):
+- `retire example/design-lead`: check passed.
+- With a valid `design-lead` cookie signed for it, the picture slide showed the retired notice and
+  the picture answered 404. `blue harbour` went back to the door with `e=wrong`, and `R-0042`
+  still opened `research-lead`.
+- `restore example/design-lead`: check passed. The same cookie got the slide (200) and the
+  picture (200) again, and `blue harbour` opened the deck.
+- `restore example/ops-lead` in a copy of the store, while the server still read it as retired:
+  the check failed after 2 minutes with "the deck still answers as retired" and exit code 2.
+
+**On the real store, against the branch preview (`426a7fe`), through a share link.** The
+fictional `rehearsal-co/lead` was used, with its fictional passphrase sent from a file.
+
+| Step | Result |
+|---|---|
+| Before | The door showed the retired notice. |
+| `restore --no-check` | The door asked for the passphrase, and the slide redirected to it (307), **68 s** later. |
+| The passphrase | 303 into the deck; slide 200; picture and film 206 to a byte range |
+| `retire --no-check` | For that unlocked browser: the slide showed the retired notice and the picture answered 404 **51 s** later. The film also answered 404, and the door showed the retired notice. |
+| After | `list` shows `rehearsal-co/lead retired`. |
+
+SC-008 asks for under 5 minutes; both directions took about a minute, set by the site's 60-second
+registry cache.
+

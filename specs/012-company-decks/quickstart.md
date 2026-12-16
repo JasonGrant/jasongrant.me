@@ -127,6 +127,10 @@ npm run deck:publish -- retire --company <company> --role <role>
 npm run deck:publish -- restore --company <company> --role <role>
 ```
 
+Both check the live site afterwards, for up to 2 minutes, because the site caches the registry
+for 60 seconds. In the rehearsal a retired deck stopped answering in under a minute, even for a
+browser that had unlocked it. Restoring brings the same passphrase and earlier unlocks back.
+
 ## 5. Reading the numbers
 
 Ask: *"How are my decks doing?"* Claude queries Vercel Web Analytics with `aggregate_events` for

@@ -77,6 +77,11 @@ npm run deck:publish -- restore --company <company> --role <role>
 - These flip `status` in the registry.
 - `retire` then checks, within 2 minutes, that the first slide shows the retired notice (with
   status 200, as built) and that the media answers 404.
+- `restore` then checks, within 2 minutes, that the door shows the passphrase field and that the
+  first slide, without an unlock, redirects to the door. It needs no passphrase; earlier unlocks
+  work again, because the generation is unchanged.
+- The checks run against `--base` (default `https://jasongrant.me`). A preview behind Vercel
+  Authentication can't be reached by them: add `--no-check` and check through a share link.
 - Media and versions stay in the store, so restoring is instant. Delete them by hand only if
   Jason asks.
 

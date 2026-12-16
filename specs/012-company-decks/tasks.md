@@ -500,13 +500,13 @@ phone sideways gives stage mode.
 - [X] T051 [P] [US7] *(Built in Phase 3 and used by the door and the deck layout; T052's 410 becomes 200, see verification.md, change 3.)* Create `src/components/company-deck/Retired.tsx`, which shows *This deck
   has been retired. Thank you for your interest.* with a link to jasongrant.me. Use the door's
   styles, and no company tagline.
-- [ ] T052 [US7] Use `Retired` with status **410** in three places:
+- [X] T052 [US7] *(Done 2026-12-16, as 200 not 410: App Router pages can't send 410 (verification.md, change 3). The deck's layout covers every slide address, and the media route answers 404.)* Use `Retired` with status **410** in three places:
   - the door, for a retired company (replacing T019's placeholder);
   - `[role]/layout.tsx`, for a retired deck (replacing T024's placeholder);
   - `[slide]/page.tsx`.
 
   Confirm the media route answers 404 for a retired deck.
-- [ ] T053 [US7] Implement the `retire` and `restore` commands in `deck-publish.mjs`, with their
+- [X] T053 [US7] *(Done 2026-12-16. `restore` gained its check; rehearsed on the real store against the preview, see verification.md.)* Implement the `retire` and `restore` commands in `deck-publish.mjs`, with their
   checks (410 on slides and 404 on media within 2 minutes). Rehearse on the preview store, and
   record SC-008's timing in `verification.md`.
 

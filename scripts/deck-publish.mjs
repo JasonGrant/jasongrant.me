@@ -217,6 +217,23 @@ async function checkRetired({ base, company, role, firstSlide, mediaFile, waitMs
   }
 }
 
+async function checkRestored({ base, company, role, firstSlide, waitMs = 120000 }) {
+  const deadline = Date.now() + waitMs;
+  while (true) {
+    const door = await fetch(`${base}/deck/${company}`).then((r) => r.text());
+    // Without an unlock, a live deck's slide sends the visitor to the door; a retired one doesn't.
+    const slide = await fetch(`${base}/deck/${company}/${role}/${firstSlide}`, {
+      redirect: "manual",
+    });
+    const toDoor = slide.status >= 300 && slide.status < 400;
+    if (!door.includes("has been retired") && door.includes('name="passphrase"') && toDoor) {
+      return "";
+    }
+    if (Date.now() > deadline) return "the deck still answers as retired";
+    await new Promise((r) => setTimeout(r, 10000));
+  }
+}
+
 // ---------------------------------------------------------------------------------------------
 // Commands
 
@@ -381,22 +398,28 @@ async function setStatus(store, opts, status) {
   console.log(`${company}/${role} is now ${status}.`);
 
   const base = opts.base ?? (opts["store-dir"] ? null : "https://jasongrant.me");
-  if (status !== "retired" || opts["no-check"] || !base) return 0;
+  if (opts["no-check"] || !base) return 0;
   const raw = await store.read(`decks/${company}/${role}/${deck.version}/manifest.json`);
   const manifest = raw ? JSON.parse(raw.toString("utf8")) : null;
-  const problem = await checkRetired({
-    base,
-    company,
-    role,
-    firstSlide: manifest?.slides?.[0]?.id ?? "cover",
-    mediaFile: manifest?.media?.[0]?.file,
-  });
+  const firstSlide = manifest?.slides?.[0]?.id ?? "cover";
+  const problem =
+    status === "retired"
+      ? await checkRetired({
+          base,
+          company,
+          role,
+          firstSlide,
+          mediaFile: manifest?.media?.[0]?.file,
+        })
+      : await checkRestored({ base, company, role, firstSlide });
   if (problem) {
     console.error(`  Check FAILED against ${base}: ${problem}`);
     return 2;
   }
   console.log(
-    `  Check passed against ${base}: its slides show the retired notice and its files are gone.`,
+    status === "retired"
+      ? `  Check passed against ${base}: its slides show the retired notice and its files are gone.`
+      : `  Check passed against ${base}: the door asks for the passphrase and the deck leads to it.`,
   );
   return 0;
 }
