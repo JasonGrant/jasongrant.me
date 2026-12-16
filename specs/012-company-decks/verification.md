@@ -160,3 +160,39 @@ A planted `{"format": "company-deck/1"}` file fails it. It now runs in CI.
 - `cortex-chat` is still in the Hobby team.
 - The analytics query API still answers "Web Analytics not found", for page views as well as
   events. Web Analytics probably needs switching on again for the project in its new team.
+
+## The real private store (2026-12-15)
+
+**Setup.** Jason connected a private Blob store to `jasongrant-me` (Hypoth team) for Production,
+Preview and Development, with the read-write token. He added `DECK_STORE`, `DECK_COOKIE_SECRET`
+and `DECK_OWNER_SECRET` as Sensitive, and moved `cortex-chat` to the Hypoth team. After the move,
+`api.jasongrant.me/api/health` answers `chat: ok`.
+
+**Credentials for publishing.**
+- Vercel pulls Sensitive variables as `[SENSITIVE]`, so the publish script now ignores
+  placeholders.
+- It signs in with `BLOB_READ_WRITE_TOKEN` when that is real. Otherwise it uses the pulled
+  12-hour `VERCEL_OIDC_TOKEN` with `BLOB_STORE_ID`.
+- That OIDC token is always issued for Development, so the store has to be connected to
+  Development too. Before that, it was refused with a 403.
+
+**Test publish of the fictional deck** to the real store, as `rehearsal-co/lead` with passphrase
+`green lantern` (both fictional): published in 2 seconds, with 4 slides and 3 files.
+`list` shows it live.
+
+**Read back the way `src/lib/decks/store.ts` reads:**
+
+| Request | Result |
+|---|---|
+| Registry, with the token | 200 |
+| Slide, with the token | 200, and the content is right |
+| Film with `Range: bytes=0-99` | **206**, `Content-Range: bytes 0-99/14636`, `Accept-Ranges: bytes`. The store honours ranges itself, so research R7's slicing fallback isn't needed. |
+| Registry, without the token | 403 (the store is private) |
+
+**`DECK_BLOB_BASE` is now optional.** The store's address equals `https://<BLOB_STORE_ID without
+"store_", lower case>.private.blob.vercel-storage.com`, which was checked against the real
+store. `store.ts` derives it when `DECK_BLOB_BASE` is unset, and the build guard accepts either.
+
+**Still to do in T033:** walk the deck on a preview deployment of this branch, then retire
+`rehearsal-co/lead`. Its fictional content is in the production registry and would answer at
+`/deck/rehearsal-co` once this merges.

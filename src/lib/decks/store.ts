@@ -32,9 +32,18 @@ const FIXTURE_ROOT =
   process.env.DECK_FIXTURE_ROOT || path.join(process.cwd(), "src", "content", "decks-example");
 const REVALIDATE_SECONDS = 60;
 
+// The private store's address. Vercel sets BLOB_STORE_ID when the store is connected, and the
+// address is that id, lower case, on the private Blob host (checked against the real store,
+// 2026-12-15). DECK_BLOB_BASE, if set, wins.
+function blobBase(): string {
+  const explicit = (process.env.DECK_BLOB_BASE ?? "").replace(/\/+$/, "");
+  if (explicit) return explicit;
+  const id = (process.env.BLOB_STORE_ID ?? "").replace(/^store_/, "").toLowerCase();
+  return id ? `https://${id}.private.blob.vercel-storage.com` : "";
+}
+
 function blobUrl(key: string): string {
-  const base = (process.env.DECK_BLOB_BASE ?? "").replace(/\/+$/, "");
-  return `${base}/${key}`;
+  return `${blobBase()}/${key}`;
 }
 
 function authHeader(): Record<string, string> {

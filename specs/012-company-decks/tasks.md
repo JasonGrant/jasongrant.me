@@ -60,7 +60,7 @@ in this repository, and never put one in a commit message, a PR or a CI log. Use
 - [X] T005 [P] Add `DECK_STORE=fixture`, `DECK_COOKIE_SECRET=ci-placeholder-not-a-secret-000000`
   and `DECK_OWNER_SECRET=ci-owner` to every build step's `env` in
   `.github/workflows/quality.yml`, beside the existing `DECK_SLUG: ci`.
-- [ ] T006 *(2026-12-15: `jasongrant-me` was moved to the Hypoth team. Still to do: move `cortex-chat`, create the Blob store, add the deck variables, and switch Web Analytics back on.)* Jason, outside the code, at any time before T033, does `quickstart.md` §1 steps 1–5:
+- [ ] T006 *(Done 2026-12-15: both projects moved, Web Analytics on, private store connected for Production, Preview and Development, and the deck secrets added. The analytics query API still answered 404 right after it was switched on.)* Jason, outside the code, at any time before T033, does `quickstart.md` §1 steps 1–5:
   - transfer `jasongrant-me` to the Pro team, then `cortex-chat`, and check each;
   - create the private Blob store;
   - add `DECK_STORE`, `DECK_BLOB_BASE`, `DECK_COOKIE_SECRET` and `DECK_OWNER_SECRET` for
@@ -338,7 +338,7 @@ Confirm the update appears within two minutes and `git status` shows no change.
     `src/content/decks-example/decks/example/design-lead/`;
   - keep whichever is right, then fix the converter or the hand-written fixture until they
     match.
-- [ ] T033 [US2] Rehearse against a **preview** Blob store (after T006):
+- [ ] T033 [US2] *(Real store: publish, read-back and Range checked 2026-12-15; see verification.md. Still to do: the preview walk-through, then retire `rehearsal-co/lead`.)* Rehearse against a **preview** Blob store (after T006):
   - publish a fictional role under a fictional company;
   - open it on a preview deployment;
   - republish with a changed slide;

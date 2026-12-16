@@ -44,8 +44,13 @@ if (deckStore === "blob") {
   if ((process.env.DECK_OWNER_SECRET ?? "").length < 24) {
     throw new Error("DECK_OWNER_SECRET is required with DECK_STORE=blob (at least 24 characters)");
   }
-  if (!process.env.DECK_BLOB_BASE || !process.env.BLOB_READ_WRITE_TOKEN) {
-    throw new Error("DECK_BLOB_BASE and BLOB_READ_WRITE_TOKEN are required with DECK_STORE=blob");
+  if (
+    !process.env.BLOB_READ_WRITE_TOKEN ||
+    !(process.env.DECK_BLOB_BASE || process.env.BLOB_STORE_ID)
+  ) {
+    throw new Error(
+      "DECK_STORE=blob needs the Blob store connected to the project (BLOB_READ_WRITE_TOKEN and BLOB_STORE_ID)",
+    );
   }
 }
 

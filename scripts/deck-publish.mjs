@@ -47,7 +47,9 @@ function loadEnvFile(file) {
   for (const line of readFileSync(file, "utf8").split("\n")) {
     const m = /^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/.exec(line);
     if (!m || process.env[m[1]] !== undefined) continue;
-    process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+    const value = m[2].replace(/^["']|["']$/g, "");
+    // Vercel pulls Sensitive variables as a placeholder; leave them unset.
+    if (value && value !== "[SENSITIVE]") process.env[m[1]] = value;
   }
 }
 
@@ -91,11 +93,17 @@ function localStore(dir) {
 }
 
 async function blobStore() {
-  const token = process.env.BLOB_READ_WRITE_TOKEN;
-  if (!token)
+  // Vercel won't pull the values of Sensitive variables, so BLOB_READ_WRITE_TOKEN usually arrives
+  // as "[SENSITIVE]". The pull also brings a short-lived VERCEL_OIDC_TOKEN and BLOB_STORE_ID, which
+  // the SDK signs in with on its own: better than a long-lived write token on disk.
+  const rw = process.env.BLOB_READ_WRITE_TOKEN;
+  const oidc = Boolean(process.env.VERCEL_OIDC_TOKEN && process.env.BLOB_STORE_ID);
+  if (!rw && !oidc) {
     fail(
-      "no BLOB_READ_WRITE_TOKEN: run `vercel env pull .env.decks.local --environment production`.",
+      "no store credentials: run `vercel env pull .env.decks.local --environment production` (it brings a short-lived OIDC token and BLOB_STORE_ID).",
     );
+  }
+  const token = rw || undefined;
   const { get, head, put } = await import("@vercel/blob");
   return {
     kind: "private Vercel Blob store",

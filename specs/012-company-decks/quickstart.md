@@ -18,7 +18,8 @@ live in Cortex (`~/Repos/cortex/decks/`) and in the private store.
    Preview. This adds `BLOB_READ_WRITE_TOKEN`.
 5. **Add environment variables** (Production and Preview):
    - `DECK_STORE=blob`;
-   - `DECK_BLOB_BASE=https://<store-id>.private.blob.vercel-storage.com`;
+   - `DECK_BLOB_BASE` is optional: the site works the store's address out from `BLOB_STORE_ID`,
+     which connecting the store sets;
    - `DECK_COOKIE_SECRET`: 48 random characters;
    - `DECK_OWNER_SECRET`: 32 random characters.
 
