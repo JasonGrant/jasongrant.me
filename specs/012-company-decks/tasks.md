@@ -198,7 +198,8 @@ clicked.
 - [X] T019 [US1] Create `src/app/(en)/company-deck/[company]/page.tsx` (depends on T011 and T018):
   - read `via` and `next` from `searchParams`, mapping `via` to the allowed values;
   - with exactly one valid unlock, send a **303** to that deck's first slide, or to `next` when
-    `next` is one of its slides;
+    `next` is one of its slides; *(changed 2026-12-16 at Jason's word: the door now lists the
+    held deck beside the passphrase field, and only `next` for a held deck redirects; see FR-008)*
   - for a retired company, render the retired notice with status 410. This is a placeholder
     until T052.
   - for an unknown or reserved company, render the neutral door;
@@ -365,13 +366,13 @@ single company.
 - A `design-lead` unlock fetching `research-lead` slides is sent to the door.
 - A passphrase entered at `example-closed`'s door opens nothing.
 
-- [X] T035 [US3] *(Built with the door in Phase 3.)* In `src/app/(en)/company-deck/[company]/page.tsx`, a visitor with two or more
+- [X] T035 [US3] *(Built with the door in Phase 3.)* In `src/app/(en)/company-deck/[company]/page.tsx`, a visitor with one or more
   valid unlocks gets the door with a list of **only** those decks: their titles, linking to each
   first slide, under *Your decks*. The passphrase field stays, for a further role.
 - [X] T036 [US3] *(Done 2026-12-16. The unlock handler's matching moved into `matchPassphrase` in `access.ts`, so the check runs the same rules as the routes; three deliberate breaks were each caught.)* Check `requireDeck` and the media route refuse a valid cookie for another role
   of the same company. Check that a cookie copied to another company's path fails HMAC
   verification. Add both cases to `scripts/check-decks.mjs`.
-- [ ] T037 [US3] Manual check of the independent test above, recorded in `verification.md`.
+- [X] T037 [US3] *(Done 2026-12-16; see verification.md. It found the door forwarding a one-unlock visitor into that deck, which Jason changed: FR-008.)* Manual check of the independent test above, recorded in `verification.md`.
 
 **Checkpoint**: routing by passphrase is proven on the fixture.
 

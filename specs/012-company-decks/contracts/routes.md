@@ -29,8 +29,8 @@ None of the routes is in the sitemap, the command palette, any navigation surfac
 
 | Situation | Response |
 |---|---|
-| A live company, visitor has exactly one valid unlock | **303** to that deck's first slide, or to `next` when it's one of that deck's slides |
-| A live company, more than one valid unlock | The door with a choice between those decks only |
+| A live company, `next` is a slide of a deck the visitor holds | **303** to `next` |
+| A live company, one or more valid unlocks | The door, with those decks only under *Your decks* and the passphrase field for another deck. Changed 2026-12-16: one unlock used to send a 303 into that deck, which left no way to type a second role's passphrase. |
 | A live company, no unlock | The door |
 | A retired company | The retired notice, **200**. As built: App Router pages can't send 410, and nothing of the deck is served. |
 | An unknown or reserved company | The neutral door: no name, and any passphrase fails |

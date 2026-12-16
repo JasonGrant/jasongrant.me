@@ -279,3 +279,44 @@ Jason chose to take all caps out of the slides too (FR-027a).
     fetch still showed the door: the site's 60-second registry cache, as the quickstart says.
   - Its picture and film answer 404.
 - The deck's files stay in the store under its version, so `restore` can bring it back.
+
+## US3: one company, two roles (2026-12-16, T036–T037)
+
+**T036, in `check-decks` on the fixture.** The unlock handler's matching moved into
+`matchPassphrase` (`access.ts`), so the check runs the rules the routes use:
+- `blue harbour` and `Blue-Harbour` open `design-lead`; `R-0042`, `r42` and `#42` open
+  `research-lead`.
+- Nothing opens with a retired deck's phrase, another company's phrase, an empty passphrase, at
+  the retired `example-closed` door, or at an unknown company.
+- A `design-lead` unlock opens `design-lead`, not `research-lead`, even renamed to
+  `deck_research-lead`. Copied to a second company with the same role, its signature fails.
+- Three deliberate breaks were each caught, then undone: the signature without the company, a
+  matcher that tries every company, and access that ignores the cookie.
+
+**T037, by hand against the local production build (fixture store), with fresh cookie jars.**
+
+| Case | Result |
+|---|---|
+| `blue harbour` at `example` | 303 to `design-lead`, unlock for `design-lead` only |
+| `R-0042` and `r42` at `example` | 303 to `research-lead` |
+| `night ferry` and `blue harbour` at `example-closed` | 303 back to the door with `e=wrong`, no unlock |
+| `design-lead` unlock, `research-lead` slide | 307 to the door with `next` |
+| `research-lead` unlock, `design-lead` film or picture | 404 |
+| `research-lead` unlock renamed `deck_design-lead` | 404 |
+| No cookie, any file | 404 |
+
+**What it found: one unlock trapped the visitor.** The door sent anyone holding one unlock
+straight into that deck, even arriving from a link to another role. So a recruiter who opened
+the first role's deck could not type the second role's passphrase for 30 days. Jason chose to
+show the door instead, listing the decks they hold beside the passphrase field (FR-008, US1
+scenario 5, US3 scenario 4, `contracts/routes.md`). A link to a slide of a held deck still
+opens directly.
+
+After the change, on a rebuilt server:
+- One unlock, bare door: 200, *Your decks* lists Design lead, and the field reads *Passphrase for
+  another deck*.
+- In the browser, `R-0042` typed there opens `research-lead/cover`, and the door then lists both.
+- `next` for a held deck: 307 to that slide. `next` for another role: the door.
+- axe: 0 violations on 11 pages, now including the door with one and two decks held. CLS 0.
+- `tsc`, `check-decks` and `check-deck-leaks` pass.
+

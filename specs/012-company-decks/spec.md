@@ -107,7 +107,8 @@ at 1440×900, enter the `example` passphrase and visit every slide with → only
 4. **Given** a slide with a film, **When** the visitor clicks it, **Then** the film plays with
    sound inside the slide. Nothing plays without a click.
 5. **Given** a visitor who unlocked a deck within the last 30 days, **When** they open the door
-   again, **Then** they go straight to that deck without retyping the passphrase.
+   again, **Then** the door lists that deck under *Your decks*, and one click opens it without
+   retyping the passphrase. A link to one of that deck's slides opens the slide directly.
 
 ---
 
@@ -173,6 +174,10 @@ own deck, and a passphrase from a second fictional company fails at `example`'s 
    directly, **Then** they are sent to the door, and no content of role B reaches them.
 3. **Given** two companies whose decks happen to share a passphrase, **When** a visitor enters
    it at one company's door, **Then** only that company's deck opens.
+4. **Given** a visitor holding role A's unlock, **When** they open the company's door, **Then**
+   they see role A's deck under *Your decks* and the passphrase field, so role B's passphrase
+   still opens role B's deck. (Jason, 2026-12-16: the door used to send them straight into
+   role A, which left no way to type role B's passphrase for 30 days.)
 
 ---
 
@@ -341,9 +346,9 @@ the first role still works.
   - take them to its first slide, or to the slide address they first asked for.
 - **FR-007**: After 10 failed attempts from one browser within 10 minutes, the door MUST refuse
   further attempts for 5 minutes and say so.
-- **FR-008**: A visitor with a live unlock for one of a company's decks who opens the door MUST
-  go straight to that deck. With unlocks for more than one deck of that company, they MUST be
-  offered a choice between those decks only.
+- **FR-008**: A visitor with live unlocks for a company's decks who opens the door MUST be offered
+  those decks only, under *Your decks*, beside the passphrase field for another deck. A link to a
+  slide of a deck they hold MUST open that slide directly.
 - **FR-009**: The door MUST work without client-side scripting: typing the passphrase and
   submitting it opens the deck.
 

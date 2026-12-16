@@ -39,11 +39,9 @@ export default async function DoorPage({
   const next = parseNext(nextRaw, company);
   const unlocked = unlockedDecks(registry, company, await cookies());
 
-  if (unlocked.length === 1 && !error) {
-    const only = unlocked[0];
-    if (next && next.role === only.role) redirect(deckHref(company, next.role, next.slide));
-    redirect(deckHref(company, only.role));
-  }
+  // A visitor who already holds an unlock still gets the door, listing their decks beside the
+  // passphrase field, so a second role's passphrase can always be typed (Jason, 2026-12-16).
+  // Only a link to a slide of a deck they hold goes straight through.
   if (next && unlocked.some((u) => u.role === next.role) && !error) {
     redirect(deckHref(company, next.role, next.slide));
   }
