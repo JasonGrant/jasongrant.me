@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./Door.module.css";
 import { DoorEvent } from "./DoorEvent";
+import { PreloadMedia } from "./PreloadMedia";
 
 // The company door (feature 012, contracts/routes.md "Door markup"). Server-rendered, and it works
 // without JavaScript: the form posts to the unlock handler, which answers with a redirect. The
@@ -26,8 +27,11 @@ export function Door({
   next,
   error,
   choices = [],
+  preload = [],
 }: {
   company: string;
+  /** Films and GIFs to load while the visitor types (one live deck only). */
+  preload?: string[];
   /** null for the neutral door (an unknown company) */
   name: string | null;
   tagline: string | null;
@@ -43,6 +47,7 @@ export function Door({
   return (
     <div className={styles.door}>
       {name && !error ? <DoorEvent company={company} via={via} /> : null}
+      {preload.length > 0 ? <PreloadMedia urls={preload} /> : null}
       <header className={styles.top}>
         <a href={home} className={styles.home} data-deck-exit="">
           Jason Grant · Home

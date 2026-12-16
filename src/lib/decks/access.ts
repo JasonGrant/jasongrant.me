@@ -98,6 +98,12 @@ export function deckAccess(
   return { access: "ok", company, deck };
 }
 
+/** True while this company's deck is live, whoever asks. Open media needs only this. */
+export function deckIsLive(registry: Registry, slug: string, role: string): boolean {
+  if (!isSlug(slug) || isReservedCompany(slug) || !isRoleSlug(role)) return false;
+  return registry.companies[slug]?.decks[role]?.status === "live";
+}
+
 export async function requireDeck(slug: string, role: string, jar: CookieJar): Promise<DeckAccess> {
   return deckAccess(await readRegistry(), slug, role, jar);
 }

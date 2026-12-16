@@ -8,6 +8,7 @@ import styles from "./CompanyDeckShell.module.css";
 import { DeckBar } from "./DeckBar";
 import { useDeckEvents } from "./deckEvents";
 import { attachFilms, pauseFilmsOutside } from "./films";
+import { preloadMedia } from "./mediaPreload";
 
 export interface ShellSlide {
   id: string;
@@ -161,6 +162,19 @@ export function CompanyDeckShell({
       url.searchParams.delete("u");
       window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
     }
+  }, []);
+
+  // Every picture and film, in slide order, loads in the background while the first slide is read,
+  // so later slides and films are already in the browser when the reader gets there.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const urls: string[] = [];
+    for (const el of root.querySelectorAll<HTMLElement>("img[src], button.deck-film[data-film]")) {
+      const url = el instanceof HTMLImageElement ? el.getAttribute("src") : el.dataset.film;
+      if (url?.includes("/media/")) urls.push(url);
+    }
+    return preloadMedia(urls);
   }, []);
 
   // Films play only when clicked (FR-014), and stop when their slide is left.

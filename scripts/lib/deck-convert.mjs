@@ -14,12 +14,45 @@
 // uppercase and small caps become the text as typed, and the wide tracking that went with them
 // goes too. Text typed in capitals is left alone and reported, to fix in the artifact.
 
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import sanitizeHtml from "sanitize-html";
 
 export class ConvertError extends Error {}
+
+/**
+ * True when an MP4's index (moov) comes after its picture data (mdat), so a browser must download
+ * the whole film before it can start. Reads only the top-level boxes.
+ */
+export function moovAfterMdat(bytes) {
+  let i = 0;
+  let sawMdat = false;
+  while (i + 8 <= bytes.length) {
+    let size = bytes.readUInt32BE(i);
+    const type = bytes.toString("ascii", i + 4, i + 8);
+    if (size === 1 && i + 16 <= bytes.length) size = Number(bytes.readBigUInt64BE(i + 8));
+    if (size === 0) size = bytes.length - i;
+    if (type === "mdat") sawMdat = true;
+    if (type === "moov") return sawMdat;
+    if (size < 8) return false;
+    i += size;
+  }
+  return false;
+}
+
+/** Moves an MP4's index to the front without re-encoding. Returns the new file's path, or null. */
+function fastStart(srcPath) {
+  const out = path.join(mkdtempSync(path.join(tmpdir(), "deck-film-")), "film.mp4");
+  const run = spawnSync(
+    "ffmpeg",
+    ["-v", "error", "-y", "-i", srcPath, "-c", "copy", "-movflags", "+faststart", out],
+    { encoding: "utf8" },
+  );
+  return run.status === 0 && existsSync(out) ? out : null;
+}
 
 const SLIDE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const BLOB_RE = /\/_blob\/([A-Za-z0-9_-]{8,64})/g;
@@ -334,12 +367,31 @@ export function convertDeck({ sourceDir, company, role }) {
   const mediaDir = path.join(sourceDir, "media");
   const mediaFiles = existsSync(mediaDir) ? readdirSync(mediaDir) : [];
   const media = new Map(); // blob id → { file, sha256, contentType, bytes, srcPath }
+  const filmChanges = []; // films rearranged to start sooner, for the report
+  const filmFixes = []; // films that couldn't be, to fix by hand
   const mediaFor = (blobId, where) => {
     if (media.has(blobId)) return media.get(blobId);
     const name = mediaFiles.find((f) => f === blobId || f.startsWith(`${blobId}.`));
     if (!name) throw new ConvertError(`${where}: /_blob/${blobId} has no file in media/.`);
-    const srcPath = path.join(mediaDir, name);
-    const bytes = readFileSync(srcPath);
+    let srcPath = path.join(mediaDir, name);
+    let bytes = readFileSync(srcPath);
+    // A film that can't start until fully downloaded is rearranged, losslessly, so it can.
+    if (bytes.toString("ascii", 4, 8) === "ftyp" && moovAfterMdat(bytes)) {
+      const fixed = fastStart(srcPath);
+      if (fixed) {
+        srcPath = fixed;
+        bytes = readFileSync(fixed);
+        filmChanges.push({
+          slide: where,
+          what: "film rearranged to start playing sooner (same picture)",
+        });
+      } else {
+        filmFixes.push({
+          slide: where,
+          what: "a film can't start until fully downloaded; install ffmpeg and publish again",
+        });
+      }
+    }
     const ext = (name.includes(".") ? name.slice(name.lastIndexOf(".") + 1) : sniffExt(bytes))
       ?.toLowerCase()
       .replace("jpeg", "jpg");
@@ -501,6 +553,6 @@ export function convertDeck({ sourceDir, company, role }) {
       artifactVersion: String(source.artifactVersion ?? "unknown"),
       readAt: String(source.readAt ?? new Date().toISOString()),
     },
-    report: { removed, notes: toFix },
+    report: { removed: [...removed, ...filmChanges], notes: [...toFix, ...filmFixes] },
   };
 }

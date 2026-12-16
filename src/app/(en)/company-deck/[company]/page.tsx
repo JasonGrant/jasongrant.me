@@ -4,7 +4,8 @@ import { companyState, unlockedDecks } from "@/lib/decks/access";
 import { parseVia } from "@/lib/decks/cookies";
 import { deckHref, firstString, parseNext } from "@/lib/decks/paths";
 import { assertRewritten } from "@/lib/decks/rewritten";
-import { readRegistry } from "@/lib/decks/store";
+import { readManifest, readRegistry } from "@/lib/decks/store";
+import { OPEN_MEDIA_RE } from "@/lib/decks/types";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -46,9 +47,22 @@ export default async function DoorPage({
     redirect(deckHref(company, next.role, next.slide));
   }
 
+  // A company with one live deck: its films and GIFs load while the visitor types (Jason,
+  // 2026-12-16). With several, the passphrase hasn't said which deck yet, so nothing loads.
+  const live = Object.entries(state.company.decks).filter(([, d]) => d.status === "live");
+  let preload: string[] = [];
+  if (live.length === 1) {
+    const [role, deck] = live[0];
+    const manifest = await readManifest(company, role, deck.version);
+    preload = (manifest?.media ?? [])
+      .filter((m) => OPEN_MEDIA_RE.test(m.file))
+      .map((m) => `/deck/${company}/${role}/media/${m.file}`);
+  }
+
   return (
     <Door
       company={company}
+      preload={preload}
       name={state.company.name}
       tagline={state.company.tagline}
       via={via}

@@ -72,6 +72,18 @@ const SLIDE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const VERSION_RE = /^(?:\d{8}T\d{6}Z|fixture)$/;
 export const MEDIA_FILE_RE = /^[a-f0-9]{12}\.(?:webp|png|jpe?g|gif|svg|mp4)$/;
 
+/**
+ * Films and GIFs load ahead of the passphrase (Jason, 2026-12-16): served for a live deck without
+ * an unlock, cached at Vercel's edge and in the browser, so UK readers don't wait on Washington.
+ * Pictures still need the unlock.
+ */
+export const OPEN_MEDIA_RE = /\.(?:mp4|gif)$/;
+
+/** The edge cache tag on a deck's open media; retiring the deck deletes it. */
+export function mediaCacheTag(company: string, role: string): string {
+  return `deck-media-${company}-${role}`;
+}
+
 export function isSlug(value: unknown): value is string {
   return typeof value === "string" && value.length <= 40 && SLUG_RE.test(value);
 }

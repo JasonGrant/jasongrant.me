@@ -12,7 +12,7 @@ import { isOwner, timeBand, viaFromCookies } from "../src/lib/decks/eventValues.
 import { tagSiteLinks } from "../src/lib/decks/links.ts";
 import { hashPassphrase, normalize, verifyPassphrase } from "../src/lib/decks/passphrase.ts";
 import { assertManifest, assertRegistry, isReservedCompany } from "../src/lib/decks/types.ts";
-import { dropCaps, rewriteStyle, typedCaps } from "./lib/deck-convert.mjs";
+import { dropCaps, moovAfterMdat, rewriteStyle, typedCaps } from "./lib/deck-convert.mjs";
 
 process.env.DECK_COOKIE_SECRET ??= "check-decks-placeholder-not-a-secret-0";
 
@@ -300,6 +300,23 @@ if (registry) {
   check(!isOwner("not_jg_owner=1"), "events: only the exact owner cookie name");
   check(!isOwner(""), "events: no cookies, no owner");
   check(isReservedCompany("owner"), "events: owner is not a company");
+}
+
+// 9. Films that start before they finish downloading (Jason, 2026-12-16): publishing moves an MP4's
+// index ahead of its picture data. The test boxes are built by hand, so this needs no ffmpeg.
+{
+  const box = (type, extra = 0) => {
+    const b = Buffer.alloc(8 + extra);
+    b.writeUInt32BE(8 + extra, 0);
+    b.write(type, 4, "ascii");
+    return b;
+  };
+  const slow = Buffer.concat([box("ftyp", 8), box("mdat", 32), box("moov", 16)]);
+  const quick = Buffer.concat([box("ftyp", 8), box("moov", 16), box("mdat", 32)]);
+  check(moovAfterMdat(slow), "films: index after the picture data is found");
+  check(!moovAfterMdat(quick), "films: index first is left alone");
+  const film = readFileSync(path.join(root, "example/design-lead/media/687bac54ebc3.mp4"));
+  check(!moovAfterMdat(film), "films: the fixture's film starts at once");
 }
 
 if (failures.length) {

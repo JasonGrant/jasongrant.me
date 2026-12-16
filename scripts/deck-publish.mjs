@@ -19,11 +19,19 @@
 // Exit codes: 0 done and checked, 1 nothing written (validation or conversion failed),
 // 2 written but the check failed.
 
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline";
 import { hashPassphrase, verifyPassphrase } from "../src/lib/decks/passphrase.ts";
-import { assertRegistry, isReservedCompany, isRoleSlug, isSlug } from "../src/lib/decks/types.ts";
+import {
+  OPEN_MEDIA_RE,
+  assertRegistry,
+  isReservedCompany,
+  isRoleSlug,
+  isSlug,
+  mediaCacheTag,
+} from "../src/lib/decks/types.ts";
 import { ConvertError, convertDeck } from "./lib/deck-convert.mjs";
 
 // ---------------------------------------------------------------------------------------------
@@ -397,6 +405,21 @@ async function setStatus(store, opts, status) {
   await writeRegistry(store, registry);
   console.log(`${company}/${role} is now ${status}.`);
 
+  // A retired deck's films and GIFs may sit in Vercel's edge cache: delete them there too, at
+  // once rather than on their next request (the CLI is signed in and linked to this project).
+  if (status === "retired" && !opts["store-dir"]) {
+    const tag = mediaCacheTag(company, role);
+    const run = spawnSync("vercel", ["cache", "dangerously-delete", "--tag", tag, "--yes"], {
+      encoding: "utf8",
+    });
+    if (run.status === 0) console.log(`  Its films are gone from the edge cache (tag ${tag}).`);
+    else {
+      console.error(
+        `  Couldn't clear the edge cache. Run: vercel cache dangerously-delete --tag ${tag} --yes`,
+      );
+    }
+  }
+
   const base = opts.base ?? (opts["store-dir"] ? null : "https://jasongrant.me");
   if (opts["no-check"] || !base) return 0;
   const raw = await store.read(`decks/${company}/${role}/${deck.version}/manifest.json`);
@@ -409,7 +432,10 @@ async function setStatus(store, opts, status) {
           company,
           role,
           firstSlide,
-          mediaFile: manifest?.media?.[0]?.file,
+          // A film if there is one: it's the kind the edge could still be holding.
+          mediaFile: (
+            manifest?.media?.find((m) => OPEN_MEDIA_RE.test(m.file)) ?? manifest?.media?.[0]
+          )?.file,
         })
       : await checkRestored({ base, company, role, firstSlide });
   if (problem) {
