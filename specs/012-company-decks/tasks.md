@@ -368,7 +368,7 @@ single company.
 - [X] T035 [US3] *(Built with the door in Phase 3.)* In `src/app/(en)/company-deck/[company]/page.tsx`, a visitor with two or more
   valid unlocks gets the door with a list of **only** those decks: their titles, linking to each
   first slide, under *Your decks*. The passphrase field stays, for a further role.
-- [ ] T036 [US3] Check `requireDeck` and the media route refuse a valid cookie for another role
+- [X] T036 [US3] *(Done 2026-12-16. The unlock handler's matching moved into `matchPassphrase` in `access.ts`, so the check runs the same rules as the routes; three deliberate breaks were each caught.)* Check `requireDeck` and the media route refuse a valid cookie for another role
   of the same company. Check that a cookie copied to another company's path fails HMAC
   verification. Add both cases to `scripts/check-decks.mjs`.
 - [ ] T037 [US3] Manual check of the independent test above, recorded in `verification.md`.

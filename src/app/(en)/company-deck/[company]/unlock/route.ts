@@ -1,4 +1,4 @@
-import { companyState } from "@/lib/decks/access";
+import { matchPassphrase } from "@/lib/decks/access";
 import {
   TRIES_LIMIT,
   TRIES_WAIT_SECONDS,
@@ -12,7 +12,6 @@ import {
   unlockCookieName,
   verifyTries,
 } from "@/lib/decks/cookies";
-import { verifyPassphrase } from "@/lib/decks/passphrase";
 import { deckHref, parseNext } from "@/lib/decks/paths";
 import { readRegistry } from "@/lib/decks/store";
 import { type NextRequest, NextResponse } from "next/server";
@@ -53,17 +52,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ com
   const tries = verifyTries(req.cookies.get("deck_tries")?.value, company, now);
   if (isThrottled(tries, now)) return back(req, doorWith("wait"));
 
-  const registry = await readRegistry();
-  const state = companyState(registry, company);
-  let match: { role: string; generation: number } | null = null;
-  if (state.state === "live" && passphrase) {
-    for (const [role, deck] of Object.entries(state.company.decks)) {
-      if (deck.status === "live" && verifyPassphrase(passphrase, deck.passphrase)) {
-        match = { role, generation: deck.generation };
-        break;
-      }
-    }
-  }
+  const match = matchPassphrase(await readRegistry(), company, passphrase);
 
   const path = deckCookiePath(company);
   const secure = req.nextUrl.protocol === "https:";

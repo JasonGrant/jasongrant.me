@@ -5,6 +5,7 @@
 //   node --experimental-strip-types scripts/check-decks.mjs
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { register } from "node:module";
 import path from "node:path";
 import { signTries, signUnlock, verifyTries, verifyUnlock } from "../src/lib/decks/cookies.ts";
 import { hashPassphrase, normalize, verifyPassphrase } from "../src/lib/decks/passphrase.ts";
@@ -12,6 +13,19 @@ import { assertManifest, assertRegistry } from "../src/lib/decks/types.ts";
 import { dropCaps, typedCaps } from "./lib/deck-convert.mjs";
 
 process.env.DECK_COOKIE_SECRET ??= "check-decks-placeholder-not-a-secret-0";
+
+// The site's own TypeScript imports its neighbours without an extension ("./cookies"), which
+// Next resolves and Node doesn't. This hook adds ".ts" for those, so section 6 below can import
+// the access rules the routes use, unchanged.
+register(
+  `data:text/javascript,${encodeURIComponent(
+    `export async function resolve(s, c, next) {
+      const bare = /^\\.\\.?\\//.test(s) && !/\\.[cm]?[jt]sx?$/.test(s);
+      return next(bare && c.parentURL?.endsWith(".ts") ? \`\${s}.ts\` : s, c);
+    }`,
+  )}`,
+);
+const { deckAccess, matchPassphrase } = await import("../src/lib/decks/access.ts");
 
 const failures = [];
 const check = (ok, what) => {
@@ -124,9 +138,74 @@ check(caps("text-transform: capitalize") === "text-transform:capitalize", "caps:
 check(typedCaps("PREPARED FOR EXAMPLE LTD").length === 1, "caps: a typed run is reported");
 check(typedCaps("AI and UX at a SaaS company").length === 0, "caps: acronyms pass");
 
+// 6. One door, several roles: the passphrase picks the deck, and an unlock opens only its own
+// deck at its own company (US3, FR-007 to FR-010). The routes ask deckAccess (requireDeck) and
+// the unlock handler asks matchPassphrase, so these are the rules the site applies.
+if (registry) {
+  const opens = (company, typed) => matchPassphrase(registry, company, typed)?.role ?? null;
+  check(opens("example", "blue harbour") === "design-lead", "door: blue harbour opens design-lead");
+  check(opens("example", "Blue-Harbour") === "design-lead", "door: the phrase is forgiving");
+  check(opens("example", "R-0042") === "research-lead", "door: R-0042 opens research-lead");
+  check(opens("example", "r42") === "research-lead", "door: r42 opens research-lead");
+  check(opens("example", "#42") === "research-lead", "door: #42 opens research-lead");
+  check(opens("example", "quiet orchard") === null, "door: a retired deck's phrase opens nothing");
+  check(opens("example", "night ferry") === null, "door: another company's phrase opens nothing");
+  check(opens("example", "") === null, "door: an empty passphrase opens nothing");
+  check(opens("example-closed", "night ferry") === null, "door: a retired door opens nothing");
+  check(opens("example-closed", "blue harbour") === null, "door: example's phrase at another door");
+  check(opens("nobody", "blue harbour") === null, "door: an unknown company opens nothing");
+
+  const jar = (cookies) => ({
+    get: (name) => (name in cookies ? { value: cookies[name] } : undefined),
+  });
+  const lead = registry.companies.example.decks["design-lead"];
+  const designUnlock = signUnlock("example", "design-lead", lead.generation);
+  const holder = jar({ "deck_design-lead": designUnlock });
+  check(
+    deckAccess(registry, "example", "design-lead", holder).access === "ok",
+    "access: a design-lead unlock opens design-lead",
+  );
+  check(
+    deckAccess(registry, "example", "research-lead", holder).access === "locked",
+    "access: a design-lead unlock must not open research-lead",
+  );
+  check(
+    deckAccess(registry, "example", "research-lead", jar({ "deck_research-lead": designUnlock }))
+      .access === "locked",
+    "access: a design-lead unlock renamed to research-lead must not open it",
+  );
+  // A second company with a live design-lead deck, as if another company had the same role.
+  const twin = {
+    ...registry,
+    companies: { ...registry.companies, "twin-co": registry.companies.example },
+  };
+  check(
+    deckAccess(twin, "twin-co", "design-lead", holder).access === "locked",
+    "access: an unlock copied to another company's path must fail its signature",
+  );
+  check(
+    deckAccess(registry, "example", "design-lead", jar({})).access === "locked",
+    "access: no cookie is locked",
+  );
+  check(
+    deckAccess(registry, "example", "ops-lead", jar({ "deck_ops-lead": "x" })).access === "retired",
+    "access: a retired deck is retired whatever the cookie",
+  );
+  check(
+    deckAccess(registry, "example-closed", "generalist", jar({})).access === "retired",
+    "access: a retired company's deck is retired",
+  );
+  check(
+    deckAccess(registry, "example", "no-such-role", holder).access === "unknown",
+    "access: an unknown role is unknown",
+  );
+}
+
 if (failures.length) {
   console.error(`check-decks: ${failures.length} failure(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);
   process.exit(1);
 }
-console.log("check-decks: passphrases, cookies and the fixture are in order");
+console.log(
+  "check-decks: passphrases, cookies, the fixture and routing by passphrase are in order",
+);

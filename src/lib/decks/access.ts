@@ -1,4 +1,5 @@
 import { unlockCookieName, verifyUnlock } from "./cookies";
+import { verifyPassphrase } from "./passphrase";
 import { readRegistry } from "./store";
 import {
   type Company,
@@ -33,6 +34,26 @@ export function companyState(registry: Registry, slug: string): CompanyState {
 
 export async function resolveCompany(slug: string): Promise<CompanyState> {
   return companyState(await readRegistry(), slug);
+}
+
+/**
+ * The deck a typed passphrase opens at this company's door, or null. Only this company's live
+ * decks are tried, so a passphrase never opens another company's deck, and a retired door opens
+ * nothing.
+ */
+export function matchPassphrase(
+  registry: Registry,
+  slug: string,
+  passphrase: string,
+): { role: string; generation: number } | null {
+  const state = companyState(registry, slug);
+  if (state.state !== "live" || !passphrase) return null;
+  for (const [role, deck] of Object.entries(state.company.decks)) {
+    if (deck.status === "live" && verifyPassphrase(passphrase, deck.passphrase)) {
+      return { role, generation: deck.generation };
+    }
+  }
+  return null;
 }
 
 export interface UnlockedDeck {
