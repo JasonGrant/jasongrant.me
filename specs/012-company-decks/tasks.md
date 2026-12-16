@@ -22,7 +22,7 @@ in this repository, and never put one in a commit message, a PR or a CI log. Use
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: can run in parallel (different files, no dependency on an unfinished task)
-- **[Story]**: the user story from spec.md (US1–US7)
+- **[Story]**: the user story from spec.md (US1–US8)
 
 ## Path conventions
 
@@ -529,6 +529,67 @@ instead of from Washington. Jason chose to load them at the door too, outside th
 - [X] T071 Verified locally and on the preview; see verification.md.
 - [X] T072 *(Approved 2026-12-16.)* Jason approves constitution v2.3.0 (Principle V, Company decks, "Films ahead of the
   door") before the merge.
+
+---
+
+## Sound and captions (added 2026-12-16, User Story 8)
+
+**Goal**: films start muted with captions as their slide opens, under one sound setting for the
+whole deck (spec FR-014–FR-014l; SC1–SC8 in Jason's theme-slide planning doc). Decks are viewed
+on jasongrant.me rather than as Claude Slides links, because Slides has no mute control or caption
+tracks.
+
+**Independent Test**: User Story 8's, on the fictional `example/design-lead` deck.
+
+- [X] T073 [US8] Amend `spec.md`: FR-014 replaced (acceptance scenario 4 of US1 with it),
+  FR-014a–FR-014l, User Story 8, the edge cases (no caption file, captions that fail, refused
+  autoplay or sound, reduced motion, a phone), and FR-021, FR-028 and FR-033 (`deck_sound`). Mark
+  the choices beyond SC1–SC8 as *proposed*. Update `research.md` (R8.4, R10, new R15),
+  `data-model.md` (§1, §3 `captions`), `contracts/` (publish, routes, events, gates), `plan.md`
+  and `quickstart.md` (§3 caption files, §5 `deck_sound`, §6 passes).
+- [X] T074 [US8] Draft constitution v2.4.0: Principle IV, Presentation stage (g), since (c) bans
+  motion on load and on scroll. Applied to `.specify/memory/constitution.md` with its status
+  *pending Jason's approval* in the Sync Impact Report.
+- [X] T075 [P] [US8] Converter (`scripts/lib/deck-convert.mjs`, research R15): read
+  `captions/<film>.vtt`; `cleanCaptions` refuses a file that isn't WebVTT or a cue it can't read,
+  removes `NOTE` and `STYLE` blocks, and reports cues over two lines or 42 characters a line,
+  spelled-out numbers and typed capitals; store it content-addressed as `<sha256-12>.vtt`
+  (`text/vtt`); add `data-film-captions` to the film's button and `captions` to the manifest's
+  slide; report films without captions and caption files no film uses. `deck-publish.mjs`
+  uploads the cleaned bytes and writes `captions` into the manifest.
+- [X] T076 [P] [US8] `src/lib/decks/types.ts` (`.vtt` is a media file but not open media;
+  `assertManifest` checks `captions`) and `store.ts` (`text/vtt` content type). Caption files are
+  served under the unlock, like pictures (FR-014l).
+- [X] T077 [US8] Player: `films.ts` becomes `createFilms(root, listeners)` (research R10), with
+  the deck-wide sound and captions state, *Sound on* on the first film, the corner pause,
+  captions and sound buttons, reduced motion and Save-Data, refused autoplay and refused sound,
+  and stack mode's topmost film. `CompanyDeckShell.tsx` creates it once and tells it which slides
+  show; `slide-base.css` styles the player with counter-scaled buttons; `deckEvents.ts` sends
+  `deck_sound`.
+- [X] T078 [US8] Fixture: a theme slide, `story`, in `example/design-lead`, with a placeholder
+  film (a gradient and a quiet tone in place of a voice) and `captions/story.vtt`; the full-bleed
+  `film` keeps no captions, so both paths are covered. Regenerated through the converter, keeping
+  the registry and its passphrase hashes (fixture README).
+- [X] T079 [P] [US8] Checks: `check-decks.mjs` §10 (caption cleaning and reporting, `.vtt`
+  routing, the fixture's captions, `assertManifest`); `axe-check.mjs` scans the story film muted,
+  after *Sound on*, and the film without captions.
+- [X] T080 [US8] Verify on a production build with the fixture, in a browser with H.264 (Edge
+  through Playwright): every acceptance scenario of User Story 8, reduced motion, refused
+  autoplay and refused sound, failed film and failed captions, the unlock on caption files, the
+  phone stack and its button sizes, the events; then axe and Lighthouse on the story slide.
+  Recorded in `verification.md`.
+- [ ] T081 [US8] **Jason approves** before the merge: constitution v2.4.0, and the spec's
+  *proposed* choices (the setting isn't kept across visits; films wait for a click under reduced
+  motion and Save-Data; the captions choice is deck-wide; captions on an upright phone are drawn
+  at the slide's scale).
+- [ ] T082 [US8] Jason's manual passes, recorded in `verification.md`: Safari on a Mac and an
+  iPhone (*Sound on* unmutes without a restart; the next film plays with sound, or plays muted
+  with the setting shown off; low-power mode leaves the still and play button); VoiceOver on the
+  film's buttons; and, with the first real narrated film, listening against its captions (SC6,
+  SC8).
+- [ ] T083 [US8] With the first real theme-slide deck (T066): the caption files come from the
+  narration's ElevenLabs timestamps and sit in `source/captions/`; the publish report lists no
+  caption problems and no narrated film without captions.
 
 ---
 

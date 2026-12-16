@@ -2,7 +2,11 @@
 
 **Feature Branch**: `012-company-decks`
 **Created**: 2026-12-15
-**Status**: Planned on 2026-12-15 ([plan.md](./plan.md))
+**Status**: Planned on 2026-12-15 ([plan.md](./plan.md)). Shipped in PR #20.
+**Amended**: 2026-12-16, *Sound and captions*: films play muted with captions, under one sound
+setting for the whole deck (FR-014 replaced, FR-014a–FR-014l added, User Story 8). Requirements
+SC1–SC8 approved by Jason in his planning doc; the choices this amendment adds beyond them are
+marked *proposed* and **await Jason's approval**, as does constitution v2.4.0.
 **Depends on**: `008` presentation deck (its 16:9 stage, keyboard controls and chrome-free
 layout are reused, and its `/deck/<secret>` route keeps working), and the move of the site's
 hosting project to a plan that records custom analytics events (see Assumptions).
@@ -65,6 +69,29 @@ because it names real companies.
 - Q: After a hiring process ends? → A: **Retired by default.** The address stays and explains
   that the deck has been retired. No content is served.
 
+### Session 2026-12-16: sound and captions
+
+Jason is rebuilding his decks around nine reusable theme slides. Each has the posting's asks and
+three outcomes on the left, and a narrated film of about 55 seconds on the right, in his voice
+(recorded live or through ElevenLabs). His planning doc numbers the sound and caption
+requirements SC1–SC8; they are quoted by number below and in FR-014–FR-014l.
+
+- Q: Where are these decks viewed? → A: **On jasongrant.me (this feature), not as Claude Slides
+  links**, because Claude Slides gives the viewer no mute control and no caption tracks (Jason,
+  2026-12-16).
+- Q: Sound or silence when a film starts? → A: **Muted, with captions, as soon as the slide
+  opens** (SC2). One click turns sound on for the whole deck (SC1, SC3).
+- Q: Does the sound setting outlast the visit? → A: *Proposed:* **No.** It holds from slide to
+  slide for as long as the deck stays open, and a reload or a later visit starts muted. Browsers
+  refuse sound on a freshly loaded page until the visitor clicks, so a remembered "on" would be
+  refused anyway, and would leave the controls saying the opposite of what plays.
+- Q: Reduced motion? → A: *Proposed:* **Films wait for a click.** They show their still and a
+  play button, and a click plays them under the deck's sound setting. The same holds for a
+  visitor asking to save data or on a 2G connection, as FR-021b already does for loading ahead.
+- Q: Where do caption files come from? → A: They're made with the narration, outside this
+  repository, from ElevenLabs' per-character timestamps (SC7), and published beside the film
+  they caption (FR-014j).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - A recruiter opens the deck from the CV and reads it to the end (Priority: P1)
@@ -76,8 +103,8 @@ The door shows who the deck was prepared for, one line about the role, and a sin
 field. They type the passphrase as printed, perhaps with different capitals, and press Enter. The
 deck's first slide fills the window.
 
-They move through it with the arrow keys or the on-screen previous and next buttons. They play
-the film on one slide and reach the closing slide.
+They move through it with the arrow keys or the on-screen previous and next buttons. A film starts
+on its own, muted with captions, and they turn the sound on. They reach the closing slide.
 
 There's no Claude editor, no thumbnails, no site menus, no chat and no configuration bar. There's
 only the slide and a thin bar with Jason's name, the slide count and full screen.
@@ -89,7 +116,7 @@ easily has no value, whatever else works.
 at 1440×900, enter the `example` passphrase and visit every slide with → only. Confirm that:
 - each slide has its own address;
 - nothing from the site's chrome appears;
-- the film plays with sound when clicked;
+- the films start muted with captions, and play with sound after *Sound on* (User Story 8);
 - the last slide is reachable.
 
 **Acceptance Scenarios**:
@@ -104,8 +131,9 @@ at 1440×900, enter the `example` passphrase and visit every slide with → only
 3. **Given** an open deck, **When** the visitor presses → / Space / PageDown or the next button,
    **Then** the next slide shows and the address changes to that slide. ← / PageUp and the
    previous button go back, and Home and End go to the first and last slide.
-4. **Given** a slide with a film, **When** the visitor clicks it, **Then** the film plays with
-   sound inside the slide. Nothing plays without a click.
+4. **Given** a slide with a film, **When** the slide opens, **Then** the film plays inside the
+   slide, muted, with captions showing. Nothing makes a sound until the visitor turns sound on
+   (User Story 8). *(Amended 2026-12-16; it read "Nothing plays without a click".)*
 5. **Given** a visitor who unlocked a deck within the last 30 days, **When** they open the door
    again, **Then** the door lists that deck under *Your decks*, and one click opens it without
    retyping the passphrase. A link to one of that deck's slides opens the slide directly.
@@ -211,7 +239,7 @@ A week after applying, Jason asks how the deck is doing. He sees:
 - how many passphrase attempts failed;
 - how far readers got, slide by slide;
 - how many reached the end;
-- whether the films were played;
+- whether the films were played, and whether readers turned the sound on;
 - how long readers spent;
 - how many went on to the full site.
 
@@ -246,14 +274,16 @@ the owner flag sends none.
 A recruiter taps the CV link on a phone. The door works the same way. After the passphrase, the
 slides appear one under another, each the full width of the screen, under a banner saying the
 deck is best viewed on a laptop or with the phone turned sideways. They can pinch to zoom into a
-slide, and the films play when tapped.
+slide. A film plays muted with captions while its slide is in view, and a tap on its sound
+button turns sound on.
 
 **Why this priority**: Many first opens happen on phones, but the decks are designed for a
 laptop. The phone view should be readable enough to make someone come back on a laptop, not a
 redesign.
 
 **Independent Test**: Open the `example` deck at 375×812. Confirm the banner shows, the slides
-stack, pinch zoom is allowed, nothing overflows sideways and a film plays when tapped.
+stack, pinch zoom is allowed, nothing overflows sideways, and a film plays muted with captions
+when scrolled into view and with sound after a tap on its sound button.
 
 **Acceptance Scenarios**:
 
@@ -261,6 +291,8 @@ stack, pinch zoom is allowed, nothing overflows sideways and a film plays when t
    width in order, each keeping its 16:9 shape, under the banner.
 2. **Given** the stacked view, **When** the visitor pinches, **Then** the page zooms.
 3. **Given** a phone turned sideways, **Then** the deck shows one slide at a time, as on a laptop.
+4. **Given** the stacked view, **When** a slide with a film is at least half in view, **Then**
+   its film plays muted with captions, and it stops once the slide is less than half in view.
 
 ---
 
@@ -290,6 +322,51 @@ the first role still works.
 
 ---
 
+### User Story 8 - A reader watches the story films, with or without sound (Priority: P1)
+
+*(Added 2026-12-16.)* A hiring manager opens a deck in an open-plan office. The first theme slide
+lists what the posting asks for and three outcomes, and beside them a film starts by itself,
+silently, with Jason's words written underneath. They read along. Above the film a button says
+*Sound on*.
+
+At home that evening a recruiter opens the same deck, clicks *Sound on*, and hears Jason tell the
+story; the captions step aside. On the next slide the next film starts with sound, because the
+deck remembers the choice. Partway through, they want the words on screen as well and press the
+captions button in the film's corner.
+
+**Why this priority**: The decks are being rebuilt around nine narrated films. A film that blares
+in an office, or that needs sound to make sense, loses the reader; one that needs a click on every
+slide loses the story's pace.
+
+**Independent Test**: In the fictional `example/design-lead` deck at 1440×900, open the first film
+slide and confirm the film plays muted with captions. Press *Sound on*, then go to the next film
+slide: confirm it plays with sound and without captions, and that the captions button brings them
+back. Reload and confirm the deck is muted again.
+
+**Acceptance Scenarios**:
+
+1. **Given** a deck just opened, **When** a slide with a film opens, **Then** the film plays
+   muted, with captions, within a second of the slide showing (SC2).
+2. **Given** the first slide that has a film, **Then** a *Sound on* button shows over the film,
+   and every film shows a small sound button in a corner (SC3).
+3. **Given** sound is off, **When** the visitor presses *Sound on* or a film's sound button,
+   **Then** the playing film carries on with sound, its captions hide, and a captions button
+   appears beside the sound button (SC3, SC4).
+4. **Given** sound is on, **When** the visitor moves to another slide with a film, **Then** that
+   film plays with sound and without captions. Every film follows the one setting (SC1).
+5. **Given** sound is on, **When** the visitor presses the captions button, **Then** captions
+   show, and stay on for the deck's later films until pressed again (SC4).
+6. **Given** sound is on, **When** the visitor presses a film's sound button, **Then** every film
+   is muted again and captions show again (SC1, SC4).
+7. **Given** a playing film, **When** the visitor leaves its slide, **Then** it stops. Coming
+   back, it plays on from where it stopped, unless the visitor paused it.
+8. **Given** a film's captions, **Then** they come from a separate text track, not the picture
+   (SC5); they show numbers in written form where the voice says them in spoken form (SC6); each
+   caption is at most two lines of about 42 characters (SC7); and otherwise they match the voice
+   word for word (SC8).
+
+---
+
 ### Edge Cases
 
 - **Wrong passphrase.** The door says it didn't match and repeats where it is printed. After 10
@@ -308,12 +385,29 @@ the first role still works.
   door, not the slide. After unlocking, the recipient lands on the forwarded slide.
 - **Film fails to load.** The slide's still image stays in place, with a short line saying the
   film couldn't play.
+- **No caption file.** A film published without one (a film with no voice needs none) still plays
+  muted on its own, with no captions button. Publishing reports it, so a narrated film without
+  captions is caught before it goes out.
+- **Caption file fails to load.** The film plays; the captions button doesn't show.
+- **The browser won't start a film on its own** (some phones in low-power mode). The still stays,
+  with its play button, and a tap plays the film under the deck's sound setting.
+- **The browser won't play a later film with sound**, even after the click (some Safari versions
+  ask again for every film). That film plays muted with captions, and the deck's setting goes
+  back to off, so the controls say what is playing. One click turns it on again.
 - **The 008 deck.** Its secret address and every slide under it keep working exactly as before.
   A company can never take the 008 deck's secret as its short name.
-- **Reduced motion.** Slide changes happen without animation, and films never play without a
-  click.
+- **Reduced motion.** Slide changes happen without animation. *Proposed:* films don't start on
+  their own; each shows its still and a play button, and a click plays it under the deck's sound
+  setting. The same for a visitor asking to save data or on a 2G connection.
+- **A phone.** In the stacked view a film plays, muted with captions, while its slide is at least
+  half in view, and only the topmost such film plays. Its controls keep a size a finger can hit,
+  however small the slide is drawn. Captions are drawn at the slide's scale, so like the rest of
+  the slide they're read by pinching in or turning the phone.
 - **Screen reader.** Each slide is announced with its number and title. Images carry the
-  alternative text written in the artifact.
+  alternative text written in the artifact. Each film is named by its description, and its sound,
+  captions and pause buttons by their names and pressed states. Turning sound on from a film's
+  sound button leaves focus there; *Sound on* goes away once pressed, so from the keyboard focus
+  moves to the film's sound button.
 - **Search engines and link previews.** Doors and slides carry no preview card and ask not to be
   indexed or followed. They are not listed in the sitemap, and not named in `robots.txt`.
 
@@ -370,8 +464,59 @@ the first role still works.
   caps (sentence case, normal tracking), and so do the slides (FR-027a).
 - **FR-013**: The keyboard controls MUST match the 008 deck: → / ↓ / Space / PageDown next,
   ← / ↑ / Shift+Space / PageUp previous, Home and End first and last.
-- **FR-014**: A slide's film MUST play, with sound, only after the visitor clicks or taps it, and
-  MUST stop when the visitor leaves that slide.
+- **FR-014** *(amended 2026-12-16; it read: a film plays, with sound, only after a click, and
+  stops when the visitor leaves its slide)*: A slide's film MUST start playing by itself, muted,
+  inside the slide, as soon as the slide opens, and MUST stop when the visitor leaves that slide.
+  Coming back, it plays on from where it stopped, or from the start if it had finished, unless
+  the visitor paused it (SC2). FR-014h covers when films wait for a click instead.
+
+**Films: sound and captions** (added 2026-12-16; SC1–SC8 in Jason's planning doc)
+
+- **FR-014a**: A deck MUST have one sound setting, off when the deck opens. Every film MUST follow
+  it, and it MUST hold from slide to slide for as long as the deck stays open (SC1). *Proposed:*
+  it is not kept across a reload or a later visit; the deck always opens muted.
+- **FR-014b**: Two controls MUST switch the deck-wide setting, and nothing else may (SC3):
+  - a *Sound on* button, with that visible text, over the film of the first slide that has one,
+    shown while sound is off;
+  - a small sound button in a corner of every film, named *Sound*, showing whether it is on.
+
+  The click on either is the user gesture browsers require for sound: it MUST unmute the film
+  already playing at once, without restarting it.
+- **FR-014c**: While sound is off, a film's captions MUST show. While sound is on, they MUST hide,
+  and a *Captions* button beside the sound button MUST bring them back (SC4). The captions choice
+  is also deck-wide: once brought back, captions stay on for later films until the button is
+  pressed again or sound is turned off.
+- **FR-014d**: Every playing film MUST offer a pause button beside the sound button, and a click
+  on the picture MUST pause or play it. A paused film stays paused when its slide is shown again.
+- **FR-014e**: The film's buttons MUST be operable by keyboard, with visible focus, names, and
+  pressed states for sound and captions. Space on one of them MUST press it, not move the slide.
+  As in the bar (FR-012), a button clicked with a mouse MUST NOT keep focus. Labels MUST follow
+  the site's sentence case, never all caps.
+- **FR-014f**: Captions MUST be a separate WebVTT text track on the film (`kind="captions"`,
+  English, on by default), never burned into the picture (SC5).
+- **FR-014g**: A caption file MUST:
+  - show numbers, dates and amounts in written form where the voice says them in spoken form
+    ("In February 2025" on screen for "In February twenty twenty-five") (SC6);
+  - hold cues of at most two lines of about 42 characters each, timed from ElevenLabs'
+    per-character timestamps for the voice (SC7);
+  - otherwise match the voice word for word (SC8).
+- **FR-014h**: *Proposed:* under reduced motion, or for a visitor asking to save data or on a 2G
+  connection, films MUST NOT start by themselves. Each shows its still and a play button, and a
+  click plays it under the deck's sound setting.
+- **FR-014i**: When a browser refuses to start a film by itself, the still and its play button
+  MUST stay. When it refuses sound for a film after the visitor turned sound on, the film MUST
+  play muted with captions, and the deck's setting MUST go back to off.
+- **FR-014j**: Publishing MUST carry each film's caption file with it:
+  - copy it from the deck's source beside the film, and point the film at it;
+  - stop the publish if it isn't WebVTT;
+  - remove comment (`NOTE`) and `STYLE` blocks, and report that it did;
+  - report, under "To fix", cues over two lines or over 42 characters a line, numbers spelled
+    out in words, text typed in capitals, and a film without a caption file.
+- **FR-014k**: In the stacked phone view, a film MUST play muted while its slide is at least half
+  in view, only the topmost such film MUST play, and it MUST stop when its slide leaves the view.
+  Its buttons MUST stay at least 24 CSS pixels on screen.
+- **FR-014l**: A film's caption file MUST be served only to a visitor holding a live unlock for
+  that deck, like its pictures (FR-021).
 - **FR-015**: Deck pages MUST NOT include:
   - the site's header, footer or menus;
   - the configuration bar;
@@ -398,8 +543,8 @@ the first role still works.
 
 **Keeping decks private**
 
-- **FR-021**: Slides, deck titles, role names and pictures MUST be served only to a visitor
-  holding a live unlock for that deck. Every other request MUST get the door, or no content.
+- **FR-021**: Slides, deck titles, role names, pictures and caption files MUST be served only to
+  a visitor holding a live unlock for that deck. Every other request MUST get the door, or no content.
   - **FR-021a** (Jason, 2026-12-16; constitution v2.3.0): a live deck's films and GIFs MAY be
     served without an unlock, from content-hashed addresses that only the deck and its door
     name, so they can load ahead. They MAY be kept at Vercel's edge (up to about 10 MB each) and
@@ -437,8 +582,8 @@ the first role still works.
   text shows as typed. Text typed in capitals is left alone and reported, to fix in the artifact:
   any run of two or more capitalised words with one of four letters or more ("JASON GRANT"), so
   acronyms ("AI UX") pass.
-- **FR-028**: Publishing MUST copy every image and film the slides reference, and point the
-  slides at the copies served under FR-021. A slide referencing a file that can't be copied MUST
+- **FR-028**: Publishing MUST copy every image and film the slides reference, and every film's
+  caption file (FR-014j), and point the slides at the copies served under FR-021. A slide referencing a file that can't be copied MUST
   stop the publish.
 - **FR-029**: Publishing MUST store only a one-way hash of the passphrase, and MUST refuse a
   passphrase already used at that company (FR-003).
@@ -462,7 +607,8 @@ the first role still works.
   | failed unlock | a passphrase doesn't match | company, channel |
   | slide | a slide is seen for the first time in a visit | deck, slide number |
   | complete | the last slide is seen for the first time in a visit | deck, channel |
-  | film | a film starts playing | deck, film name |
+  | film | a film starts playing for the first time in a visit, by itself or after a click | deck, film name |
+  | sound | the visitor turns the deck's sound on for the first time in a visit | deck, film name |
   | time | the visitor leaves or hides the tab | deck, visible-time band |
   | exit | a link to jasongrant.me is followed | deck, slide number |
 
@@ -515,7 +661,12 @@ the first role still works.
   - Records which artifact and version it was published from, and when.
 - **Slide**: one 1920×1080 page of a deck, with a short name used in its address, a title for
   screen readers, and its content.
-- **Media file**: an image or film a slide uses. It is served only with the deck's unlock.
+- **Media file**: an image, film or caption file a slide uses. Images and caption files are
+  served only with the deck's unlock; films and GIFs as FR-021a allows.
+- **Caption file**: a WebVTT file for one film, in written form, published beside the film it
+  captions (FR-014f, FR-014j).
+- **Sound setting**: the deck-wide choice of sound on or off, with the captions choice that goes
+  with it. It lives in the open deck only, never in a cookie or on the server (FR-014a).
 - **Unlock**: a visitor's proof of having entered a deck's passphrase. It holds only the deck and
   the expiry, set 30 days from unlocking.
 - **Deck event**: one anonymous measurement from FR-033, with an event name and at most two
@@ -544,7 +695,7 @@ the first role still works.
   - unlocks, and failed unlocks;
   - the furthest slide reached;
   - completions;
-  - film plays;
+  - film plays, and how many readers turned sound on, from which film;
   - time bands;
   - exits to the site.
 - **SC-006**: His own visits with the owner flag set add nothing to those numbers.
@@ -601,6 +752,15 @@ rule. The amendment is drafted with the plan and applied before implementation.
   Company decks add one private store and pages rendered when requested. No new analytics
   provider and no new third-party script.
 
+### Amendment v2.4.0 (2026-12-16, sound and captions)
+
+Expected as **v2.4.0 (MINOR)**, awaiting Jason's approval: films starting by themselves conflict
+with *Presentation stage* (c), "Nothing animates on load or on scroll". It adds (g) to that
+exception: company-deck films MAY start by themselves, muted, when their slide opens or, stacked,
+comes into view, IF they play muted with captions until the visitor turns sound on, carry visible
+pause, sound and captions controls, stop when their slide is left, and wait for a click under
+reduced motion. Nothing else changes, and every page that complies under v2.3.0 still does.
+
 ## Non-Goals
 
 - A download of the deck as a PDF.
@@ -610,3 +770,5 @@ rule. The amendment is drafted with the plan and applied before implementation.
 - Moving the 008 deck behind a passphrase.
 - Editing decks on the site. Decks are edited in Claude and republished.
 - Translations of decks.
+- Making caption files on the site. They're made with the narration, outside this repository.
+- Seeking within a film, or a volume control. The films are about a minute long.

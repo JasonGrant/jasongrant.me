@@ -615,3 +615,69 @@ fictional answers at `/deck/rehearsal-co` once this merges.
   and project IDs given exactly. The quickstart now reads the numbers through the CLI.
 - **Deck events** (`deck_*`) can't appear until the feature is on production; that's T046.
 
+
+## Sound and captions (2026-12-16, T073–T080)
+
+**Environment**: a local production build with the fixture env vars (`decks-verify` in
+`.claude/launch.json`, port 3100), driven by a Playwright script in Microsoft Edge, because
+Playwright's own Chromium can't decode H.264. The film is the fixture's `story` placeholder: an
+8-second gradient with a quiet tone standing in for a voice, and three invented cues.
+
+### User Story 8 and the edge cases: 39 of 39 checks passed
+
+| # | Check | Result |
+|---|---|---|
+| 1 | `story` opens (SC2) | Playing within a second, `muted`, track `showing`, 3 cues loaded |
+| 2 | Controls while muted (SC3) | *Sound on* shown; sound button `aria-pressed=false`; captions button hidden; buttons 40×40 on screen |
+| 3 | *Sound on* (SC3, SC4) | Unmuted without a restart (0.56 s → 1.27 s); track `hidden`; captions button shown; prompt gone; a mouse click leaves no focus |
+| 4 | → to `film` (SC1, FR-014) | `story` paused; `film` plays with sound; it has no caption file, so no captions button and no prompt |
+| 5 | ← back to `story` | Plays on from where it stopped, with sound |
+| 6 | Captions button (SC4) | Track `showing`, `aria-pressed=true` |
+| 7 | Sound button again (SC1, SC4) | Every film muted; captions show; *Sound on* back |
+| 8 | Pause (FR-014d) | Paused, label *Play film*; still paused after → and ←; a click on the picture plays it |
+| 9 | Keyboard (FR-014e) | Space on the focused sound button presses it and the slide stays; focus stays. Enter on *Sound on* moves focus to the film's sound button |
+| 10 | Events | `deck_sound {deck: example/design-lead, film: story}` once; `deck_film` once per film |
+| 11 | Reload (FR-014a) | Muted again, *Sound on* shown |
+| 12 | Reduced motion (FR-014h) | The still and its play triangle, nothing plays; a click plays it muted with captions |
+| 13 | Autoplay refused (FR-014i; `play()` stubbed to refuse without activation) | The still stays; a click plays it |
+| 14 | Sound refused for the next film (`play()` stubbed to refuse sound) | It plays muted, and the sound button shows off |
+| 15 | Caption file answers 404 | The film plays; with sound on, no captions button |
+| 16 | Film answers 404 | The still comes back with "The film couldn't play." |
+| 17 | Caption file without an unlock (FR-014l) | 404; with it, 200 `text/vtt; charset=utf-8`, `private, max-age=2592000, immutable` |
+| 18 | Stack at 375×480 (FR-014k) | Out of view: nothing mounted. Half in view: plays muted with captions; buttons 32×32 on screen; a tap on sound unmutes; scrolled away: paused |
+
+**Found and fixed while checking:**
+- The captions button had no icon: only the sound and pause icons were set on each render.
+- In the stack, *Sound on* overlapped the corner buttons on a film about 170 pixels wide, and
+  wrapped to two lines. There it now sits on one line, under the buttons and above the captions.
+- **Captions shifted the layout.** Lighthouse found CLS 0.0056 on `story` (slides must hold 0):
+  Chrome lays each new cue out at the top of the film, then snaps it to the bottom line, and
+  counts the move. A layout-shift observer saw 0.006 a cue. The player now places cues by
+  percentage, anchored by their top at 82% of the film's height, so a cue is laid out where it
+  stays and a two-line cue grows downward. That holds unless the caption file sets its own
+  line. The observer then saw no shifts across all three cues.
+- The axe gate runs Playwright's Chromium, which can't decode H.264: a film errors there and
+  gives way to its still before it can be scanned. `axe-check.mjs` ignores media errors for its
+  film scans only, with a comment saying why; the failure path is covered by row 16.
+
+### Gates on the final build
+
+| Gate | Result |
+|---|---|
+| TypeScript; Biome on the changed files | Clean |
+| `check-decks.mjs` (with §10, captions); `check-deck-leaks.mjs` | Pass |
+| axe, the company-deck section of `axe-check.mjs` (18 scans, the story film muted and after *Sound on*, the film without captions, the stack) | 0 violations |
+| Lighthouse desktop (Edge headless, a single run each): `story` / `cover` / `picture` | Performance 100, Accessibility 100, Best Practices 100, CLS 0 on all three; `story` LCP 0.60 s, TBT 0 |
+| The 39-check walk, rerun on the final build | 39 of 39 |
+
+The full axe run across every page in seven languages takes over an hour; it runs in CI. Only
+its deck section changed.
+
+**Not changed, for Jason** (T081):
+- Captions on an upright phone are drawn at the slide's scale: about 5 pixels high on a 375-wide
+  screen, readable only by pinching in or turning the phone (the stage then draws them about
+  11 pixels high). Muted by default makes that matter more than it did. An option, not built:
+  in the stack, show the current caption as text under the slide.
+- Lists in slides have no bullets: the site's `reset.css` sets `list-style: none` and
+  `slide-base.css` doesn't restore it, so a `<ul>` in an artifact loses its markers on the site
+  (SC-003). The fixture's theme slide shows it. It predates this change.

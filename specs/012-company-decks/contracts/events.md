@@ -22,7 +22,8 @@
 | `deck_unlock_failed` | server | a passphrase matches nothing (not for the neutral door or a retired one) | `company`, `via` |
 | `deck_slide` | client | a slide is current for the first time in this page visit | `deck`, `n` (1-based) |
 | `deck_complete` | client | the last slide is current for the first time in this page visit | `deck`, `via` |
-| `deck_film` | client | a film's first `play` in this page visit | `deck`, `film` (slide id) |
+| `deck_film` | client | a film's first `play` in this page visit, whether it started by itself (muted) or after a click | `deck`, `film` (slide id) |
+| `deck_sound` | client | the deck's sound is turned on for the first time in this page visit, by *Sound on* or a film's sound button (added 2026-12-16) | `deck`, `film` (slide id of the film it was turned on from) |
 | `deck_time` | client | once per page visit, on `pagehide` or the first `visibilitychange→hidden` after at least 5 seconds of visible time | `deck`, `band` |
 | `deck_exit` | client | a link to a jasongrant.me page is followed from a deck | `deck`, `n` |
 

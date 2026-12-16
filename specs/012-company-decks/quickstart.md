@@ -63,8 +63,26 @@ name, the door's tagline, and whether the passphrase is a phrase or a job number
    ├── deck.css            # project/deck.css (if the deck has one)
    ├── slides/<id>.html    # every project/slides/*.html
    ├── media/<blob id>.<ext>  # every /_blob/<id> the slides use; ext from its content type
+   ├── captions/<film>.vtt # one per narrated film (added 2026-12-16); see "Caption files" below
    └── artifact.json       # { "artifact": "<link>", "artifactVersion": "<id>", "readAt": "<ISO time>" }
    ```
+
+   **Caption files** (FR-014f–FR-014j, research R15). The artifact doesn't hold them; they're
+   made with the narration and copied in here:
+   - **Name** each after its film: the slide id (`story.vtt` for the film on slide `story`), or
+     `<slide id>-2.vtt` for a slide's second film.
+   - **Timing** comes from ElevenLabs' per-character timestamps for the voice (the "with
+     timestamps" output): a cue starts at its first character's start time and ends at its
+     last character's end time (SC7).
+   - **Cues** hold at most two lines of about 42 characters, broken at a phrase, never inside a
+     number or a name (SC7).
+   - **Words** match the voice word for word (SC8), except that numbers, dates and amounts are
+     in written form: the voice reads "In February twenty twenty-five", the caption shows "In
+     February 2025" (SC6). Write the voice script in spoken form for ElevenLabs, and the caption
+     text from the written script.
+   - The publish stops on a file that isn't WebVTT, removes `NOTE` and `STYLE` blocks, and lists
+     long or three-line cues, spelled-out numbers, typed capitals and narrated films without
+     captions under "To fix".
 
    - It uses `list_files`, then `read_file` with `paths` for the deck files.
    - It uses `list_assets` and `read_asset` for media. Films come in parts, are joined in
@@ -80,7 +98,8 @@ name, the door's tagline, and whether the passphrase is a phrase or a job number
      - a CSS at-rule in `deck.css`;
      - a 4:3 deck.
    - **Removed and reported:** speaker notes (always; they're private), picture crops, and
-     anything that could run code.
+     anything that could run code. Every film now starts muted on its own, with captions, so
+     the artifact's film start setting is ignored.
 2. **Pulls the store token** once per machine: `vercel env pull .env.decks.local --environment
    production`. That file is covered by `.gitignore` and the leak check.
 3. **Prepares the publish command and runs it in your Terminal panel** (not its own shell), so
@@ -100,6 +119,7 @@ name, the door's tagline, and whether the passphrase is a phrase or a job number
 4. **Reads the report back to you:**
    - what the sanitizer removed, including where all caps were taken out;
    - anything typed in capitals, to fix in the artifact and publish again;
+   - caption problems, and any film without a caption file;
    - the media size;
    - the door's address;
    - the check's result.
@@ -149,7 +169,9 @@ Page views use `/v1/query/web-analytics/visits/aggregate` with the same paramete
 - **Door views by channel:** `deck_door` by `eventData/via`.
 - **Unlocks and failures:** `deck_unlock` and `deck_unlock_failed`.
 - **How far readers got:** `deck_slide` by `eventData/n`, for the deck.
-- **Finishes and films:** `deck_complete` and `deck_film`.
+- **Finishes and films:** `deck_complete` and `deck_film`. Films start on their own, so
+  `deck_film` now counts films that started, much like reaching their slides.
+- **Sound:** `deck_sound` by `eventData/film`: readers who turned sound on, and from which film.
 - **Time:** `deck_time` by `eventData/band`.
 - **Exits, and what readers did on the site afterwards:** `deck_exit`, and page views with
   `utmCampaign eq '<company>'`.
@@ -159,10 +181,15 @@ Page views use `/v1/query/web-analytics/visits/aggregate` with the same paramete
 See [contracts/gates.md](./contracts/gates.md). The manual items for the PR:
 
 - **Keyboard:** door → passphrase → every slide by keys → bar → home link.
-- **VoiceOver:** the door's label, hint and error; the slide announcements; the film button.
+- **VoiceOver:** the door's label, hint and error; the slide announcements; the film and its
+  *Sound on*, sound, captions and pause buttons, with their pressed states.
 - **Visual:** every `example` slide beside its source artifact at 1920×1080, plus the door and
   the stack at 375×812.
-- **Safari:** a film plays, and seeking works.
+- **Safari:** a film starts muted with captions; *Sound on* unmutes it without a restart; the
+  next film plays with sound, or, if Safari refuses, plays muted with the setting shown as off.
+- **Sound and captions** (User Story 8), on a laptop and a phone: the independent test, a
+  reload that starts muted, reduced motion (films wait for a click), and one film listened to
+  against its captions (SC6, SC8).
 - **After the Pro move, on production:**
   - publish the `example` deck to the real store under a temporary company;
   - walk it;

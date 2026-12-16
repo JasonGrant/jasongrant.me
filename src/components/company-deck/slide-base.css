@@ -68,7 +68,9 @@
   outline-offset: 4px;
 }
 
-/* A film, before it plays: the still fills the button; after a click, films.ts swaps in a video. */
+/* A film at rest: the still fills the button, with a play triangle. It shows without scripting,
+   under reduced motion, and when a browser won't start the film by itself. Otherwise films.ts
+   swaps in a player when the film's slide shows (FR-014, research R10). */
 .company-deck .deck-film {
   display: block;
   font: inherit;
@@ -89,7 +91,7 @@
   opacity: 0.9;
 }
 
-.company-deck .deck-film video,
+.company-deck .deck-film-player video,
 .company-deck video.deck-film-video {
   display: block;
   width: 100%;
@@ -107,4 +109,116 @@
   color: #ece3cf;
   background: #15120d;
   padding: 8px 12px;
+}
+
+/* The film's player (FR-014b–FR-014e, FR-014k). Its buttons are chrome, not slide content, so they
+   keep their size on screen however the slide is scaled: --film-u is one CSS pixel on screen,
+   in the slide's own units. 40px buttons on the stage, 32px in the phone stack. */
+.company-deck {
+  --film-u: calc(1px / var(--cdeck-scale, 1));
+  --film-ctl: calc(40 * var(--film-u));
+}
+
+@media (max-width: 899px) and (orientation: portrait) {
+  .company-deck {
+    --film-u: calc(1px / var(--cstack-scale, 1));
+    --film-ctl: calc(32 * var(--film-u));
+  }
+}
+
+.company-deck .deck-film-player {
+  overflow: hidden;
+}
+
+.company-deck .deck-film-controls {
+  position: absolute;
+  top: calc(8 * var(--film-u));
+  right: calc(8 * var(--film-u));
+  display: flex;
+  gap: calc(4 * var(--film-u));
+}
+
+.company-deck .deck-film-ctl,
+.company-deck .deck-film-prompt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--film-ctl);
+  margin: 0;
+  border: calc(1 * var(--film-u)) solid rgb(236 227 207 / 0.3);
+  border-radius: calc(6 * var(--film-u));
+  background: rgb(21 18 13 / 0.82);
+  color: #ece3cf;
+  font: inherit;
+  cursor: pointer;
+}
+
+.company-deck .deck-film-ctl {
+  width: var(--film-ctl);
+  padding: 0;
+}
+
+.company-deck .deck-film-ctl[hidden],
+.company-deck .deck-film-prompt[hidden] {
+  display: none;
+}
+
+.company-deck .deck-film-ctl[aria-pressed="true"] {
+  background: #ece3cf;
+  color: #15120d;
+}
+
+.company-deck .deck-film-ctl svg,
+.company-deck .deck-film-prompt svg {
+  display: block;
+  width: 60%;
+  height: 60%;
+  flex: none;
+}
+
+.company-deck .deck-film-prompt svg {
+  width: calc(22 * var(--film-u));
+  height: calc(22 * var(--film-u));
+}
+
+/* *Sound on*, over the deck's first film while sound is off. Sentence case, normal tracking. */
+.company-deck .deck-film-prompt {
+  position: absolute;
+  top: calc(8 * var(--film-u));
+  left: calc(8 * var(--film-u));
+  gap: calc(8 * var(--film-u));
+  padding: 0 calc(14 * var(--film-u)) 0 calc(10 * var(--film-u));
+  font-family: var(--font-funnel-sans), Arial, sans-serif;
+  font-size: calc(16 * var(--film-u));
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* In the phone stack a film is under 200 pixels wide: the prompt moves below the corner buttons,
+   clear of them and of the captions. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .company-deck .deck-film-prompt {
+    top: calc(48 * var(--film-u));
+    font-size: calc(14 * var(--film-u));
+  }
+}
+
+.company-deck .deck-film-ctl:hover,
+.company-deck .deck-film-prompt:hover {
+  border-color: rgb(236 227 207 / 0.7);
+}
+
+.company-deck section .deck-film-ctl:focus-visible,
+.company-deck section .deck-film-prompt:focus-visible {
+  outline: calc(2 * var(--film-u)) solid #5ecbcb;
+  outline-offset: calc(2 * var(--film-u));
+}
+
+/* Captions are the browser's own, from the film's WebVTT track (FR-014f), in the deck's face. */
+.company-deck video.deck-film-video::cue {
+  font-family: var(--font-funnel-sans), Arial, sans-serif;
+  color: #ece3cf;
+  background: rgb(21 18 13 / 0.85);
 }

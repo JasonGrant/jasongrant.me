@@ -144,6 +144,7 @@ const CONTENT_TYPES: Record<string, string> = {
   gif: "image/gif",
   svg: "image/svg+xml",
   mp4: "video/mp4",
+  vtt: "text/vtt; charset=utf-8",
 };
 
 export interface MediaAnswer {

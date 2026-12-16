@@ -45,12 +45,12 @@ export function gatePages(locale) {
 }
 
 // Company decks (feature 012, contracts/gates.md gate 4), on the fictional fixture the gate build
-// serves. The door runs in both presets at 95+; two slides run on desktop only, in the 008 deck's
-// band. Lighthouse can't post the door's form, and a Cookie header it adds reaches the page but
+// serves. The door runs in both presets at 95+; three slides run on desktop only, in the 008
+// deck's band, one of them a theme slide whose film starts by itself (added 2026-12-16). Lighthouse can't post the door's form, and a Cookie header it adds reaches the page but
 // not its pictures, so each slide is opened through the fixture-only unlock link, with the
 // fixture's published passphrase. Lighthouse scores the slide it lands on.
 const DECK_DOOR = "/deck/example";
-const DECK_SLIDES = ["cover", "picture"].map(
+const DECK_SLIDES = ["cover", "picture", "story"].map(
   (slide) =>
     `/deck/example/unlock?passphrase=blue+harbour&next=${encodeURIComponent(`/deck/example/design-lead/${slide}`)}`,
 );

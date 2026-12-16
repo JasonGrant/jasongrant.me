@@ -6,11 +6,13 @@
 //   deck.css              the artifact's project/deck.css (optional)
 //   slides/<id>.html      one <section> per slide, as in the artifact
 //   media/<blob id>.<ext> every /_blob/<id> the slides use, read with read_asset
+//   captions/<film>.vtt   a WebVTT caption file per narrated film, named after the film (optional;
+//                         made with the narration, outside the artifact; research R15)
 //   artifact.json         { "artifact": "<url>", "artifactVersion": "<id>", "readAt": "<ISO>" }
 //
 // Everything in the source is treated as data. Slide markup passes an allowlist sanitizer;
-// speaker notes are dropped (they are private); fonts must be ones the site hosts; films only
-// ever play on a click. All caps are taken out, as on the rest of the site (010, `2f1ce02`):
+// speaker notes are dropped (they are private); fonts must be ones the site hosts; films start
+// muted with captions in the viewer, whatever the artifact says (FR-014). All caps are taken out, as on the rest of the site (010, `2f1ce02`):
 // uppercase and small caps become the text as typed, and the wide tracking that went with them
 // goes too. Text typed in capitals is left alone and reported, to fix in the artifact.
 
@@ -102,6 +104,89 @@ const MIME = {
   svg: "image/svg+xml",
   mp4: "video/mp4",
 };
+
+const VTT_TYPE = "text/vtt; charset=utf-8";
+/** SC7: at most two lines a cue, of about 42 characters. */
+export const CAPTION_LINE_MAX = 42;
+const CAPTION_LINES_MAX = 2;
+// SC6: captions show numbers in written form. Words like these mean one was spelled out.
+const SPOKEN_NUMBER =
+  /\b(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|percent)\b/i;
+const TIMING =
+  /^((?:\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3})[ \t]+-->[ \t]+((?:\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3})(?:[ \t].*)?$/;
+
+function seconds(stamp) {
+  const parts = stamp.split(":").map(Number);
+  return parts.reduce((total, n) => total * 60 + n, 0);
+}
+
+/**
+ * Checks and cleans one WebVTT caption file (FR-014j, research R15). Throws ConvertError if it
+ * isn't WebVTT or a cue can't be read. Returns the cleaned text, what was removed, and problems
+ * to fix where the captions are made: cues over two lines or 42 characters a line (SC7), numbers
+ * spelled out (SC6) and text typed in capitals.
+ */
+export function cleanCaptions(raw, where) {
+  const text = String(raw)
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n?/g, "\n");
+  if (!/^WEBVTT(?:[ \t][^\n]*)?(?:\n|$)/.test(text)) {
+    throw new ConvertError(`${where}: not a WebVTT file (it must start with "WEBVTT").`);
+  }
+  const blocks = text.split(/\n[ \t]*\n/).map((b) => b.replace(/^\n+|\s+$/g, ""));
+  const kept = ["WEBVTT"];
+  const removed = { notes: 0, styles: 0 };
+  const long = [];
+  const tall = [];
+  const spoken = [];
+  const caps = [];
+  let cues = 0;
+  for (const block of blocks.slice(1)) {
+    if (!block) continue;
+    if (/^NOTE(?:[ \t\n]|$)/.test(block)) {
+      removed.notes++;
+      continue;
+    }
+    if (/^STYLE(?:[ \t\n]|$)/.test(block)) {
+      removed.styles++;
+      continue;
+    }
+    if (/^REGION(?:[ \t\n]|$)/.test(block)) {
+      kept.push(block);
+      continue;
+    }
+    const lines = block.split("\n");
+    const t = lines.findIndex((l) => l.includes("-->"));
+    const timing = t >= 0 && t <= 1 ? TIMING.exec(lines[t].trim()) : null;
+    if (!timing) {
+      throw new ConvertError(`${where}: a cue can't be read ("${lines[0].slice(0, 60)}").`);
+    }
+    if (seconds(timing[2]) <= seconds(timing[1])) {
+      throw new ConvertError(`${where}: the cue at ${timing[1]} ends before it starts.`);
+    }
+    cues++;
+    const payload = lines.slice(t + 1).map((l) => l.replace(/<[^>]*>/g, "").trim());
+    const at = timing[1];
+    if (payload.length > CAPTION_LINES_MAX) tall.push(at);
+    if (payload.some((l) => [...l].length > CAPTION_LINE_MAX)) long.push(at);
+    if (payload.some((l) => SPOKEN_NUMBER.test(l))) spoken.push(at);
+    for (const run of typedCaps(payload.join(" "))) caps.push(`${at} "${run.slice(0, 60)}"`);
+    kept.push(block);
+  }
+  if (cues === 0) throw new ConvertError(`${where}: the caption file has no cues.`);
+  const problems = [];
+  const first = (list) =>
+    list.length > 1 ? `${list.length} cues, first at ${list[0]}` : `the cue at ${list[0]}`;
+  if (tall.length) problems.push(`${first(tall)}: more than ${CAPTION_LINES_MAX} lines`);
+  if (long.length) {
+    problems.push(`${first(long)}: a line over ${CAPTION_LINE_MAX} characters`);
+  }
+  if (spoken.length) {
+    problems.push(`${first(spoken)}: a number spelled out; captions show it in figures`);
+  }
+  for (const c of caps) problems.push(`typed in capitals, left as typed: ${c}`);
+  return { text: `${kept.join("\n\n")}\n`, cues, removed, problems };
+}
 
 function sniffExt(bytes) {
   const b = bytes;
@@ -332,7 +417,7 @@ function sanitize(html, where, caps) {
       "*": ["style", "id", "class", "lang", "dir", "role", "aria-*"],
       a: ["href"],
       img: ["src", "alt", "width", "height", "loading", "decoding"],
-      button: ["type", "data-film", "data-film-name"],
+      button: ["type", "data-film", "data-film-name", "data-film-captions"],
       th: ["colspan"],
       td: ["colspan"],
       ...Object.fromEntries(SVG_TAGS.map((t) => [t, SVG_ATTRS])),
@@ -421,6 +506,55 @@ export function convertDeck({ sourceDir, company, role }) {
   };
   const mediaUrl = (entry) => `/deck/${company}/${role}/media/${entry.file}`;
 
+  // Caption files, named after the film they caption (research R15).
+  const captionDir = path.join(sourceDir, "captions");
+  const captionFiles = existsSync(captionDir)
+    ? readdirSync(captionDir).filter((f) => !f.startsWith("."))
+    : [];
+  for (const f of captionFiles) {
+    if (!/^[A-Za-z0-9_-]{1,64}\.vtt$/.test(f)) {
+      throw new ConvertError(`captions/${f}: caption files are named <film>.vtt.`);
+    }
+  }
+  const captionsUsed = new Set();
+  const captionNotes = [];
+  const captionFor = (film, slideId) => {
+    const name = `${film}.vtt`;
+    if (!captionFiles.includes(name)) {
+      captionNotes.push({
+        slide: slideId,
+        what: `the film "${film}" has no caption file (captions/${name}); a narrated film needs one`,
+      });
+      return null;
+    }
+    captionsUsed.add(name);
+    const where = `captions/${name}`;
+    const cleaned = cleanCaptions(readFileSync(path.join(captionDir, name), "utf8"), where);
+    if (cleaned.removed.notes || cleaned.removed.styles) {
+      const count = (n, kind) => (n === 1 ? `a ${kind} block` : `${n} ${kind} blocks`);
+      const parts = [];
+      if (cleaned.removed.notes) parts.push(count(cleaned.removed.notes, "NOTE"));
+      if (cleaned.removed.styles) parts.push(count(cleaned.removed.styles, "STYLE"));
+      removed.push({ slide: slideId, what: `${where}: ${parts.join(" and ")} removed` });
+    }
+    for (const problem of cleaned.problems) {
+      captionNotes.push({ slide: slideId, what: `${where}: ${problem}` });
+    }
+    const bytes = Buffer.from(cleaned.text, "utf8");
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    const key = `captions:${sha256}`;
+    if (!media.has(key)) {
+      media.set(key, {
+        file: `${sha256.slice(0, 12)}.vtt`,
+        sha256,
+        contentType: VTT_TYPE,
+        bytes: bytes.length,
+        body: bytes,
+      });
+    }
+    return media.get(key);
+  };
+
   const removed = [];
   const toFix = []; // things to fix in the artifact; nothing is changed for them
   const slides = [];
@@ -470,24 +604,27 @@ export function convertDeck({ sourceDir, company, role }) {
       if (n) removed.push({ slide: id, what: `${what} ×${n}` });
     }
 
-    // Films: <img data-video=…> → a button that plays only on a click (research R8.4).
+    // Films: <img data-video=…> → a button holding the still, which the viewer swaps for a
+    // player that starts muted with captions (research R8.4, R10). The artifact's start setting
+    // is ignored: every film starts the same way (FR-014).
     const films = [];
+    const captions = {};
     html = html.replace(/<img\b[^>]*\bdata-video=[^>]*>/gi, (tag) => {
       const a = attrsOf(tag);
       const video = /\/_blob\/([A-Za-z0-9_-]+)/.exec(a["data-video"] ?? "");
       const still = /\/_blob\/([A-Za-z0-9_-]+)/.exec(a["data-video-still"] ?? a.src ?? "");
       if (!video || !still) throw new ConvertError(`${where}: a film needs /_blob/ addresses.`);
-      if ((a["data-video-start"] ?? "click") !== "click") {
-        removed.push({ slide: id, what: "film set to start by itself; it now plays on a click" });
-      }
       const name = films.length ? `${id}-${films.length + 1}` : id;
       films.push(name);
       const label = a.alt ? `Play film: ${a.alt}` : "Play film";
       const style = `${a.style ?? ""}; padding:0; border:0; background:none; cursor:pointer`;
       const filmUrl = mediaUrl(mediaFor(video[1], where));
       const stillUrl = mediaUrl(mediaFor(still[1], where));
+      const caption = captionFor(name, id);
+      if (caption) captions[name] = caption.file;
       return [
         `<button type="button" class="deck-film" data-film="${filmUrl}"`,
+        caption ? ` data-film-captions="${mediaUrl(caption)}"` : "",
         ` data-film-name="${esc(name)}" aria-label="${esc(label)}" style="${esc(style)}">`,
         `<img src="${stillUrl}" alt="" style="display:block; width:100%; height:100%; object-fit:cover">`,
         "</button>",
@@ -533,11 +670,22 @@ export function convertDeck({ sourceDir, company, role }) {
 
     const heading = /<h([123])\b[^>]*>([\s\S]*?)<\/h\1>/i.exec(html);
     const title = (heading ? textOf(heading[2]) : "") || id;
-    slides.push({ id, title: title.slice(0, 300), films, html: `${html}\n` });
+    slides.push({
+      id,
+      title: title.slice(0, 300),
+      films,
+      ...(Object.keys(captions).length ? { captions } : {}),
+      html: `${html}\n`,
+    });
     first = false;
   }
 
   if (slides.length === 0) throw new ConvertError("Every slide is hidden.");
+  for (const f of captionFiles) {
+    if (!captionsUsed.has(f)) {
+      captionNotes.push({ slide: "captions", what: `captions/${f} names no film in the deck` });
+    }
+  }
 
   const cssPath = path.join(sourceDir, "deck.css");
   const cssCaps = { n: 0 };
@@ -564,6 +712,9 @@ export function convertDeck({ sourceDir, company, role }) {
       artifactVersion: String(source.artifactVersion ?? "unknown"),
       readAt: String(source.readAt ?? new Date().toISOString()),
     },
-    report: { removed: [...removed, ...filmChanges], notes: [...toFix, ...filmFixes] },
+    report: {
+      removed: [...removed, ...filmChanges],
+      notes: [...toFix, ...filmFixes, ...captionNotes],
+    },
   };
 }

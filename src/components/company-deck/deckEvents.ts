@@ -9,7 +9,8 @@ import { type RefObject, useCallback, useEffect, useMemo, useRef } from "react";
 // - deck_slide {deck, n}: the first time each slide is current, or, stacked on a phone, at least
 //   half visible (the shell's observer reports those through `slideSeen`);
 // - deck_complete {deck, via}: the first time the last slide is;
-// - deck_film {deck, film}: a film's first play, named by its slide;
+// - deck_film {deck, film}: a film's first play, named by its slide (by itself or on a click);
+// - deck_sound {deck, film}: the deck's sound first turned on, named by the film's slide;
 // - deck_exit {deck, n}: a tagged link to the site is followed (links carry data-deck-exit);
 // - deck_time {deck, band}: visible time, once, on leaving.
 // Nothing typed is ever sent. While the owner flag is set nothing is sent at all; SiteAnalytics
@@ -27,6 +28,8 @@ export interface DeckEvents {
   slideSeen: (index: number) => void;
   /** A film's first play; `film` is the video, which names its slide. */
   filmPlayed: (name: string, film: Element) => void;
+  /** The deck's sound turned on for the first time, from the film `film`. */
+  soundOn: (name: string, film: Element) => void;
 }
 
 /** `index` is the slide being read: the current one, or in the stack the top one in view. */
@@ -118,14 +121,24 @@ export function useDeckEvents({
   // A film is named by the slide it's on.
   const ids = useRef(slideIds);
   ids.current = slideIds;
+  const slideOf = useCallback((film: Element) => {
+    const holder = film.closest<HTMLElement>("[data-slide-index]");
+    return ids.current[Number(holder?.dataset.slideIndex ?? indexRef.current)];
+  }, []);
   const filmPlayed = useCallback(
     (_name: string, film: Element) => {
-      const holder = film.closest<HTMLElement>("[data-slide-index]");
-      const id = ids.current[Number(holder?.dataset.slideIndex ?? indexRef.current)];
+      const id = slideOf(film);
       if (id) send("deck_film", { deck, film: id });
     },
-    [deck],
+    [deck, slideOf],
+  );
+  const soundOn = useCallback(
+    (_name: string, film: Element) => {
+      const id = slideOf(film);
+      if (id) send("deck_sound", { deck, film: id });
+    },
+    [deck, slideOf],
   );
 
-  return useMemo(() => ({ slideSeen, filmPlayed }), [slideSeen, filmPlayed]);
+  return useMemo(() => ({ slideSeen, filmPlayed, soundOn }), [slideSeen, filmPlayed, soundOn]);
 }
