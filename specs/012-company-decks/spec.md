@@ -2,7 +2,7 @@
 
 **Feature Branch**: `012-company-decks`
 **Created**: 2026-12-15
-**Status**: Draft
+**Status**: Planned on 2026-12-15 ([plan.md](./plan.md))
 **Depends on**: `008` presentation deck (its 16:9 stage, keyboard controls and chrome-free
 layout are reused, and its `/deck/<secret>` route keeps working), and the move of the site's
 hosting project to a plan that records custom analytics events (see Assumptions).
@@ -519,8 +519,9 @@ the first role still works.
   - time bands;
   - exits to the site.
 - **SC-006**: His own visits with the owner flag set add nothing to those numbers.
-- **SC-007**: Doors and decks meet the site's quality gates. The door meets the full gate for
-  listed pages. The `example` deck meets the 008 deck's desktop band (Performance 90+,
+- **SC-007**: Doors and decks meet the site's quality gates. The door scores 95+ on Performance,
+  Accessibility and Best Practices on both profiles, with SEO not scored, because the door is
+  `noindex`. The `example` deck meets the 008 deck's desktop band (Performance 90+,
   Accessibility and Best Practices 95+, layout shift 0). Both have no accessibility violations.
 - **SC-008**: Retiring a deck stops its content from being served to anyone within 5 minutes,
   with no deploy.

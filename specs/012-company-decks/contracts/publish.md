@@ -1,0 +1,86 @@
+# Contract: publishing (012)
+
+`npm run deck:publish -- <command> [options]` runs `scripts/deck-publish.mjs`.
+- It's run by Claude in a session, or by Jason.
+- It never runs in CI.
+- It reads the store token from `.env.decks.local`, which `vercel env pull` writes and
+  `.gitignore` covers.
+
+## Commands
+
+### `publish`
+
+```text
+npm run deck:publish -- publish \
+  --source ~/Repos/cortex/decks/<company>/<role>/source \
+  --company <company> --role <role> \
+  --name "<Company display name>" --tagline "<door tagline>" \
+  --title "<role title>" --kind phrase|job
+```
+
+- **The passphrase** comes from `DECK_PASSPHRASE` if it's set, otherwise from a hidden TTY
+  prompt. It's never taken as an argument.
+- **Republishing.** For an existing deck, leave out `--kind` and the passphrase prompt to keep
+  them. Pass `--new-passphrase` to change the passphrase, which bumps `generation` and ends
+  existing unlocks.
+
+**Steps.** The command stops at the first failure and writes nothing to the registry.
+
+1. Validate:
+   - the slugs, against data-model §2, the reserved names included;
+   - that `--source` holds `deck.json`, `deck.css` and every slide in `order`;
+   - that every `/_blob/<id>` a slide references has a matching file in `source/media/`, with
+     its sha256 checked.
+2. Check the passphrase against every deck of the company, retired decks included. On a clash,
+   stop with *"That passphrase already opens <role>."*
+3. Convert each slide and `deck.css` (research R8). Any of these stops the publish:
+   - an `<x-embed>`;
+   - an unsupported font family;
+   - a CSS at-rule;
+   - a missing media file.
+4. Upload media that isn't already in the store (content-addressed), then the version folder:
+   the manifest, `deck.css` and the slides.
+5. Write the registry with the deck's new `version`, `status: "live"`, the passphrase entry and
+   `publishedAt`.
+6. **Check** (FR-031), against `--base` (default `https://jasongrant.me`):
+   - POST the passphrase to the door, keeping the cookie;
+   - GET every slide address and every media file, expecting 200 or 206;
+   - wait out the 60-second registry cache, retrying for up to 2 minutes, before reporting a
+     failure.
+7. Print the report:
+   - what the sanitizer removed, by slide;
+   - the media count and bytes;
+   - the door's address;
+   - the check's result.
+8. Write `manifest.json` and `media.json` (file, sha256, bytes) beside `source/`, ready to commit
+   to Cortex. **Never** write the passphrase or its hash there.
+
+### `retire` and `restore`
+
+```text
+npm run deck:publish -- retire  --company <company> --role <role>
+npm run deck:publish -- restore --company <company> --role <role>
+```
+
+- These flip `status` in the registry.
+- `retire` then checks that the slide addresses answer 410 and that the media answers 404 within
+  2 minutes.
+- Media and versions stay in the store, so restoring is instant. Delete them by hand only if
+  Jason asks.
+
+### `list`
+
+```text
+npm run deck:publish -- list
+```
+
+It prints each company and role, with status, version, `publishedAt` and the number of slides.
+It never prints the salt or the hash.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Published (or retired, or restored) and checked |
+| `1` | Validation or conversion failed. Nothing was written. |
+| `2` | Uploaded and registered, but the check failed. The report says which address. |
