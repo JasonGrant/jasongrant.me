@@ -127,9 +127,15 @@
   max-width: 420px;
 }
 
-.button {
-  align-self: flex-start;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin-top: 16px;
+}
+
+.button {
   font: inherit;
   font-size: 17px;
   font-weight: 500;
@@ -162,4 +168,28 @@
 
 .choicesLink {
   color: var(--door-accent);
+}
+
+/* The secondary action: same size as the primary, outlined, no fill. */
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: inherit;
+  color: var(--door-ink);
+  background: transparent;
+  border: 1px solid var(--door-mute);
+  border-radius: 4px;
+  padding: 11px 19px;
+  text-decoration: none;
+}
+
+.secondary:hover {
+  border-color: var(--door-ink);
+}
+
+.secondary:focus-visible {
+  outline: 3px solid var(--door-accent);
+  outline-offset: 3px;
 }
