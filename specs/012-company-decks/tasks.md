@@ -386,7 +386,7 @@ deck as its source and the company as its campaign.
 **Independent Test** (spec US4): from any `example` slide, the bar link opens
 `/?utm_source=deck&utm_campaign=example` in the same tab.
 
-- [ ] T038 [P] [US4] Create `src/lib/decks/links.ts`. It exports `tagSiteLinks(html, company)`,
+- [X] T038 [P] [US4] *(Done 2026-12-16. Site links also become site-relative and carry `data-deck-exit`; checked in `check-decks` §7.)* Create `src/lib/decks/links.ts`. It exports `tagSiteLinks(html, company)`,
   which rewrites links in a slide's HTML:
   - an `href` to `https://jasongrant.me/...` or a site-relative path gains
     `utm_source=deck&utm_campaign=<company>`, keeping any existing query, and opens in the same
@@ -395,9 +395,9 @@ deck as its source and the company as its campaign.
 
   Implement it as a string-safe attribute rewrite on the already-sanitized markup. Don't parse
   scripts.
-- [ ] T039 [US4] Apply `tagSiteLinks` in `[role]/layout.tsx` when slides load (depends on T024
+- [X] T039 [US4] *(Done 2026-12-16.)* Apply `tagSiteLinks` in `[role]/layout.tsx` when slides load (depends on T024
   and T038).
-- [ ] T040 [US4] Tag the bar link in `DeckBar.tsx`, then run the independent test and record it.
+- [X] T040 [US4] *(Done 2026-12-16. The bar was already tagged; the door's top link and the retired notice's links now are too. See verification.md.)* Tag the bar link in `DeckBar.tsx`, then run the independent test and record it.
 
 **Checkpoint**: the deck leads back to the site, and the visit is attributed to the deck.
 

@@ -320,3 +320,41 @@ After the change, on a rebuilt server:
 - axe: 0 violations on 11 pages, now including the door with one and two decks held. CLS 0.
 - `tsc`, `check-decks` and `check-deck-leaks` pass.
 
+## US4: from the deck to the site (2026-12-16, T038–T040)
+
+**What changed.**
+- `src/lib/decks/links.ts` rewrites slide links at serve time:
+  - links to jasongrant.me become site-relative, gain `utm_source=deck&utm_campaign=<company>`
+    and stay in the same tab;
+  - other sites open in a new tab, untagged.
+- The bar was already tagged. The door's *Jason Grant · Home* link and both links on the retired
+  notice were plain `/`, and are now tagged too. The neutral door stays untagged.
+
+**`check-decks` §7.** It covers:
+- the home page;
+- a kept query and fragment;
+- `www.` and a replaced campaign;
+- site-relative paths;
+- another site;
+- a look-alike host (`jasongrant.me.example.com`);
+- in-page anchors;
+- kept attributes;
+- every link on the fixture's closing slide.
+
+Letting any host count as the site was caught, then undone.
+
+**By hand, local production build with the fixture store:**
+- The closing slide's two site links read `/?utm_source=deck&utm_campaign=example` and
+  `/work?utm_source=deck&utm_campaign=example`, with no `target`. `example.com` has
+  `target="_blank"` and `rel="noopener noreferrer"` and no tags.
+- Clicking *jasongrant.me/work* opened `/work?utm_source=deck&utm_campaign=example` in the same
+  tab.
+- **Independent test:** from the picture slide, *Jason Grant · Home* opened
+  `/?utm_source=deck&utm_campaign=example` in the same tab.
+- Door, retired door (`example-closed`) and retired deck (`ops-lead`) link home with their
+  company's tags. The neutral door (`/deck/nobody`) links to `/`.
+- axe: 0 violations on 11 pages; CLS 0. `tsc`, `check-decks` and `check-deck-leaks` pass.
+
+**Not yet seen:** the tagged visits in Vercel's analytics. That belongs to US5 (T046), once this
+is on a deployment with real visits.
+

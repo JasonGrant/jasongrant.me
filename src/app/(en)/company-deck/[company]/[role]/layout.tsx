@@ -1,6 +1,7 @@
 import { CompanyDeckShell } from "@/components/company-deck/CompanyDeckShell";
 import { Retired } from "@/components/company-deck/Retired";
 import { requireDeck } from "@/lib/decks/access";
+import { tagSiteLinks } from "@/lib/decks/links";
 import { assertRewritten } from "@/lib/decks/rewritten";
 import { readDeckCss, readManifest, readSlide } from "@/lib/decks/store";
 import { cookies, headers } from "next/headers";
@@ -24,7 +25,8 @@ export default async function CompanyDeckLayout({
   const { company, role } = await params;
   const access = await requireDeck(company, role, await cookies());
 
-  if (access.access === "retired") return <Retired prefix={`/deck/${company}/${role}/`} />;
+  if (access.access === "retired")
+    return <Retired company={company} prefix={`/deck/${company}/${role}/`} />;
   if (access.access !== "ok") {
     const path = (await headers()).get("x-company-deck-path") ?? "";
     const q = /^\/deck\/[^/]+\/[^/]+\/[^/]+$/.test(path) ? `?next=${encodeURIComponent(path)}` : "";
@@ -33,7 +35,8 @@ export default async function CompanyDeckLayout({
 
   const { version } = access.deck;
   const manifest = await readManifest(company, role, version);
-  if (!manifest) return <Retired unavailable prefix={`/deck/${company}/${role}/`} />;
+  if (!manifest)
+    return <Retired unavailable company={company} prefix={`/deck/${company}/${role}/`} />;
 
   const [css, ...htmls] = await Promise.all([
     readDeckCss(company, role, version),
@@ -43,7 +46,7 @@ export default async function CompanyDeckLayout({
   const slides = manifest.slides.map((s, i) => ({
     id: s.id,
     title: s.title,
-    html: htmls[i] ?? "<section></section>",
+    html: tagSiteLinks(htmls[i] ?? "<section></section>", company),
   }));
 
   return (

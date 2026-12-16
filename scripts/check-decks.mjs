@@ -8,6 +8,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { register } from "node:module";
 import path from "node:path";
 import { signTries, signUnlock, verifyTries, verifyUnlock } from "../src/lib/decks/cookies.ts";
+import { tagSiteLinks } from "../src/lib/decks/links.ts";
 import { hashPassphrase, normalize, verifyPassphrase } from "../src/lib/decks/passphrase.ts";
 import { assertManifest, assertRegistry } from "../src/lib/decks/types.ts";
 import { dropCaps, typedCaps } from "./lib/deck-convert.mjs";
@@ -199,6 +200,58 @@ if (registry) {
     deckAccess(registry, "example", "no-such-role", holder).access === "unknown",
     "access: an unknown role is unknown",
   );
+}
+
+// 7. Links out of a slide (US4, FR-019–FR-020): to the site, tagged and in the same tab; to
+// anywhere else, untagged and in a new tab.
+{
+  const tag = (href, extra = "") => tagSiteLinks(`<a href="${href}"${extra}>x</a>`, "example");
+  const TAGS = "utm_source=deck&amp;utm_campaign=example";
+  check(
+    tag("https://jasongrant.me") === `<a href="/?${TAGS}" data-deck-exit="">x</a>`,
+    "links: the home page is tagged, site-relative and same-tab",
+  );
+  check(
+    tag("https://jasongrant.me/work?x=1&amp;y=2#top") ===
+      `<a href="/work?x=1&amp;y=2&amp;${TAGS}#top" data-deck-exit="">x</a>`,
+    "links: an existing query and fragment are kept",
+  );
+  check(
+    tag("https://www.jasongrant.me/writing?utm_campaign=other").includes(
+      `href="/writing?utm_campaign=example&amp;utm_source=deck"`,
+    ),
+    "links: www is the site, and an old campaign is replaced",
+  );
+  check(tag("/experience").includes(`href="/experience?${TAGS}"`), "links: site-relative paths");
+  check(
+    tag("https://example.com/a?b=1") ===
+      `<a href="https://example.com/a?b=1" target="_blank" rel="noopener noreferrer">x</a>`,
+    "links: another site is untagged and opens a new tab",
+  );
+  check(!tag("https://jasongrant.me.example.com").includes("utm_"), "links: a look-alike host");
+  check(tag("#notes") === `<a href="#notes">x</a>`, "links: in-page anchors are left alone");
+  check(
+    tag("https://jasongrant.me", ' class="cta" style="color:red"').endsWith(
+      ' data-deck-exit="" class="cta" style="color:red">x</a>',
+    ),
+    "links: the link's own attributes are kept",
+  );
+  const closing = readFileSync(
+    path.join(root, "example/design-lead/fixture/slides/links.html"),
+    "utf8",
+  );
+  const out = tagSiteLinks(closing, "example");
+  const anchors = out.match(/<a\b[^>]*>/g) ?? [];
+  check(anchors.length >= 3, "links: the fixture's closing slide has its links");
+  for (const a of anchors) {
+    const site = /href="\//.test(a);
+    check(
+      site
+        ? a.includes(TAGS) && !a.includes("target=")
+        : a.includes('target="_blank"') && !a.includes("utm_"),
+      `links: fixture ${a}`,
+    );
+  }
 }
 
 if (failures.length) {

@@ -184,7 +184,7 @@ own deck, and a passphrase from a second fictional company fails at `example`'s 
 ### User Story 4 - From the deck to the full site (Priority: P2)
 
 A hiring manager finishes the deck and wants more. The bar under every slide carries *Jason Grant
-· jasongrant.me*, and the closing slide lists the site, LinkedIn and the newsletter. One click
+· Home*, and the closing slide lists the site, LinkedIn and the newsletter. One click
 takes them to the home page. In Jason's analytics that visit shows as coming from that company's
 deck.
 

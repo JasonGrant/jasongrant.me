@@ -29,7 +29,7 @@ export default async function DoorPage({
   const registry = await readRegistry();
   const state = companyState(registry, company);
 
-  if (state.state === "retired") return <Retired prefix={`/deck/${company}/`} />;
+  if (state.state === "retired") return <Retired company={company} prefix={`/deck/${company}/`} />;
   if (state.state === "unknown") {
     return (
       <Door company={company} name={null} tagline={null} via={via} next={null} error={error} />

@@ -36,15 +36,15 @@ export function Door({
   choices?: Array<{ href: string; title: string }>;
 }) {
   const action = `/deck/${encodeURIComponent(company)}/unlock`;
-  // A way to the full site without a passphrase. On a company's door it is tagged like every
-  // other link out of a deck (FR-019); the neutral door names no company, so it isn't.
+  // Ways to the full site without a passphrase. On a company's door they are tagged like every
+  // other link out of a deck (FR-019); the neutral door names no company, so they aren't.
   const home = name ? `/?utm_source=deck&utm_campaign=${encodeURIComponent(company)}` : "/";
   return (
     <div className={styles.door}>
       <header className={styles.top}>
-        <Link href="/" className={styles.home}>
+        <a href={home} className={styles.home} data-deck-exit="">
           Jason Grant · Home
-        </Link>
+        </a>
       </header>
 
       <div className={styles.body}>
@@ -108,7 +108,7 @@ export function Door({
             <button type="submit" className={styles.button}>
               Open the deck
             </button>
-            <a href={home} className={styles.secondary}>
+            <a href={home} className={styles.secondary} data-deck-exit="">
               Visit jasongrant.me
             </a>
           </div>
