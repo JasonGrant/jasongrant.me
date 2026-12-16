@@ -338,7 +338,7 @@ Confirm the update appears within two minutes and `git status` shows no change.
     `src/content/decks-example/decks/example/design-lead/`;
   - keep whichever is right, then fix the converter or the hand-written fixture until they
     match.
-- [ ] T033 [US2] *(Real store: publish, read-back and Range checked 2026-12-15; see verification.md. Still to do: the preview walk-through, then retire `rehearsal-co/lead`.)* Rehearse against a **preview** Blob store (after T006):
+- [X] T033 [US2] *(Done 2026-12-16. Real store: publish, read-back and Range checked 2026-12-15; preview walk-through 2026-12-15; `rehearsal-co/lead` retired 2026-12-16 and checked on the preview. Republish and `--new-passphrase` were rehearsed on the local store; see verification.md.)* Rehearse against a **preview** Blob store (after T006):
   - publish a fictional role under a fictional company;
   - open it on a preview deployment;
   - republish with a changed slide;

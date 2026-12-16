@@ -193,9 +193,8 @@ and `DECK_OWNER_SECRET` as Sensitive, and moved `cortex-chat` to the Hypoth team
 "store_", lower case>.private.blob.vercel-storage.com`, which was checked against the real
 store. `store.ts` derives it when `DECK_BLOB_BASE` is unset, and the build guard accepts either.
 
-**Still to do in T033:** walk the deck on a preview deployment of this branch, then retire
-`rehearsal-co/lead`. Its fictional content is in the production registry and would answer at
-`/deck/rehearsal-co` once this merges.
+**T033 finished on 2026-12-16:** the preview walk-through is below, and `rehearsal-co/lead` is
+retired, so nothing fictional answers at `/deck/rehearsal-co` once this merges.
 
 ## Preview walk-through against the real store (2026-12-15, PR #20)
 
@@ -216,7 +215,7 @@ store. `store.ts` derives it when `DECK_BLOB_BASE` is unset, and the build guard
   - without the unlock, the film answers 404 and the slide redirects to the door with `next`.
 - **Door design change** at Jason's request: a secondary, outlined **Visit jasongrant.me** button
   beside **Open the deck**. On the neutral door it links to `/` without tags.
-- **Still to do before merge:** retire `rehearsal-co/lead` (T033) once Jason has tried it.
+- **Retired 2026-12-16** at Jason's word: see "Rehearsal deck retired" below.
 - **After Jason removed `DECK_BLOB_BASE` from Production and Preview**, a redeployed preview
   (`dpl_7BibWoyUoYoFv6XkhkjXTBFzAxfJ`, now the branch alias) still opens the fictional door. The
   store address derived from `BLOB_STORE_ID` works on Vercel. No deck variable depends on a
@@ -267,3 +266,16 @@ Jason chose to take all caps out of the slides too (FR-027a).
   - `check-deck-leaks` passes;
   - `tsc` passes;
   - axe finds 0 violations on the 9 deck pages.
+
+## Rehearsal deck retired (2026-12-16, T033)
+
+- `npm run deck:publish -- retire --company rehearsal-co --role lead` marked the deck retired in
+  the real store's registry. `list` shows it as `retired`.
+- The command's own check runs against jasongrant.me, which doesn't serve company decks until this
+  PR merges, so it reported "the deck still answers as live". That is expected before merge. The
+  check was repeated by hand on the branch preview (`baacb97`):
+  - `/deck/rehearsal-co/lead/cover` shows "This deck has been retired".
+  - `/deck/rehearsal-co` shows the retired notice and no passphrase field (FR-039). The first
+    fetch still showed the door: the site's 60-second registry cache, as the quickstart says.
+  - Its picture and film answer 404.
+- The deck's files stay in the store under its version, so `restore` can bring it back.
