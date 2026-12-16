@@ -6,6 +6,7 @@ import { useRouter, useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useMemo, useRef } from "react";
 import styles from "./CompanyDeckShell.module.css";
 import { DeckBar } from "./DeckBar";
+import { useDeckEvents } from "./deckEvents";
 import { attachFilms, pauseFilmsOutside } from "./films";
 
 export interface ShellSlide {
@@ -88,6 +89,10 @@ export function CompanyDeckShell({
     if (currentId) rememberDeck(company, role, currentId);
   }, [company, role, currentId]);
 
+  // The reading funnel, for Jason's analytics (contracts/events.md).
+  const slideIds = useMemo(() => slides.map((s) => s.id), [slides]);
+  const onFilmPlay = useDeckEvents({ rootRef, company, role, index, slideIds });
+
   // The title names the slide and the company, never more.
   useEffect(() => {
     document.title = current ? `${current.title} · ${companyName}` : `Deck · ${companyName}`;
@@ -107,8 +112,8 @@ export function CompanyDeckShell({
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    return attachFilms(root);
-  }, []);
+    return attachFilms(root, onFilmPlay);
+  }, [onFilmPlay]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every slide change on purpose; the DOM it reads is updated by that change
   useEffect(() => {
     const root = rootRef.current;

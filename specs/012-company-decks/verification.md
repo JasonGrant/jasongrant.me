@@ -358,3 +358,45 @@ Letting any host count as the site was caught, then undone.
 **Not yet seen:** the tagged visits in Vercel's analytics. That belongs to US5 (T046), once this
 is on a deployment with real visits.
 
+## US5: the reading funnel and the owner flag (2026-12-16, T041–T045)
+
+**What's built.**
+- `SiteAnalytics` replaces `<Analytics />` in every route tree. Its `beforeSend` drops every
+  page view and event while `jg_owner=1` is set, and any `/deck/owner/` address.
+- `/deck/owner/<secret>` and `/off` set and clear the flag. Any other secret gets an empty 404.
+- The unlock handler sends `deck_unlock` and `deck_unlock_failed` after the response.
+- `DoorEvent` sends `deck_door` on a live door.
+- `useDeckEvents` sends `deck_slide`, `deck_complete`, `deck_film`, `deck_exit` and `deck_time`.
+- `check-decks` §8 covers the time bands at each edge, the channel and owner cookies read exactly,
+  and `owner` being reserved.
+
+**Scripted walk, local production build, `window.va` stubbed to record.** As a visitor, starting
+at `/deck/example?via=cv`: a wrong passphrase, then `blue harbour`, then →, →, play the film, →,
+←, →, six seconds, then *Jason Grant · Home*. Every event arrived once:
+
+| Event | Values |
+|---|---|
+| `deck_door` | `example`, `cv`. Once: the door's reload after the wrong passphrase sent nothing. |
+| `deck_unlock_failed` (server log) | `example`, `cv` |
+| `deck_unlock` (server log) | `example/design-lead`, `cv` |
+| `deck_slide` | n = 1, 2, 3, 4. Going back to 3 sent nothing new. |
+| `deck_film` | `example/design-lead`, `film` |
+| `deck_complete` | `example/design-lead`, `cv` |
+| `deck_exit` | `example/design-lead`, 4 |
+| `deck_time` | `example/design-lead`, `lt30s` |
+
+**The owner, in a fresh browser.**
+- `/deck/owner/not-the-secret` gave an empty 404, and `/company-deck/owner/<secret>` gave 404.
+- The right secret gave a 303 to `/`, setting `jg_owner=1` on `/`.
+- The same walk sent **no** browser events and printed no server events.
+- `/off` gave a 303 and cleared the cookie.
+
+**Elsewhere.** A passphrase posted to the neutral door (`/deck/nobody`) or the retired
+`example-closed` printed no server event. axe: 0 violations on 11 pages. `tsc`, Biome on the
+changed files, `check-decks` and `check-deck-leaks` pass.
+
+**Still to do (T046, after merge, on production):**
+- see each event arrive in Vercel through `aggregate_events`;
+- confirm the owner flag keeps a real browser out;
+- confirm `deck_time` arrives from Safari.
+

@@ -9,8 +9,9 @@ import { register } from "node:module";
 import path from "node:path";
 import { signTries, signUnlock, verifyTries, verifyUnlock } from "../src/lib/decks/cookies.ts";
 import { tagSiteLinks } from "../src/lib/decks/links.ts";
+import { isOwner, timeBand, viaFromCookies } from "../src/lib/decks/eventValues.ts";
 import { hashPassphrase, normalize, verifyPassphrase } from "../src/lib/decks/passphrase.ts";
-import { assertManifest, assertRegistry } from "../src/lib/decks/types.ts";
+import { assertManifest, assertRegistry, isReservedCompany } from "../src/lib/decks/types.ts";
 import { dropCaps, typedCaps } from "./lib/deck-convert.mjs";
 
 process.env.DECK_COOKIE_SECRET ??= "check-decks-placeholder-not-a-secret-0";
@@ -254,11 +255,40 @@ if (registry) {
   }
 }
 
+// 8. Analytics values (US5, contracts/events.md): bands, never exact times; a channel from the
+// allowed list only; the owner flag read exactly.
+{
+  const bands = [
+    [0, "lt30s"],
+    [29_999, "lt30s"],
+    [30_000, "30s-2m"],
+    [119_999, "30s-2m"],
+    [120_000, "2-5m"],
+    [299_999, "2-5m"],
+    [300_000, "5-15m"],
+    [899_999, "5-15m"],
+    [900_000, "gt15m"],
+    [7_200_000, "gt15m"],
+  ];
+  for (const [ms, band] of bands) check(timeBand(ms) === band, `events: ${ms} ms is ${band}`);
+  check(viaFromCookies("a=1; deck_via=cv; b=2") === "cv", "events: via from the cookie");
+  check(viaFromCookies("deck_via=linkedin") === "linkedin", "events: via linkedin");
+  check(viaFromCookies("") === "direct", "events: no via is direct");
+  check(viaFromCookies("deck_via=<script>") === "direct", "events: an unknown via is direct");
+  check(viaFromCookies("xdeck_via=cv") === "direct", "events: only the exact cookie name");
+  check(isOwner("jg_owner=1"), "events: the owner flag");
+  check(isOwner("a=b; jg_owner=1; c=d"), "events: the owner flag among others");
+  check(!isOwner("jg_owner=0"), "events: only 1 sets the owner flag");
+  check(!isOwner("not_jg_owner=1"), "events: only the exact owner cookie name");
+  check(!isOwner(""), "events: no cookies, no owner");
+  check(isReservedCompany("owner"), "events: owner is not a company");
+}
+
 if (failures.length) {
   console.error(`check-decks: ${failures.length} failure(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);
   process.exit(1);
 }
 console.log(
-  "check-decks: passphrases, cookies, the fixture and routing by passphrase are in order",
+  "check-decks: passphrases, cookies, the fixture, routing, links and event values are in order",
 );

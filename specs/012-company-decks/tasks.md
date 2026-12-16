@@ -410,7 +410,7 @@ deck as its source and the company as its campaign.
 **Independent Test** (spec US5): on a preview, a scripted walk through the `example` deck sends
 each event once, with its two values. A browser with the owner flag set sends none.
 
-- [ ] T041 [P] [US5] Create `src/components/shell/SiteAnalytics.tsx`, a client component that
+- [X] T041 [P] [US5] *(Done 2026-12-16.)* Create `src/components/shell/SiteAnalytics.tsx`, a client component that
   renders `<Analytics beforeSend={…} />`:
   - while `document.cookie` holds `jg_owner=1`, it returns `null` for every event and page view;
   - otherwise it passes events through;
@@ -418,21 +418,21 @@ each event once, with its two values. A browser with the owner flag set sends no
 
   In `src/components/shell/RootShell.tsx`, swap `<Analytics />` for `<SiteAnalytics />`, still
   only when `process.env.VERCEL` is set.
-- [ ] T042 [P] [US5] Create `src/app/(en)/company-deck/owner/[secret]/route.ts` and
+- [X] T042 [P] [US5] *(Done 2026-12-16. Shared in `src/lib/decks/owner.ts`; the secret is compared as two SHA-256 digests, and a secret under 24 characters never matches.)* Create `src/app/(en)/company-deck/owner/[secret]/route.ts` and
   `off/route.ts`. Compare `secret` with `DECK_OWNER_SECRET` using `timingSafeEqual`:
   - on a match, set or clear `jg_owner=1` (path `/`, one year, `Secure`, `SameSite=Lax`, not
     `HttpOnly`) and **303** to `/`;
   - otherwise, **404**.
 
   Return no HTML in either case. Make sure `isReservedCompany("owner")` holds.
-- [ ] T043 [US5] In the unlock route (T020), send the server events `deck_unlock {deck, via}` and
+- [X] T043 [US5] *(Done 2026-12-16, through `src/lib/decks/serverEvents.ts`; retired doors send nothing either.)* In the unlock route (T020), send the server events `deck_unlock {deck, via}` and
   `deck_unlock_failed {company, via}` with `track()` from `@vercel/analytics/server`:
   - skip them when the request carries `jg_owner=1`;
   - send nothing for the neutral door;
   - wrap them so an analytics failure never changes the response.
-- [ ] T044 [P] [US5] Create `src/components/company-deck/DoorEvent.tsx`, a tiny client
+- [X] T044 [P] [US5] *(Done 2026-12-16. Not sent after a failed attempt.)* Create `src/components/company-deck/DoorEvent.tsx`, a tiny client
   component rendered only on the live door. It sends `deck_door {company, via}` once, on mount.
-- [ ] T045 [US5] Create `src/components/company-deck/deckEvents.ts`, used by `DeckShell`, which
+- [X] T045 [US5] *(Done 2026-12-16, as the `useDeckEvents` hook. Values in `src/lib/decks/eventValues.ts`, checked in `check-decks` §8.)* Create `src/components/company-deck/deckEvents.ts`, used by `DeckShell`, which
   sends:
   - `deck_slide {deck, n}` the first time each slide is current in this page visit;
   - `deck_complete {deck, via}` the first time the last slide is current, reading `via` from the

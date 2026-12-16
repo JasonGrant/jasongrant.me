@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styles from "./Door.module.css";
+import { DoorEvent } from "./DoorEvent";
 
 // The company door (feature 012, contracts/routes.md "Door markup"). Server-rendered, and it works
 // without JavaScript: the form posts to the unlock handler, which answers with a redirect. The
@@ -41,6 +42,7 @@ export function Door({
   const home = name ? `/?utm_source=deck&utm_campaign=${encodeURIComponent(company)}` : "/";
   return (
     <div className={styles.door}>
+      {name && !error ? <DoorEvent company={company} via={via} /> : null}
       <header className={styles.top}>
         <a href={home} className={styles.home} data-deck-exit="">
           Jason Grant · Home

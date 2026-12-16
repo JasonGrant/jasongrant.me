@@ -24,11 +24,16 @@ live in Cortex (`~/Repos/cortex/decks/`) and in the private store.
    - `DECK_OWNER_SECRET`: 32 random characters.
 
    Keep the two secrets in your password manager. Never commit them.
+6. **Stop counting your own visits.** In each browser you use (laptop, phone), open
+   `https://jasongrant.me/deck/owner/<DECK_OWNER_SECRET>` once. It sets a year-long flag and goes
+   to the home page; from then on that browser sends no page views or events. The same address
+   with `/off` at the end clears it. The address is in that browser's history, so use your own
+   browsers only.
 
 ## 2. Running it locally against the fixture
 
 ```bash
-DECK_STORE=fixture DECK_COOKIE_SECRET=dev-placeholder-not-a-secret-0000000 DECK_OWNER_SECRET=dev-owner npm run dev
+DECK_STORE=fixture DECK_COOKIE_SECRET=dev-placeholder-not-a-secret-0000000 DECK_OWNER_SECRET=dev-owner-placeholder-not-a-secret npm run dev
 ```
 
 - Open `http://localhost:3000/deck/example`.
@@ -36,7 +41,10 @@ DECK_STORE=fixture DECK_COOKIE_SECRET=dev-placeholder-not-a-secret-0000000 DECK_
   - `blue harbour` opens `design-lead`;
   - `R-0042` opens `research-lead`.
 - `ops-lead` is retired, and `example-closed` is a retired door.
-- `/deck/owner/dev-owner` sets the owner flag, and `/deck/owner/dev-owner/off` clears it.
+- `/deck/owner/dev-owner-placeholder-not-a-secret` sets the owner flag, and the same address
+  with `/off` clears it. The route refuses a secret shorter than 24 characters.
+- Analytics doesn't load off Vercel. Add `DECK_EVENTS_LOG=1` to see the unlock events in the
+  server log; the browser's events can be watched by stubbing `window.va`.
 - To check a production build, follow the memory note on `next build` versus `next dev`: stop
   dev first, and use a separate `distDir`.
 

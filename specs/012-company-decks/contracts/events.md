@@ -17,9 +17,9 @@
 
 | Event | Sent from | When | Values |
 |---|---|---|---|
-| `deck_door` | client | the door renders (not for the neutral door) | `company`, `via` |
+| `deck_door` | client | the door renders (not for the neutral door, and not after a failed attempt, whose reload would count the visitor twice) | `company`, `via` |
 | `deck_unlock` | server | a passphrase opens a deck | `deck`, `via` |
-| `deck_unlock_failed` | server | a passphrase matches nothing (not for the neutral door) | `company`, `via` |
+| `deck_unlock_failed` | server | a passphrase matches nothing (not for the neutral door or a retired one) | `company`, `via` |
 | `deck_slide` | client | a slide is current for the first time in this page visit | `deck`, `n` (1-based) |
 | `deck_complete` | client | the last slide is current for the first time in this page visit | `deck`, `via` |
 | `deck_film` | client | a film's first `play` in this page visit | `deck`, `film` (slide id) |
@@ -42,6 +42,8 @@
   first time. `deck_complete` fires when the last slide does.
 - **Owner flag.** While `jg_owner=1` is set, `beforeSend` drops every client event and page
   view, and the server events are skipped.
+- **Server events** are sent after the response (`after()`), so analytics can neither slow nor
+  fail an unlock. Off Vercel they go nowhere; `DECK_EVENTS_LOG=1` prints them instead.
 - **Page views** happen as usual. A deck slide's page view path is its address. The owner route
   sends no page view, because it returns a redirect with no HTML.
 

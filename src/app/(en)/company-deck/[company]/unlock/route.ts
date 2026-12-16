@@ -1,4 +1,4 @@
-import { matchPassphrase } from "@/lib/decks/access";
+import { companyState, matchPassphrase } from "@/lib/decks/access";
 import {
   TRIES_LIMIT,
   TRIES_WAIT_SECONDS,
@@ -13,6 +13,7 @@ import {
   verifyTries,
 } from "@/lib/decks/cookies";
 import { deckHref, parseNext } from "@/lib/decks/paths";
+import { sendDeckEvent } from "@/lib/decks/serverEvents";
 import { readRegistry } from "@/lib/decks/store";
 import { type NextRequest, NextResponse } from "next/server";
 
@@ -52,12 +53,16 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ com
   const tries = verifyTries(req.cookies.get("deck_tries")?.value, company, now);
   if (isThrottled(tries, now)) return back(req, doorWith("wait"));
 
-  const match = matchPassphrase(await readRegistry(), company, passphrase);
+  const registry = await readRegistry();
+  const match = matchPassphrase(registry, company, passphrase);
+  // The neutral door (an unknown company) and a retired one send nothing.
+  const live = companyState(registry, company).state === "live";
 
   const path = deckCookiePath(company);
   const secure = req.nextUrl.protocol === "https:";
 
   if (!match) {
+    if (live) sendDeckEvent(req, "deck_unlock_failed", { company, via });
     const nowS = Math.floor(now / 1000);
     const fresh = nowS - tries.windowStart > TRIES_WINDOW_SECONDS;
     const updated = fresh ? { count: 1, windowStart: nowS } : { ...tries, count: tries.count + 1 };
@@ -72,6 +77,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ com
     return res;
   }
 
+  sendDeckEvent(req, "deck_unlock", { deck: `${company}/${match.role}`, via });
   const target =
     next && next.role === match.role
       ? deckHref(company, match.role, next.slide)
