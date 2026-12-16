@@ -395,6 +395,15 @@ at `/deck/example?via=cv`: a wrong passphrase, then `blue harbour`, then â†’, â†
 `example-closed` printed no server event. axe: 0 violations on 11 pages. `tsc`, Biome on the
 changed files, `check-decks` and `check-deck-leaks` pass.
 
+**On the branch preview (`d15a1b7`, on Vercel, so the real analytics script runs):**
+- Analytics loads through `SiteAnalytics`: `script.js` 200, and the home page's page view
+  posted (`/_vercel/insights/view` 200).
+- With `jg_owner=1` set by hand (the production secret isn't on this machine; the route itself
+  was checked locally), neither a full load of `/experience` nor a click through to `/work` sent
+  anything. The script still loaded.
+- With the flag cleared, `/writing` posted its page view again.
+- No deck is live in the real store, so the deck events wait for T046.
+
 **Still to do (T046, after merge, on production):**
 - see each event arrive in Vercel through `aggregate_events`;
 - confirm the owner flag keeps a real browser out;
