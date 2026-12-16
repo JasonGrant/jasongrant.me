@@ -346,7 +346,7 @@ Confirm the update appears within two minutes and `git status` shows no change.
   - change the passphrase with `--new-passphrase`, and confirm old unlocks end.
 
   Record the timings (SC-002) in `verification.md`. Delete the fictional entries afterwards.
-- [ ] T034 [US2] *(The quickstart is updated. The Cortex README is written and waiting to be committed: Cortex is on the `site-011-klaviyo-facts` branch.)* Add "Publishing a deck" to `specs/012-company-decks/quickstart.md` §3. Note what
+- [X] T034 [US2] *(Done 2026-12-16: the quickstart is updated, and the Cortex `decks/` README and `.gitignore` are in Cortex PR #91, with the proposal.)* Add "Publishing a deck" to `specs/012-company-decks/quickstart.md` §3. Note what
   T032 and T033 changed, especially reading media in parts with `read_asset` and checking sha256.
   Create `~/Repos/cortex/decks/README.md`, explaining the folder (source, manifest, media list;
   never the passphrase or hash) and linking the quickstart. That file is in the private repo, so
