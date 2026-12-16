@@ -1,0 +1,66 @@
+{
+  "format": "company-deck-registry/1",
+  "updatedAt": "2026-12-15T12:00:00Z",
+  "companies": {
+    "example": {
+      "name": "Example Ltd",
+      "tagline": "A fictional company, for testing the deck viewer",
+      "decks": {
+        "design-lead": {
+          "title": "Design lead (fictional)",
+          "status": "live",
+          "version": "fixture",
+          "generation": 1,
+          "passphrase": {
+            "kind": "phrase",
+            "salt": "j+ciqwW2ksBLrVXdK+XM5g==",
+            "hash": "2IembAsjhjuyZBY+9yeX4cYbbHM2bbIaIZGWR9TMN3A="
+          },
+          "publishedAt": "2026-12-15T12:00:00Z"
+        },
+        "research-lead": {
+          "title": "Research lead (fictional)",
+          "status": "live",
+          "version": "fixture",
+          "generation": 1,
+          "passphrase": {
+            "kind": "job",
+            "salt": "2/SMSS5qDZErKskpE3Q8vQ==",
+            "hash": "t5G0fR1eTow5RcogcFuikHmfBO9CvcfVCUYT3O2mjDY="
+          },
+          "publishedAt": "2026-12-15T12:00:00Z"
+        },
+        "ops-lead": {
+          "title": "Operations lead (fictional, retired)",
+          "status": "retired",
+          "version": "fixture",
+          "generation": 1,
+          "passphrase": {
+            "kind": "phrase",
+            "salt": "pmceuDTHZcZUS6e87TzShw==",
+            "hash": "t2NgofQDNuxCEVHfB5eJWCKPaUncM81eq2196yf9pGA="
+          },
+          "publishedAt": "2026-12-15T12:00:00Z"
+        }
+      }
+    },
+    "example-closed": {
+      "name": "Closed Example Co",
+      "tagline": "A fictional company whose only deck is retired",
+      "decks": {
+        "generalist": {
+          "title": "Generalist (fictional, retired)",
+          "status": "retired",
+          "version": "fixture",
+          "generation": 1,
+          "passphrase": {
+            "kind": "phrase",
+            "salt": "cPb5dXdynzvFkVRiynPuOg==",
+            "hash": "IXUSZ2QVru8pXgNlvQ+gsRfqY5OgeIjmb761qAbNlro="
+          },
+          "publishedAt": "2026-12-15T12:00:00Z"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "company-deck/1",
+  "company": "example-closed",
+  "role": "generalist",
+  "version": "fixture",
+  "slides": [
+    {
+      "id": "cover",
+      "title": "A retired door",
+      "films": []
+    }
+  ],
+  "media": [],
+  "source": {
+    "artifact": "fixture",
+    "artifactVersion": "fixture",
+    "readAt": "2026-12-15T12:00:00Z"
+  },
+  "report": {
+    "removed": []
+  }
+}

@@ -1,0 +1,62 @@
+import { Door, type DoorError } from "@/components/company-deck/Door";
+import { Retired } from "@/components/company-deck/Retired";
+import { companyState, unlockedDecks } from "@/lib/decks/access";
+import { parseVia } from "@/lib/decks/cookies";
+import { deckHref, firstString, parseNext } from "@/lib/decks/paths";
+import { assertRewritten } from "@/lib/decks/rewritten";
+import { readRegistry } from "@/lib/decks/store";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+
+export const dynamic = "force-dynamic";
+
+// The company door (feature 012, contracts/routes.md): the address printed on the CV.
+export default async function DoorPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ company: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  await assertRewritten();
+  const { company } = await params;
+  const sp = await searchParams;
+  const via = parseVia(firstString(sp.via));
+  const e = firstString(sp.e);
+  const error: DoorError = e === "wrong" || e === "wait" || e === "cookies" ? e : null;
+  const nextRaw = firstString(sp.next);
+
+  const registry = await readRegistry();
+  const state = companyState(registry, company);
+
+  if (state.state === "retired") return <Retired />;
+  if (state.state === "unknown") {
+    return (
+      <Door company={company} name={null} tagline={null} via={via} next={null} error={error} />
+    );
+  }
+
+  const next = parseNext(nextRaw, company);
+  const unlocked = unlockedDecks(registry, company, await cookies());
+
+  if (unlocked.length === 1 && !error) {
+    const only = unlocked[0];
+    if (next && next.role === only.role) redirect(deckHref(company, next.role, next.slide));
+    redirect(deckHref(company, only.role));
+  }
+  if (next && unlocked.some((u) => u.role === next.role) && !error) {
+    redirect(deckHref(company, next.role, next.slide));
+  }
+
+  return (
+    <Door
+      company={company}
+      name={state.company.name}
+      tagline={state.company.tagline}
+      via={via}
+      next={next ? deckHref(company, next.role, next.slide) : null}
+      error={error}
+      choices={unlocked.map((u) => ({ href: deckHref(company, u.role), title: u.deck.title }))}
+    />
+  );
+}

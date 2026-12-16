@@ -1,0 +1,182 @@
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import {
+  EMPTY_REGISTRY,
+  type Manifest,
+  type Registry,
+  assertManifest,
+  assertRegistry,
+} from "./types";
+
+// Where company decks are read from (feature 012, research R2–R3). Server code only: it reads the
+// store token, so never import it from a client component.
+//
+// - "blob": the private Vercel Blob store, read with plain fetch and the store token, so the site
+//   gains no runtime dependency and media requests can forward the browser's Range header. JSON
+//   and HTML reads are cached for 60 seconds; publishing writes a new version folder first and
+//   the registry last, so a change shows within a minute and never half-finished.
+// - "fixture": the fictional example company in src/content/decks-example, for development and CI.
+// - unset: no decks at all, so every door is the neutral one.
+
+type StoreKind = "blob" | "fixture" | "none";
+
+function kind(): StoreKind {
+  const v = process.env.DECK_STORE;
+  return v === "blob" || v === "fixture" ? v : "none";
+}
+
+const FIXTURE_ROOT = path.join(process.cwd(), "src", "content", "decks-example");
+const REVALIDATE_SECONDS = 60;
+
+function blobUrl(key: string): string {
+  const base = (process.env.DECK_BLOB_BASE ?? "").replace(/\/+$/, "");
+  return `${base}/${key}`;
+}
+
+function authHeader(): Record<string, string> {
+  return { Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN ?? ""}` };
+}
+
+async function readText(key: string): Promise<string | null> {
+  const k = kind();
+  if (k === "none") return null;
+  if (k === "fixture") {
+    try {
+      return await readFile(path.join(FIXTURE_ROOT, key), "utf8");
+    } catch {
+      return null;
+    }
+  }
+  try {
+    const res = await fetch(blobUrl(key), {
+      headers: authHeader(),
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
+    return res.ok ? await res.text() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function readJson(key: string): Promise<unknown> {
+  const text = await readText(key);
+  if (text === null) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+export async function readRegistry(): Promise<Registry> {
+  return assertRegistry(await readJson("decks/registry.json")) ?? EMPTY_REGISTRY;
+}
+
+function versionKey(company: string, role: string, version: string, file: string): string {
+  return `decks/${company}/${role}/${version}/${file}`;
+}
+
+export async function readManifest(
+  company: string,
+  role: string,
+  version: string,
+): Promise<Manifest | null> {
+  return assertManifest(
+    await readJson(versionKey(company, role, version, "manifest.json")),
+    company,
+    role,
+  );
+}
+
+export async function readDeckCss(company: string, role: string, version: string): Promise<string> {
+  return (await readText(versionKey(company, role, version, "deck.css"))) ?? "";
+}
+
+export async function readSlide(
+  company: string,
+  role: string,
+  version: string,
+  slideId: string,
+): Promise<string | null> {
+  return readText(versionKey(company, role, version, `slides/${slideId}.html`));
+}
+
+const CONTENT_TYPES: Record<string, string> = {
+  webp: "image/webp",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  svg: "image/svg+xml",
+  mp4: "video/mp4",
+};
+
+export interface MediaAnswer {
+  status: number;
+  headers: Headers;
+  body: ReadableStream<Uint8Array> | Uint8Array | null;
+}
+
+function parseRange(range: string | null, size: number): { start: number; end: number } | null {
+  const m = range ? /^bytes=(\d*)-(\d*)$/.exec(range.trim()) : null;
+  if (!m || (m[1] === "" && m[2] === "")) return null;
+  let start: number;
+  let end: number;
+  if (m[1] === "") {
+    start = Math.max(0, size - Number(m[2]));
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  return start <= end && start < size ? { start, end } : null;
+}
+
+/**
+ * A media file of a deck, honouring Range (research R7). The caller has already checked the
+ * visitor's unlock and the file name. Never cached on the CDN.
+ */
+export async function fetchMedia(
+  company: string,
+  role: string,
+  file: string,
+  range: string | null,
+): Promise<MediaAnswer | null> {
+  const k = kind();
+  if (k === "none") return null;
+  const key = `decks/${company}/${role}/media/${file}`;
+  const ext = file.slice(file.lastIndexOf(".") + 1);
+  const contentType = CONTENT_TYPES[ext] ?? "application/octet-stream";
+
+  if (k === "fixture") {
+    const full = path.join(FIXTURE_ROOT, key);
+    let size: number;
+    try {
+      size = (await stat(full)).size;
+    } catch {
+      return null;
+    }
+    const bytes = new Uint8Array(await readFile(full));
+    const headers = new Headers({ "Content-Type": contentType, "Accept-Ranges": "bytes" });
+    const r = parseRange(range, size);
+    if (!r) {
+      headers.set("Content-Length", String(size));
+      return { status: 200, headers, body: bytes };
+    }
+    headers.set("Content-Range", `bytes ${r.start}-${r.end}/${size}`);
+    headers.set("Content-Length", String(r.end - r.start + 1));
+    return { status: 206, headers, body: bytes.subarray(r.start, r.end + 1) };
+  }
+
+  const res = await fetch(blobUrl(key), {
+    headers: { ...authHeader(), ...(range ? { Range: range } : {}) },
+    cache: "no-store",
+  });
+  if (res.status !== 200 && res.status !== 206) return null;
+  const headers = new Headers({ "Content-Type": contentType, "Accept-Ranges": "bytes" });
+  for (const h of ["Content-Length", "Content-Range", "ETag"]) {
+    const v = res.headers.get(h);
+    if (v) headers.set(h, v);
+  }
+  return { status: res.status, headers, body: res.body };
+}

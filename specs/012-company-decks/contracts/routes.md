@@ -19,7 +19,7 @@ None of the routes is in the sitemap, the command palette, any navigation surfac
 | `GET /deck/<company>` | **Door.** See the door rules below. |
 | `POST /deck/<company>/unlock` | **Unlock.** The form posts `passphrase`, `via` and `next`, as `application/x-www-form-urlencoded`. See the unlock rules below. |
 | `GET /deck/<company>/<role>` | Unlocked: **303** to the first slide. Otherwise: **303** to `/deck/<company>?next=<this path>`. |
-| `GET /deck/<company>/<role>/<slide>` | Unlocked and live, known slide: **the deck at that slide**. Unlocked and live, unknown slide: the deck's not-found slide (**404**) with a link to the first slide. Retired: the retired notice (**410**). Otherwise: **303** to the door with `next`. |
+| `GET /deck/<company>/<role>/<slide>` | Unlocked and live, known slide: **the deck at that slide**. Unlocked and live, unknown slide: the deck's not-found slide (**404**) with a link to the first slide. Retired: the retired notice (**200** as built). Otherwise: **303** to the door with `next`. |
 | `GET /deck/<company>/<role>/media/<file>` | Unlocked and live: the file, **200** or **206**, with `Range` support (research R7) and `Cache-Control: private, max-age=3600`. Otherwise: **404** with no body. It never redirects. |
 | `GET /deck/owner/<secret>` | The secret matches `DECK_OWNER_SECRET`: set `jg_owner=1`, then **303** to `/`. Otherwise: **404**. No HTML in either case. |
 | `GET /deck/owner/<secret>/off` | The secret matches: clear `jg_owner`, then **303** to `/`. Otherwise: **404**. |
@@ -32,16 +32,16 @@ None of the routes is in the sitemap, the command palette, any navigation surfac
 | A live company, visitor has exactly one valid unlock | **303** to that deck's first slide, or to `next` when it's one of that deck's slides |
 | A live company, more than one valid unlock | The door with a choice between those decks only |
 | A live company, no unlock | The door |
-| A retired company | The retired notice, **410** |
+| A retired company | The retired notice, **200**. As built: App Router pages can't send 410, and nothing of the deck is served. |
 | An unknown or reserved company | The neutral door: no name, and any passphrase fails |
 
 **Unlock** (`POST /deck/<company>/unlock`):
 
 | Situation | Response |
 |---|---|
-| Throttled (10 failures in 10 minutes) | The door with the wait message, **429** |
+| Throttled (10 failures in 10 minutes) | **303** to the door with `?e=wait`. As built: a route handler can't render the door, so it redirects instead of answering 429. |
 | The passphrase matches a live deck of this company | Set `deck_<role>` and `deck_via`, then **303** to `next` if it's that deck's slide, else its first slide. Server event: unlock. |
-| No match | Increment `deck_tries`, show the door again with the error, **401**. Server event: failed unlock. |
+| No match | Increment `deck_tries`, then **303** to the door with `?e=wrong` (with `?e=wait` once the limit is reached). As built, a redirect instead of 401. Server event: failed unlock. |
 
 ## What a visitor without an unlock can see
 
@@ -90,8 +90,13 @@ Form fields:
   - a link, *Jason Grant · jasongrant.me*, to `/?utm_source=deck&utm_campaign=<company>`;
   - previous, then `n / N` in an `aria-live="polite"` region, then next;
   - full screen.
-- **Each slide** is a `section` with `aria-roledescription="slide"` and
-  `aria-label="<n> of <N>: <title>"`. Only the current slide is unhidden in stage mode.
+- **Each slide** is a `div` with `role="group"`, `aria-roledescription="slide"` and
+  `aria-label="<n> of <N>: <title>"`, wrapping the published `<section>`. Only the current slide is
+  unhidden in stage mode.
+- **Reserved names:** a role can't be named `unlock` and a slide can't be named `media`, because
+  both are routes.
+- **Cookies off:** the unlock handler adds `?u=1` to its redirect. When that arrives without the
+  unlock cookie, the middleware sends the visitor to the door with `?e=cookies`.
 - **The document title** is `<slide title> · <company name>`.
 - **Keys**, as 008's `useDeckKeyboard`, minus R and Esc, which have nothing to act on here:
   - → / ↓ / Space / PageDown: next

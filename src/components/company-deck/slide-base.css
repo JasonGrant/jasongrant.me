@@ -1,0 +1,110 @@
+/* Company decks (feature 012, research R8). The slide canvas defaults of Claude's slide format,
+   reproduced so a published slide looks as it did in its artifact: a 1920×1080 canvas where
+   children flow and absolutely positioned children pin to the slide, headings and paragraphs
+   with no margins, and the format's default type sizes. Scoped to .company-deck so nothing here
+   reaches any other page. A deck's own deck.css (scoped by the publish step) comes after this. */
+
+.company-deck section {
+  position: relative;
+  box-sizing: border-box;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  margin: 0;
+  background: #15120d;
+  color: #ece3cf;
+  font-family: var(--font-funnel-sans), Arial, sans-serif;
+  text-align: left;
+}
+
+.company-deck section *,
+.company-deck section *::before,
+.company-deck section *::after {
+  box-sizing: content-box;
+}
+
+.company-deck section h1,
+.company-deck section h2,
+.company-deck section h3,
+.company-deck section p,
+.company-deck section ul,
+.company-deck section ol {
+  margin: 0;
+}
+
+.company-deck section h1 {
+  font-size: 96px;
+  font-weight: 600;
+}
+
+.company-deck section h2 {
+  font-size: 64px;
+  font-weight: 600;
+}
+
+.company-deck section h3 {
+  font-size: 44px;
+  font-weight: 600;
+}
+
+.company-deck section p {
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.company-deck section img {
+  display: block;
+  max-width: none;
+}
+
+.company-deck section a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.company-deck section a:focus-visible,
+.company-deck section button:focus-visible {
+  outline: 4px solid #5ecbcb;
+  outline-offset: 4px;
+}
+
+/* A film, before it plays: the still fills the button; after a click, films.ts swaps in a video. */
+.company-deck .deck-film {
+  display: block;
+  font: inherit;
+  color: inherit;
+}
+
+.company-deck .deck-film::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin: -48px 0 0 -32px;
+  border-style: solid;
+  border-width: 48px 0 48px 80px;
+  border-color: transparent transparent transparent #ece3cf;
+  opacity: 0.9;
+}
+
+.company-deck .deck-film video,
+.company-deck video.deck-film-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.company-deck .deck-film-error {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 24px;
+  color: #ece3cf;
+  background: #15120d;
+  padding: 8px 12px;
+}

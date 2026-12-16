@@ -1,0 +1,27 @@
+{
+  "format": "company-deck/1",
+  "company": "example",
+  "role": "ops-lead",
+  "version": "fixture",
+  "slides": [
+    {
+      "id": "cover",
+      "title": "A retired deck",
+      "films": []
+    },
+    {
+      "id": "links",
+      "title": "Thank you for reading",
+      "films": []
+    }
+  ],
+  "media": [],
+  "source": {
+    "artifact": "fixture",
+    "artifactVersion": "fixture",
+    "readAt": "2026-12-15T12:00:00Z"
+  },
+  "report": {
+    "removed": []
+  }
+}

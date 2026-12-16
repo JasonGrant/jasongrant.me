@@ -78,13 +78,13 @@ middleware that lets company decks share `/deck` with 008.
 
 **⚠️ CRITICAL**: no user-story work starts until this phase is complete.
 
-- [ ] T007 [P] Create `src/lib/decks/types.ts`:
+- [X] T007 [P] Create `src/lib/decks/types.ts`:
   - the `Registry`, `Company`, `Deck`, `Manifest`, `CompanySlug` and `RoleSlug` types, exactly
     as `data-model.md` §2–§3;
   - `assertRegistry()` and `assertManifest()`, which return `null` on anything malformed instead
     of throwing;
   - `isReservedCompany(slug)`, covering `owner`, `ci`, `dev` and the runtime `DECK_SLUG`.
-- [ ] T008 [P] Create `src/lib/decks/passphrase.ts`:
+- [X] T008 [P] Create `src/lib/decks/passphrase.ts`:
   - `normalize(input, kind)`, as research R4;
   - `hashPassphrase(input, kind)`, returning `{ kind, salt, hash }` with scrypt N=2^14, r=8, p=1
     and a 32-byte key;
@@ -92,7 +92,7 @@ middleware that lets company decks share `/deck` with 008.
 
   Use `node:crypto` only, and no TypeScript-only syntax, so Node 24 can import it from
   `scripts/`.
-- [ ] T009 [P] Create `src/lib/decks/cookies.ts`:
+- [X] T009 [P] Create `src/lib/decks/cookies.ts`:
   - `signUnlock` and `verifyUnlock` for `v1.<role>.<exp>.<generation>.<hmac>`, with the HMAC
     over `company|role|exp|generation`;
   - `signTries` and `verifyTries` for `<count>.<windowStart>.<hmac>`;
@@ -100,7 +100,7 @@ middleware that lets company decks share `/deck` with 008.
     the max-ages in `data-model.md` §4.
 
   The key is `DECK_COOKIE_SECRET`. Same constraints as T008.
-- [ ] T010 Create `src/lib/decks/store.ts` (depends on T007) with
+- [X] T010 Create `src/lib/decks/store.ts` (depends on T007) with
   `readRegistry()`, `readManifest(company, role, version)`, `readSlide(…)`, `readCss(…)` and
   `fetchMedia(company, role, file, rangeHeader)`, and two adapters:
   - **blob:** `fetch(${DECK_BLOB_BASE}/<path>)` with `Authorization: Bearer
@@ -109,14 +109,14 @@ middleware that lets company decks share `/deck` with 008.
   - **fixture:** reads from `src/content/decks-example/decks/…` with `node:fs`.
 
   `DECK_STORE` picks the adapter. A missing or invalid registry yields an empty registry.
-- [ ] T011 Create `src/lib/decks/access.ts` (depends on T007, T009 and T010):
+- [X] T011 Create `src/lib/decks/access.ts` (depends on T007, T009 and T010):
   - `resolveCompany(company)` returns `live | retired | unknown`, plus name and tagline when
     live;
   - `unlockedDecks(company, cookieJar)` returns the live decks whose cookie verifies, whose
     generation matches and whose status is `live`;
   - `requireDeck(company, role, cookieJar)` returns `ok | retired | locked | unknown`, as
     `contracts/routes.md`.
-- [ ] T012 Create the fictional fixture `src/content/decks-example/decks/` in the publish format
+- [X] T012 Create the fictional fixture `src/content/decks-example/decks/` in the publish format
   of `data-model.md` §1–§3 and §6:
   - **`example`**:
     - `design-lead` (four slides), `phrase`, "blue harbour";
@@ -128,7 +128,7 @@ middleware that lets company decks share `/deck` with 008.
     and the media holds a short, silent, clearly fictional clip under 300 KB.
   - Every name, tagline and line of copy is invented. Put a `README.md` in the folder saying
     so, and listing the two passphrases.
-- [ ] T013 Create `src/middleware.ts`, with the matcher `['/deck/:path*', '/company-deck/:path*']`:
+- [X] T013 Create `src/middleware.ts`, with the matcher `['/deck/:path*', '/company-deck/:path*']`:
   - `/company-deck/*` → `404`;
   - `/deck/<DECK_SLUG>/…` → `NextResponse.next()`;
   - any other `/deck/…` → rewrite to `/company-deck/…`, with the request header
@@ -136,7 +136,7 @@ middleware that lets company decks share `/deck` with 008.
 
   Read `DECK_SLUG` with the same validation as `src/lib/deckSlug.ts`. Do no authentication here
   (research R1).
-- [ ] T014 [P] Create `src/app/(en)/company-deck/layout.tsx`:
+- [X] T014 [P] Create `src/app/(en)/company-deck/layout.tsx`:
   - metadata with `robots` set to noindex, nofollow, noarchive, nosnippet and noimageindex;
   - no `openGraph` and no `twitter`;
   - title `"Deck"`;
@@ -146,14 +146,14 @@ middleware that lets company decks share `/deck` with 008.
 
   Every page under it calls a shared `assertRewritten()` (`headers().get("x-company-deck")`),
   which ends in `notFound()` when the header is missing.
-- [ ] T015 [P] Create `src/components/company-deck/slide-base.css`, scoped to
+- [X] T015 [P] Create `src/components/company-deck/slide-base.css`, scoped to
   `.company-deck .slide`:
   - a 1920×1080 canvas: `position:relative; overflow:hidden; box-sizing:border-box`;
   - `h1`, `h2`, `h3` and `p` with no margins, at 96/64/44/32px and weights 600/600/600/400;
   - `img { display:block }`;
   - the deck's default background and text colour, taken from the fixture's `deck.css`
     variables.
-- [ ] T016 Create `scripts/check-decks.mjs` (depends on T008, T009 and T012), which exits 1 on
+- [X] T016 Create `scripts/check-decks.mjs` (depends on T008, T009 and T012), which exits 1 on
   any failure:
   - the normalization table in `contracts/gates.md`;
   - the cookie sign and verify round trip, including rejecting a cookie whose company was
@@ -161,7 +161,7 @@ middleware that lets company decks share `/deck` with 008.
   - that every fixture registry entry and manifest passes `assertRegistry` and `assertManifest`.
 
   Add it as a step in `.github/workflows/quality.yml`.
-- [ ] T017 Run a production build with the fixture env vars, on a separate `distDir` (see the
+- [X] T017 Run a production build with the fixture env vars, on a separate `distDir` (see the
   memory note on `next build` versus `next dev`). Confirm:
   - every 008 gate URL (`/deck/ci/...`) still renders;
   - `/company-deck/example` answers 404;
@@ -186,7 +186,7 @@ keyboard controls and films, served only to an unlocked browser.
 Confirm each slide has its own address, no site chrome shows, and the film plays with sound when
 clicked.
 
-- [ ] T018 [P] [US1] Create `src/components/company-deck/Door.tsx` and `Door.module.css`, a
+- [X] T018 [P] [US1] Create `src/components/company-deck/Door.tsx` and `Door.module.css`, a
   server component, with the markup in `contracts/routes.md` "Door markup":
   - the "Prepared for <name>" line, the tagline, an **uncontrolled** `type="text"` field with a
     label, the hint `#deck-hint`, the error `#deck-error` (`role="alert"`) and the button
@@ -195,7 +195,7 @@ clicked.
   - variants: `live`, `neutral` (no name), `error`, `throttled` and `cookies-off`.
 
   Use only the site's flat tokens: no gradient, no motion.
-- [ ] T019 [US1] Create `src/app/(en)/company-deck/[company]/page.tsx` (depends on T011 and T018):
+- [X] T019 [US1] Create `src/app/(en)/company-deck/[company]/page.tsx` (depends on T011 and T018):
   - read `via` and `next` from `searchParams`, mapping `via` to the allowed values;
   - with exactly one valid unlock, send a **303** to that deck's first slide, or to `next` when
     `next` is one of its slides;
@@ -206,7 +206,7 @@ clicked.
 
   Set `Cache-Control: private, no-store` and `X-Robots-Tag`. The HTML must not include any role
   slug, deck title or slide data (contracts/routes.md).
-- [ ] T020 [US1] Create `src/app/(en)/company-deck/[company]/unlock/route.ts` (depends on T008,
+- [X] T020 [US1] *(Wrong and throttled answers are 303 redirects to the door with `?e=`; see verification.md, change 2.)* Create `src/app/(en)/company-deck/[company]/unlock/route.ts` (depends on T008,
   T009 and T011), a `POST` that reads `application/x-www-form-urlencoded`:
   - Throttle check: when `deck_tries` holds 10 or more failures inside 10 minutes, render the
     door with the wait message and status 429.
@@ -217,9 +217,9 @@ clicked.
     - **no match:** increment `deck_tries`, then render the door with the error and status 401.
   - For an unknown or reserved company, always answer no match.
   - Never log the passphrase.
-- [ ] T021 [US1] Create `src/app/(en)/company-deck/[company]/[role]/page.tsx`. Unlocked: **303**
+- [X] T021 [US1] Create `src/app/(en)/company-deck/[company]/[role]/page.tsx`. Unlocked: **303**
   to the first slide. Otherwise: **303** to `/deck/<company>?next=<path>`.
-- [ ] T022 [P] [US1] Create `src/components/company-deck/DeckBar.tsx` and `DeckBar.module.css`,
+- [X] T022 [P] [US1] Create `src/components/company-deck/DeckBar.tsx` and `DeckBar.module.css`,
   a `nav` with `aria-label="Deck controls"` holding:
   - a *Jason Grant · jasongrant.me* link to `/` (US4 adds the tags, T040);
   - previous;
@@ -228,7 +228,7 @@ clicked.
   - a full-screen toggle using the Fullscreen API, hidden when unsupported.
 
   Every control can be reached by keyboard, with a visible focus ring.
-- [ ] T023 [US1] Create `src/components/company-deck/DeckShell.tsx` and `DeckShell.module.css`, a
+- [X] T023 [US1] *(Done as `CompanyDeckShell.tsx`, with its own stage sized for the bar; see verification.md, change 1.)* Create `src/components/company-deck/DeckShell.tsx` and `DeckShell.module.css`, a
   client component (depends on T022). It receives `company`, `role`, `slides` (`{id, title,
   html}`), `css` and `currentId`. It:
   - mounts 008's `Stage`, from `src/components/deck/Stage.tsx`, unmodified;
@@ -241,19 +241,19 @@ clicked.
   - prefetches the next slide;
   - updates `document.title` to `<slide title> · <company name>`;
   - leaves 008's components unchanged.
-- [ ] T024 [US1] Create `src/app/(en)/company-deck/[company]/[role]/layout.tsx` (depends on T011
+- [X] T024 [US1] Create `src/app/(en)/company-deck/[company]/[role]/layout.tsx` (depends on T011
   and T023), a server component:
   - call `requireDeck`: when locked, **redirect** to the door with `next`; when retired, render
     the retired notice (410) (T052 finishes it); when unknown, `notFound()`;
   - otherwise load the manifest, `deck.css` and every slide's HTML through `store.ts`, and mount
     `DeckShell`.
-- [ ] T025 [US1] Create `src/app/(en)/company-deck/[company]/[role]/[slide]/page.tsx` (depends on
+- [X] T025 [US1] *(The current slide comes from `useSelectedLayoutSegment()`; see verification.md, change 4.)* Create `src/app/(en)/company-deck/[company]/[role]/[slide]/page.tsx` (depends on
   T024):
   - render a small client `<CurrentSlide id=…>` that sets the current slide in a context that
     `DeckShell` provides, so the layout and every slide stay mounted between slides;
   - for an unknown slide id, render the deck's not-found slide, *That slide isn't in this deck*,
     with a link to the first slide, and status 404.
-- [ ] T026 [US1] Create
+- [X] T026 [US1] Create
   `src/app/(en)/company-deck/[company]/[role]/media/[file]/route.ts` (depends on T010 and T011):
   - **When the request may be served:** `requireDeck(...) === "ok"` and the file name matches
     `^[a-f0-9]{12}\.(webp|png|jpe?g|gif|svg|mp4)$`.
@@ -263,14 +263,14 @@ clicked.
     `X-Content-Type-Options: nosniff` and `Cache-Control: private, max-age=3600`.
   - **If the store ignores `Range`** (research R7): answer 206 by slicing the stream, and note it
     in `verification.md`.
-- [ ] T027 [P] [US1] Create `src/components/company-deck/films.ts`, a delegated click handler for
+- [X] T027 [P] [US1] Create `src/components/company-deck/films.ts`, a delegated click handler for
   `button.deck-film`:
   - swap in `<video src controls playsinline autoplay>`, with the image as poster;
   - pause it when the current slide changes;
   - if it fails to play, put the image back with *The film couldn't play.*
 
   Wire it into `DeckShell`.
-- [ ] T028 [US1] Manual check, recorded in `verification.md`:
+- [ ] T028 [US1] *(Done except the Safari film pass; see verification.md.)* Manual check, recorded in `verification.md`:
   - the independent test above, at 1440×900, 1280×720 and 1920×1200;
   - with JavaScript disabled, the door unlocks and the first slide renders;
   - a slide or media address with no cookie redirects or answers 404;
@@ -365,7 +365,7 @@ single company.
 - A `design-lead` unlock fetching `research-lead` slides is sent to the door.
 - A passphrase entered at `example-closed`'s door opens nothing.
 
-- [ ] T035 [US3] In `src/app/(en)/company-deck/[company]/page.tsx`, a visitor with two or more
+- [X] T035 [US3] *(Built with the door in Phase 3.)* In `src/app/(en)/company-deck/[company]/page.tsx`, a visitor with two or more
   valid unlocks gets the door with a list of **only** those decks: their titles, linking to each
   first slide, under *Your decks*. The passphrase field stays, for a further role.
 - [ ] T036 [US3] Check `requireDeck` and the media route refuse a valid cookie for another role
@@ -496,7 +496,7 @@ phone sideways gives stage mode.
 - `example-closed` shows a retired door with no field.
 - `design-lead` still works.
 
-- [ ] T051 [P] [US7] Create `src/components/company-deck/Retired.tsx`, which shows *This deck
+- [X] T051 [P] [US7] *(Built in Phase 3 and used by the door and the deck layout; T052's 410 becomes 200, see verification.md, change 3.)* Create `src/components/company-deck/Retired.tsx`, which shows *This deck
   has been retired. Thank you for your interest.* with a link to jasongrant.me. Use the door's
   styles, and no company tagline.
 - [ ] T052 [US7] Use `Retired` with status **410** in three places:

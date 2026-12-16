@@ -1,0 +1,94 @@
+/* The company-deck stage (feature 012; constitution IV, presentation stage (e)–(f)). A single
+   deliberate dark theme, like the slides. No transition between slides: one simply replaces the
+   next. */
+
+.root {
+  background: #15120d;
+  color: #ece3cf;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Without scripting: slides flow as a readable block, scaled by width in steps. */
+.viewport {
+  padding-bottom: 48px;
+}
+
+.frame {
+  width: 1920px;
+  margin: 0 auto;
+  zoom: 0.18;
+}
+
+@media (min-width: 480px) {
+  .frame {
+    zoom: 0.24;
+  }
+}
+
+@media (min-width: 768px) {
+  .frame {
+    zoom: 0.38;
+  }
+}
+
+@media (min-width: 1024px) {
+  .frame {
+    zoom: 0.5;
+  }
+}
+
+@media (min-width: 1300px) {
+  .frame {
+    zoom: 0.66;
+  }
+}
+
+@media (min-width: 1600px) {
+  .frame {
+    zoom: 0.8;
+  }
+}
+
+@media (min-width: 1940px) {
+  .frame {
+    zoom: 1;
+  }
+}
+
+.slide {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide[hidden] {
+  display: none;
+}
+
+/* With scripting: a fixed, scaled 16:9 stage above the bar. */
+:global(html.cdeck-js) .viewport {
+  position: fixed;
+  inset: 0 0 48px 0;
+  padding: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+:global(html.cdeck-js) .frame {
+  zoom: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 1080px;
+  margin: 0;
+  transform: translate(-50%, -50%) scale(var(--cdeck-scale, 1));
+  transform-origin: center center;
+}
+
+/* Focus rings scale down with the frame; widen them so they stay visible. */
+:global(html.cdeck-js) .frame :focus-visible {
+  outline-width: 6px;
+  outline-offset: 4px;
+}
