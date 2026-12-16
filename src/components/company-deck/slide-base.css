@@ -32,6 +32,29 @@
   margin: 0;
 }
 
+/* Lists keep their markers, as in the artifact. The site's reset.css takes markers and indent off
+   every list; these put the browser's defaults back. :where() keeps them at the lowest weight, so
+   a deck's own deck.css and inline styles still decide. */
+.company-deck :where(section ul, section ol) {
+  padding-inline-start: 40px;
+}
+
+.company-deck :where(section ul) {
+  list-style: disc;
+}
+
+.company-deck :where(section ol) {
+  list-style: decimal;
+}
+
+.company-deck :where(section ul ul, section ol ul) {
+  list-style-type: circle;
+}
+
+.company-deck :where(section ul ul ul, section ol ul ul, section ul ol ul, section ol ol ul) {
+  list-style-type: square;
+}
+
 .company-deck section h1 {
   font-size: 96px;
   font-weight: 600;

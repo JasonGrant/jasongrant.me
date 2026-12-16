@@ -430,11 +430,25 @@ if (registry) {
   check(tweak({ story: manifest.media[0].file }) === null, "captions: only .vtt files");
 }
 
+// 11. Lists in slides keep their markers, as in the artifact (2026-12-16): the site's reset.css
+// takes them off every list, so slide-base.css must put them back, at the lowest weight.
+{
+  const base = readFileSync("src/components/company-deck/slide-base.css", "utf8");
+  check(
+    /:where\(section ul\)\s*\{\s*list-style:\s*disc/.test(base),
+    "lists: slide bullets are restored",
+  );
+  check(
+    /:where\(section ol\)\s*\{\s*list-style:\s*decimal/.test(base),
+    "lists: slide numbers are restored",
+  );
+}
+
 if (failures.length) {
   console.error(`check-decks: ${failures.length} failure(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);
   process.exit(1);
 }
 console.log(
-  "check-decks: passphrases, cookies, the fixture, routing, links, event values and captions are in order",
+  "check-decks: passphrases, cookies, the fixture, routing, links, event values, captions and list markers are in order",
 );

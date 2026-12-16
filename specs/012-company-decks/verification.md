@@ -681,7 +681,8 @@ its deck section changed.
   in the stack, show the current caption as text under the slide.
 - Lists in slides have no bullets: the site's `reset.css` sets `list-style: none` and
   `slide-base.css` doesn't restore it, so a `<ul>` in an artifact loses its markers on the site
-  (SC-003). The fixture's theme slide shows it. It predates this change.
+  (SC-003). The fixture's theme slide shows it. It predates this change. *(Fixed the same day
+  at Jason's request; see "Bullets in slides" below.)*
 
 ## One sound button, captions under the film (2026-12-16, T084)
 
@@ -700,3 +701,18 @@ the film rather than on the picture. Same environment as above, rebuilt.
 | axe, the deck section | 18 scans, 0 violations |
 | Lighthouse desktop, `story` and `film` | 100 / 100 / 100, CLS 0, LCP 0.59 s |
 | `check-decks.mjs` §10, with `barCoversFilm`; `check-deck-leaks.mjs` | Pass |
+
+## Bullets in slides (2026-12-16, T085)
+
+The site's `reset.css` sets `list-style: none` and `padding: 0` on every list, so a `<ul>` or
+`<ol>` in a published slide lost the markers and indent it has in the artifact (SC-003).
+`slide-base.css` now puts back the browser's defaults inside slides: disc, then circle and square
+when nested, decimal for numbered lists, and a 40px indent. They're written with `:where()`, so
+they carry the lowest weight: a deck's own `deck.css` and its inline styles still decide.
+
+| Check | Result |
+|---|---|
+| The fixture's `story` list | `list-style-type: disc`; its own inline `padding-left: 32px` kept |
+| A list elsewhere on the site (the home page's section nav) | Still `none` |
+| `check-decks.mjs` §11 (bullets and numbers restored in `slide-base.css`) | Pass |
+| axe, the deck section | 18 scans, 0 violations |

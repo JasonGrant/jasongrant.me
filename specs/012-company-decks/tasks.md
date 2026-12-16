@@ -586,6 +586,9 @@ tracks.
   edge. `slide-base.css` styles the bar; the converter reports a film without 80 slide pixels
   under it (`barCoversFilm`, checked in `check-decks` §10). Spec FR-014b, FR-014c, FR-014f and
   User Story 8 updated; verified again (verification.md).
+- [X] T085 *(Jason, 2026-12-16.)* Lists in slides show their bullets again: `slide-base.css`
+  restores the browser's list markers and indent that `reset.css` removes, at `:where()` weight
+  so `deck.css` and inline styles still win. Guarded in `check-decks` §11 (SC-003).
 - [ ] T081 [US8] **Jason approves** before the merge: constitution v2.4.0, and the spec's
   *proposed* choices (the setting isn't kept across visits; films wait for a click under reduced
   motion and Save-Data; the captions choice is deck-wide; captions on an upright phone are drawn
