@@ -118,16 +118,24 @@ export function rewriteStyle(style, where, caps) {
   }
   const dropped = dropCaps(style);
   if (dropped.changed && caps) caps.n++;
-  return dropped.style.replace(/font-family\s*:\s*([^;]+)/gi, (_m, v) => {
+  // A slide never needs touch-action, and on a phone it could take pinch zoom away (US6, FR-018).
+  const zoomable = dropped.style
+    .split(";")
+    .filter((d) => !/^\s*touch-action\s*:/i.test(d))
+    .join(";");
+  return zoomable.replace(/font-family\s*:\s*([^;]+)/gi, (_m, v) => {
     return `font-family:${rewriteFontFamily(v.replace(/!important/i, "").trim(), where)}`;
   });
 }
 
-/** Runs of three or more words typed in capitals ("PREPARED FOR ACME"); short acronyms pass. */
+/**
+ * Runs of two or more words typed in capitals ("JASON GRANT", "PREPARED FOR ACME"). A run made
+ * only of short words ("AI UX") is taken for acronyms and passes.
+ */
 export function typedCaps(text) {
-  return [...text.matchAll(/\b[A-Z][A-Z'’&-]+(?:[\s·•|/–—-]+[A-Z][A-Z'’&-]+){2,}\b/g)].map(
-    (m) => m[0],
-  );
+  return [...text.matchAll(/\b[A-Z][A-Z'’&-]+(?:[\s·•|/–—-]+[A-Z][A-Z'’&-]+)+\b/g)]
+    .map((m) => m[0])
+    .filter((run) => /[A-Z]{4,}/.test(run));
 }
 
 /** Scopes the deck's shared CSS to .company-deck. Plain rules only. */

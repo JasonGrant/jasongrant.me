@@ -426,7 +426,9 @@ the first role still works.
   from slide content, and report what it removed.
 - **FR-027a**: Publishing MUST take all caps out of slides, as the rest of the site has none:
   uppercase and small-caps styles go, with any widened letter spacing set alongside them, so the
-  text shows as typed. Text typed in capitals is left alone and reported, to fix in the artifact.
+  text shows as typed. Text typed in capitals is left alone and reported, to fix in the artifact:
+  any run of two or more capitalised words with one of four letters or more ("JASON GRANT"), so
+  acronyms ("AI UX") pass.
 - **FR-028**: Publishing MUST copy every image and film the slides reference, and point the
   slides at the copies served under FR-021. A slide referencing a file that can't be copied MUST
   stop the publish.

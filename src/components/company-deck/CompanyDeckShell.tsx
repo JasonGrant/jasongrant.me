@@ -3,7 +3,7 @@
 import { useDeckKeyboard } from "@/components/deck/useDeckKeyboard";
 import { rememberDeck } from "@/lib/decks/returnLink";
 import { useRouter, useSelectedLayoutSegment } from "next/navigation";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./CompanyDeckShell.module.css";
 import { DeckBar } from "./DeckBar";
 import { useDeckEvents } from "./deckEvents";
@@ -15,8 +15,8 @@ export interface ShellSlide {
   html: string;
 }
 
-// Sets html.cdeck-js and --cdeck-scale before first paint, so the stage is already scaled (CLS 0),
-// leaving room for the bar under it. Plain ES5, run while the HTML is parsed. Without scripting
+// Sets html.cdeck-js, --cdeck-scale and --cstack-scale before first paint, so the stage, or on a
+// phone the stack, is already scaled (CLS 0), leaving room for the bar under it. Plain ES5, run while the HTML is parsed. Without scripting
 // the frame stays a plain flowing block (constitution IV, presentation stage (d)). The same idea
 // as feature 008's Stage, sized for the bar; 008's component is left untouched.
 const BAR_PX = 48;
@@ -26,10 +26,15 @@ const SCALE_SCRIPT = `(function(){
   function fit() {
     var w = d.clientWidth, h = window.innerHeight - ${BAR_PX};
     d.style.setProperty("--cdeck-scale", String(Math.max(0.05, Math.min(w / 1920, h / 1080))));
+    d.style.setProperty("--cstack-scale", String(w / 1920));
   }
   fit();
   window.addEventListener("resize", fit);
 })();`;
+
+// Narrow portrait screens stack the slides (US6). The same query is in CompanyDeckShell.module.css
+// and DeckBar.module.css.
+const STACK_QUERY = "(max-width: 899px) and (orientation: portrait)";
 
 // The company-deck viewer (feature 012, contracts/routes.md "The deck shell"). Mounted once by the
 // deck's layout, so it persists while the visitor moves between slides. Every slide is in the
@@ -55,6 +60,19 @@ export function CompanyDeckShell({
   const rootRef = useRef<HTMLDivElement>(null);
 
   const index = useMemo(() => slides.findIndex((s) => s.id === segment), [slides, segment]);
+
+  // Stack mode follows the screen; the first render matches the server's, then this takes over.
+  const [stack, setStack] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia(STACK_QUERY);
+    const update = () => setStack(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  // In the stack, the slide being read (for deck_exit) is the top one at least half in view.
+  const [stackIndex, setStackIndex] = useState(index);
+  const reading = stack ? stackIndex : index;
   // React 19 rewrites innerHTML whenever the {__html} object is new, even with the same text, which
   // would reset a playing film on every slide change. One object per slide, for the deck's life.
   const markup = useMemo(() => slides.map((s) => ({ __html: s.html })), [slides]);
@@ -91,7 +109,44 @@ export function CompanyDeckShell({
 
   // The reading funnel, for Jason's analytics (contracts/events.md).
   const slideIds = useMemo(() => slides.map((s) => s.id), [slides]);
-  const onFilmPlay = useDeckEvents({ rootRef, company, role, index, slideIds });
+  const events = useDeckEvents({ rootRef, company, role, index: reading, slideIds });
+
+  // In the stack every slide is in the document and the accessibility tree; each counts as seen
+  // once at least half of it is in view (contracts/events.md).
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!stack || !root) return;
+    const inView = new Set<number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const i = Number((entry.target as HTMLElement).dataset.slideIndex);
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            inView.add(i);
+            events.slideSeen(i);
+          } else {
+            inView.delete(i);
+          }
+        }
+        if (inView.size > 0) setStackIndex(Math.min(...inView));
+      },
+      { threshold: 0.5 },
+    );
+    for (const el of root.querySelectorAll("[data-slide-index]")) observer.observe(el);
+    return () => observer.disconnect();
+  }, [stack, events]);
+
+  // In the stack, the slide the address names (and the keys) scroll it into view.
+  useEffect(() => {
+    if (!stack) return;
+    if (index <= 0) {
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    rootRef.current
+      ?.querySelector(`[data-slide-index="${index}"]`)
+      ?.scrollIntoView({ block: "start" });
+  }, [stack, index]);
 
   // The title names the slide and the company, never more.
   useEffect(() => {
@@ -112,8 +167,8 @@ export function CompanyDeckShell({
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    return attachFilms(root, onFilmPlay);
-  }, [onFilmPlay]);
+    return attachFilms(root, events.filmPlayed);
+  }, [events.filmPlayed]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every slide change on purpose; the DOM it reads is updated by that change
   useEffect(() => {
     const root = rootRef.current;
@@ -125,6 +180,7 @@ export function CompanyDeckShell({
       <style>{css}</style>
       {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed string, run before first paint so the scaled stage causes no layout shift */}
       <script dangerouslySetInnerHTML={{ __html: SCALE_SCRIPT }} />
+      <p className={styles.banner}>Best viewed on a laptop, or turn your phone sideways.</p>
       <div className={styles.viewport}>
         <div className={styles.frame}>
           {slides.map((s, i) => (
@@ -134,7 +190,8 @@ export function CompanyDeckShell({
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${total}: ${s.title}`}
-              hidden={i !== index}
+              data-slide-index={i}
+              hidden={!stack && i !== index}
               // biome-ignore lint/security/noDangerouslySetInnerHtml: slide markup sanitized by scripts/deck-publish.mjs at publish time and served only to an unlocked visitor (research R8)
               dangerouslySetInnerHTML={markup[i]}
             />

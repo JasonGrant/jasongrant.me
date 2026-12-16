@@ -118,3 +118,12 @@
     display: none;
   }
 }
+
+/* Stacked on a phone (US6): the slides scroll, and several are in view at once, so the arrows and
+   the count go. Each stacked slide is labelled "n of N" itself, and a live count would be
+   announced on every scroll. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .steps {
+    display: none;
+  }
+}

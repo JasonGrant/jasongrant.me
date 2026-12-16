@@ -2,12 +2,13 @@
 
 import { isOwner, timeBand, viaFromCookies } from "@/lib/decks/eventValues";
 import { track } from "@vercel/analytics";
-import { type RefObject, useCallback, useEffect, useRef } from "react";
+import { type RefObject, useCallback, useEffect, useMemo, useRef } from "react";
 
 // The deck's reading funnel (feature 012, contracts/events.md), for one page visit, meaning one
 // load of the deck's layout:
-// - deck_slide {deck, n}: the first time each slide is current;
-// - deck_complete {deck, via}: the first time the last slide is current;
+// - deck_slide {deck, n}: the first time each slide is current, or, stacked on a phone, at least
+//   half visible (the shell's observer reports those through `slideSeen`);
+// - deck_complete {deck, via}: the first time the last slide is;
 // - deck_film {deck, film}: a film's first play, named by its slide;
 // - deck_exit {deck, n}: a tagged link to the site is followed (links carry data-deck-exit);
 // - deck_time {deck, band}: visible time, once, on leaving.
@@ -21,7 +22,14 @@ function send(name: string, data: Record<string, string | number>): void {
   track(name, data);
 }
 
-/** Returns the callback for a film's first play. */
+export interface DeckEvents {
+  /** A slide was seen: current on the stage, or half visible in the stack. Counted once. */
+  slideSeen: (index: number) => void;
+  /** A film's first play; `film` is the video, which names its slide. */
+  filmPlayed: (name: string, film: Element) => void;
+}
+
+/** `index` is the slide being read: the current one, or in the stack the top one in view. */
 export function useDeckEvents({
   rootRef,
   company,
@@ -34,23 +42,31 @@ export function useDeckEvents({
   role: string;
   index: number;
   slideIds: string[];
-}): (filmName: string) => void {
+}): DeckEvents {
   const deck = `${company}/${role}`;
   const seen = useRef(new Set<number>());
   const completed = useRef(false);
   const indexRef = useRef(index);
   indexRef.current = index;
+  const total = slideIds.length;
+
+  const slideSeen = useCallback(
+    (i: number) => {
+      if (i < 0 || i >= total || seen.current.has(i)) return;
+      seen.current.add(i);
+      send("deck_slide", { deck, n: i + 1 });
+      if (i === total - 1 && !completed.current) {
+        completed.current = true;
+        send("deck_complete", { deck, via: viaFromCookies(document.cookie) });
+      }
+    },
+    [deck, total],
+  );
 
   // Slides reached, and the end.
   useEffect(() => {
-    if (index < 0 || seen.current.has(index)) return;
-    seen.current.add(index);
-    send("deck_slide", { deck, n: index + 1 });
-    if (index === slideIds.length - 1 && !completed.current) {
-      completed.current = true;
-      send("deck_complete", { deck, via: viaFromCookies(document.cookie) });
-    }
-  }, [index, deck, slideIds.length]);
+    slideSeen(index);
+  }, [index, slideSeen]);
 
   // Following a link to the site, from a slide or the bar.
   useEffect(() => {
@@ -99,11 +115,17 @@ export function useDeckEvents({
     };
   }, [deck]);
 
-  // A film is named by the slide it's on; it can only play on the slide being shown.
+  // A film is named by the slide it's on.
   const ids = useRef(slideIds);
   ids.current = slideIds;
-  return useCallback(() => {
-    const id = ids.current[indexRef.current];
-    if (id) send("deck_film", { deck, film: id });
-  }, [deck]);
+  const filmPlayed = useCallback(
+    (_name: string, film: Element) => {
+      const holder = film.closest<HTMLElement>("[data-slide-index]");
+      const id = ids.current[Number(holder?.dataset.slideIndex ?? indexRef.current)];
+      if (id) send("deck_film", { deck, film: id });
+    },
+    [deck],
+  );
+
+  return useMemo(() => ({ slideSeen, filmPlayed }), [slideSeen, filmPlayed]);
 }

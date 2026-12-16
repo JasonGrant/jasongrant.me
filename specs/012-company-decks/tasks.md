@@ -464,7 +464,7 @@ each event once, with its two values. A browser with the owner flag set sends no
 width, nothing overflows sideways, pinch zoom works, and a film plays when tapped. Turning the
 phone sideways gives stage mode.
 
-- [ ] T047 [US6] In `DeckShell.module.css` and `slide-base.css`, under
+- [X] T047 [US6] *(Done 2026-12-16 in `CompanyDeckShell.module.css`, `DeckBar.module.css` and the shell. The bar's count goes too in stack mode, not only the arrows: see verification.md.)* In `DeckShell.module.css` and `slide-base.css`, under
   `(max-width: 899px) and (orientation: portrait)`:
   - drop `hidden` visually by showing every slide;
   - scale each slide by `--stack-scale` inside a wrapper with an aspect ratio of 16/9;
@@ -474,13 +474,13 @@ phone sideways gives stage mode.
 
   Use JavaScript to remove the `hidden` attribute from every slide in stack mode, so screen
   readers get all slides.
-- [ ] T048 [US6] Extend the pre-paint script so CLS stays 0 in both modes. 008's `Stage` script
+- [X] T048 [US6] *(Done 2026-12-16: `--cstack-scale` is set by the shell's existing pre-paint script.)* Extend the pre-paint script so CLS stays 0 in both modes. 008's `Stage` script
   stays unchanged; add a sibling script in `DeckShell` that sets
   `--stack-scale = clientWidth / 1920` before first paint and on resize.
-- [ ] T049 [US6] In stack mode, `deckEvents.ts` uses an `IntersectionObserver` (threshold 0.5)
+- [X] T049 [US6] *(Done 2026-12-16. Publishing also drops `touch-action` from slide styles, and `check-decks` checks the fixture for it.)* In stack mode, `deckEvents.ts` uses an `IntersectionObserver` (threshold 0.5)
   for `deck_slide` and `deck_complete`. Check that no deck style sets `touch-action: none` or
   limits zoom.
-- [ ] T050 [US6] Manual check at 375×812 and 390×844, portrait and landscape, recorded in
+- [X] T050 [US6] *(Done 2026-12-16, scripted with Playwright, plus the in-app browser at 375×812.)* Manual check at 375×812 and 390×844, portrait and landscape, recorded in
   `verification.md`.
 
 **Checkpoint**: phones get a usable view, and it's measured.
@@ -538,6 +538,7 @@ phone sideways gives stage mode.
   - a visual comparison of every fixture slide against its source at 1920×1080, plus the door
     and the stack (SC-003);
   - Safari films;
+  - on a real phone: the stack, pinch zoom and a tapped film (Playwright can't pinch; US6);
   - JavaScript off.
 - [ ] T058 Run Biome and TypeScript. Run `scripts/check-decks.mjs` and
   `scripts/check-deck-leaks.mjs`. Search the whole diff for any real company, role, tagline or

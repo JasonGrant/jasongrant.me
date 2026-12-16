@@ -8,11 +8,11 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { register } from "node:module";
 import path from "node:path";
 import { signTries, signUnlock, verifyTries, verifyUnlock } from "../src/lib/decks/cookies.ts";
-import { tagSiteLinks } from "../src/lib/decks/links.ts";
 import { isOwner, timeBand, viaFromCookies } from "../src/lib/decks/eventValues.ts";
+import { tagSiteLinks } from "../src/lib/decks/links.ts";
 import { hashPassphrase, normalize, verifyPassphrase } from "../src/lib/decks/passphrase.ts";
 import { assertManifest, assertRegistry, isReservedCompany } from "../src/lib/decks/types.ts";
-import { dropCaps, typedCaps } from "./lib/deck-convert.mjs";
+import { dropCaps, rewriteStyle, typedCaps } from "./lib/deck-convert.mjs";
 
 process.env.DECK_COOKIE_SECRET ??= "check-decks-placeholder-not-a-secret-0";
 
@@ -118,6 +118,22 @@ if (registry) {
     check(!/<script|\son\w+=|javascript:/i.test(html), `fixture: ${f} holds script`);
     check(!/uppercase|small-caps/i.test(html), `fixture: ${f} sets all caps`);
   }
+  // Pinch zoom on the phone stack (US6, FR-018): no slide or deck style may take it away.
+  const styleFiles = readdirSync(root, { recursive: true }).filter((f) =>
+    /\.(?:html|css)$/.test(String(f)),
+  );
+  const zoomed = rewriteStyle("color:red;touch-action:none;Touch-Action: pan-x", "check");
+  check(
+    !/touch-action/i.test(zoomed) && /color:red/.test(zoomed),
+    "publish: touch-action is dropped",
+  );
+  for (const f of styleFiles) {
+    const text = readFileSync(path.join(root, String(f)), "utf8");
+    check(
+      !/touch-action\s*:\s*(?:none|pan-[xy]\b(?![^;]*pinch-zoom))/i.test(text),
+      `fixture: ${f} blocks pinch zoom`,
+    );
+  }
 }
 
 // 5. No all caps on slides (the site's rule since 010).
@@ -139,6 +155,8 @@ check(
 check(caps("text-transform: capitalize") === "text-transform:capitalize", "caps: capitalize stays");
 check(typedCaps("PREPARED FOR EXAMPLE LTD").length === 1, "caps: a typed run is reported");
 check(typedCaps("AI and UX at a SaaS company").length === 0, "caps: acronyms pass");
+check(typedCaps("JASON GRANT · 2026").length === 1, "caps: a typed two-word name is reported");
+check(typedCaps("AI UX B2B").length === 0, "caps: a run of short acronyms passes");
 
 // 6. One door, several roles: the passphrase picks the deck, and an unlock opens only its own
 // deck at its own company (US3, FR-007 to FR-010). The routes ask deckAccess (requireDeck) and

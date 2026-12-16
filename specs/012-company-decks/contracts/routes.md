@@ -100,6 +100,18 @@ Form fields:
 - **Each slide** is a `div` with `role="group"`, `aria-roledescription="slide"` and
   `aria-label="<n> of <N>: <title>"`, wrapping the published `<section>`. Only the current slide is
   unhidden in stage mode.
+- **Stack mode** (US6, FR-018) applies under `(max-width: 899px) and (orientation: portrait)`:
+  - a banner, *Best viewed on a laptop, or turn your phone sideways.*, sits above the slides;
+  - every slide shows, full width at 16:9, scaled by `--cstack-scale` (set before first paint
+    with `--cdeck-scale`), with a hairline between slides. Once scripting runs no slide is
+    `hidden`, so screen readers get them all;
+  - the bar keeps only the home link: the arrows and the `n / N` count go, because several slides
+    are in view at once and a live count would be announced on every scroll;
+  - a slide address, or a key, scrolls that slide into view;
+  - turned sideways, the phone gets stage mode.
+
+  Pinch zoom is the browser's own: the viewport sets no maximum scale, and publishing drops any
+  `touch-action` from slide styles.
 - **Reserved names:** a role can't be named `unlock` and a slide can't be named `media`, because
   both are routes.
 - **Cookies off:** the unlock handler adds `?u=1` to its redirect. When that arrives without the

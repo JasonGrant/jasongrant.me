@@ -3,7 +3,8 @@
 // controls. Nothing plays without a click. Leaving the slide pauses it. If the film can't play,
 // the still comes back with a line saying so.
 
-export type FilmListener = (name: string) => void;
+/** `film` is the playing video, so a listener can tell which slide it's on. */
+export type FilmListener = (name: string, film: Element) => void;
 
 const ERROR_TEXT = "The film couldn't play.";
 
@@ -50,7 +51,7 @@ export function attachFilms(root: HTMLElement, onFirstPlay?: FilmListener): () =
     video.addEventListener("play", () => {
       if (!played.has(name)) {
         played.add(name);
-        onFirstPlay?.(name);
+        onFirstPlay?.(name, video);
       }
     });
 

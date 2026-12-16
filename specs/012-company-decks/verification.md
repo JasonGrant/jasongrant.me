@@ -409,3 +409,46 @@ changed files, `check-decks` and `check-deck-leaks` pass.
 - confirm the owner flag keeps a real browser out;
 - confirm `deck_time` arrives from Safari.
 
+## US6: the phone stack (2026-12-16, T047–T050)
+
+**Scripted with Playwright against the local production build (fixture store),** phones as touch
+devices at 3× density.
+
+| Size | Mode | Slides shown | Slide size | Sideways overflow | Banner | CLS |
+|---|---|---|---|---|---|---|
+| 375×812 portrait | stack | 4, none `hidden` | 375×213 (16:9 plus hairlines) | no | yes | 0 |
+| 390×844 portrait | stack | 4, none `hidden` | 390×221 | no | yes | 0 |
+| 812×375 landscape | stage | 1 | 581×327 | no | no | 0 |
+| 844×390 landscape | stage | 1 | 608×342 | no | no | 0 |
+| 1440×900 laptop | stage | 1 | 1440×810 | no | no | 0 |
+
+In the stack, at both phone sizes:
+- scrolling to the end sent `deck_slide` for n = 1 to 4, then `deck_complete` with `via=cv`;
+- tapping the film put the video in place and sent `deck_film` naming its slide;
+- opening `/links` brought slide 4 fully into view. The page can't scroll far enough to put it
+  at the top.
+
+**Pinch zoom.**
+- The viewport is `width=device-width, initial-scale=1`, with no maximum scale.
+- `touch-action` computes to `auto` on the page, the body, a slide and its section.
+- Publishing now drops any `touch-action` from slide styles, and `check-decks` checks that.
+
+Playwright can't pinch, so a real phone should still try it once, with the manual passes (T057).
+
+**Found and changed while checking.**
+- **The bar's count goes in the stack.** It first followed the top slide in view, but about three
+  slides are on screen at once, so at the end it read "2 / 4". Worse, it's a live region, so a
+  screen reader would announce it on every scroll. Each stacked slide is already labelled
+  "n of 4", so the count and arrows are hidden in stack mode. The bar keeps the home link.
+- **Two-word capitals are now reported.** The fixture's picture slide had "JASON GRANT" typed in
+  capitals, which the publisher missed because it reported only runs of three or more words.
+  - It now reports any run of two or more capitalised words with one of four letters or more.
+    Acronym runs such as "AI UX" or "CEO AND CTO" still pass.
+  - The fixture's two cases were retyped as "Jason Grant", and no fixture slide now has typed
+    capitals.
+
+**Checks.**
+- axe at 375×812: 0 violations on the door, the stack, and the stack opened at `/links`.
+- axe at a laptop size: 0 violations on 11 pages.
+- `tsc`, Biome on the changed files, and `check-decks` pass.
+
