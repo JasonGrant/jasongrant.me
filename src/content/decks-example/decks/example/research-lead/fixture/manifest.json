@@ -1,0 +1,50 @@
+{
+  "format": "company-deck/1",
+  "company": "example",
+  "role": "research-lead",
+  "version": "fixture",
+  "slides": [
+    {
+      "id": "cover",
+      "title": "A second role at the same company",
+      "films": []
+    },
+    {
+      "id": "method",
+      "title": "Three columns, as real decks use",
+      "films": []
+    },
+    {
+      "id": "links",
+      "title": "Thank you for reading",
+      "films": []
+    }
+  ],
+  "media": [],
+  "source": {
+    "artifact": "fixture",
+    "artifactVersion": "fixture",
+    "readAt": "2026-12-15T12:00:00Z"
+  },
+  "report": {
+    "removed": [
+      {
+        "slide": "cover",
+        "what": "speaker notes"
+      },
+      {
+        "slide": "cover",
+        "what": "all caps taken out in 2 places"
+      },
+      {
+        "slide": "method",
+        "what": "all caps taken out in 1 place"
+      },
+      {
+        "slide": "links",
+        "what": "all caps taken out in 2 places"
+      }
+    ],
+    "notes": []
+  }
+}

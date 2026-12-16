@@ -1,0 +1,25 @@
+{
+  "v": 5,
+  "title": "Fictional · Example Ltd · Research lead",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "method",
+    "links"
+  ],
+  "faces": {
+    "dm-mono": {
+      "family": "DM Mono",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&display=swap"
+    },
+    "funnel-sans": {
+      "family": "Funnel Sans",
+      "href": "https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300;400;500&display=swap"
+    },
+    "petrona": {
+      "family": "Petrona",
+      "href": "https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,500;1,500&display=swap"
+    }
+  },
+  "designSystems": []
+}

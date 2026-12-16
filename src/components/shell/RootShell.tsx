@@ -3,10 +3,10 @@ import { JsonLd } from "@/components/chrome/JsonLd";
 import type { LocaleCode } from "@/i18n/locales";
 import { dmMono, funnelSans, petrona } from "@/lib/fonts";
 import { petrona as petronaLater } from "@/lib/petronaLater";
-import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import classNames from "classnames";
 import { FirstLoadOnly, HtmlCarry } from "./HtmlCarry";
+import { SiteAnalytics } from "./SiteAnalytics";
 import { PRE_PAINT } from "./prePaint";
 
 // The <html> and <body> for every route tree: (en) for English at the root, [locale] for five
@@ -50,7 +50,7 @@ export function RootShell({
         {children}
         {process.env.VERCEL ? (
           <>
-            <Analytics />
+            <SiteAnalytics />
             <SpeedInsights />
           </>
         ) : null}

@@ -1,0 +1,76 @@
+{
+  "format": "company-deck/1",
+  "company": "example",
+  "role": "design-lead",
+  "version": "fixture",
+  "slides": [
+    {
+      "id": "cover",
+      "title": "A fictional deck for testing the company-deck viewer",
+      "films": []
+    },
+    {
+      "id": "picture",
+      "title": "A picture beside its words",
+      "films": []
+    },
+    {
+      "id": "film",
+      "title": "film",
+      "films": [
+        "film"
+      ]
+    },
+    {
+      "id": "links",
+      "title": "Thank you for reading",
+      "films": []
+    }
+  ],
+  "media": [
+    {
+      "file": "c78f0ba847f8.webp",
+      "sha256": "c78f0ba847f88453f4fff617128b55c95803e4cb38aaf72a321a6b76c989b460",
+      "contentType": "image/webp",
+      "bytes": 3656
+    },
+    {
+      "file": "687bac54ebc3.mp4",
+      "sha256": "687bac54ebc314f7bdec8a2c20dbf25ea4bdda62a8e27f5cd6f0c536951c78c3",
+      "contentType": "video/mp4",
+      "bytes": 14636
+    },
+    {
+      "file": "9b17342b6069.webp",
+      "sha256": "9b17342b6069bf95b3c5a24ab33aeca6f2b79a84ce03d05b2652f4610910e7fa",
+      "contentType": "image/webp",
+      "bytes": 4222
+    }
+  ],
+  "source": {
+    "artifact": "fixture",
+    "artifactVersion": "fixture",
+    "readAt": "2026-12-15T12:00:00Z"
+  },
+  "report": {
+    "removed": [
+      {
+        "slide": "cover",
+        "what": "speaker notes"
+      },
+      {
+        "slide": "cover",
+        "what": "all caps taken out in 2 places"
+      },
+      {
+        "slide": "picture",
+        "what": "all caps taken out in 1 place"
+      },
+      {
+        "slide": "links",
+        "what": "all caps taken out in 2 places"
+      }
+    ],
+    "notes": []
+  }
+}

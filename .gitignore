@@ -26,6 +26,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+# (.env.decks.local holds the company-deck store token for scripts/deck-publish.mjs; feature 012)
 .env*.local
 
 # vercel

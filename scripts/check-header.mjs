@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // No two controls in the site header may overlap, and none may be clipped, at any width from
-// 320px up, in any language or theme, with the configuration bar shown or hidden (feature 011,
-// FR-049, SC-004, contracts/header-nav.md). Needs a production build being served.
+// 320px up, in any language or theme, with the configuration bar shown or hidden, and with the
+// link back to a company deck (feature 011, FR-049, SC-004, contracts/header-nav.md; feature 012,
+// FR-044). Needs a production build being served.
 //
 //   node scripts/check-header.mjs [--base http://localhost:3000] [--locale de]
 import { chromium } from "playwright";
@@ -20,6 +21,7 @@ const THEMES = ["dark", "light", "contrast"];
 function inspect() {
   const header = document.querySelector("header");
   if (!header) return ["no header"];
+  if (!header.querySelector("a[data-deck-return]")) return ["no link back to the deck"];
   const visible = [...header.querySelectorAll("a, button")].filter((el) =>
     el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }),
   );
@@ -63,6 +65,11 @@ const failures = [];
 for (const bar of ["shown", "hidden"]) {
   for (const theme of THEMES) {
     const context = await browser.newContext();
+    // Every layout carries the company-deck return link too (feature 012, FR-044), the header's
+    // longest form: the same links with one more at the end.
+    await context.addCookies([
+      { name: "jg_deck", value: "example/design-lead/cover", url: BASE, sameSite: "Lax" },
+    ]);
     await context.addInitScript(
       ([t, b]) => {
         localStorage.setItem("jg.theme", t);
@@ -75,6 +82,8 @@ for (const bar of ["shown", "hidden"]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(`${BASE}${locale === "en" ? "/" : `/${locale}`}`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
+      // The deck link is added after hydration; give it the time a visitor's browser would.
+      await page.waitForSelector("header a[data-deck-return]", { timeout: 5000 }).catch(() => {});
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
         checks++;

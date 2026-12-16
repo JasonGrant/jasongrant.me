@@ -35,6 +35,8 @@ jobs:
 
       - run: npm ci
 
+      # DECK_STORE=fixture: company decks (feature 012) read the fictional example company from the
+      # repository; the cookie and owner secrets are fixed placeholders, never production values.
       # DECK_SLUG=ci: the presentation deck's secret path segment is a
       # placeholder in CI so the gate URLs below never carry the real value.
       # The Ask Jason widget is measured switched on, against its scripted stand-in
@@ -42,11 +44,21 @@ jobs:
       - run: npm run build
         env:
           DECK_SLUG: ci
+          DECK_STORE: fixture
+          DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+          DECK_OWNER_SECRET: ci-owner
           NEXT_PUBLIC_ASK_JASON: "on"
           NEXT_PUBLIC_ASK_JASON_API: standin
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
 
       - name: Run Lighthouse CI (${{ matrix.preset }}, ${{ matrix.locale }})
+        env:
+          # The server reads these when it runs, not only when it builds (company decks, 012):
+          # without them every door is the neutral one and the deck gates measure nothing.
+          DECK_SLUG: ci
+          DECK_STORE: fixture
+          DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+          DECK_OWNER_SECRET: ci-owner
         run: |
           node scripts/gate-urls.mjs --preset ${{ matrix.preset }} --locale ${{ matrix.locale }} > lighthouserc.generated.json
           npx --yes @lhci/cli@0.14.x autorun --config=./lighthouserc.generated.json
@@ -79,6 +91,9 @@ jobs:
       - run: npm run build
         env:
           DECK_SLUG: ci
+          DECK_STORE: fixture
+          DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+          DECK_OWNER_SECRET: ci-owner
           NEXT_PUBLIC_ASK_JASON: "on"
           NEXT_PUBLIC_ASK_JASON_API: standin
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
@@ -87,6 +102,13 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Start Next.js
+        env:
+          # The server reads these when it runs, not only when it builds (company decks, 012):
+          # without them every door is the neutral one and the deck gates measure nothing.
+          DECK_SLUG: ci
+          DECK_STORE: fixture
+          DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+          DECK_OWNER_SECRET: ci-owner
         run: |
           npm run start > server.log 2>&1 &
           for i in $(seq 1 30); do
@@ -116,11 +138,20 @@ jobs:
       - run: npm run build
         env:
           DECK_SLUG: ci
+          DECK_STORE: fixture
+          DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+          DECK_OWNER_SECRET: ci-owner
           NEXT_PUBLIC_ASK_JASON: "on"
           NEXT_PUBLIC_ASK_JASON_API: standin
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
 
       - run: node scripts/check-work-registry.mjs
+
+      # Company decks (feature 012): passphrase normalization, cookie signing and the fictional
+      # fixture's registry and manifests; and no real deck or store token in the repository.
+      - run: node --experimental-strip-types scripts/check-decks.mjs
+
+      - run: node scripts/check-deck-leaks.mjs
 
       - run: node scripts/check-longform.mjs --build
 
@@ -133,6 +164,13 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Start Next.js
+        env:
+          # The server reads these when it runs, not only when it builds (company decks, 012):
+          # without them every door is the neutral one and the deck gates measure nothing.
+          DECK_SLUG: ci
+          DECK_STORE: fixture
+          DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+          DECK_OWNER_SECRET: ci-owner
         run: |
           npm run start > server.log 2>&1 &
           for i in $(seq 1 30); do
@@ -151,6 +189,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DECK_SLUG: ci
+      DECK_STORE: fixture
+      DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+      DECK_OWNER_SECRET: ci-owner
       NEXT_PUBLIC_ASK_JASON_API: https://api.jasongrant.me
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
     steps:

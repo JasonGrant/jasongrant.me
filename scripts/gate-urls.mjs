@@ -44,6 +44,17 @@ export function gatePages(locale) {
   }));
 }
 
+// Company decks (feature 012, contracts/gates.md gate 4), on the fictional fixture the gate build
+// serves. The door runs in both presets at 95+; two slides run on desktop only, in the 008 deck's
+// band. Lighthouse can't post the door's form, and a Cookie header it adds reaches the page but
+// not its pictures, so each slide is opened through the fixture-only unlock link, with the
+// fixture's published passphrase. Lighthouse scores the slide it lands on.
+const DECK_DOOR = "/deck/example";
+const DECK_SLIDES = ["cover", "picture"].map(
+  (slide) =>
+    `/deck/example/unlock?passphrase=blue+harbour&next=${encodeURIComponent(`/deck/example/design-lead/${slide}`)}`,
+);
+
 function lighthouseConfig(preset, locale) {
   const base = "http://localhost:3000";
   const config = JSON.parse(readFileSync(`lighthouserc.${preset}.json`, "utf8"));
@@ -66,6 +77,27 @@ function lighthouseConfig(preset, locale) {
       },
     })),
   ];
+  if (locale === "en") {
+    const band = (performance) => ({
+      "categories:performance": least(performance),
+      "categories:accessibility": least(0.95),
+      "categories:best-practices": least(0.95),
+      "categories:seo": ["off", {}],
+      "cumulative-layout-shift": ["error", { maxNumericValue: 0 }],
+    });
+    collect.url.push(`${base}${DECK_DOOR}`);
+    assert.assertMatrix.push({
+      matchingUrlPattern: `^${literal(base + DECK_DOOR)}/?$`,
+      assertions: band(0.95),
+    });
+    if (preset === "desktop") {
+      collect.url.push(...DECK_SLIDES.map((p) => `${base}${p}`));
+      assert.assertMatrix.push({
+        matchingUrlPattern: `^${literal(`${base}/deck/example/design-lead/`)}`,
+        assertions: band(0.9),
+      });
+    }
+  }
   return config;
 }
 
