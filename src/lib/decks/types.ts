@@ -54,7 +54,11 @@ export interface Manifest {
   slides: ManifestSlide[];
   media: Array<{ file: string; sha256: string; contentType: string; bytes: number }>;
   source: { artifact: string; artifactVersion: string; readAt: string };
-  report: { removed: Array<{ slide: string; what: string }> };
+  report: {
+    removed: Array<{ slide: string; what: string }>;
+    /** To fix in the artifact; published as they are (text typed in capitals). */
+    notes?: Array<{ slide: string; what: string }>;
+  };
 }
 
 export const EMPTY_REGISTRY: Registry = {

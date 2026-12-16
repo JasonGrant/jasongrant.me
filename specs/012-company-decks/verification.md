@@ -247,3 +247,23 @@ store. `store.ts` derives it when `DECK_BLOB_BASE` is unset, and the build guard
   - axe: 0 violations on the 9 deck pages. CLS on the first slide is 0.
   - `tsc`, Biome on the changed files, `check-translations`, `check-decks` and `check-deck-leaks`
     pass.
+
+## No all caps in slides either (2026-12-16)
+
+Jason chose to take all caps out of the slides too (FR-027a).
+- **What the publisher does:**
+  - drops `text-transform: uppercase` and small caps from slide styles and `deck.css`;
+  - in the same place, drops any positive letter spacing set alongside them, so the text shows as
+    typed;
+  - keeps negative heading tracking;
+  - lists each change under "Removed or changed";
+  - lists text typed in capitals under "To fix in the artifact", without changing it.
+- **Fixture regenerated with it:** every slide that set caps is reported. No `uppercase` is left in
+  `decks/`, and `check-decks` now fails if any comes back.
+- **In the browser:** no element on the 4 slides of `example/design-lead` computes to uppercase or
+  small caps.
+- **Checks:**
+  - `check-decks`, including new cases for these rules, passes;
+  - `check-deck-leaks` passes;
+  - `tsc` passes;
+  - axe finds 0 violations on the 9 deck pages.

@@ -1,6 +1,6 @@
 {
   "format": "company-deck-registry/1",
-  "updatedAt": "2026-12-16T02:13:26.113Z",
+  "updatedAt": "2026-12-16T13:40:30.418Z",
   "companies": {
     "example": {
       "name": "Example Ltd",
@@ -13,10 +13,10 @@
           "generation": 1,
           "passphrase": {
             "kind": "phrase",
-            "salt": "kivAIqgKhg30Y7YnrEM9Zw==",
-            "hash": "gtLqR95uB00ps7mJEzTV0ePh6yqbMpJqNK9D0qGOfZw="
+            "salt": "erKBJ5F46A/YnQn9egwr0A==",
+            "hash": "MDxk5SLmk4RE9fDCRP7aZ4xV4gIdTLKi6Qtf9RvucQw="
           },
-          "publishedAt": "2026-12-16T02:13:24.661Z"
+          "publishedAt": "2026-12-16T13:40:28.901Z"
         },
         "research-lead": {
           "title": "Research lead (fictional)",
@@ -25,10 +25,10 @@
           "generation": 1,
           "passphrase": {
             "kind": "job",
-            "salt": "AlDkVPsztVMS6/KU1fx3Zw==",
-            "hash": "AUqmVUP06nKJTORGrfarWtgSSU3tGTVadPh7iZMvH4o="
+            "salt": "nwxXigKYPHdfk/PuJ1CL9w==",
+            "hash": "ENicN9jorqhu/6fHrX8/6jfdA38pDaNvduBPRrrVG7M="
           },
-          "publishedAt": "2026-12-16T02:13:24.985Z"
+          "publishedAt": "2026-12-16T13:40:29.224Z"
         },
         "ops-lead": {
           "title": "Operations lead (fictional, retired)",
@@ -37,10 +37,10 @@
           "generation": 1,
           "passphrase": {
             "kind": "phrase",
-            "salt": "eloBiuMyYbbXKgBPs95dSA==",
-            "hash": "ejCmyGPj2ZMvM5pZU5JwK59fIZpI28LZ9K/qxOSh9II="
+            "salt": "06Aw8gAK5q5FBsnDLTid0w==",
+            "hash": "9/J9HOhOyFGRJOxfzbeySNUit0bBwwT3KIN14n3lIeY="
           },
-          "publishedAt": "2026-12-16T02:13:25.326Z"
+          "publishedAt": "2026-12-16T13:40:29.579Z"
         }
       }
     },
@@ -55,10 +55,10 @@
           "generation": 1,
           "passphrase": {
             "kind": "phrase",
-            "salt": "sXXC8D9W2kLr4BwvDUFWRA==",
-            "hash": "R+iyabwT2rtrrwS9sJHPhZNOY+vzQmcr+wZDnaj4qgA="
+            "salt": "NmQ0FHT+wnXVMXmwbVOqlQ==",
+            "hash": "wkIiBckBy5Weqn0Qjk3XeIXgaq5lTqgly5QMOjWwrxU="
           },
-          "publishedAt": "2026-12-16T02:13:25.623Z"
+          "publishedAt": "2026-12-16T13:40:29.874Z"
         }
       }
     }

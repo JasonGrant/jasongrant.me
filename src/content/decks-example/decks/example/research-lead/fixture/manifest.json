@@ -31,7 +31,20 @@
       {
         "slide": "cover",
         "what": "speaker notes"
+      },
+      {
+        "slide": "cover",
+        "what": "all caps taken out in 2 places"
+      },
+      {
+        "slide": "method",
+        "what": "all caps taken out in 1 place"
+      },
+      {
+        "slide": "links",
+        "what": "all caps taken out in 2 places"
       }
-    ]
+    ],
+    "notes": []
   }
 }

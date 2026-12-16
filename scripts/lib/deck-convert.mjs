@@ -10,7 +10,9 @@
 //
 // Everything in the source is treated as data. Slide markup passes an allowlist sanitizer;
 // speaker notes are dropped (they are private); fonts must be ones the site hosts; films only
-// ever play on a click.
+// ever play on a click. All caps are taken out, as on the rest of the site (010, `2f1ce02`):
+// uppercase and small caps become the text as typed, and the wide tracking that went with them
+// goes too. Text typed in capitals is left alone and reported, to fix in the artifact.
 
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -95,18 +97,41 @@ export function rewriteFontFamily(value, where) {
     .join(", ");
 }
 
-/** Rewrites font families and refuses url() in one style declaration list. */
-export function rewriteStyle(style, where) {
+const CAPS_DECL =
+  /^\s*(?:text-transform\s*:\s*uppercase|font-variant(?:-caps)?\s*:[^;]*\b(?:all-)?(?:small|petite)-caps\b)/i;
+const WIDE_TRACKING = /^\s*letter-spacing\s*:\s*\+?(?:\d*\.)?\d*[1-9]/i;
+
+/** Takes all caps out of one declaration list: uppercase and small caps, and, in the same list,
+ *  any positive letter-spacing that went with them. Returns the list and whether it changed. */
+export function dropCaps(style) {
+  const decls = style.split(";");
+  if (!decls.some((d) => CAPS_DECL.test(d))) return { style, changed: false };
+  const kept = decls.filter((d) => !CAPS_DECL.test(d) && !WIDE_TRACKING.test(d));
+  return { style: kept.join(";").replace(/^\s*;\s*/, ""), changed: true };
+}
+
+/** Rewrites font families, takes out all caps (counted in `caps.n`, when given) and refuses
+ *  url() in one style declaration list. */
+export function rewriteStyle(style, where, caps) {
   if (/url\s*\(|expression\s*\(|@import/i.test(style)) {
     throw new ConvertError(`${where}: styles may not load anything (url(), @import).`);
   }
-  return style.replace(/font-family\s*:\s*([^;]+)/gi, (_m, v) => {
+  const dropped = dropCaps(style);
+  if (dropped.changed && caps) caps.n++;
+  return dropped.style.replace(/font-family\s*:\s*([^;]+)/gi, (_m, v) => {
     return `font-family:${rewriteFontFamily(v.replace(/!important/i, "").trim(), where)}`;
   });
 }
 
+/** Runs of three or more words typed in capitals ("PREPARED FOR ACME"); short acronyms pass. */
+export function typedCaps(text) {
+  return [...text.matchAll(/\b[A-Z][A-Z'’&-]+(?:[\s·•|/–—-]+[A-Z][A-Z'’&-]+){2,}\b/g)].map(
+    (m) => m[0],
+  );
+}
+
 /** Scopes the deck's shared CSS to .company-deck. Plain rules only. */
-export function scopeCss(css) {
+export function scopeCss(css, caps) {
   const text = css.replace(/\/\*[\s\S]*?\*\//g, "").trim();
   if (!text) return "";
   if (/@/.test(text))
@@ -130,7 +155,7 @@ export function scopeCss(css) {
         }
         return `.company-deck ${sel}`;
       });
-    const decls = rewriteStyle(chunk.slice(brace + 1).trim(), "deck.css");
+    const decls = rewriteStyle(chunk.slice(brace + 1).trim(), "deck.css", caps);
     out.push(`${selectors.join(",\n")} {\n  ${decls.replace(/;\s*/g, ";\n  ").trim()}\n}`);
   }
   return `${out.join("\n\n")}\n`;
@@ -227,7 +252,7 @@ const SVG_ATTRS = [
   "type",
 ];
 
-function sanitize(html, where) {
+function sanitize(html, where, caps) {
   return sanitizeHtml(html, {
     allowedTags: [
       "section",
@@ -274,7 +299,7 @@ function sanitize(html, where) {
     parser: { lowerCaseTags: false, lowerCaseAttributeNames: false },
     transformTags: {
       "*": (tagName, attribs) => {
-        if (attribs.style) attribs.style = rewriteStyle(attribs.style, where);
+        if (attribs.style) attribs.style = rewriteStyle(attribs.style, where, caps);
         return { tagName, attribs };
       },
     },
@@ -326,6 +351,7 @@ export function convertDeck({ sourceDir, company, role }) {
   const mediaUrl = (entry) => `/deck/${company}/${role}/media/${entry.file}`;
 
   const removed = [];
+  const toFix = []; // things to fix in the artifact; nothing is changed for them
   const slides = [];
   let first = true;
 
@@ -405,7 +431,17 @@ export function convertDeck({ sourceDir, company, role }) {
       );
     }
 
-    html = sanitize(html, where);
+    const caps = { n: 0 };
+    html = sanitize(html, where, caps);
+    if (caps.n) {
+      removed.push({
+        slide: id,
+        what: `all caps taken out in ${caps.n} ${caps.n === 1 ? "place" : "places"}`,
+      });
+    }
+    for (const run of typedCaps(textOf(html))) {
+      toFix.push({ slide: id, what: `typed in capitals, left as typed: "${run.slice(0, 80)}"` });
+    }
 
     // Size every picture up front (no layout shift) and load all but the first slide's lazily.
     html = html.replace(/<img\b([^>]*)>/gi, (tag, rest) => {
@@ -433,7 +469,14 @@ export function convertDeck({ sourceDir, company, role }) {
   if (slides.length === 0) throw new ConvertError("Every slide is hidden.");
 
   const cssPath = path.join(sourceDir, "deck.css");
-  const css = existsSync(cssPath) ? scopeCss(readFileSync(cssPath, "utf8")) : "";
+  const cssCaps = { n: 0 };
+  const css = existsSync(cssPath) ? scopeCss(readFileSync(cssPath, "utf8"), cssCaps) : "";
+  if (cssCaps.n) {
+    removed.push({
+      slide: "deck.css",
+      what: `all caps taken out in ${cssCaps.n} ${cssCaps.n === 1 ? "rule" : "rules"}`,
+    });
+  }
 
   const artifactPath = path.join(sourceDir, "artifact.json");
   const source = existsSync(artifactPath)
@@ -450,6 +493,6 @@ export function convertDeck({ sourceDir, company, role }) {
       artifactVersion: String(source.artifactVersion ?? "unknown"),
       readAt: String(source.readAt ?? new Date().toISOString()),
     },
-    report: { removed },
+    report: { removed, notes: toFix },
   };
 }

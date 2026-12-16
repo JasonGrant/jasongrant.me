@@ -90,7 +90,8 @@ name, the door's tagline, and whether the passphrase is a phrase or a job number
    - **Exit codes:** 0 means published and checked; 1 means nothing was written; 2 means
      published, but the check failed, and the report names the address.
 4. **Reads the report back to you:**
-   - what the sanitizer removed;
+   - what the sanitizer removed, including where all caps were taken out;
+   - anything typed in capitals, to fix in the artifact and publish again;
    - the media size;
    - the door's address;
    - the check's result.

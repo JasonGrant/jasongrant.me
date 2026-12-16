@@ -59,7 +59,8 @@ npm run deck:publish -- publish \
    - wait out the 60-second registry cache, retrying for up to 2 minutes, before reporting a
      failure.
 7. Print the report:
-   - what the sanitizer removed, by slide;
+   - what the sanitizer removed, by slide, including where all caps were taken out (FR-027a);
+   - text typed in capitals, under "To fix in the artifact" (published as it is);
    - the media count and bytes;
    - the door's address;
    - the check's result.

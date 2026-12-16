@@ -341,6 +341,10 @@ async function publish(store, opts) {
   } else {
     console.log("  Nothing was removed while converting.");
   }
+  if (bundle.report.notes?.length) {
+    console.log("  To fix in the artifact (published as they are):");
+    for (const r of bundle.report.notes) console.log(`    - ${r.slide}: ${r.what}`);
+  }
 
   const base = opts.base ?? (opts["store-dir"] ? null : "https://jasongrant.me");
   if (opts["no-check"] || !base) {

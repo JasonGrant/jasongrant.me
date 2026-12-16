@@ -362,7 +362,7 @@ the first role still works.
   The bar MUST be operable by keyboard and named for screen readers. A bar control clicked with a
   mouse MUST NOT keep focus, so the arrow keys that follow don't draw a focus ring on it; one
   pressed from the keyboard keeps focus. The bar and the door follow the site's rule of no all
-  caps (sentence case, normal tracking); the slides keep whatever their artifact sets.
+  caps (sentence case, normal tracking), and so do the slides (FR-027a).
 - **FR-013**: The keyboard controls MUST match the 008 deck: → / ↓ / Space / PageDown next,
   ← / ↑ / Shift+Space / PageUp previous, Home and End first and last.
 - **FR-014**: A slide's film MUST play, with sound, only after the visitor clicks or taps it, and
@@ -419,6 +419,9 @@ the first role still works.
   without a deploy of the site.
 - **FR-027**: Publishing MUST remove scripts, event-handler attributes and links that run code
   from slide content, and report what it removed.
+- **FR-027a**: Publishing MUST take all caps out of slides, as the rest of the site has none:
+  uppercase and small-caps styles go, with any widened letter spacing set alongside them, so the
+  text shows as typed. Text typed in capitals is left alone and reported, to fix in the artifact.
 - **FR-028**: Publishing MUST copy every image and film the slides reference, and point the
   slides at the copies served under FR-021. A slide referencing a file that can't be copied MUST
   stop the publish.

@@ -9,6 +9,7 @@ import path from "node:path";
 import { signTries, signUnlock, verifyTries, verifyUnlock } from "../src/lib/decks/cookies.ts";
 import { hashPassphrase, normalize, verifyPassphrase } from "../src/lib/decks/passphrase.ts";
 import { assertManifest, assertRegistry } from "../src/lib/decks/types.ts";
+import { dropCaps, typedCaps } from "./lib/deck-convert.mjs";
 
 process.env.DECK_COOKIE_SECRET ??= "check-decks-placeholder-not-a-secret-0";
 
@@ -99,8 +100,29 @@ if (registry) {
   for (const f of slideFiles) {
     const html = readFileSync(path.join(root, String(f)), "utf8");
     check(!/<script|\son\w+=|javascript:/i.test(html), `fixture: ${f} holds script`);
+    check(!/uppercase|small-caps/i.test(html), `fixture: ${f} sets all caps`);
   }
 }
+
+// 5. No all caps on slides (the site's rule since 010).
+const caps = (style) => dropCaps(style).style.replace(/\s+/g, "");
+check(
+  caps("font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#908a7b") ===
+    "font-size:24px;color:#908a7b",
+  "caps: uppercase and its tracking go",
+);
+check(
+  caps("letter-spacing:-1px; text-transform: UPPERCASE") === "letter-spacing:-1px",
+  "caps: negative tracking stays",
+);
+check(caps("font-variant: all-small-caps; color:red") === "color:red", "caps: small caps go");
+check(
+  caps("letter-spacing:0.2em; color:red") === "letter-spacing:0.2em;color:red",
+  "caps: tracking without caps stays",
+);
+check(caps("text-transform: capitalize") === "text-transform:capitalize", "caps: capitalize stays");
+check(typedCaps("PREPARED FOR EXAMPLE LTD").length === 1, "caps: a typed run is reported");
+check(typedCaps("AI and UX at a SaaS company").length === 0, "caps: acronyms pass");
 
 if (failures.length) {
   console.error(`check-decks: ${failures.length} failure(s)`);

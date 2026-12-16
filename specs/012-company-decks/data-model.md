@@ -79,7 +79,10 @@ type Manifest = {
   }>;
   media: Array<{ file: string; sha256: string; contentType: string; bytes: number }>;
   source: { artifact: string; artifactVersion: string; readAt: string };
-  report: { removed: Array<{ slide: string; what: string }> };   // FR-027
+  report: {
+    removed: Array<{ slide: string; what: string }>;   // FR-027, including all caps taken out
+    notes?: Array<{ slide: string; what: string }>;    // to fix in the artifact: text typed in capitals
+  };
 };
 ```
 

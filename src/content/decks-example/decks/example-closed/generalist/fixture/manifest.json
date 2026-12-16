@@ -21,7 +21,12 @@
       {
         "slide": "cover",
         "what": "speaker notes"
+      },
+      {
+        "slide": "cover",
+        "what": "all caps taken out in 2 places"
       }
-    ]
+    ],
+    "notes": []
   }
 }
