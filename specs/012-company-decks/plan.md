@@ -78,8 +78,9 @@ middleware runs on `/deck/*` only.
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
 Checked against constitution v2.1.0. The feature needs a MINOR amendment, v2.2.0. The draft is
-[amendment-draft.md](./amendment-draft.md), and T001 applies it before any company-deck code
-merges.
+[amendment-draft.md](./amendment-draft.md). Jason approved it on 2026-12-15 and T001 applied it;
+the constitution is now v2.2.0, and every "fails by design" and "needs rewording" row below is
+covered by it.
 
 | Rule | Status | Resolution |
 |------|--------|------------|

@@ -29,6 +29,26 @@ if (process.env.NEXT_PUBLIC_ASK_JASON === "private") {
   env.NEXT_PUBLIC_ASK_JASON_KEY_HASH = createHash("sha256").update(secret).digest("hex");
 }
 
+// Company decks (feature 012). DECK_STORE picks where decks are read from: "blob" (the private
+// store, production), "fixture" (the fictional example company in this repo, for development and
+// CI) or unset (no decks: every door is the neutral one). The fixture must never be what
+// production serves, and the blob store needs real secrets. Neither secret is ever printed.
+const deckStore = process.env.DECK_STORE;
+if (process.env.VERCEL_ENV === "production" && deckStore === "fixture") {
+  throw new Error("DECK_STORE=fixture is for development and CI only, never production");
+}
+if (deckStore === "blob") {
+  if ((process.env.DECK_COOKIE_SECRET ?? "").length < 32) {
+    throw new Error("DECK_COOKIE_SECRET is required with DECK_STORE=blob (at least 32 characters)");
+  }
+  if ((process.env.DECK_OWNER_SECRET ?? "").length < 24) {
+    throw new Error("DECK_OWNER_SECRET is required with DECK_STORE=blob (at least 24 characters)");
+  }
+  if (!process.env.DECK_BLOB_BASE || !process.env.BLOB_READ_WRITE_TOKEN) {
+    throw new Error("DECK_BLOB_BASE and BLOB_READ_WRITE_TOKEN are required with DECK_STORE=blob");
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {

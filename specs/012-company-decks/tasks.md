@@ -36,26 +36,28 @@ in this repository, and never put one in a commit message, a PR or a CI log. Use
 
 **Purpose**: the rule change, the dependencies and the environment the rest relies on.
 
-- [ ] T001 After Jason approves `specs/012-company-decks/amendment-draft.md`:
+- [X] T001 After Jason approves `specs/012-company-decks/amendment-draft.md`:
   - apply it to `.specify/memory/constitution.md` as v2.2.0, prepending its Sync Impact Report;
   - change the CLAUDE.md SPECKIT block to cite v2.2.0;
   - change the plan's Constitution Check heading to cite v2.2.0.
 
   No company-deck code merges before this.
-- [ ] T002 [P] Add the devDependencies `@vercel/blob` and `sanitize-html` and the script
+- [X] T002 [P] Add the devDependencies `@vercel/blob` and `sanitize-html` and the script
   `"deck:publish": "node scripts/deck-publish.mjs"` in `package.json`, then run `npm install` so
   `package-lock.json` updates. Check that neither package is imported from `src/`.
-- [ ] T003 [P] Make sure `.gitignore` covers `.env*.local`, which includes `.env.decks.local`
+- [X] T003 [P] Make sure `.gitignore` covers `.env*.local`, which includes `.env.decks.local`
   (it already does). Add a comment there naming `.env.decks.local` as the publish script's token
   file.
-- [ ] T004 [P] In `next.config.mjs`, fail the build when either of these holds, following the
+- [X] T004 [P] In `next.config.mjs`, fail the build when either of these holds, following the
   existing `ASK_JASON_PREVIEW_SECRET` pattern:
-  - `VERCEL_ENV === "production"` and `DECK_STORE !== "blob"`;
-  - `DECK_STORE === "blob"` and `DECK_COOKIE_SECRET` is shorter than 32 characters, or
-    `DECK_OWNER_SECRET` is shorter than 24.
+  - `VERCEL_ENV === "production"` and `DECK_STORE === "fixture"`;
+  - `DECK_STORE === "blob"` and `DECK_COOKIE_SECRET` is shorter than 32 characters,
+    `DECK_OWNER_SECRET` is shorter than 24, or `DECK_BLOB_BASE` or `BLOB_READ_WRITE_TOKEN` is
+    missing.
 
-  Never print either secret.
-- [ ] T005 [P] Add `DECK_STORE=fixture`, `DECK_COOKIE_SECRET=ci-placeholder-not-a-secret-000000`
+  With `DECK_STORE` unset there are no decks and every door is the neutral one, so production
+  keeps deploying before Jason's setup (T006). Never print either secret.
+- [X] T005 [P] Add `DECK_STORE=fixture`, `DECK_COOKIE_SECRET=ci-placeholder-not-a-secret-000000`
   and `DECK_OWNER_SECRET=ci-owner` to every build step's `env` in
   `.github/workflows/quality.yml`, beside the existing `DECK_SLUG: ci`.
 - [ ] T006 Jason, outside the code, at any time before T033, does `quickstart.md` §1 steps 1–5:

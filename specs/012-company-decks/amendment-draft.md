@@ -5,8 +5,7 @@
   IV), and adds notes to Stack & Delivery and to the gates.
 - No rule is removed or inverted, and every page that complies under v2.1.0 still does.
 
-**Status**: draft. Task T001 applies it, after Jason approves, before any company-deck code
-merges.
+**Status**: approved by Jason on 2026-12-15 and applied to `.specify/memory/constitution.md` (T001).
 
 ---
 

@@ -1,6 +1,33 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 2.1.0 → 2.2.0
+Rationale: MINOR. Admits company decks (feature 012): any number of job-application decks
+  under /deck/<company>, behind a passphrase door, with their content kept outside this public
+  repository. Adds one named exception to Principle V, widens the deck exceptions in Principles
+  II and IV, and adds notes to Stack & Delivery and the gates. No rule is removed or inverted;
+  every page that complied under 2.1.0 still does. Approved by Jason, 2026-12-15.
+
+Modified principles:
+  - II. Performance Budget: the deck exception covers company-deck slide pages, measured on the
+    fictional company; the door holds 95+ on both profiles with SEO off.
+  - IV. Design-Engineer Craft: the presentation-stage exception extends to company decks, with
+    the bottom bar and the phone stack.
+  - V. Content Discipline: new named exception, Company decks.
+Modified sections:
+  - Stack & Delivery Constraints: deck content outside the repository; Vercel Analytics custom
+    events approved for company decks.
+  - Workflow & Quality Gates: company decks gated on the fictional company; leak check.
+
+Added sections: None. Removed sections: None. Removed rules: None.
+Templates requiring updates:
+  - .github/workflows/quality.yml, scripts/gate-urls.mjs, scripts/axe-check.mjs (feature 012).
+  - specs/012-company-decks/plan.md and CLAUDE.md cite v2.2.0.
+
+Deferred / TODO: None.
+==================
+PRIOR REPORT (v2.1.0)
+==================
 Version change: 2.0.0 → 2.1.0
 Rationale: MINOR. Lighthouse is measured in English only (Jason, 2026-12-14). The score each
   page must reach does not change, no principle is removed, and code that complied still does.
@@ -538,14 +565,20 @@ CLS MUST remain 0. On any page under `/work`, of any kind, SEO is asserted at 95
 page is released and is `off` while it is unlisted, because an unlisted page is `noindex` by
 design. Every other route holds the full 95+ bar on all four categories.
 
-Named exception — Unlisted presentation deck (`/deck/[secret]`, see the
-Principle V exception): the deck is a desktop-first presentation surface whose
+Named exception — Presentation decks (`/deck/[secret]`, and company decks under
+`/deck/<company>/<role>/…`, see the Principle V exceptions): slide pages are a
+desktop-first presentation surface whose
 fixed 16:9 stage only scales down on phones, so it is measured on the
 **desktop** Lighthouse profile only, against the CI placeholder slug:
 Performance **90 or higher**, Accessibility and Best Practices 95+, SEO `off`
 (noindex), and CLS MUST remain 0. The mobile Lighthouse profile is exempt for
 `/deck` routes and for no other route. Every other gate (axe, keyboard,
 screen reader, reduced motion, visual, TypeScript, Biome) applies in full.
+Company-deck slide pages are measured against the fictional `example` company,
+because real decks are not in the repository. A company door (`/deck/<company>`)
+is not a slide page: it holds the 95+ band on both profiles for Performance,
+Accessibility and Best Practices, with SEO `off`, because it is `noindex` by
+design.
 
 Named exception — Localized URLs: Lighthouse is measured on the English URL of each page. A
 localized page shares its template, code and images, so it is built to the same budget, and its
@@ -753,8 +786,15 @@ that stage — and only there — the following hold:
 - (d) Reduced motion, keyboard operability, visible focus, and WCAG AA
   contrast apply in full at every stage scale. Without scripting the stage
   MUST degrade to an unscaled, flowing, readable document.
-- (e) The exception applies only under `/deck/[secret]`. Everywhere else the
-  single-column measure and the "no grid layouts" rule stay in force.
+- (e) The exception applies only under `/deck/[secret]` and to company-deck
+  slide pages. Everywhere else the single-column measure and the "no grid
+  layouts" rule stay in force.
+- (f) Company decks MAY add a single thin bar under the stage holding the link
+  home, the slide count with previous and next, and full screen. On narrow
+  portrait screens they MAY stack slides full width in place of the stage,
+  under a one-line banner. Slides are authored outside this repository in the
+  same visual system and are rendered as authored, inside the stage. The
+  sitewide bans still hold on the door and the bar.
 
 **Named exception — Ask Jason widget** (feature 009): On the pages that carry the
 site chrome (not the deck), the Ask Jason chat widget MAY add a fixed input bar at
@@ -842,7 +882,8 @@ Content structure: four listed pages, Home (`/`), Work (`/work`), Experience
 `/about`, no `/contact`. `/work` is a public section: an index, and under it
 case studies and the record of founder work, all governed by the Work section
 rules below. The unlisted presentation deck under `/deck/[secret]` is
-permitted solely under its named exception. Localized variants of permitted
+permitted solely under its named exception. Company decks under
+`/deck/<company>` are permitted solely under their named exception. Localized variants of permitted
 routes, under `/{locale}/…` for the locales listed in `src/i18n/locales.ts`,
 are the same pages in another language and do not count toward the page limit.
 Each carries `lang` and, when machine translated, a visible note linking to
@@ -918,6 +959,34 @@ page-count rule, IF AND ONLY IF all of the following hold:
   only). The Work section's release step does not apply — the deck is never
   listed or indexed.
 
+**Named exception — Company decks (`/deck/<company>`)**: Presentation decks
+written for a specific job application MAY ship, for any number of companies and
+roles, under `/deck/<company>/<role>/<slide>`, behind a door at `/deck/<company>`,
+IF AND ONLY IF all of the following hold:
+
+- *Passphrase door*: a deck's slides, titles and media are served only to a
+  browser holding an unlock for that deck, granted by its passphrase, which is
+  checked on the server against that company's decks only. The passphrase is
+  printed on the CV it accompanies, so it is a gate, not a secret, and a deck
+  MUST contain nothing that would harm the owner if it leaked.
+- *Unlisted, and never named*: the same rules as the unlisted presentation deck:
+  no sitemap entry, `noindex, nofollow`, no social card, linked from no
+  navigation surface, and absent from `robots.txt`.
+- *Content outside this repository*: deck content, company names, roles,
+  taglines, passphrases and their hashes are kept in private storage and the
+  owner's private records, never in this repository. The repository holds the
+  viewer and one fictional company used for the gates. An automated check fails
+  the build if publish-format content or a storage credential is committed.
+- *Same content rules, by reference*: every content rule for an unlisted study
+  applies to every slide: no customer or colleague identities, recreated product
+  UI with fictional data, and the owner's own cleared artifacts.
+- *Retirement*: a deck is live or retired. A retired deck's addresses explain
+  that it has been retired, link home, and serve none of its content.
+- *Fully gated*: door and slide pages are shipped pages for the Workflow &
+  Quality Gates, measured as Principle II describes, on the fictional company.
+
+Company decks are English only and are not localized.
+
 **Note — Ask Jason widget** (feature 009): the chat widget is not a page. It adds
 no route, appears in no navigation or sitemap, and does not change the
 listed pages. It speaks as Jason only from his public writing and the public record of his work through the chat
@@ -939,7 +1008,9 @@ The shipped stack is constrained to support Principles I, II, and IV:
 - **Hosting**: Vercel. Vercel Analytics and Speed Insights are the only
   approved analytics/RUM tools (they are non-blocking and already installed).
   Permanent redirects from retired domains MAY be served by rules at the DNS provider. The table
-  they are built from is kept in this repository.
+  they are built from is kept in this repository. Vercel Analytics custom events, sent from the
+  browser and from the server, are the approved way to measure company decks; the project runs
+  on a plan that records them.
 - **Styling**: Sass and/or vanilla CSS with custom properties for design
   tokens is acceptable. Tailwind v4 is also acceptable. Either choice MUST
   preserve a single source of truth for color, spacing, and type tokens.
@@ -948,7 +1019,9 @@ The shipped stack is constrained to support Principles I, II, and IV:
   example Korean) MAY be loaded only on that locale's routes, through
   `next/font`, with `display: "optional"`.
 - **Content**: MDX or typed content modules for on-site authored content. Substack RSS or a
-  manually curated list is acceptable for the Writing page.
+  manually curated list is acceptable for the Writing page. Company decks are the one kind of
+  content kept outside the repository: they are published to a private Vercel Blob store and
+  rendered on request.
 - **Repository**: Public on GitHub. The repo itself is part of the
   credibility surface; dependencies, configuration, and code SHOULD reward
   the curious "view source" reader.
@@ -999,6 +1072,10 @@ For the unlisted presentation deck (`/deck/[secret]`), gate 4 runs the
 desktop profile only, against the CI placeholder slug, at the Principle II
 deck band (Performance 90+, Accessibility 95+, Best Practices 95+, SEO off,
 CLS 0). Gates 1–3 and 5–8 apply to the deck unchanged.
+
+For company decks, gates 3 to 5 and 7 run against the fictional `example`
+company, unlocked through its door. Gate 4 runs the desktop profile for slides
+and both profiles for the door. The leak check (Principle V) runs on every build.
 
 For the Ask Jason widget, the Lighthouse and axe gate builds run with the widget
 on, so the entry bar is part of every measured page, and a bundle check on the
@@ -1063,4 +1140,4 @@ the audit.
 context, refer to `CLAUDE.md` and the active rebuild plan referenced from
 it. Those documents MUST defer to this constitution where they overlap.
 
-**Version**: 2.1.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-14
+**Version**: 2.2.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-15
