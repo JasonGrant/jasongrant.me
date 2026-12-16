@@ -655,7 +655,8 @@ Playwright's own Chromium can't decode H.264. The film is the fixture's `story` 
   counts the move. A layout-shift observer saw 0.006 a cue. The player now places cues by
   percentage, anchored by their top at 82% of the film's height, so a cue is laid out where it
   stays and a two-line cue grows downward. That holds unless the caption file sets its own
-  line. The observer then saw no shifts across all three cues.
+  line. The observer then saw no shifts across all three cues. *(Superseded the same day: the
+  site now shows captions itself, in the bar under the film; see below.)*
 - The axe gate runs Playwright's Chromium, which can't decode H.264: a film errors there and
   gives way to its still before it can be scanned. `axe-check.mjs` ignores media errors for its
   film scans only, with a comment saying why; the failure path is covered by row 16.
@@ -675,9 +676,27 @@ its deck section changed.
 
 **Not changed, for Jason** (T081):
 - Captions on an upright phone are drawn at the slide's scale: about 5 pixels high on a 375-wide
-  screen, readable only by pinching in or turning the phone (the stage then draws them about
-  11 pixels high). Muted by default makes that matter more than it did. An option, not built:
+  screen, readable only by pinching in or turning the phone (turned sideways, the stage draws
+  them about 9 pixels high). Muted by default makes that matter more than it did. An option, not built:
   in the stack, show the current caption as text under the slide.
 - Lists in slides have no bullets: the site's `reset.css` sets `list-style: none` and
   `slide-base.css` doesn't restore it, so a `<ul>` in an artifact loses its markers on the site
   (SC-003). The fixture's theme slide shows it. It predates this change.
+
+## One sound button, captions under the film (2026-12-16, T084)
+
+Jason saw the first build and asked for one sound button instead of two (*Sound on* over the
+first film and a sound button in every film's corner), and for the captions in a black bar under
+the film rather than on the picture. Same environment as above, rebuilt.
+
+| Check | Result |
+|---|---|
+| The walk, updated for the bar (42 checks) | 42 of 42 |
+| Captions | In the bar, under the picture (the caption line starts at or below the film's bottom edge). One sound button per film, and no other control of the setting |
+| The sound button | Reads *Sound on* while muted, *Sound off* with sound; 42 pixels high on screen at 1440×900; Enter on it keeps focus |
+| The full-bleed `film` | No room under it: its bar covers its bottom edge, and the publish report says so |
+| Phone stack, 375×480 | The bar fits under the story film; 32-pixel buttons, icons only |
+| Layout shift, watched across all three cues | None (the caption line keeps two lines' height) |
+| axe, the deck section | 18 scans, 0 violations |
+| Lighthouse desktop, `story` and `film` | 100 / 100 / 100, CLS 0, LCP 0.59 s |
+| `check-decks.mjs` §10, with `barCoversFilm`; `check-deck-leaks.mjs` | Pass |

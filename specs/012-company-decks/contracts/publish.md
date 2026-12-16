@@ -56,7 +56,8 @@ npm run deck:publish -- publish \
    the media as `<sha256-12>.vtt`, its `NOTE` and `STYLE` blocks removed and reported, and the
    film's button gains `data-film-captions`. Under "To fix in the artifact", published as they
    are: cues over two lines or 42 characters a line, numbers spelled out, typed capitals, a
-   caption file no film uses, and a film without one.
+   caption file no film uses, a film without one, and a film with less than 80 slide pixels
+   under it, whose bar will cover its bottom edge.
 
    Films are prepared for loading ahead (2026-12-16):
    - an MP4 whose index comes after its picture data is rearranged with

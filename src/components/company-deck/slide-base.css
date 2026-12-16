@@ -111,12 +111,18 @@
   padding: 8px 12px;
 }
 
-/* The film's player (FR-014b–FR-014e, FR-014k). Its buttons are chrome, not slide content, so they
-   keep their size on screen however the slide is scaled: --film-u is one CSS pixel on screen,
-   in the slide's own units. 40px buttons on the stage, 32px in the phone stack. */
+/* The film's player (FR-014b–FR-014e, FR-014k; Jason, 2026-12-16). A black bar runs under the
+   film, the film's own width: pause on the left, the captions in the middle, then the captions
+   button (with sound on) and the one sound button on the right. Captions never sit on the
+   picture. If the slide has no room under the film, films.ts adds .deck-film-over and the bar
+   covers the film's bottom edge instead.
+
+   --film-u is one CSS pixel on screen, in the slide's own units. On the stage the buttons are
+   56 slide pixels, and never under 28 on screen; in the phone stack they are 32 on screen and
+   show their icons only. */
 .company-deck {
   --film-u: calc(1px / var(--cdeck-scale, 1));
-  --film-ctl: calc(40 * var(--film-u));
+  --film-ctl: max(56px, calc(28 * var(--film-u)));
 }
 
 @media (max-width: 899px) and (orientation: portrait) {
@@ -127,40 +133,100 @@
 }
 
 .company-deck .deck-film-player {
-  overflow: hidden;
+  overflow: visible;
 }
 
-.company-deck .deck-film-controls {
+.company-deck .deck-film-player video {
+  border-radius: inherit;
+}
+
+.company-deck .deck-film-player:not(.deck-film-over) video {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.company-deck .deck-film-bar {
   position: absolute;
-  top: calc(8 * var(--film-u));
-  right: calc(8 * var(--film-u));
+  top: 100%;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
   display: flex;
-  gap: calc(4 * var(--film-u));
+  align-items: center;
+  gap: 12px;
+  height: calc(var(--film-ctl) + 24px);
+  padding: 0 12px;
+  background: #000;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  cursor: default;
 }
 
-.company-deck .deck-film-ctl,
-.company-deck .deck-film-prompt {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.company-deck .deck-film-over .deck-film-bar {
+  top: auto;
+  bottom: 0;
+  background: rgb(0 0 0 / 0.82);
+}
+
+.company-deck .deck-film-captions {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
   box-sizing: border-box;
-  height: var(--film-ctl);
+  height: 2.5em;
   margin: 0;
-  border: calc(1 * var(--film-u)) solid rgb(236 227 207 / 0.3);
-  border-radius: calc(6 * var(--film-u));
-  background: rgb(21 18 13 / 0.82);
+  overflow: hidden;
+  font-family: var(--font-funnel-sans), Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  white-space: pre-line;
   color: #ece3cf;
-  font: inherit;
-  cursor: pointer;
 }
 
 .company-deck .deck-film-ctl {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--film-ctl) * 0.15);
+  box-sizing: border-box;
   width: var(--film-ctl);
+  height: var(--film-ctl);
+  margin: 0;
   padding: 0;
+  border: max(1px, var(--film-u)) solid rgb(236 227 207 / 0.3);
+  border-radius: calc(var(--film-ctl) * 0.15);
+  background: rgb(236 227 207 / 0.08);
+  color: #ece3cf;
+  font-family: var(--font-funnel-sans), Arial, sans-serif;
+  font-size: calc(var(--film-ctl) * 0.36);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.company-deck .deck-film-ctl[hidden],
-.company-deck .deck-film-prompt[hidden] {
+/* Sound and captions carry their words on the stage; in the phone stack, icons only. */
+.company-deck .deck-film-ctl-text {
+  width: auto;
+  padding: 0 calc(var(--film-ctl) * 0.28) 0 calc(var(--film-ctl) * 0.2);
+}
+
+@media (max-width: 899px) and (orientation: portrait) {
+  .company-deck .deck-film-ctl-text {
+    width: var(--film-ctl);
+    padding: 0;
+  }
+
+  .company-deck .deck-film-ctl-text span {
+    display: none;
+  }
+}
+
+.company-deck .deck-film-ctl[hidden] {
   display: none;
 }
 
@@ -169,56 +235,23 @@
   color: #15120d;
 }
 
-.company-deck .deck-film-ctl svg,
-.company-deck .deck-film-prompt svg {
+.company-deck .deck-film-ctl svg {
   display: block;
-  width: 60%;
-  height: 60%;
   flex: none;
+  width: 50%;
+  height: 50%;
 }
 
-.company-deck .deck-film-prompt svg {
-  width: calc(22 * var(--film-u));
-  height: calc(22 * var(--film-u));
+.company-deck .deck-film-ctl-text svg {
+  width: calc(var(--film-ctl) * 0.42);
+  height: calc(var(--film-ctl) * 0.42);
 }
 
-/* *Sound on*, over the deck's first film while sound is off. Sentence case, normal tracking. */
-.company-deck .deck-film-prompt {
-  position: absolute;
-  top: calc(8 * var(--film-u));
-  left: calc(8 * var(--film-u));
-  gap: calc(8 * var(--film-u));
-  padding: 0 calc(14 * var(--film-u)) 0 calc(10 * var(--film-u));
-  font-family: var(--font-funnel-sans), Arial, sans-serif;
-  font-size: calc(16 * var(--film-u));
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-/* In the phone stack a film is under 200 pixels wide: the prompt moves below the corner buttons,
-   clear of them and of the captions. */
-@media (max-width: 899px) and (orientation: portrait) {
-  .company-deck .deck-film-prompt {
-    top: calc(48 * var(--film-u));
-    font-size: calc(14 * var(--film-u));
-  }
-}
-
-.company-deck .deck-film-ctl:hover,
-.company-deck .deck-film-prompt:hover {
+.company-deck .deck-film-ctl:hover {
   border-color: rgb(236 227 207 / 0.7);
 }
 
-.company-deck section .deck-film-ctl:focus-visible,
-.company-deck section .deck-film-prompt:focus-visible {
-  outline: calc(2 * var(--film-u)) solid #5ecbcb;
-  outline-offset: calc(2 * var(--film-u));
-}
-
-/* Captions are the browser's own, from the film's WebVTT track (FR-014f), in the deck's face. */
-.company-deck video.deck-film-video::cue {
-  font-family: var(--font-funnel-sans), Arial, sans-serif;
-  color: #ece3cf;
-  background: rgb(21 18 13 / 0.85);
+.company-deck section .deck-film-ctl:focus-visible {
+  outline: max(2px, calc(2 * var(--film-u))) solid #5ecbcb;
+  outline-offset: max(2px, calc(2 * var(--film-u)));
 }

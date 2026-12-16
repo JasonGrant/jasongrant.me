@@ -1,13 +1,16 @@
 // Films in company decks (feature 012; FR-014–FR-014l, research R10, amended 2026-12-16).
 //
 // The publish step turns each film into a button holding its still (`button.deck-film`). Here,
-// when a film's slide is showing, the button is swapped for a player that starts muted, with
-// captions from its WebVTT track. The deck has one sound setting, off on every load: *Sound on*
-// over the deck's first film, or the sound button in any film's corner, switches it for every
-// film, and that click is the gesture browsers ask for before they play sound. While muted,
-// captions show; with sound on they hide, and a captions button brings them back, again for the
-// whole deck. Leaving a slide pauses its film; coming back plays it on, unless the visitor paused
-// it. Under reduced motion, Save-Data or 2G a film waits for a click. Nothing here is stored.
+// when a film's slide is showing, the button is swapped for a player that starts muted. Under the
+// film sits a black bar with a pause button, the captions and one sound button (Jason,
+// 2026-12-16: one sound control, and captions under the picture, not on it). The deck has one
+// sound setting, off on every load: the sound button on any film switches it for every film, and
+// that click is the gesture browsers ask for before they play sound. While muted, captions show
+// in the bar; with sound on they hide, and a captions button brings them back, again for the
+// whole deck. A film too close to the slide's bottom edge for the bar has it over the film's
+// bottom edge instead. Leaving a slide pauses its film; coming back plays it on, unless the
+// visitor paused it. Under reduced motion, Save-Data or 2G a film waits for a click. Nothing here
+// is stored.
 
 import { frugal } from "./mediaPreload";
 
@@ -34,6 +37,8 @@ interface Film {
   player: HTMLDivElement | null;
   video: HTMLVideoElement | null;
   track: HTMLTrackElement | null;
+  /** The caption text the track says is current. */
+  cue: string;
   captionsFailed: boolean;
   /** The visitor paused it: showing its slide again doesn't restart it. */
   userPaused: boolean;
@@ -63,19 +68,12 @@ const ICONS = {
   play: svg('<path fill="currentColor" d="M8 5v14l11-7z"/>'),
 };
 
-/**
- * Chrome lays a cue out at the top of the film, then snaps it to the bottom line, and counts the
- * move as a layout shift (0.006 a cue; slides must stay at 0). A cue placed by percentage is laid
- * out where it ends up, and anchored by its top, so a two-line cue grows down rather than moving
- * up. Two lines fit above the film's bottom edge. Cues whose file sets their line are left alone.
- */
-function placeCues(track: TextTrack | null) {
-  for (const cue of Array.from(track?.cues ?? [])) {
-    if (!(cue instanceof VTTCue) || cue.line !== "auto") continue;
-    cue.snapToLines = false;
-    cue.line = 82;
-    cue.lineAlign = "start";
-  }
+/** The text of a track's current cues, without WebVTT markup such as voice tags. */
+function cueText(track: TextTrack): string {
+  return Array.from(track.activeCues ?? [])
+    .map((cue) => (cue instanceof VTTCue ? cue.getCueAsHTML().textContent : "") ?? "")
+    .filter(Boolean)
+    .join("\n");
 }
 
 /** Mounts the deck's films. Returns a controller the shell keeps for the deck's life. */
@@ -96,23 +94,22 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
       player: null,
       video: null,
       track: null,
+      cue: "",
       captionsFailed: false,
       userPaused: false,
       refused: false,
       played: false,
     });
   }
-  // *Sound on* sits on the deck's first film (FR-014b).
-  const first = films[0] ?? null;
 
   const waits = () => window.matchMedia(REDUCED_MOTION).matches || frugal();
   const playing = (f: Film) => Boolean(f.video && !f.video.paused && !f.video.ended);
   const hasCaptions = (f: Film) => Boolean(f.track && !f.captionsFailed);
 
-  function control(name: string, label: string): HTMLButtonElement {
+  function control(name: string, label: string, text?: string): HTMLButtonElement {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "deck-film-ctl";
+    b.className = text ? "deck-film-ctl deck-film-ctl-text" : "deck-film-ctl";
     b.dataset.filmCtl = name;
     b.setAttribute("aria-label", label);
     return b;
@@ -121,15 +118,15 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
   /** Brings every part of a film's player in line with the deck's setting and its own state. */
   function render(f: Film) {
     if (!f.player || !f.video) return;
-    const showCaptions = !sound || captions;
-    if (f.track?.track) f.track.track.mode = showCaptions ? "showing" : "hidden";
-
     const q = (ctl: string) =>
       f.player?.querySelector<HTMLButtonElement>(`[data-film-ctl="${ctl}"]`) ?? null;
+
+    // One sound button, named for what it does next (FR-014b).
     const soundButton = q("sound");
     if (soundButton) {
-      soundButton.setAttribute("aria-pressed", String(sound));
-      soundButton.innerHTML = sound ? ICONS.soundOn : ICONS.soundOff;
+      const label = sound ? "Sound off" : "Sound on";
+      soundButton.setAttribute("aria-label", label);
+      soundButton.innerHTML = `${sound ? ICONS.soundOff : ICONS.soundOn}<span>${label}</span>`;
     }
     const captionsButton = q("captions");
     if (captionsButton) {
@@ -142,21 +139,45 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
       pauseButton.setAttribute("aria-label", on ? "Pause film" : "Play film");
       pauseButton.innerHTML = on ? ICONS.pause : ICONS.play;
     }
-    const prompt = q("prompt");
-    if (prompt) prompt.hidden = sound;
+    // Captions show in the bar while muted, or with sound on when asked for (FR-014c).
+    const line = f.player.querySelector<HTMLElement>(".deck-film-captions");
+    if (line) {
+      const text = hasCaptions(f) && (!sound || captions) ? f.cue : "";
+      if (line.textContent !== text) line.textContent = text;
+    }
   }
 
   const renderAll = () => {
     for (const f of films) render(f);
   };
 
-  /** The film couldn't load: the still comes back, with a line saying so. */
-  function fail(f: Film) {
+  /** The bar goes under the film when the slide has room, over its bottom edge when not. */
+  function place(f: Film) {
+    const player = f.player;
+    const bar = player?.querySelector<HTMLElement>(".deck-film-bar");
+    const slide = player?.closest("section");
+    if (!player || !bar || !slide) return;
+    player.classList.remove("deck-film-over");
+    const room = slide.getBoundingClientRect().bottom - player.getBoundingClientRect().bottom;
+    if (room + 0.5 < bar.getBoundingClientRect().height) player.classList.add("deck-film-over");
+  }
+  const placeAll = () => {
+    for (const f of films) place(f);
+  };
+
+  function unmount(f: Film) {
     if (!f.player) return;
     f.player.replaceWith(f.button);
     f.player = null;
     f.video = null;
     f.track = null;
+    f.cue = "";
+  }
+
+  /** The film couldn't load: the still comes back, with a line saying so. */
+  function fail(f: Film) {
+    if (!f.player) return;
+    unmount(f);
     if (!f.button.parentElement?.querySelector(".deck-film-error")) {
       const note = document.createElement("p");
       note.className = "deck-film-error";
@@ -171,10 +192,7 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
     if (!f.player) return;
     f.refused = true;
     const hadFocus = f.player.contains(document.activeElement);
-    f.player.replaceWith(f.button);
-    f.player = null;
-    f.video = null;
-    f.track = null;
+    unmount(f);
     if (hadFocus) f.button.focus();
   }
 
@@ -199,19 +217,23 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
     video.src = f.button.dataset.film ?? "";
     if (f.captionsUrl) {
       // A separate text track, never in the picture (FR-014f). Same origin, so the browser sends
-      // the unlock cookie with it.
+      // the unlock cookie with it. The browser doesn't draw it ("hidden"): the bar shows its
+      // current cue.
       const track = document.createElement("track");
       track.kind = "captions";
       track.srclang = "en";
       track.label = "English";
-      track.default = true;
       track.src = f.captionsUrl;
       track.addEventListener("error", () => {
         f.captionsFailed = true;
         render(f);
       });
-      track.addEventListener("load", () => placeCues(track.track));
       video.append(track);
+      track.track.mode = "hidden";
+      track.track.addEventListener("cuechange", () => {
+        f.cue = cueText(track.track);
+        render(f);
+      });
       f.track = track;
     }
     video.addEventListener("error", () => fail(f), { once: true });
@@ -225,20 +247,15 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
     video.addEventListener("pause", () => render(f));
     video.addEventListener("ended", () => render(f));
 
-    const controls = document.createElement("div");
-    controls.className = "deck-film-controls";
-    const captionsButton = control("captions", "Captions");
-    captionsButton.innerHTML = ICONS.captions;
-    controls.append(control("play", "Pause film"), captionsButton, control("sound", "Sound"));
-    player.append(video);
-    if (f === first) {
-      const prompt = control("prompt", "Sound on");
-      prompt.removeAttribute("aria-label"); // named by its visible text
-      prompt.className = "deck-film-prompt";
-      prompt.innerHTML = `${ICONS.soundOn}<span>Sound on</span>`;
-      player.append(prompt);
-    }
-    player.append(controls);
+    const bar = document.createElement("div");
+    bar.className = "deck-film-bar";
+    const line = document.createElement("p");
+    line.className = "deck-film-captions";
+    const captionsButton = control("captions", "Captions", "Captions");
+    captionsButton.innerHTML = `${ICONS.captions}<span>Captions</span>`;
+    bar.append(control("play", "Pause film"), line, captionsButton);
+    bar.append(control("sound", "Sound on", "Sound on"));
+    player.append(video, bar);
 
     f.button.replaceWith(player);
     // The note from an earlier failure goes once the film is tried again.
@@ -246,6 +263,7 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
     f.player = player;
     f.video = video;
     render(f);
+    place(f);
   }
 
   /** Plays a film, pausing any other. `gesture`: inside the visitor's click. */
@@ -310,12 +328,7 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
     const name = ctl?.dataset.filmCtl ?? (target.closest("video") ? "picture" : null);
     if (!name) return;
     event.preventDefault();
-    if (name === "prompt") {
-      setSound(true, f);
-      // The prompt is gone; from the keyboard, focus lands on the film's own sound button.
-      if (!fromMouse)
-        f.player?.querySelector<HTMLButtonElement>('[data-film-ctl="sound"]')?.focus();
-    } else if (name === "sound") {
+    if (name === "sound") {
       setSound(!sound, f);
     } else if (name === "captions") {
       captions = !captions;
@@ -329,11 +342,13 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
         start(f, true);
       }
     }
-    // As in the bar: a mouse click doesn't leave a focus ring behind (FR-014e).
+    // As in the bar under the stage: a mouse click doesn't leave a focus ring behind (FR-014e).
     if (fromMouse && ctl) ctl.blur();
   }
 
   root.addEventListener("click", onClick);
+  // The bar's height is partly in screen pixels, so whether it fits can change with the window.
+  window.addEventListener("resize", placeAll);
 
   return {
     show(slideIndexes) {
@@ -342,6 +357,7 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
         .find((f): f is Film => Boolean(f));
       for (const f of films) if (f !== target && playing(f)) f.video?.pause();
       if (!target) return;
+      if (target.player) place(target);
       if (target.userPaused || target.refused || playing(target)) return;
       // Films start by themselves only when motion and data allow (FR-014h).
       if (waits()) return;
@@ -350,12 +366,10 @@ export function createFilms(root: HTMLElement, listeners: FilmListeners = {}): F
     // Puts every still back, so a new controller finds them all.
     destroy() {
       root.removeEventListener("click", onClick);
+      window.removeEventListener("resize", placeAll);
       for (const f of films) {
         f.video?.pause();
-        f.player?.replaceWith(f.button);
-        f.player = null;
-        f.video = null;
-        f.track = null;
+        unmount(f);
       }
     },
   };

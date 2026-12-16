@@ -266,26 +266,30 @@ mounts once, so it lives as long as the deck stays open.
 - **The player.** When a film should play, its `.deck-film` button is swapped for a
   `.deck-film-player` holding:
   - a `<video>` with the film, the still as poster, `muted`, `playsinline`, `preload="auto"`,
-    no native controls, and a `<track kind="captions" srclang="en" label="English" default>`
-    when the button has `data-film-captions`;
-  - a row of buttons in the top-right corner: pause, captions (only while sound is on and the
-    film has captions) and sound, each an inline SVG with an `aria-label`, sound and captions
-    with `aria-pressed`;
-  - on the deck's first film only, a *Sound on* button in the top-left corner, shown while
-    sound is off (FR-014b).
+    no native controls, and a `<track kind="captions" srclang="en" label="English">` when the
+    button has `data-film-captions`;
+  - a black bar under the film (`.deck-film-bar`), the film's width: a pause button, the
+    caption line, a *Captions* button (only while sound is on and the film has captions;
+    `aria-pressed`) and the one sound button, which reads *Sound on* or *Sound off*.
+
+  *(Changed 2026-12-16 after Jason saw the first build: it had a* Sound on *button over the
+  deck's first film plus a sound button in every film's corner, and captions drawn by the
+  browser over the picture. He asked for one sound button, and for captions in a bar under the
+  film.)* When the slide has no room under the film, the player gets `.deck-film-over` and the
+  bar covers the film's bottom edge; `place()` measures that on each showing and on resize,
+  because the bar's height is partly in screen pixels.
 
   The swap happens on the first showing, and the player stays in the slide afterwards, so
   coming back resumes it. Native controls were rejected: their mute and captions buttons would
   each control only their own film, against SC1, and their look differs by browser.
-- **Where captions sit.** When the track loads, cues without a line of their own are placed by
-  percentage (`snapToLines = false`, `line = 82`, `lineAlign = "start"`). Chrome otherwise lays
-  each cue out at the top and snaps it down, which Lighthouse counts as layout shift, and the
-  slides must hold CLS 0.
-- **Captions.** The track's `mode` is `showing` while muted, and while sound is on only if the
-  captions choice is on; otherwise `hidden`. They are drawn by the browser, so the visitor's
-  system caption style applies and full screen keeps them. A track that fails to load hides the
-  captions button (FR-014c, FR-014f).
-- **Sound on.** Either button sets `sound`, then sets `muted = false` on every mounted video.
+- **Captions.** The track's `mode` is always `hidden`: the browser loads it and fires
+  `cuechange`, but draws nothing over the picture. The bar shows the current cue's text (voice
+  tags and other markup removed) while muted, and while sound is on only if the captions choice
+  is on. The caption line keeps two lines' height whatever it holds, so a cue changing moves
+  nothing (CLS 0; the browser's own captions shifted the layout as each cue snapped into place).
+  The cost: the visitor's system caption style doesn't apply. A track that fails to load hides
+  the captions button (FR-014c, FR-014f).
+- **Sound on.** The sound button sets `sound`, then sets `muted = false` on every mounted video.
   That runs inside the click, which is the activation every browser asks for. A film that
   mounts later starts with `muted` set from `sound`. If its `play()` is refused with sound
   (`NotAllowedError`), it's muted and played again, and `sound` goes back to off (FR-014i).
@@ -296,8 +300,11 @@ mounts once, so it lives as long as the deck stays open.
   visitor paused so that showing its slide again doesn't restart it (FR-014d).
 - **Focus.** Mouse clicks on the film's buttons blur them, as the bar's do; keyboard presses keep
   focus. The deck's Space shortcut already yields to a focused button (`useDeckKeyboard`).
-- **Sizes.** The buttons are counter-scaled from `--cdeck-scale` and `--cstack-scale`, so they
-  measure 40 CSS pixels on the stage and 32 in the stack whatever the slide's scale (FR-014k).
+- **Sizes.** On the stage the bar is 80 slide pixels high, its buttons 56 (42 on screen on a
+  1440-wide laptop), and they never shrink under 28 on screen (`max()` with `--cdeck-scale`).
+  In the phone stack the buttons are 32 on screen, from `--cstack-scale`, and show icons only;
+  captions stay at the slide's scale (FR-014k). Publishing reports a film without 80 slide
+  pixels under it (`barCoversFilm`).
 - **Failure.** If the video fails to load, the button and its still come back with the line
   "The film couldn't play." (unchanged).
 - **Events.** `deck_film` on a film's first `play` in the visit, as before; with autoplay it now

@@ -116,14 +116,15 @@ Form fields:
 - **Films** (FR-014–FR-014l, research R10, added 2026-12-16):
   - a film starts muted, with captions, when its slide becomes current, or, in the stack, when
     its slide is the topmost at least half in view; it pauses when that stops being true;
-  - its player holds a `<video>` without native controls, a captions `<track>`, and a row of
-    buttons in its top-right corner: *Pause film*/*Play film*, *Captions* (`aria-pressed`, shown
-    only while sound is on and the film has captions) and *Sound* (`aria-pressed`);
-  - the deck's first film also has a *Sound on* button in its top-left corner while sound is off;
+  - its player holds a `<video>` without native controls, a captions `<track>` the browser
+    doesn't draw, and a black bar under the film: *Pause film*/*Play film*, the current caption,
+    *Captions* (`aria-pressed`, shown only while sound is on and the film has captions) and one
+    sound button reading *Sound on* or *Sound off* (Jason, 2026-12-16);
+  - with no room under the film, the bar covers the film's bottom edge;
   - sound and captions are one setting for the deck, in memory only, off on every load;
   - under reduced motion, Save-Data or 2G, a film shows its still and play button until clicked;
-  - the buttons follow the bar's focus rule, measure 40 CSS pixels on the stage and 32 in the
-    stack, and use sentence case.
+  - the buttons follow the deck bar's focus rule and use sentence case; on the stage they are 56
+    slide pixels and never under 28 on screen, and in the stack 32 on screen, icons only.
 - **Reserved names:** a role can't be named `unlock` and a slide can't be named `media`, because
   both are routes.
 - **Cookies off:** the unlock handler adds `?u=1` to its redirect. When that arrives without the

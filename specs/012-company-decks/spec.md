@@ -88,6 +88,11 @@ requirements SC1–SC8; they are quoted by number below and in FR-014–FR-014l.
 - Q: Reduced motion? → A: *Proposed:* **Films wait for a click.** They show their still and a
   play button, and a click plays them under the deck's sound setting. The same holds for a
   visitor asking to save data or on a 2G connection, as FR-021b already does for loading ahead.
+- Q: One sound control or two? Captions on the picture? → A: **One sound button per film, and
+  captions in a black bar under the film, not on it** (Jason, 2026-12-16, after seeing the first
+  build, which had a *Sound on* button over the deck's first film as well as a sound button in
+  every film's corner, and captions drawn over the picture). This changes where SC3 and SC4's
+  controls and captions sit; what they do is unchanged.
 - Q: Where do caption files come from? → A: They're made with the narration, outside this
   repository, from ElevenLabs' per-character timestamps (SC7), and published beside the film
   they caption (FR-014j).
@@ -326,13 +331,13 @@ the first role still works.
 
 *(Added 2026-12-16.)* A hiring manager opens a deck in an open-plan office. The first theme slide
 lists what the posting asks for and three outcomes, and beside them a film starts by itself,
-silently, with Jason's words written underneath. They read along. Above the film a button says
-*Sound on*.
+silently, with Jason's words written in a black bar underneath. They read along. At the bar's
+end a button says *Sound on*.
 
 At home that evening a recruiter opens the same deck, clicks *Sound on*, and hears Jason tell the
-story; the captions step aside. On the next slide the next film starts with sound, because the
+story; the captions leave the bar. On the next slide the next film starts with sound, because the
 deck remembers the choice. Partway through, they want the words on screen as well and press the
-captions button in the film's corner.
+captions button in the bar.
 
 **Why this priority**: The decks are being rebuilt around nine narrated films. A film that blares
 in an office, or that needs sound to make sense, loses the reader; one that needs a click on every
@@ -347,17 +352,18 @@ back. Reload and confirm the deck is muted again.
 
 1. **Given** a deck just opened, **When** a slide with a film opens, **Then** the film plays
    muted, with captions, within a second of the slide showing (SC2).
-2. **Given** the first slide that has a film, **Then** a *Sound on* button shows over the film,
-   and every film shows a small sound button in a corner (SC3).
-3. **Given** sound is off, **When** the visitor presses *Sound on* or a film's sound button,
-   **Then** the playing film carries on with sound, its captions hide, and a captions button
-   appears beside the sound button (SC3, SC4).
+2. **Given** any film, **Then** a black bar under it holds a pause button, the captions and one
+   sound button, which reads *Sound on* while the deck is muted. Nothing sits on the picture
+   (SC3, Jason 2026-12-16).
+3. **Given** sound is off, **When** the visitor presses *Sound on*, **Then** the playing film
+   carries on with sound, its captions leave the bar, the button reads *Sound off*, and a
+   captions button appears beside it (SC3, SC4).
 4. **Given** sound is on, **When** the visitor moves to another slide with a film, **Then** that
    film plays with sound and without captions. Every film follows the one setting (SC1).
 5. **Given** sound is on, **When** the visitor presses the captions button, **Then** captions
    show, and stay on for the deck's later films until pressed again (SC4).
-6. **Given** sound is on, **When** the visitor presses a film's sound button, **Then** every film
-   is muted again and captions show again (SC1, SC4).
+6. **Given** sound is on, **When** the visitor presses *Sound off*, **Then** every film is muted
+   again and captions show again (SC1, SC4).
 7. **Given** a playing film, **When** the visitor leaves its slide, **Then** it stops. Coming
    back, it plays on from where it stopped, unless the visitor paused it.
 8. **Given** a film's captions, **Then** they come from a separate text track, not the picture
@@ -400,14 +406,16 @@ back. Reload and confirm the deck is muted again.
   their own; each shows its still and a play button, and a click plays it under the deck's sound
   setting. The same for a visitor asking to save data or on a 2G connection.
 - **A phone.** In the stacked view a film plays, muted with captions, while its slide is at least
-  half in view, and only the topmost such film plays. Its controls keep a size a finger can hit,
-  however small the slide is drawn. Captions are drawn at the slide's scale, so like the rest of
-  the slide they're read by pinching in or turning the phone.
+  half in view, and only the topmost such film plays. The buttons in its bar keep a size a finger
+  can hit, however small the slide is drawn, and show their icons only. Captions are drawn at the
+  slide's scale, so like the rest of the slide they're read by pinching in or turning the phone.
+- **A film with no room under it** (a full-slide film, or one near the slide's bottom edge). Its
+  bar covers the film's bottom edge instead, and publishing reports it, so the artifact can leave
+  room.
 - **Screen reader.** Each slide is announced with its number and title. Images carry the
-  alternative text written in the artifact. Each film is named by its description, and its sound,
-  captions and pause buttons by their names and pressed states. Turning sound on from a film's
-  sound button leaves focus there; *Sound on* goes away once pressed, so from the keyboard focus
-  moves to the film's sound button.
+  alternative text written in the artifact. Each film is named by its description. Its sound and
+  pause buttons are named for what they do next (*Sound on*, *Sound off*; *Pause film*, *Play
+  film*), and its captions button carries a pressed state. Pressing one leaves focus on it.
 - **Search engines and link previews.** Doors and slides carry no preview card and ask not to be
   indexed or followed. They are not listed in the sitemap, and not named in `robots.txt`.
 
@@ -475,25 +483,28 @@ back. Reload and confirm the deck is muted again.
 - **FR-014a**: A deck MUST have one sound setting, off when the deck opens. Every film MUST follow
   it, and it MUST hold from slide to slide for as long as the deck stays open (SC1). *Proposed:*
   it is not kept across a reload or a later visit; the deck always opens muted.
-- **FR-014b**: Two controls MUST switch the deck-wide setting, and nothing else may (SC3):
-  - a *Sound on* button, with that visible text, over the film of the first slide that has one,
-    shown while sound is off;
-  - a small sound button in a corner of every film, named *Sound*, showing whether it is on.
-
-  The click on either is the user gesture browsers require for sound: it MUST unmute the film
-  already playing at once, without restarting it.
-- **FR-014c**: While sound is off, a film's captions MUST show. While sound is on, they MUST hide,
-  and a *Captions* button beside the sound button MUST bring them back (SC4). The captions choice
+- **FR-014b** *(changed by Jason, 2026-12-16: one sound control, not a* Sound on *button over
+  the first film plus a corner button on each)*: Every film MUST have a black bar under it, the
+  film's own width, holding a pause button, the captions and one sound button. The sound button
+  is the only control of the deck-wide setting (SC3). It reads *Sound on* while the deck is muted
+  and *Sound off* while it isn't, with a speaker icon. Its click is the user gesture browsers
+  require for sound: it MUST unmute the film already playing at once, without restarting it.
+  Where the slide has no room under a film for the bar, the bar MUST cover the film's bottom
+  edge instead, and publishing reports it.
+- **FR-014c**: While sound is off, a film's captions MUST show, in its bar and never over the
+  picture (Jason, 2026-12-16). While sound is on, they MUST hide, and a *Captions* button beside
+  the sound button MUST bring them back (SC4). The captions choice
   is also deck-wide: once brought back, captions stay on for later films until the button is
   pressed again or sound is turned off.
-- **FR-014d**: Every playing film MUST offer a pause button beside the sound button, and a click
+- **FR-014d**: Every playing film MUST offer a pause button at the start of its bar, and a click
   on the picture MUST pause or play it. A paused film stays paused when its slide is shown again.
-- **FR-014e**: The film's buttons MUST be operable by keyboard, with visible focus, names, and
-  pressed states for sound and captions. Space on one of them MUST press it, not move the slide.
+- **FR-014e**: The film's buttons MUST be operable by keyboard, with visible focus and names,
+  and a pressed state for captions. Space on one of them MUST press it, not move the slide.
   As in the bar (FR-012), a button clicked with a mouse MUST NOT keep focus. Labels MUST follow
   the site's sentence case, never all caps.
-- **FR-014f**: Captions MUST be a separate WebVTT text track on the film (`kind="captions"`,
-  English, on by default), never burned into the picture (SC5).
+- **FR-014f**: Captions MUST come from a separate WebVTT text track on the film
+  (`kind="captions"`, English), never burned into the picture (SC5). The site shows the track's
+  current cue in the film's bar; the browser doesn't draw it over the picture.
 - **FR-014g**: A caption file MUST:
   - show numbers, dates and amounts in written form where the voice says them in spoken form
     ("In February 2025" on screen for "In February twenty twenty-five") (SC6);
@@ -511,7 +522,8 @@ back. Reload and confirm the deck is muted again.
   - stop the publish if it isn't WebVTT;
   - remove comment (`NOTE`) and `STYLE` blocks, and report that it did;
   - report, under "To fix", cues over two lines or over 42 characters a line, numbers spelled
-    out in words, text typed in capitals, and a film without a caption file.
+    out in words, text typed in capitals, a film without a caption file, and a film with too
+    little room under it for its bar (FR-014b).
 - **FR-014k**: In the stacked phone view, a film MUST play muted while its slide is at least half
   in view, only the topmost such film MUST play, and it MUST stop when its slide leaves the view.
   Its buttons MUST stay at least 24 CSS pixels on screen.

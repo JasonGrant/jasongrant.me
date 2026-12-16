@@ -20,6 +20,7 @@ import {
 } from "../src/lib/decks/types.ts";
 import {
   ConvertError,
+  barCoversFilm,
   cleanCaptions,
   dropCaps,
   moovAfterMdat,
@@ -384,6 +385,11 @@ if (registry) {
     !/over 42/.test(cleanCaptions("WEBVTT\n\n00:00.000 --> 00:01.000\n<i>Fine</i>", "c").problems),
     "captions: markup doesn't count towards a line's length",
   );
+
+  // The bar under a film (Jason, 2026-12-16): reported when the slide has no room for it.
+  check(!barCoversFilm("top:228px; height:513px"), "bar: room under a theme-slide film");
+  check(barCoversFilm("top:0; left:0; height:1080px"), "bar: no room under a full-bleed film");
+  check(!barCoversFilm("left:0"), "bar: a film placed some other way isn't reported");
 
   check(MEDIA_FILE_RE.test("68a99031121d.vtt"), "captions: .vtt is a media file");
   check(!OPEN_MEDIA_RE.test("68a99031121d.vtt"), "captions: caption files need the unlock");

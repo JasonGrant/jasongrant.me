@@ -108,6 +108,25 @@ const MIME = {
 const VTT_TYPE = "text/vtt; charset=utf-8";
 /** SC7: at most two lines a cue, of about 42 characters. */
 export const CAPTION_LINE_MAX = 42;
+/** The bar under every film (pause, captions, sound), in slide pixels on a laptop (films.ts). */
+export const FILM_BAR_PX = 80;
+
+/** True when a film placed by `style` leaves too little room under it for its bar, which then
+ *  covers the film's bottom edge. Unknown (no top and height in pixels) counts as room. */
+export function barCoversFilm(style) {
+  const px = (prop) => {
+    const m = new RegExp(
+      `(?:^|;)\\s*${prop}\\s*:\\s*(-?\\d+(?:\\.\\d+)?)(px)?\\s*(?:;|$)`,
+      "i",
+    ).exec(style ?? "");
+    // Pixels, or a bare 0.
+    return m && (m[2] || Number(m[1]) === 0) ? Number(m[1]) : null;
+  };
+  const top = px("top");
+  const height = px("height");
+  if (top === null || height === null) return false;
+  return top + height + FILM_BAR_PX > 1080;
+}
 const CAPTION_LINES_MAX = 2;
 // SC6: captions show numbers in written form. Words like these mean one was spelled out.
 const SPOKEN_NUMBER =
@@ -621,6 +640,12 @@ export function convertDeck({ sourceDir, company, role }) {
       const filmUrl = mediaUrl(mediaFor(video[1], where));
       const stillUrl = mediaUrl(mediaFor(still[1], where));
       const caption = captionFor(name, id);
+      if (barCoversFilm(a.style)) {
+        toFix.push({
+          slide: id,
+          what: `the film "${name}" has no room under it for its ${FILM_BAR_PX}px bar (pause, captions, sound), so the bar covers the film's bottom edge; leave ${FILM_BAR_PX}px below it`,
+        });
+      }
       if (caption) captions[name] = caption.file;
       return [
         `<button type="button" class="deck-film" data-film="${filmUrl}"`,

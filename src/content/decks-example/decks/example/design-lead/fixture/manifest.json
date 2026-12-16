@@ -110,6 +110,10 @@
     "notes": [
       {
         "slide": "film",
+        "what": "the film \"film\" has no room under it for its 80px bar (pause, captions, sound), so the bar covers the film's bottom edge; leave 80px below it"
+      },
+      {
+        "slide": "film",
         "what": "the film \"film\" has no caption file (captions/film.vtt); a narrated film needs one"
       }
     ]

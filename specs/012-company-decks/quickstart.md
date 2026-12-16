@@ -83,6 +83,9 @@ name, the door's tagline, and whether the passphrase is a phrase or a job number
    - The publish stops on a file that isn't WebVTT, removes `NOTE` and `STYLE` blocks, and lists
      long or three-line cues, spelled-out numbers, typed capitals and narrated films without
      captions under "To fix".
+   - **Leave 80 pixels under each film** in the artifact: the site puts a black bar there with
+     the pause and sound buttons and the captions. Without the room, the bar covers the film's
+     bottom edge, and the report says so.
 
    - It uses `list_files`, then `read_file` with `paths` for the deck files.
    - It uses `list_assets` and `read_asset` for media. Films come in parts, are joined in
@@ -181,8 +184,8 @@ Page views use `/v1/query/web-analytics/visits/aggregate` with the same paramete
 See [contracts/gates.md](./contracts/gates.md). The manual items for the PR:
 
 - **Keyboard:** door → passphrase → every slide by keys → bar → home link.
-- **VoiceOver:** the door's label, hint and error; the slide announcements; the film and its
-  *Sound on*, sound, captions and pause buttons, with their pressed states.
+- **VoiceOver:** the door's label, hint and error; the slide announcements; the film and the
+  buttons in its bar (*Sound on*/*Sound off*, *Captions* with its pressed state, pause).
 - **Visual:** every `example` slide beside its source artifact at 1920×1080, plus the door and
   the stack at 375×812.
 - **Safari:** a film starts muted with captions; *Sound on* unmutes it without a restart; the

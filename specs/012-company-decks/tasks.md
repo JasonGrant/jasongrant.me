@@ -578,6 +578,14 @@ tracks.
   autoplay and refused sound, failed film and failed captions, the unlock on caption files, the
   phone stack and its button sizes, the events; then axe and Lighthouse on the story slide.
   Recorded in `verification.md`.
+- [X] T084 [US8] *(Jason, 2026-12-16, after the first build.)* One sound button, and captions in
+  a black bar under the film instead of over the picture. `films.ts` drops the *Sound on* button
+  over the first film and the corner buttons, and builds the bar: pause, the current cue (the
+  track is `hidden`, so the browser draws nothing on the picture), *Captions*, and one button
+  reading *Sound on* or *Sound off*. With no room under the film the bar covers its bottom
+  edge. `slide-base.css` styles the bar; the converter reports a film without 80 slide pixels
+  under it (`barCoversFilm`, checked in `check-decks` §10). Spec FR-014b, FR-014c, FR-014f and
+  User Story 8 updated; verified again (verification.md).
 - [ ] T081 [US8] **Jason approves** before the merge: constitution v2.4.0, and the spec's
   *proposed* choices (the setting isn't kept across visits; films wait for a click under reduced
   motion and Save-Data; the captions choice is deck-wide; captions on an upright phone are drawn
