@@ -60,7 +60,7 @@ in this repository, and never put one in a commit message, a PR or a CI log. Use
 - [X] T005 [P] Add `DECK_STORE=fixture`, `DECK_COOKIE_SECRET=ci-placeholder-not-a-secret-000000`
   and `DECK_OWNER_SECRET=ci-owner` to every build step's `env` in
   `.github/workflows/quality.yml`, beside the existing `DECK_SLUG: ci`.
-- [ ] T006 *(Done 2026-12-15: both projects moved, Web Analytics on, private store connected for Production, Preview and Development, and the deck secrets added. The analytics query API still answered 404 right after it was switched on.)* Jason, outside the code, at any time before T033, does `quickstart.md` §1 steps 1–5:
+- [X] T006 *(Done 2026-12-15; analytics confirmed through the API 2026-12-16, see verification.md: both projects moved, Web Analytics on, private store connected for Production, Preview and Development, and the deck secrets added. The analytics query API still answered 404 right after it was switched on.)* Jason, outside the code, at any time before T033, does `quickstart.md` §1 steps 1–5:
   - transfer `jasongrant-me` to the Pro team, then `cortex-chat`, and check each;
   - create the private Blob store;
   - add `DECK_STORE`, `DECK_BLOB_BASE`, `DECK_COOKIE_SECRET` and `DECK_OWNER_SECRET` for
@@ -577,7 +577,7 @@ instead of from Washington. Jason chose to load them at the door too, outside th
   done.
 - [ ] T062 Update the memory note `company-decks-012.md`: what shipped, where the store and env
   vars are, and any changes to the publishing procedure.
-- [ ] T063 Confirm that page views and `link_click` events now appear for the site in Vercel,
+- [X] T063 *(Done 2026-12-16, before the merge: the site's own events didn't need it.)* Confirm that page views and `link_click` events now appear for the site in Vercel,
   which proves the Pro move fixed the dropped events. Note it in `verification.md`.
 - [ ] T064 Jason turns off public sharing of the original claude.ai deck artifact in Claude once
   its site version is live. Claude can't do this.

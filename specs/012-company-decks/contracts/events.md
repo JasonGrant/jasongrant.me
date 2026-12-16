@@ -47,8 +47,9 @@
 - **Page views** happen as usual. A deck slide's page view path is its address. The owner route
   sends no page view, because it returns a redirect with no HTML.
 
-**Reading the numbers.** Query with Vercel's analytics through the MCP connection's
-`aggregate_events`, using the team and project IDs in quickstart.md. A sample query, slides
+**Reading the numbers.** Query Vercel's analytics through the Vercel CLI's
+`/v1/query/web-analytics/events/aggregate` (quickstart.md §5; the MCP connector's
+`aggregate_events` can't read this project). A sample query, slides
 reached for one deck:
 - `by: ["eventData/n"]`
 - `filter: "eventName eq 'deck_slide' and eventData/deck eq 'example/design-lead'"`

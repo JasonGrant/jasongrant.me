@@ -602,3 +602,16 @@ answered 404 at once. The door showed the retired notice within 10 s, and a slid
 the earlier unlock showed it too. `list` shows both `rehearsal-co` decks retired, so nothing
 fictional answers at `/deck/rehearsal-co` once this merges.
 
+## Analytics after the Pro move (2026-12-16, T006 and T063)
+
+- **Jason's dashboard:** production Web Analytics for the last 24 hours shows 4 visitors and 27
+  page views.
+- **The query API agrees**, read with `vercel api` on `/v1/query/web-analytics/visits/aggregate`.
+  The top pages match the dashboard: `/experience` and `/work/call-voicemail-cards`, 2 visitors
+  each.
+- **The site's own `link_click` events now arrive:** 19 since 1 December, from 3 visitors.
+  On the Hobby plan they were sent but never recorded, so the Pro move fixed that (T063).
+- **The MCP connector** still answers "Web Analytics not found" for this project, with the team
+  and project IDs given exactly. The quickstart now reads the numbers through the CLI.
+- **Deck events** (`deck_*`) can't appear until the feature is on production; that's T046.
+

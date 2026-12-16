@@ -134,8 +134,17 @@ browser that had unlocked it. Restoring brings the same passphrase and earlier u
 
 ## 5. Reading the numbers
 
-Ask: *"How are my decks doing?"* Claude queries Vercel Web Analytics with `aggregate_events` for
-the `jasongrant-me` project, in whichever team it's in after the transfer. It reports:
+Ask: *"How are my decks doing?"* Claude queries Vercel Web Analytics for the `jasongrant-me`
+project (`prj_kS1qoW0aQqUXTeF0D4jaEEieQPoc`, in the Hypoth Pro team). Use the signed-in Vercel CLI:
+the MCP connector's `aggregate_events` answers "Web Analytics not found" for this project (checked
+2026-12-16), while the CLI reads it:
+
+```bash
+vercel api "/v1/query/web-analytics/events/aggregate?projectId=prj_kS1qoW0aQqUXTeF0D4jaEEieQPoc&by=eventName&since=2026-12-01T00:00:00.000Z&until=2026-12-31T23:59:59.000Z"
+```
+
+Page views use `/v1/query/web-analytics/visits/aggregate` with the same parameters. Add `by` and
+`filter` as in contracts/events.md. It reports:
 
 - **Door views by channel:** `deck_door` by `eventData/via`.
 - **Unlocks and failures:** `deck_unlock` and `deck_unlock_failed`.
