@@ -196,3 +196,24 @@ store. `store.ts` derives it when `DECK_BLOB_BASE` is unset, and the build guard
 **Still to do in T033:** walk the deck on a preview deployment of this branch, then retire
 `rehearsal-co/lead`. Its fictional content is in the production registry and would answer at
 `/deck/rehearsal-co` once this merges.
+
+## Preview walk-through against the real store (2026-12-15, PR #20)
+
+- **First preview: every door was neutral.** The new store-read warning in the server log said:
+  "couldn't read decks/registry.json (HTTP 400); address DECK_BLOB_BASE, MALFORMED".
+  - The hand-entered `DECK_BLOB_BASE` wasn't a bare store address, and it overrode the correct
+    derived one.
+  - Jason removed it from Production and Preview. The site now derives the address from
+    `BLOB_STORE_ID`.
+- **Preview `6785d61`**, with the fictional `rehearsal-co/lead`, passphrase `green lantern`:
+  - the door names the company;
+  - the secondary **Visit jasongrant.me** button links to
+    `/?utm_source=deck&utm_campaign=rehearsal-co`;
+  - a wrong passphrase gets a 303 with `e=wrong`;
+  - `Green-Lantern` gets a 303 to the deck, then a 307 to the first slide;
+  - the slide renders;
+  - the film answers 206 to a byte range;
+  - without the unlock, the film answers 404 and the slide redirects to the door with `next`.
+- **Door design change** at Jason's request: a secondary, outlined **Visit jasongrant.me** button
+  beside **Open the deck**. On the neutral door it links to `/` without tags.
+- **Still to do before merge:** retire `rehearsal-co/lead` (T033) once Jason has tried it.
