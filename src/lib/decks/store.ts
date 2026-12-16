@@ -50,7 +50,11 @@ function authHeader(): Record<string, string> {
   return { Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN ?? ""}` };
 }
 
-async function readText(key: string): Promise<string | null> {
+/**
+ * `fresh` skips both caches: the site's 60-second one and the store's own CDN copy (`cache=0`).
+ * Films use it, because whatever they answer may be kept at Vercel's edge for a year.
+ */
+async function readText(key: string, fresh = false): Promise<string | null> {
   const k = kind();
   if (k === "none") return null;
   if (k === "fixture") {
@@ -61,10 +65,12 @@ async function readText(key: string): Promise<string | null> {
     }
   }
   try {
-    const res = await fetch(blobUrl(key), {
-      headers: authHeader(),
-      next: { revalidate: REVALIDATE_SECONDS },
-    });
+    const res = fresh
+      ? await fetch(`${blobUrl(key)}?cache=0`, { headers: authHeader(), cache: "no-store" })
+      : await fetch(blobUrl(key), {
+          headers: authHeader(),
+          next: { revalidate: REVALIDATE_SECONDS },
+        });
     if (res.ok) return await res.text();
     if (res.status !== 404) storeWarning(key, `HTTP ${res.status}`);
     return null;
@@ -87,8 +93,8 @@ function storeWarning(key: string, problem: string): void {
   );
 }
 
-async function readJson(key: string): Promise<unknown> {
-  const text = await readText(key);
+async function readJson(key: string, fresh = false): Promise<unknown> {
+  const text = await readText(key, fresh);
   if (text === null) return null;
   try {
     return JSON.parse(text);
@@ -97,8 +103,8 @@ async function readJson(key: string): Promise<unknown> {
   }
 }
 
-export async function readRegistry(): Promise<Registry> {
-  return assertRegistry(await readJson("decks/registry.json")) ?? EMPTY_REGISTRY;
+export async function readRegistry({ fresh = false } = {}): Promise<Registry> {
+  return assertRegistry(await readJson("decks/registry.json", fresh)) ?? EMPTY_REGISTRY;
 }
 
 function versionKey(company: string, role: string, version: string, file: string): string {

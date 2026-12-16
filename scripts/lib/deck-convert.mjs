@@ -23,6 +23,9 @@ import sanitizeHtml from "sanitize-html";
 
 export class ConvertError extends Error {}
 
+/** The largest file Vercel's edge cache keeps (see mediaFor). */
+export const EDGE_LIMIT_BYTES = 10_000_000;
+
 /**
  * True when an MP4's index (moov) comes after its picture data (mdat), so a browser must download
  * the whole film before it can start. Reads only the top-level boxes.
@@ -397,6 +400,14 @@ export function convertDeck({ sourceDir, company, role }) {
       .replace("jpeg", "jpg");
     if (!ext || !MIME[ext])
       throw new ConvertError(`${where}: /_blob/${blobId} isn't an image or MP4.`);
+    // Vercel's edge keeps files up to about 10 MB (measured 2026-12-16: 9.9 MB cached, 10.2 MB
+    // not). A bigger film still plays, but every reader fetches it from Washington.
+    if ((ext === "mp4" || ext === "gif") && bytes.length > EDGE_LIMIT_BYTES) {
+      filmFixes.push({
+        slide: where,
+        what: `a ${ext === "gif" ? "GIF" : "film"} of ${(bytes.length / 1e6).toFixed(1)} MB: over 10 MB it isn't kept near the reader; shorten or compress it`,
+      });
+    }
     const sha256 = createHash("sha256").update(bytes).digest("hex");
     const entry = {
       file: `${sha256.slice(0, 12)}.${ext}`,

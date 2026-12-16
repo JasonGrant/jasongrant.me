@@ -30,7 +30,8 @@ export async function GET(
 
   const open = OPEN_MEDIA_RE.test(file);
   const allowed = open
-    ? deckIsLive(await readRegistry(), company, role)
+    ? // Read fresh: an answer here may be kept at the edge, so a just-retired deck must say so.
+      deckIsLive(await readRegistry({ fresh: true }), company, role)
     : (await requireDeck(company, role, req.cookies)).access === "ok";
   if (!allowed) return notFound();
 
