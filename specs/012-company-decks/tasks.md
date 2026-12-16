@@ -514,6 +514,24 @@ phone sideways gives stage mode.
 
 ---
 
+## Films ahead of the door (added 2026-12-16, at Jason's request)
+
+**Goal**: films and GIFs load before they're needed, and UK readers get them from Vercel's edge
+instead of from Washington. Jason chose to load them at the door too, outside the passphrase.
+
+- [X] T067 Serve a live deck's films and GIFs without an unlock, cached at the edge and in the
+  browser, tagged per deck; pictures stay behind the unlock, kept by the browser for 30 days
+  (`media/[file]/route.ts`, `types.ts`, `access.ts`). Films read the registry fresh.
+- [X] T068 The door loads a single live deck's films while the visitor types; the deck loads
+  every picture and film in slide order after the unlock (`mediaPreload.ts`, `PreloadMedia.tsx`).
+- [X] T069 `retire` deletes the deck's edge-cache tag; its check prefers a film.
+- [X] T070 Publishing rearranges slow-starting MP4s and flags films over 10 MB.
+- [X] T071 Verified locally and on the preview; see verification.md.
+- [ ] T072 Jason approves constitution v2.3.0 (Principle V, Company decks, "Films ahead of the
+  door") before the merge.
+
+---
+
 ## Phase 10: Polish & Cross-Cutting Concerns (gates and launch)
 
 - [ ] T054 [P] Extend `scripts/axe-check.mjs` with the company-deck pages in `contracts/gates.md`

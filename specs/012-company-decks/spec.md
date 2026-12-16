@@ -398,8 +398,16 @@ the first role still works.
 
 **Keeping decks private**
 
-- **FR-021**: Slides, deck titles, role names, images and films MUST be served only to a visitor
+- **FR-021**: Slides, deck titles, role names and pictures MUST be served only to a visitor
   holding a live unlock for that deck. Every other request MUST get the door, or no content.
+  - **FR-021a** (Jason, 2026-12-16; constitution v2.3.0): a live deck's films and GIFs MAY be
+    served without an unlock, from content-hashed addresses that only the deck and its door
+    name, so they can load ahead. They MAY be kept at Vercel's edge (up to about 10 MB each) and
+    in the browser. Retiring a deck MUST clear them from the edge (SC-008).
+  - **FR-021b**: When a company has exactly one live deck, its door MUST load that deck's films
+    and GIFs in the background while the visitor types. Once unlocked, the deck MUST load every
+    picture and film in slide order in the background. Neither loads anything for a visitor
+    asking to save data or on a 2G connection.
 - **FR-022**: The public repository MUST NOT contain:
   - any real deck's content;
   - any real company's short name, name or tagline;

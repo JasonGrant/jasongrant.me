@@ -1,6 +1,27 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 2.2.0 → 2.3.0
+Rationale: MINOR. Company decks may load their films and GIFs ahead of the passphrase (Jason's
+  choice, 2026-12-16): most readers are in the UK and the deck is served from Washington DC, and
+  films are the heavy part. A live deck's films and GIFs may be served without an unlock and
+  cached at Vercel's edge and in the browser; retiring a deck must clear them from the edge.
+  Slides, titles and pictures stay behind the unlock. This widens a permission: everything that
+  complied under 2.2.0 still does, so MINOR rather than MAJOR, although it loosens a gate, which
+  is why it is called out here. Proposed 2026-12-16; awaiting Jason's approval before merge.
+
+Modified principles:
+  - V. Content Discipline: the Company decks exception's passphrase door gains "Films ahead of
+    the door".
+Modified sections: None. Added sections: None. Removed sections: None. Removed rules: None.
+Templates requiring updates:
+  - specs/012-company-decks/spec.md (FR-021), contracts/routes.md and contracts/publish.md.
+  - CLAUDE.md cites the constitution version.
+
+Deferred / TODO: Jason's approval.
+==================
+PRIOR REPORT (v2.2.0)
+==================
 Version change: 2.1.0 → 2.2.0
 Rationale: MINOR. Admits company decks (feature 012): any number of job-application decks
   under /deck/<company>, behind a passphrase door, with their content kept outside this public
@@ -969,6 +990,14 @@ IF AND ONLY IF all of the following hold:
   checked on the server against that company's decks only. The passphrase is
   printed on the CV it accompanies, so it is a gate, not a secret, and a deck
   MUST contain nothing that would harm the owner if it leaked.
+  - *Films ahead of the door* (v2.3.0): a live deck's films and GIFs MAY be
+    served without an unlock, so the door can load them while the visitor
+    types, and MAY be kept in Vercel's edge cache and the browser's. Their
+    addresses MUST be named only by that deck and its door, and MUST be
+    unguessable (content hashes). Retiring the deck MUST remove them from the
+    edge cache, so they stop being served within the same five minutes as
+    the rest of the deck. Slides, titles and pictures stay behind the
+    unlock.
 - *Unlisted, and never named*: the same rules as the unlisted presentation deck:
   no sitemap entry, `noindex, nofollow`, no social card, linked from no
   navigation surface, and absent from `robots.txt`.
@@ -1140,4 +1169,4 @@ the audit.
 context, refer to `CLAUDE.md` and the active rebuild plan referenced from
 it. Those documents MUST defer to this constitution where they overlap.
 
-**Version**: 2.2.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-15
+**Version**: 2.3.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-16

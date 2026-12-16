@@ -150,6 +150,14 @@ fictional `example` company stands in for them.
   back, with the status (200 or 206), `Content-Range`, `Accept-Ranges`, `Content-Type`,
   `Content-Length`, `ETag` and `X-Content-Type-Options: nosniff`.
 - The cache header is `Cache-Control: private, max-age=3600`. It's never cached on the CDN.
+- **Changed 2026-12-16 (constitution v2.3.0).** Most readers are in the UK, and the function
+  and the store are both in `iad1`, so every film crossed the Atlantic on every view. Films and
+  GIFs are now served for a live deck without an unlock, kept at Vercel's edge (tagged per
+  deck, cleared by `retire`) and in the browser for 30 days. Pictures stay behind the unlock,
+  kept by the browser only. Measured on a preview: the edge caches a 9.9 MB film and serves
+  byte ranges from it as `206 HIT`; it doesn't cache a 10.2 MB one. Signed Blob links were
+  considered and dropped: each is new and lasts 5 minutes, so neither the browser nor the door
+  could reuse one.
 
 **Rationale**:
 - Safari won't play MP4 without byte-range answers. Forwarding `Range` to the store keeps the

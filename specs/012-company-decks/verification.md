@@ -483,3 +483,51 @@ fictional `rehearsal-co/lead` was used, with its fictional passphrase sent from 
 SC-008 asks for under 5 minutes; both directions took about a minute, set by the site's 60-second
 registry cache.
 
+## Films ahead of the door (2026-12-16, T067–T071)
+
+**Why.** Most readers are in the UK, and both the function and the private store are in `iad1`
+(Washington DC). Every film crossed the Atlantic on every view, through the function, with no
+edge caching. The first real deck carries 11 MB, 9 MB of it in two films. Jason's master deck
+carries 115 MB, with about 30 films, three of them 21, 15 and 9.5 MB. Neither has a GIF.
+
+**Locally, against the fixture:**
+- Without an unlock, the film answered 200 with the new cache headers and the edge tag; the
+  picture answered 404. A `Range` request to the film answered 206.
+- The door with two live decks loaded no deck media. With `research-lead` retired in a copy, so
+  one deck was live, the door loaded only that deck's film.
+- After the unlock, the deck loaded both pictures and the film in slide order.
+- The film the door had loaded was reused by the deck from the browser's cache: no network
+  fetch.
+- With the deck retired, the film answered 404.
+- Publishing a film made with its index at the end reported "film rearranged to start playing
+  sooner (same picture)", and the published copy starts at once. A 12.1 MB film was listed under
+  "To fix in the artifact".
+- `check-decks` §9 checks the index-order test on hand-built boxes and the fixture's film,
+  without ffmpeg.
+
+**On the branch preview, with a fictional deck `rehearsal-co/films` (passphrase from the
+environment, fictional) and generated test films:**
+
+| Film | 1st request | 2nd | 3rd |
+|---|---|---|---|
+| 3.2 MB | MISS | HIT | HIT |
+| 9.9 MB | MISS | HIT | HIT |
+| 10.2 MB | MISS | MISS | MISS |
+
+- Byte ranges from the start, middle and end of the cached film came back as `206` with
+  `x-vercel-cache: HIT`, which is what Safari needs.
+- A picture without an unlock: 404.
+- In a browser with an on-disk cache:
+  - the door loaded the 9.9 MB film while the passphrase was typed;
+  - after the unlock, the deck took the film from the browser's cache;
+  - pictures came from the network, as they need the unlock.
+
+  Playwright's default contexts cache in memory with a small per-file limit, and fetched it
+  again from the edge, which still answered `HIT`.
+- `retire` on the real store printed "Its films are gone from the edge cache". The cached film
+  answered **404 immediately**, and again at 3 s and 7 s (`x-vercel-cache: REVALIDATED`). The
+  fresh registry read meant it didn't wait out the 60-second cache.
+- `rehearsal-co/films` is retired; `list` shows both rehearsal decks retired.
+
+**Not measured:** time from a UK connection. Every request here came from near Washington.
+

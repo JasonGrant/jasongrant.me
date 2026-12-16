@@ -82,6 +82,11 @@ Checked against constitution v2.1.0. The feature needs a MINOR amendment, v2.2.0
 the constitution is now v2.2.0, and every "fails by design" and "needs rewording" row below is
 covered by it.
 
+**v2.3.0 (proposed 2026-12-16, awaiting approval).** Jason chose to load films ahead of the
+passphrase. The passphrase door gains "Films ahead of the door": a live deck's films and GIFs may
+be served without an unlock and kept at Vercel's edge, and retiring must clear them there.
+Slides, titles and pictures stay behind the unlock.
+
 | Rule | Status | Resolution |
 |------|--------|------------|
 | I. Accessibility, AA | Passes with work | The door has a labelled field, a hint and an alert. The bar is a named `nav`. Slides have `aria-roledescription` and labels. Hidden slides are out of the accessibility tree. Films are buttons with names. The fixture is scanned unlocked, in stage and stack modes (contracts/gates.md). |

@@ -49,6 +49,13 @@ npm run deck:publish -- publish \
    - an unsupported font family;
    - a CSS at-rule;
    - a missing media file.
+
+   Films are prepared for loading ahead (2026-12-16):
+   - an MP4 whose index comes after its picture data is rearranged with
+     `ffmpeg -c copy -movflags +faststart`, losslessly, and reported. Without ffmpeg it's listed
+     under "To fix in the artifact";
+   - a film or GIF over 10 MB is listed under "To fix in the artifact". It still plays, but
+     Vercel's edge doesn't keep it, so every reader fetches it from Washington.
 4. Upload media that isn't already in the store (content-addressed), then the version folder:
    the manifest, `deck.css` and the slides.
 5. Write the registry with the deck's new `version`, `status: "live"`, the passphrase entry and
@@ -75,6 +82,9 @@ npm run deck:publish -- restore --company <company> --role <role>
 ```
 
 - These flip `status` in the registry.
+- `retire` also deletes the deck's edge-cache tag (`vercel cache dangerously-delete --tag
+  deck-media-<company>-<role> --yes`, through the signed-in CLI), so its films stop being served
+  from the edge at once. If the CLI can't, it prints the command to run.
 - `retire` then checks, within 2 minutes, that the first slide shows the retired notice (with
   status 200, as built) and that the media answers 404.
 - `restore` then checks, within 2 minutes, that the door shows the passphrase field and that the
