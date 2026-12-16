@@ -217,3 +217,7 @@ store. `store.ts` derives it when `DECK_BLOB_BASE` is unset, and the build guard
 - **Door design change** at Jason's request: a secondary, outlined **Visit jasongrant.me** button
   beside **Open the deck**. On the neutral door it links to `/` without tags.
 - **Still to do before merge:** retire `rehearsal-co/lead` (T033) once Jason has tried it.
+- **After Jason removed `DECK_BLOB_BASE` from Production and Preview**, a redeployed preview
+  (`dpl_7BibWoyUoYoFv6XkhkjXTBFzAxfJ`, now the branch alias) still opens the fictional door. The
+  store address derived from `BLOB_STORE_ID` works on Vercel. No deck variable depends on a
+  hand-typed address any more.
