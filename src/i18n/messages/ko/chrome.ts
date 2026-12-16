@@ -7,7 +7,7 @@ export const chrome = {
   portraitAlt: "Jason Grant",
   openPalette: "명령 팔레트 열기",
   paletteTrigger: "⌘K — 명령 팔레트 열기",
-  nav: { label: "주요 메뉴", work: "작업" },
+  nav: { label: "주요 메뉴", work: "작업", deck: "발표 자료" },
   sectionNav: "섹션 내비게이션",
   /** Before the address in the footer. */
   writeToMe: "디자인과 코드가 만나는 지점에서 무언가를 만들고 계신다면 연락 주세요:",

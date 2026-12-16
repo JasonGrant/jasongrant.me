@@ -96,6 +96,10 @@ Validation rules:
 | `deck_tries` | `/deck/<company>` | HttpOnly, Secure, SameSite=Lax | `<count>.<windowStart>.<hmac>` | 10 minutes |
 | `deck_via` | `/deck/<company>` | Secure, SameSite=Lax | `cv`, `email`, `linkedin`, `other` or `direct` | session |
 | `jg_owner` | `/` | Secure, SameSite=Lax | `1` | 1 year |
+| `jg_deck` | `/` | SameSite=Lax, Secure on https; set and read in the browser | `<company>/<role>/<slide>` (URL-encoded) | 30 days from the last slide seen |
+
+`jg_deck` is the site header's way back to the deck (FR-044). It signs nothing and grants nothing;
+the header checks each part against the slug rules before it builds the link.
 
 The HMAC is HMAC-SHA256, keyed with `DECK_COOKIE_SECRET`. What it covers:
 - **Unlock cookie:** `company|role|exp|generation`.

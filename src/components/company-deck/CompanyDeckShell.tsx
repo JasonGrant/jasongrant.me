@@ -1,6 +1,7 @@
 "use client";
 
 import { useDeckKeyboard } from "@/components/deck/useDeckKeyboard";
+import { rememberDeck } from "@/lib/decks/returnLink";
 import { useRouter, useSelectedLayoutSegment } from "next/navigation";
 import { useEffect, useMemo, useRef } from "react";
 import styles from "./CompanyDeckShell.module.css";
@@ -80,6 +81,12 @@ export function CompanyDeckShell({
     if (prevHref) router.prefetch(prevHref);
     if (nextHref) router.prefetch(nextHref);
   }, [prevHref, nextHref, router]);
+
+  // The site header offers a way back to the slide last shown (src/lib/decks/returnLink.ts).
+  const currentId = current?.id ?? null;
+  useEffect(() => {
+    if (currentId) rememberDeck(company, role, currentId);
+  }, [company, role, currentId]);
 
   // The title names the slide and the company, never more.
   useEffect(() => {

@@ -354,12 +354,15 @@ the first role still works.
 - **FR-011**: Slides MUST show on the 16:9 stage of the 008 deck, at the largest size that fits
   the window, letterboxed, with no layout shift as the deck loads.
 - **FR-012**: A bar under the stage MUST carry:
-  - *Jason Grant · jasongrant.me*, linking to the home page;
+  - *Jason Grant · Home*, linking to the home page;
   - the current slide number and total;
   - previous and next buttons;
   - a full-screen toggle.
 
-  The bar MUST be operable by keyboard and named for screen readers.
+  The bar MUST be operable by keyboard and named for screen readers. A bar control clicked with a
+  mouse MUST NOT keep focus, so the arrow keys that follow don't draw a focus ring on it; one
+  pressed from the keyboard keeps focus. The bar and the door follow the site's rule of no all
+  caps (sentence case, normal tracking); the slides keep whatever their artifact sets.
 - **FR-013**: The keyboard controls MUST match the 008 deck: → / ↓ / Space / PageDown next,
   ← / ↑ / Shift+Space / PageUp previous, Home and End first and last.
 - **FR-014**: A slide's film MUST play, with sound, only after the visitor clicks or taps it, and
@@ -473,6 +476,14 @@ the first role still works.
   unchanged.
 - **FR-043**: Publishing MUST refuse a company short name equal to the 008 deck's secret, or to
   any reserved name the site uses under `/deck`.
+
+**Getting back to the deck**
+
+- **FR-044**: After a visitor has seen a slide of a company deck, the site header MUST offer a
+  *Deck* link (translated in every language) back to the last slide they saw, for 30 days. The
+  link MUST be added in the browser, so the site's pages stay static, and MUST NOT grant access:
+  once the unlock has expired it leads to the door. A retired notice MUST remove the link when it
+  points at what was retired.
 
 ### Key Entities
 

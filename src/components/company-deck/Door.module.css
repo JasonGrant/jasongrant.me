@@ -28,8 +28,6 @@
 .home {
   font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-size: 13px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--door-soft);
   text-decoration: none;
 }
@@ -51,8 +49,6 @@
   font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--door-mute);
   margin: 0;
 }

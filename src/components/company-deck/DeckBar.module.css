@@ -15,7 +15,6 @@
   border-top: 1px solid rgb(236 227 207 / 0.1);
   font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-size: 13px;
-  letter-spacing: 0.08em;
   color: #a39c8b;
   z-index: 1;
 }
@@ -24,7 +23,6 @@
   justify-self: start;
   color: #a39c8b;
   text-decoration: none;
-  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -80,8 +78,6 @@
 
 .full {
   font: inherit;
-  letter-spacing: inherit;
-  text-transform: uppercase;
   color: #a39c8b;
   background: none;
   border: 0;

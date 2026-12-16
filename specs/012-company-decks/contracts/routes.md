@@ -87,9 +87,16 @@ Form fields:
 
 - **Landmarks.** `main` holds the stage. The bar is a `nav` named "Deck controls".
 - **The bar**, left to right:
-  - a link, *Jason Grant · jasongrant.me*, to `/?utm_source=deck&utm_campaign=<company>`;
+  - a link, *Jason Grant · Home*, to `/?utm_source=deck&utm_campaign=<company>`;
   - previous, then `n / N` in an `aria-live="polite"` region, then next;
   - full screen.
+
+  A control clicked with a mouse (`event.detail > 0`) gives up focus; one pressed from the
+  keyboard keeps it. No all caps in the bar or on the door.
+- **The way back** (FR-044): each slide shown sets `jg_deck=<company>/<role>/<slide>` at `/` for
+  30 days. The site header's `NavLinks` reads it after hydration and adds *Deck* (`chrome.nav.deck`)
+  as its last link, a plain `<a data-deck-return>`. A retired notice clears it when it points
+  under the retired address. `scripts/check-header.mjs` runs every layout with the link showing.
 - **Each slide** is a `div` with `role="group"`, `aria-roledescription="slide"` and
   `aria-label="<n> of <N>: <title>"`, wrapping the published `<section>`. Only the current slide is
   unhidden in stage mode.

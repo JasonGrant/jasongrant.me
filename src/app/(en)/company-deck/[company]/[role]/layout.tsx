@@ -24,7 +24,7 @@ export default async function CompanyDeckLayout({
   const { company, role } = await params;
   const access = await requireDeck(company, role, await cookies());
 
-  if (access.access === "retired") return <Retired />;
+  if (access.access === "retired") return <Retired prefix={`/deck/${company}/${role}/`} />;
   if (access.access !== "ok") {
     const path = (await headers()).get("x-company-deck-path") ?? "";
     const q = /^\/deck\/[^/]+\/[^/]+\/[^/]+$/.test(path) ? `?next=${encodeURIComponent(path)}` : "";
@@ -33,7 +33,7 @@ export default async function CompanyDeckLayout({
 
   const { version } = access.deck;
   const manifest = await readManifest(company, role, version);
-  if (!manifest) return <Retired unavailable />;
+  if (!manifest) return <Retired unavailable prefix={`/deck/${company}/${role}/`} />;
 
   const [css, ...htmls] = await Promise.all([
     readDeckCss(company, role, version),

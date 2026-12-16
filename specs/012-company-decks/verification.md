@@ -221,3 +221,29 @@ store. `store.ts` derives it when `DECK_BLOB_BASE` is unset, and the build guard
   (`dpl_7BibWoyUoYoFv6XkhkjXTBFzAxfJ`, now the branch alias) still opens the fictional door. The
   store address derived from `BLOB_STORE_ID` works on Vercel. No deck variable depends on a
   hand-typed address any more.
+
+## Jason's feedback on the preview (2026-12-16)
+
+- **Full screen kept focus.** After clicking **Full screen** and pressing →, the slide changed but
+  the button drew a focus ring. Bar controls clicked with a mouse now give up focus; pressed from
+  the keyboard they keep it.
+  - Checked in the browser: after a click on Full screen and →, focus is on the body and the
+    slide changed. With the button focused from the keyboard and Enter pressed, focus stays on it.
+- **No all caps.** The site dropped all caps in 010 (`2f1ce02`). The bar, the door's labels and
+  the not-found slide now use sentence case and normal tracking. Slide content is untouched; the
+  fictional fixture's cover labels are still capitals because its artifact sets them.
+- **"Jason Grant · jasongrant.me" read as repetitive.** It is now *Jason Grant · Home*, in the bar,
+  on the door and on the retired notice.
+- **A way back to the deck** (FR-044). Each slide shown sets `jg_deck` at `/`. The header adds a
+  *Deck* link, translated in every language, to the last slide seen.
+  - Checked in the browser:
+    - no link before any deck is opened;
+    - *Deck* on `/` and *Présentation* on `/fr/experience`, both pointing at the last slide;
+    - the link opens that slide;
+    - the retired `example/ops-lead` notice clears a cookie pointing at it, and the link goes.
+  - Local production build: the site's pages are still static (○ and ●).
+  - `scripts/check-header.mjs` now runs with the link showing: 378 layouts, no overlap, nothing
+    clipped.
+  - axe: 0 violations on the 9 deck pages. CLS on the first slide is 0.
+  - `tsc`, Biome on the changed files, `check-translations`, `check-decks` and `check-deck-leaks`
+    pass.

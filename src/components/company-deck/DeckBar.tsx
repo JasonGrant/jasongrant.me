@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 import styles from "./DeckBar.module.css";
 
 // The bar under a company deck's stage (feature 012, FR-012; constitution IV, presentation stage
 // (f)): the way back to the site, the slide count with previous and next, and full screen.
 // Previous and next are links, so they work without JavaScript.
+// A control clicked with the mouse lets go of focus, so the arrow keys that follow don't draw a
+// focus ring on it. One pressed from the keyboard (detail 0) keeps focus where the visitor put it.
+function releaseAfterPointer(event: MouseEvent<HTMLElement>) {
+  if (event.detail > 0) event.currentTarget.blur();
+}
+
 export function DeckBar({
   company,
   position,
@@ -32,9 +38,10 @@ export function DeckBar({
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
 
-  const toggleFullscreen = () => {
+  const toggleFullscreen = (event: MouseEvent<HTMLButtonElement>) => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void document.documentElement.requestFullscreen().catch(() => {});
+    releaseAfterPointer(event);
   };
 
   const home = `/?utm_source=deck&utm_campaign=${encodeURIComponent(company)}`;
@@ -42,12 +49,18 @@ export function DeckBar({
   return (
     <nav className={styles.bar} aria-label="Deck controls">
       <a href={home} className={styles.home} data-deck-exit="">
-        Jason Grant · jasongrant.me
+        Jason Grant · Home
       </a>
 
       <div className={styles.steps}>
         {prevHref ? (
-          <Link href={prevHref} scroll={false} className={styles.step} aria-label="Previous slide">
+          <Link
+            href={prevHref}
+            scroll={false}
+            className={styles.step}
+            aria-label="Previous slide"
+            onClick={releaseAfterPointer}
+          >
             ←
           </Link>
         ) : (
@@ -62,7 +75,13 @@ export function DeckBar({
           </span>
         </span>
         {nextHref ? (
-          <Link href={nextHref} scroll={false} className={styles.step} aria-label="Next slide">
+          <Link
+            href={nextHref}
+            scroll={false}
+            className={styles.step}
+            aria-label="Next slide"
+            onClick={releaseAfterPointer}
+          >
             →
           </Link>
         ) : (

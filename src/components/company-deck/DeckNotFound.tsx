@@ -16,8 +16,6 @@ export function DeckNotFound() {
         style={{
           fontFamily: "var(--font-dm-mono), monospace",
           fontSize: 24,
-          letterSpacing: 3,
-          textTransform: "uppercase",
           color: "#908a7b",
         }}
       >

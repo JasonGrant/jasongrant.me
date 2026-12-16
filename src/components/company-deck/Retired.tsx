@@ -1,14 +1,21 @@
 import Link from "next/link";
 import styles from "./Door.module.css";
+import { ForgetDeck } from "./ForgetDeck";
 
 // Shown wherever a retired deck or door is asked for (feature 012, FR-040). It names nothing of
 // the deck and serves none of its content.
-export function Retired({ unavailable = false }: { unavailable?: boolean }) {
+// `prefix` is the retired address (`/deck/<company>/`, or with the role), so the site header's
+// Deck link stops pointing at it.
+export function Retired({
+  unavailable = false,
+  prefix,
+}: { unavailable?: boolean; prefix: string }) {
   return (
     <div className={styles.door}>
+      <ForgetDeck prefix={prefix} />
       <header className={styles.top}>
         <Link href="/" className={styles.home}>
-          Jason Grant · jasongrant.me
+          Jason Grant · Home
         </Link>
       </header>
       <div className={styles.body}>

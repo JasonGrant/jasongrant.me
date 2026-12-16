@@ -221,7 +221,7 @@ clicked.
   to the first slide. Otherwise: **303** to `/deck/<company>?next=<path>`.
 - [X] T022 [P] [US1] Create `src/components/company-deck/DeckBar.tsx` and `DeckBar.module.css`,
   a `nav` with `aria-label="Deck controls"` holding:
-  - a *Jason Grant · jasongrant.me* link to `/` (US4 adds the tags, T040);
+  - a *Jason Grant · Home* link to `/` (US4 adds the tags, T040);
   - previous;
   - `n / N` in an `aria-live="polite"` region;
   - next;

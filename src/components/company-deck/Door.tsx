@@ -43,7 +43,7 @@ export function Door({
     <div className={styles.door}>
       <header className={styles.top}>
         <Link href="/" className={styles.home}>
-          Jason Grant · jasongrant.me
+          Jason Grant · Home
         </Link>
       </header>
 
