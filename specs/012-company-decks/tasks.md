@@ -271,7 +271,7 @@ clicked.
   - if it fails to play, put the image back with *The film couldn't play.*
 
   Wire it into `DeckShell`.
-- [ ] T028 [US1] *(Done except the Safari film pass; see verification.md.)* Manual check, recorded in `verification.md`:
+- [X] T028 [US1] *(Done; Jason's Safari film pass 2026-12-16, see verification.md.)* Manual check, recorded in `verification.md`:
   - the independent test above, at 1440×900, 1280×720 and 1920×1200;
   - with JavaScript disabled, the door unlocks and the first slide renders;
   - a slide or media address with no cookie redirects or answers 404;
@@ -550,7 +550,7 @@ instead of from Washington. Jason chose to load them at the door too, outside th
     placeholder secret (T009).
 - [X] T056 *(Done 2026-12-16: every deck page 98–100.)* Local Lighthouse on a production build with the fixture env vars, at a CPU slowdown of
   4.6 (memory note). Fix anything under its band. Record the scores in `verification.md`.
-- [ ] T057 *(Scripted parts done 2026-12-16: keyboard, JavaScript off, and screenshots for the visual check. Jason's: VoiceOver, Safari films, a real phone, and the visual comparison against the source.)* Manual passes in quickstart §6, recorded in `verification.md`:
+- [ ] T057 *(Scripted parts done 2026-12-16: keyboard, JavaScript off, and screenshots for the visual check. Jason's Safari and phone passes done 2026-12-16. Still Jason's: VoiceOver and the visual comparison against the source.)* Manual passes in quickstart §6, recorded in `verification.md`:
   - keyboard;
   - VoiceOver;
   - a visual comparison of every fixture slide against its source at 1920×1080, plus the door

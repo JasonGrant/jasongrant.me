@@ -589,3 +589,11 @@ preset; mobile at CPU slowdown 4.6 (memory note). Three runs each:
   none of Jason's application companies, nor the first deck's passphrase. The list was kept
   outside the repo.
 
+## Jason's Safari and phone passes (2026-12-16, T028 and T057)
+
+On the branch preview (`e1e46d5`, through a share link), with the fictional `rehearsal-co/films`
+deck live in the real store: Jason reported that **Safari and mobile work great**. Safari covers
+the 9.9 MB test film playing and seeking. The phone covers the stack, pinch zoom and a tapped
+film. Still to do: VoiceOver, and the visual side-by-side with the source. Then retire
+`rehearsal-co/films` (T057a).
+
