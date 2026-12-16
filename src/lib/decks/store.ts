@@ -65,10 +65,26 @@ async function readText(key: string): Promise<string | null> {
       headers: authHeader(),
       next: { revalidate: REVALIDATE_SECONDS },
     });
-    return res.ok ? await res.text() : null;
-  } catch {
+    if (res.ok) return await res.text();
+    if (res.status !== 404) storeWarning(key, `HTTP ${res.status}`);
+    return null;
+  } catch (err) {
+    storeWarning(key, err instanceof Error ? err.message : "fetch failed");
     return null;
   }
+}
+
+// Visitors see the neutral door when the store can't be read; the server log says why. It names
+// the key, the failure and where the address came from, never the address, token or contents.
+function storeWarning(key: string, problem: string): void {
+  const source = process.env.DECK_BLOB_BASE ? "DECK_BLOB_BASE" : "derived from BLOB_STORE_ID";
+  const host = blobBase();
+  const shape = /^https:\/\/[a-z0-9]+\.private\.blob\.vercel-storage\.com$/.test(host)
+    ? "well formed"
+    : "MALFORMED";
+  console.warn(
+    `company decks: couldn't read ${key} from the store (${problem}); address ${source}, ${shape}; token ${process.env.BLOB_READ_WRITE_TOKEN ? "present" : "missing"}`,
+  );
 }
 
 async function readJson(key: string): Promise<unknown> {
