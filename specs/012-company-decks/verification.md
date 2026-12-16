@@ -531,3 +531,61 @@ environment, fictional) and generated test films:**
 
 **Not measured:** time from a UK connection. Every request here came from near Washington.
 
+## Polish gates (2026-12-16, T054–T058)
+
+**T054, axe.** `scripts/axe-check.mjs` now scans the company decks in English, at desktop and
+375×812. It unlocks through the form with the fixture passphrase. Run on its own against the
+fixture build: **16 scans, 0 violations**. They cover:
+- the door, and the door after a wrong passphrase;
+- the first slide (the stack on a phone);
+- the film playing, and the last slide (desktop);
+- the door listing the deck held;
+- the retired `ops-lead`, the retired `example-closed` and the neutral `/deck/nobody`.
+
+**T055 and T056, Lighthouse**, local, with the Lighthouse CI the gates use. Desktop ran with its
+preset; mobile at CPU slowdown 4.6 (memory note). Three runs each:
+
+| Page | Preset | Perf | A11y | BP | CLS |
+|---|---|---|---|---|---|
+| `/deck/example` | desktop | 100 | 100 | 100 | 0 |
+| `/deck/example/design-lead/cover` | desktop | 100 | 100 | 100 | 0 |
+| `/deck/example/design-lead/picture` | desktop | 100 | 100 | 100 | 0 |
+| `/deck/example` | mobile | 98 | 100 | 100 | 0 |
+
+- **First plan changed.** `gate-urls.mjs` first unlocked the slides with a `Cookie` in
+  Lighthouse's `extraHeaders`, as the contract said. Chrome sends such a header with the page
+  but not with what the page loads. The pictures and the background loading answered 404, and
+  Best Practices fell to 96 on console errors: the gate was measuring a broken slide.
+- **The fix.** With `DECK_STORE=fixture` only, the unlock route also answers GET. The gate opens
+  each slide through `/deck/example/unlock?passphrase=blue+harbour&next=…`, which sets a real
+  cookie. Production refuses fixture mode at build time, and anywhere else the GET answers 404.
+- **CI bug found and fixed.** The workflow gave the fixture settings only to its build steps.
+  The server reads `DECK_STORE` and the cookie secret when it runs, so in CI the Lighthouse and
+  axe servers would have shown only neutral doors. All three server steps now get them.
+
+**T057, the parts a script can do**, all on the fixture build:
+- **Keyboard:**
+  - the door's Tab order is *Jason Grant · Home*, then the field, *Open the deck*, then *Visit
+    jasongrant.me*;
+  - Enter in the field unlocks;
+  - →, Space and PageDown move on, and Home and End jump;
+  - on the film slide, Tab reaches the film first, then the bar;
+  - Enter plays the film and moves focus to it, with a 6 px ring.
+- **JavaScript off:**
+  - the form still unlocks;
+  - one slide shows at a time;
+  - the bar's *Next slide* link moves on, and the picture slide shows its picture.
+- **Visual:** screenshots of the door and every fixture slide at 1920×1080, and the stack at
+  375×812, were given to Jason for the side-by-side with the source.
+- **Still Jason's:** VoiceOver, Safari films, a real phone (stack, pinch zoom, a tapped film),
+  and that side-by-side.
+
+**T058.**
+- `tsc` passes.
+- Biome passes on all 57 code files the branch changes. Biome on the whole repo still fails only
+  on files outside this feature, as before.
+- `check-decks` and `check-deck-leaks` pass.
+- A sweep of the branch's diff (10,156 lines), every commit message and the PR description found
+  none of Jason's application companies, nor the first deck's passphrase. The list was kept
+  outside the repo.
+

@@ -170,6 +170,44 @@ if (locales.includes("en")) {
   await context.close();
 }
 
+// Company decks (feature 012, contracts/gates.md gate 3), on the fictional fixture the gate build
+// serves (DECK_STORE=fixture). One color mode: deck pages don't take the site's themes. The deck is
+// unlocked through the door's form with the fixture's passphrase, as a visitor would.
+if (locales.includes("en")) {
+  const decks = [
+    ["desktop", { viewport: { width: 1440, height: 900 } }],
+    ["375x812", { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true }],
+  ];
+  for (const [size, options] of decks) {
+    const context = await browser.newContext(options);
+    const page = await context.newPage();
+    const at = (path) => `${ASK}${path} [${size}]`;
+    await page.goto(`${ASK}/deck/example?via=cv`, { waitUntil: "networkidle" });
+    await scan(page, at("/deck/example (door)"));
+    await page.fill("#deck-pass", "wrong words");
+    await Promise.all([page.waitForURL(/e=wrong/), page.click("button[type=submit]")]);
+    await scan(page, at("/deck/example (door, wrong passphrase)"));
+    await page.fill("#deck-pass", "blue harbour");
+    await Promise.all([page.waitForURL(/design-lead\/cover/), page.click("button[type=submit]")]);
+    await scan(page, at("/deck/example/design-lead/cover (first slide; on a phone, the stack)"));
+    if (size === "desktop") {
+      await page.goto(`${ASK}/deck/example/design-lead/film`, { waitUntil: "networkidle" });
+      await page.click("button.deck-film");
+      await page.waitForTimeout(500);
+      await scan(page, at("/deck/example/design-lead/film (film playing)"));
+      await page.goto(`${ASK}/deck/example/design-lead/links`, { waitUntil: "networkidle" });
+      await scan(page, at("/deck/example/design-lead/links (last slide)"));
+    }
+    await page.goto(`${ASK}/deck/example`, { waitUntil: "networkidle" });
+    await scan(page, at("/deck/example (door, listing the deck held)"));
+    for (const path of ["/deck/example/ops-lead/cover", "/deck/example-closed", "/deck/nobody"]) {
+      await page.goto(`${ASK}${path}`, { waitUntil: "networkidle" });
+      await scan(page, at(`${path} (retired or neutral)`));
+    }
+    await context.close();
+  }
+}
+
 await browser.close();
 
 console.log(`\n${scans} scans.`);

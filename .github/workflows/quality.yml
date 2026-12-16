@@ -52,6 +52,13 @@ jobs:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
 
       - name: Run Lighthouse CI (${{ matrix.preset }}, ${{ matrix.locale }})
+        env:
+          # The server reads these when it runs, not only when it builds (company decks, 012):
+          # without them every door is the neutral one and the deck gates measure nothing.
+          DECK_SLUG: ci
+          DECK_STORE: fixture
+          DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+          DECK_OWNER_SECRET: ci-owner
         run: |
           node scripts/gate-urls.mjs --preset ${{ matrix.preset }} --locale ${{ matrix.locale }} > lighthouserc.generated.json
           npx --yes @lhci/cli@0.14.x autorun --config=./lighthouserc.generated.json
@@ -95,6 +102,13 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Start Next.js
+        env:
+          # The server reads these when it runs, not only when it builds (company decks, 012):
+          # without them every door is the neutral one and the deck gates measure nothing.
+          DECK_SLUG: ci
+          DECK_STORE: fixture
+          DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+          DECK_OWNER_SECRET: ci-owner
         run: |
           npm run start > server.log 2>&1 &
           for i in $(seq 1 30); do
@@ -150,6 +164,13 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Start Next.js
+        env:
+          # The server reads these when it runs, not only when it builds (company decks, 012):
+          # without them every door is the neutral one and the deck gates measure nothing.
+          DECK_SLUG: ci
+          DECK_STORE: fixture
+          DECK_COOKIE_SECRET: ci-placeholder-not-a-secret-000000
+          DECK_OWNER_SECRET: ci-owner
         run: |
           npm run start > server.log 2>&1 &
           for i in $(seq 1 30); do

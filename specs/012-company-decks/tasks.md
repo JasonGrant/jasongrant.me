@@ -534,7 +534,7 @@ instead of from Washington. Jason chose to load them at the door too, outside th
 
 ## Phase 10: Polish & Cross-Cutting Concerns (gates and launch)
 
-- [ ] T054 [P] Extend `scripts/axe-check.mjs` with the company-deck pages in `contracts/gates.md`
+- [X] T054 [P] *(Done 2026-12-16: 16 deck scans, desktop and 375×812, plus the film playing and the door listing a held deck.)* Extend `scripts/axe-check.mjs` with the company-deck pages in `contracts/gates.md`
   gate 3:
   - the door, and the door after a wrong passphrase;
   - the door at 375×812;
@@ -543,14 +543,14 @@ instead of from Washington. Jason chose to load them at the door too, outside th
   - the stack at 375×812;
   - the retired `ops-lead`;
   - the retired `example-closed`.
-- [ ] T055 [P] Extend `scripts/gate-urls.mjs`:
+- [X] T055 [P] *(Done 2026-12-16. The slides open through a fixture-only unlock link instead of a Cookie header; see verification.md.)* Extend `scripts/gate-urls.mjs`:
   - add the door to both presets (95+, SEO off);
   - add two `design-lead` slides to desktop only (008 band);
   - give the slide URLs a `Cookie` header in `extraHeaders`, signed with `signUnlock` from the CI
     placeholder secret (T009).
-- [ ] T056 Local Lighthouse on a production build with the fixture env vars, at a CPU slowdown of
+- [X] T056 *(Done 2026-12-16: every deck page 98–100.)* Local Lighthouse on a production build with the fixture env vars, at a CPU slowdown of
   4.6 (memory note). Fix anything under its band. Record the scores in `verification.md`.
-- [ ] T057 Manual passes in quickstart §6, recorded in `verification.md`:
+- [ ] T057 *(Scripted parts done 2026-12-16: keyboard, JavaScript off, and screenshots for the visual check. Jason's: VoiceOver, Safari films, a real phone, and the visual comparison against the source.)* Manual passes in quickstart §6, recorded in `verification.md`:
   - keyboard;
   - VoiceOver;
   - a visual comparison of every fixture slide against its source at 1920×1080, plus the door
@@ -558,7 +558,7 @@ instead of from Washington. Jason chose to load them at the door too, outside th
   - Safari films;
   - on a real phone: the stack, pinch zoom and a tapped film (Playwright can't pinch; US6);
   - JavaScript off.
-- [ ] T058 Run Biome and TypeScript. Run `scripts/check-decks.mjs` and
+- [X] T058 *(Done 2026-12-16.)* Run Biome and TypeScript. Run `scripts/check-decks.mjs` and
   `scripts/check-deck-leaks.mjs`. Search the whole diff for any real company, role, tagline or
   passphrase, and confirm there are none.
 - [ ] T059 Open the PR for `012-company-decks`. In it:

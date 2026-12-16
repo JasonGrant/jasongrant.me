@@ -28,16 +28,32 @@ function back(req: NextRequest, path: string): NextResponse {
   return NextResponse.redirect(new URL(path, req.nextUrl.origin), 303);
 }
 
+type Fields = { get(name: string): FormDataEntryValue | null };
+
 export async function POST(req: NextRequest, { params }: { params: Promise<{ company: string }> }) {
   if (req.headers.get("x-company-deck") !== "1") return new NextResponse(null, { status: 404 });
   const { company } = await params;
-
   let form: FormData;
   try {
     form = await req.formData();
   } catch {
     return back(req, `/deck/${encodeURIComponent(company)}`);
   }
+  return unlock(req, company, form);
+}
+
+// The gates (contracts/gates.md) open slides with Lighthouse, which can follow a link but can't
+// post a form, and whose own Cookie header reaches the page but not its pictures. So with the
+// fictional fixture only, a link here unlocks the same way the form does. DECK_STORE=fixture is
+// refused in production at build time (next.config.mjs); anywhere else this answers 404.
+export async function GET(req: NextRequest, { params }: { params: Promise<{ company: string }> }) {
+  if (req.headers.get("x-company-deck") !== "1" || process.env.DECK_STORE !== "fixture") {
+    return new NextResponse(null, { status: 404 });
+  }
+  return unlock(req, (await params).company, req.nextUrl.searchParams);
+}
+
+async function unlock(req: NextRequest, company: string, form: Fields): Promise<NextResponse> {
   const passphrase = String(form.get("passphrase") ?? "").slice(0, 200);
   const via = parseVia(String(form.get("via") ?? "") || null);
   const nextRaw = String(form.get("next") ?? "") || null;
