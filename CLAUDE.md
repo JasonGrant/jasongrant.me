@@ -4,7 +4,7 @@ shell commands, and other important information, read the current plan:
 
 - Active feature plan: `specs/012-company-decks/plan.md`
 - Spec: `specs/012-company-decks/spec.md`
-- Constitution (gates): `.specify/memory/constitution.md` (v2.3.0, awaiting Jason's approval; v2.2.0 approved)
+- Constitution (gates): `.specify/memory/constitution.md` (v2.3.0)
 - Research: `specs/012-company-decks/research.md`
 - Data model: `specs/012-company-decks/data-model.md`
 - Contracts: `specs/012-company-decks/contracts/`

@@ -527,7 +527,7 @@ instead of from Washington. Jason chose to load them at the door too, outside th
 - [X] T069 `retire` deletes the deck's edge-cache tag; its check prefers a film.
 - [X] T070 Publishing rearranges slow-starting MP4s and flags films over 10 MB.
 - [X] T071 Verified locally and on the preview; see verification.md.
-- [ ] T072 Jason approves constitution v2.3.0 (Principle V, Company decks, "Films ahead of the
+- [X] T072 *(Approved 2026-12-16.)* Jason approves constitution v2.3.0 (Principle V, Company decks, "Films ahead of the
   door") before the merge.
 
 ---

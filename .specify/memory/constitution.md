@@ -8,7 +8,7 @@ Rationale: MINOR. Company decks may load their films and GIFs ahead of the passp
   cached at Vercel's edge and in the browser; retiring a deck must clear them from the edge.
   Slides, titles and pictures stay behind the unlock. This widens a permission: everything that
   complied under 2.2.0 still does, so MINOR rather than MAJOR, although it loosens a gate, which
-  is why it is called out here. Proposed 2026-12-16; awaiting Jason's approval before merge.
+  is why it is called out here. Approved by Jason, 2026-12-16.
 
 Modified principles:
   - V. Content Discipline: the Company decks exception's passphrase door gains "Films ahead of
@@ -18,7 +18,7 @@ Templates requiring updates:
   - specs/012-company-decks/spec.md (FR-021), contracts/routes.md and contracts/publish.md.
   - CLAUDE.md cites the constitution version.
 
-Deferred / TODO: Jason's approval.
+Deferred / TODO: None.
 ==================
 PRIOR REPORT (v2.2.0)
 ==================
