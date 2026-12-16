@@ -558,7 +558,7 @@ instead of from Washington. Jason chose to load them at the door too, outside th
   - Safari films;
   - on a real phone: the stack, pinch zoom and a tapped film (Playwright can't pinch; US6);
   - JavaScript off.
-- [ ] T057a For Jason's Safari and phone passes, the fictional `rehearsal-co/films` is live again in
+- [X] T057a *(Retired 2026-12-16 after the passes; see verification.md.)* For Jason's Safari and phone passes, the fictional `rehearsal-co/films` is live again in
   the real store (2026-12-16), opened on a preview through a share link. Retire it before the
   merge: `npm run deck:publish -- retire --company rehearsal-co --role films`.
 - [X] T058 *(Done 2026-12-16.)* Run Biome and TypeScript. Run `scripts/check-decks.mjs` and

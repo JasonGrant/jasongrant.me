@@ -597,3 +597,8 @@ the 9.9 MB test film playing and seeking. The phone covers the stack, pinch zoom
 film. Still to do: VoiceOver, and the visual side-by-side with the source. Then retire
 `rehearsal-co/films` (T057a).
 
+**Test deck retired (T057a).** `retire` cleared the deck's edge tag. On the preview, the film
+answered 404 at once. The door showed the retired notice within 10 s, and a slide opened with
+the earlier unlock showed it too. `list` shows both `rehearsal-co` decks retired, so nothing
+fictional answers at `/deck/rehearsal-co` once this merges.
+
