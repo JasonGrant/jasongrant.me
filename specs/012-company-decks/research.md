@@ -196,10 +196,15 @@ artifact tools) into a bundle. The conversion steps:
 
    A family the site doesn't host makes the publish fail (FR-017, spec Assumptions). `faces`
    entries that link to Google Fonts are ignored.
-4. **Rewrite films**. An `<img data-video=… data-video-start="click">` becomes
-   `<button type="button" class="deck-film" data-film="<media-url>" data-film-name="<slide-id>"
-   aria-label="Play film: <alt>">` wrapping the image. A small client script (R10) replaces it
-   with a `<video controls autoplay>` on click.
+4. **Rewrite films**. An `<img data-video=…>` becomes
+   `<button type="button" class="deck-film" data-film="<media-url>" data-film-name="<name>"
+   data-film-captions="<caption-url>" aria-label="Play film: <alt>">` wrapping the still. The
+   name is the slide id, or `<slide id>-2` and so on for a slide's later films.
+   `data-film-captions` is there only when the film has a caption file (R15). The button is the
+   film's resting state: what shows without scripting, under reduced motion, and when a browser
+   won't start the film. The client script (R10) swaps in the player. *(Amended 2026-12-16: the
+   artifact's `data-video-start` is now ignored, since every film starts muted on its own; it
+   used to be forced to "click".)*
 5. **Scope the CSS**. `deck.css` is rewritten so that:
    - `:root` and `body` rules apply to `.company-deck`;
    - `section` rules apply to `.company-deck .slide`.
@@ -244,15 +249,67 @@ SC-003's side-by-side check confirms the match against the artifact's Present vi
 - Moving between slides fetches nothing, beyond images that load lazily.
 - 008's stage component, scale script and `useDeckKeyboard` are reused as they are.
 
-## R10. Films
+## R10. Films *(rewritten 2026-12-16 for sound and captions, FR-014–FR-014l)*
 
-**Decision**:
-- A delegated click handler on `.deck-film` swaps in a `<video>` with the media URL, the image as
-  poster, `controls`, `playsinline` and sound on, and starts it.
-- Leaving the slide, or switching to stack mode, pauses it (FR-014).
-- If the video fails to load, the image comes back with a line of text saying the film couldn't
-  play.
-- The film event fires on the first `play`.
+**Decision**: `films.ts` exports `createFilms(root, listeners)`, a small controller the shell
+mounts once, so it lives as long as the deck stays open.
+
+- **The deck's state.** Two booleans in the controller, never stored: `sound` (off) and
+  `captions` (the visitor's captions choice while sound is on; off). A reload starts again from
+  off (FR-014a).
+- **Which films should play.** The shell tells the controller which slides are showing:
+  - on the stage, the current slide;
+  - in the stack, the slides at least half in view, from the observer it already runs for
+    `deck_slide`, of which only the topmost film plays (FR-014k).
+
+  Every other film is paused.
+- **The player.** When a film should play, its `.deck-film` button is swapped for a
+  `.deck-film-player` holding:
+  - a `<video>` with the film, the still as poster, `muted`, `playsinline`, `preload="auto"`,
+    no native controls, and a `<track kind="captions" srclang="en" label="English">` when the
+    button has `data-film-captions`;
+  - a black bar under the film (`.deck-film-bar`), the film's width: a pause button, the
+    caption line, a *Captions* button (only while sound is on and the film has captions;
+    `aria-pressed`) and the one sound button, which reads *Sound on* or *Sound off*.
+
+  *(Changed 2026-12-16 after Jason saw the first build: it had a* Sound on *button over the
+  deck's first film plus a sound button in every film's corner, and captions drawn by the
+  browser over the picture. He asked for one sound button, and for captions in a bar under the
+  film.)* When the slide has no room under the film, the player gets `.deck-film-over` and the
+  bar covers the film's bottom edge; `place()` measures that on each showing and on resize,
+  because the bar's height is partly in screen pixels.
+
+  The swap happens on the first showing, and the player stays in the slide afterwards, so
+  coming back resumes it. Native controls were rejected: their mute and captions buttons would
+  each control only their own film, against SC1, and their look differs by browser.
+- **Captions.** The track's `mode` is always `hidden`: the browser loads it and fires
+  `cuechange`, but draws nothing over the picture. The bar shows the current cue's text (voice
+  tags and other markup removed) while muted, and while sound is on only if the captions choice
+  is on. The caption line keeps two lines' height whatever it holds, so a cue changing moves
+  nothing (CLS 0; the browser's own captions shifted the layout as each cue snapped into place).
+  The cost: the visitor's system caption style doesn't apply. A track that fails to load hides
+  the captions button (FR-014c, FR-014f).
+- **Sound on.** The sound button sets `sound`, then sets `muted = false` on every mounted video.
+  That runs inside the click, which is the activation every browser asks for. A film that
+  mounts later starts with `muted` set from `sound`. If its `play()` is refused with sound
+  (`NotAllowedError`), it's muted and played again, and `sound` goes back to off (FR-014i).
+- **When a film waits.** Under `prefers-reduced-motion: reduce`, Save-Data or a 2G connection
+  (`frugal()` from `mediaPreload.ts`), and when a muted `play()` is refused, the button stays; a
+  click on it mounts the player and plays it, inside that click (FR-014h, FR-014i).
+- **Pause.** The pause button, or a click on the picture, toggles it, and marks a film the
+  visitor paused so that showing its slide again doesn't restart it (FR-014d).
+- **Focus.** Mouse clicks on the film's buttons blur them, as the bar's do; keyboard presses keep
+  focus. The deck's Space shortcut already yields to a focused button (`useDeckKeyboard`).
+- **Sizes.** On the stage the bar is 80 slide pixels high, its buttons 56 (42 on screen on a
+  1440-wide laptop), and they never shrink under 28 on screen (`max()` with `--cdeck-scale`).
+  In the phone stack the buttons are 32 on screen, from `--cstack-scale`, and show icons only;
+  captions stay at the slide's scale (FR-014k). Publishing reports a film without 80 slide
+  pixels under it (`barCoversFilm`).
+- **Failure.** If the video fails to load, the button and its still come back with the line
+  "The film couldn't play." (unchanged).
+- **Events.** `deck_film` on a film's first `play` in the visit, as before; with autoplay it now
+  says the film started, muted or not. `deck_sound` the first time sound goes on in the visit,
+  named by the film it was turned on from.
 
 ## R11. Phones
 
@@ -343,3 +400,46 @@ Retiring and restoring are flags of the same script: `--retire` and `--restore`.
 
 **Rationale**: artifacts can only be read through Claude's tools, and everything after that is
 plain Node. Splitting at that line keeps the script runnable on its own.
+
+## R15. Caption files in publishing *(added 2026-12-16, FR-014f–FR-014j)*
+
+**Decision**:
+- **Where they come from.** The deck's source folder gains `captions/<film name>.vtt`, one per
+  narrated film, named like the film (`<slide id>`, or `<slide id>-2` for a slide's second).
+  They're made with the narration, outside this repository, from ElevenLabs' per-character
+  timestamps, and saved beside the slides when the artifact is read (quickstart §3). The
+  artifact itself doesn't carry them: Claude Slides has no caption tracks, which is why the decks
+  moved to the site.
+- **How they travel.** Like any other media file:
+  - content-addressed, `decks/<company>/<role>/media/<sha256-12>.vtt`, uploaded once and shared
+    across versions;
+  - listed in the manifest's `media` (and so in `media.json`) with `contentType:
+    "text/vtt; charset=utf-8"`;
+  - linked from the film's button by `data-film-captions`;
+  - recorded per slide in the manifest as `captions: { <film name>: <file> }`, so the history
+    copy says which file captions which film.
+
+  Being in `media`, they're fetched by the publish check (FR-031), like every other file.
+- **Who can fetch them.** Only an unlocked visitor, like pictures (FR-014l): the media route's
+  open list stays `.mp4` and `.gif`. The browser fetches a `<track>` from the same origin with
+  credentials, and the unlock cookie's path `/deck/<company>` covers the media path.
+- **What publishing checks** (FR-014j). A file that doesn't start with `WEBVTT` stops the
+  publish. `NOTE` and `STYLE` blocks are removed and reported: notes are private, as speaker
+  notes are, and styles could load things. Reported under "To fix", published as they are:
+  - a cue with more than two lines, or a line over 42 characters (SC7);
+  - a number spelled out where captions want digits ("twenty", "hundred", "thousand",
+    "million", "billion", "percent") (SC6);
+  - text typed in capitals (the same rule as slides, FR-027a);
+  - a caption file no film uses;
+  - a film with no caption file (a film without a voice needs none).
+- **What it can't check.** That the cue times come from ElevenLabs' timestamps (SC7) and that
+  the words match the voice (SC8) are properties of how the file was made. The quickstart has
+  the procedure, and the manual pass listens to one film against its captions.
+
+**Alternatives considered**:
+- Burning captions into the picture: against SC5, and they couldn't be turned off.
+- A `data-video-captions` attribute naming an artifact blob: it would need the caption file
+  uploaded to the artifact, which has no use for it, and an attribute Claude Slides doesn't
+  define and might drop.
+- Opening caption files like films, without an unlock: they're the script of the story in
+  plain text; the films are open only because of their weight.

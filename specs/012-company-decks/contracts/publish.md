@@ -40,6 +40,7 @@ npm run deck:publish -- publish \
 1. Validate:
    - the slugs, against data-model §2, the reserved names included;
    - that `--source` holds `deck.json`, `deck.css` and every slide in `order`;
+   - that every file in `source/captions/` is named after a film (added 2026-12-16);
    - that every `/_blob/<id>` a slide references has a matching file in `source/media/`, with
      its sha256 checked.
 2. Check the passphrase against every deck of the company, retired decks included. On a clash,
@@ -48,7 +49,15 @@ npm run deck:publish -- publish \
    - an `<x-embed>`;
    - an unsupported font family;
    - a CSS at-rule;
-   - a missing media file.
+   - a missing media file;
+   - a caption file that isn't WebVTT.
+
+   Caption files (research R15, added 2026-12-16): `captions/<film name>.vtt` is copied into
+   the media as `<sha256-12>.vtt`, its `NOTE` and `STYLE` blocks removed and reported, and the
+   film's button gains `data-film-captions`. Under "To fix in the artifact", published as they
+   are: cues over two lines or 42 characters a line, numbers spelled out, typed capitals, a
+   caption file no film uses, a film without one, and a film with less than 80 slide pixels
+   under it, whose bar will cover its bottom edge.
 
    Films are prepared for loading ahead (2026-12-16):
    - an MP4 whose index comes after its picture data is rearranged with
@@ -68,6 +77,7 @@ npm run deck:publish -- publish \
 7. Print the report:
    - what the sanitizer removed, by slide, including where all caps were taken out (FR-027a);
    - text typed in capitals, under "To fix in the artifact" (published as it is);
+   - caption problems and films without captions, under the same heading;
    - the media count and bytes;
    - the door's address;
    - the check's result.

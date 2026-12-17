@@ -18,7 +18,8 @@ decks/
     │   ├── manifest.json                      # §3
     │   ├── deck.css                           # scoped CSS (research R8.5)
     │   └── slides/<slide-id>.html             # sanitized, rewritten <section>
-    └── media/<sha256-12>.<ext>                # content-addressed, shared by versions
+    └── media/<sha256-12>.<ext>                # content-addressed, shared by versions:
+                                               # pictures, films, GIFs and caption files (.vtt)
 ```
 
 `<version>` is a UTC timestamp, `YYYYMMDDTHHMMSSZ`. The fixture uses `fixture` as its version.
@@ -76,8 +77,10 @@ type Manifest = {
     id: string;                      // ^[A-Za-z0-9_-]{1,64}$, used in the address
     title: string;                   // first h1–h3 text, else the id
     films: string[];                 // film names on this slide, for events
+    captions?: Record<string, string>; // film name → its caption file in `media` (added 2026-12-16)
   }>;
   media: Array<{ file: string; sha256: string; contentType: string; bytes: number }>;
+                                     // images, films and caption files (`<sha256-12>.vtt`, text/vtt)
   source: { artifact: string; artifactVersion: string; readAt: string };
   report: {
     removed: Array<{ slide: string; what: string }>;   // FR-027, including all caps taken out
@@ -89,6 +92,8 @@ type Manifest = {
 Validation rules:
 - There's at least one slide, and the ids are unique.
 - Every media reference in a slide appears in `media`.
+- Every `captions` value names a `.vtt` file in `media`, and every key is one of the slide's
+  `films`. `captions` is optional, so manifests published before 2026-12-16 stay valid.
 - The last slide in `slides` is the one whose view counts as complete.
 
 ## 4. Cookies (visitors' browsers)

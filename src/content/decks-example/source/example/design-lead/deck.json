@@ -5,6 +5,7 @@
   "order": [
     "cover",
     "picture",
+    "story",
     "film",
     "links"
   ],

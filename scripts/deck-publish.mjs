@@ -296,7 +296,8 @@ async function publish(store, opts) {
   for (const m of bundle.media) {
     const key = `${prefix}/media/${m.file}`;
     if (!(await store.exists(key))) {
-      await store.write(key, readFileSync(m.srcPath), m.contentType);
+      // Caption files are cleaned while converting, so they carry their bytes; the rest are read.
+      await store.write(key, m.body ?? readFileSync(m.srcPath), m.contentType);
       uploaded++;
     }
   }
@@ -305,7 +306,12 @@ async function publish(store, opts) {
     company,
     role,
     version,
-    slides: bundle.slides.map(({ id, title: t, films }) => ({ id, title: t, films })),
+    slides: bundle.slides.map(({ id, title: t, films, captions }) => ({
+      id,
+      title: t,
+      films,
+      ...(captions ? { captions } : {}),
+    })),
     media: bundle.media.map(({ file, sha256, contentType, bytes }) => ({
       file,
       sha256,

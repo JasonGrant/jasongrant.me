@@ -1,6 +1,29 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 2.3.0 → 2.4.0
+Status: PENDING JASON'S APPROVAL (drafted 2026-12-16 with spec 012's sound-and-captions
+  amendment). Not to be merged before he approves it.
+Rationale: MINOR. Company-deck films may start by themselves, muted with captions, when their
+  slide opens (or, stacked on a phone, comes into view). Jason approved muted-by-default films
+  with one deck-wide sound setting (SC1–SC8 in his theme-slide planning doc, 2026-12-16), which
+  the presentation stage's (c), "Nothing animates on load or on scroll", would otherwise forbid.
+  Adds (g) to that exception, bounded: muted until the visitor turns sound on, captions while
+  muted, visible pause, sound and captions controls, stopped when the slide is left, and a click
+  to start under reduced motion. Widens a permission; everything that complied under 2.3.0
+  still does.
+
+Modified principles:
+  - IV. Design-Engineer Craft: Named exception, Presentation stage, gains (g).
+Modified sections: None. Added sections: None. Removed sections: None. Removed rules: None.
+Templates requiring updates:
+  - specs/012-company-decks/spec.md (FR-014–FR-014l), research.md (R10, R15), tasks.md (T073+).
+  - CLAUDE.md cites the constitution version.
+
+Deferred / TODO: Jason's approval (spec 012 task T080).
+==================
+PRIOR REPORT (v2.3.0)
+==================
 Version change: 2.2.0 → 2.3.0
 Rationale: MINOR. Company decks may load their films and GIFs ahead of the passphrase (Jason's
   choice, 2026-12-16): most readers are in the UK and the deck is served from Washington DC, and
@@ -816,6 +839,13 @@ that stage — and only there — the following hold:
   under a one-line banner. Slides are authored outside this repository in the
   same visual system and are rendered as authored, inside the stage. The
   sitewide bans still hold on the door and the bar.
+- (g) Company-deck films MAY start by themselves when their slide opens, or,
+  stacked on a phone, when their slide comes into view, notwithstanding (c),
+  IF AND ONLY IF: they play muted, with captions from a separate text track,
+  until the visitor turns sound on with a click; every playing film shows
+  visible pause, sound and captions controls; a film stops when its slide is
+  left; and under `prefers-reduced-motion: reduce`, or when the visitor asks
+  to save data, a film waits for a click. Sound never starts without a click.
 
 **Named exception — Ask Jason widget** (feature 009): On the pages that carry the
 site chrome (not the deck), the Ask Jason chat widget MAY add a fixed input bar at
@@ -1169,4 +1199,4 @@ the audit.
 context, refer to `CLAUDE.md` and the active rebuild plan referenced from
 it. Those documents MUST defer to this constitution where they overlap.
 
-**Version**: 2.3.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-16
+**Version**: 2.4.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-16

@@ -12,7 +12,8 @@ printed on the CV opens that role's deck at `/deck/<company>/<role>/<slide>`, wh
 **Where decks come from.** Decks are written in Claude as slide artifacts. A publish script:
 1. sanitizes them;
 2. points their fonts at the site's own;
-3. turns their films into click-to-play buttons;
+3. turns their films into players that start muted with captions (amended 2026-12-16: they were
+   click-to-play);
 4. uploads them to a **private Vercel Blob store**;
 5. flips one registry file.
 
@@ -87,9 +88,15 @@ passphrase. The passphrase door gains "Films ahead of the door": a live deck's f
 be served without an unlock and kept at Vercel's edge, and retiring must clear them there.
 Slides, titles and pictures stay behind the unlock.
 
+**v2.4.0 (drafted 2026-12-16, awaiting Jason's approval).** Films start by themselves, muted
+with captions, under one deck-wide sound setting (spec FR-014–FR-014l). That needs (g) in the
+presentation-stage exception of Principle IV, since (c) says nothing animates on load or on
+scroll. Bounded: muted until a click, captions while muted, visible pause, sound and captions
+buttons, stopped when the slide is left, and a click to start under reduced motion.
+
 | Rule | Status | Resolution |
 |------|--------|------------|
-| I. Accessibility, AA | Passes with work | The door has a labelled field, a hint and an alert. The bar is a named `nav`. Slides have `aria-roledescription` and labels. Hidden slides are out of the accessibility tree. Films are buttons with names. The fixture is scanned unlocked, in stage and stack modes (contracts/gates.md). |
+| I. Accessibility, AA | Passes with work | The door has a labelled field, a hint and an alert. The bar is a named `nav`. Slides have `aria-roledescription` and labels. Hidden slides are out of the accessibility tree. Films are named; their pause, sound and captions buttons have names and pressed states, and films start muted with captions, never with sound (v2.4.0). The fixture is scanned unlocked, in stage and stack modes (contracts/gates.md). |
 | II. 95+ on every page | Needs rewording | The door takes the full band with SEO off. Slides take 008's desktop band, measured on the fixture. Both are written into the amendment. |
 | III. No functional tests | Passes | Two check scripts, of the same kind as `axe-check.mjs` |
 | IV. Single column, flat, one stage exception | Needs rewording | The presentation-stage exception widens to company decks, plus the bar and the phone stack. Slides render as authored, inside the stage only. |
@@ -167,7 +174,7 @@ src/
 │   ├── Door.tsx, Door.module.css              # NEW: server-rendered form; tiny client module for the door event
 │   ├── DeckShell.tsx, DeckShell.module.css    # NEW: reuses 008's Stage and useDeckKeyboard; stage and stack modes
 │   ├── DeckBar.tsx, DeckBar.module.css        # NEW: home link, previous, count, next, full screen
-│   ├── films.ts                               # NEW: click-to-play swap (R10)
+│   ├── films.ts                               # NEW: film players, deck-wide sound and captions (R10)
 │   ├── deckEvents.ts                          # NEW: slide, complete, film, time, exit tracking (contracts/events.md)
 │   ├── Retired.tsx                            # NEW: retired notice
 │   └── slide-base.css                         # NEW: the artifact's canvas defaults, scoped (R8)

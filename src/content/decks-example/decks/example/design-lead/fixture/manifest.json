@@ -15,6 +15,16 @@
       "films": []
     },
     {
+      "id": "story",
+      "title": "Onboarding people can finish",
+      "films": [
+        "story"
+      ],
+      "captions": {
+        "story": "68a99031121d.vtt"
+      }
+    },
+    {
       "id": "film",
       "title": "film",
       "films": [
@@ -33,6 +43,24 @@
       "sha256": "c78f0ba847f88453f4fff617128b55c95803e4cb38aaf72a321a6b76c989b460",
       "contentType": "image/webp",
       "bytes": 3656
+    },
+    {
+      "file": "8f5c089af8e9.mp4",
+      "sha256": "8f5c089af8e933bfb4ffaa33d1684faf141edd4d3e3a9ce303c29afe3ddcdcc3",
+      "contentType": "video/mp4",
+      "bytes": 86845
+    },
+    {
+      "file": "f8c447bde76c.webp",
+      "sha256": "f8c447bde76cc617dc9c8e1cbd12b1d45b21edbc162bee005d83a0d534342060",
+      "contentType": "image/webp",
+      "bytes": 1922
+    },
+    {
+      "file": "68a99031121d.vtt",
+      "sha256": "68a99031121db4add7f3d56911f3362c2f68a437fa85ecdb614dee2af67e8ab4",
+      "contentType": "text/vtt; charset=utf-8",
+      "bytes": 227
     },
     {
       "file": "687bac54ebc3.mp4",
@@ -67,10 +95,27 @@
         "what": "all caps taken out in 1 place"
       },
       {
+        "slide": "story",
+        "what": "captions/story.vtt: a NOTE block removed"
+      },
+      {
+        "slide": "story",
+        "what": "all caps taken out in 1 place"
+      },
+      {
         "slide": "links",
         "what": "all caps taken out in 2 places"
       }
     ],
-    "notes": []
+    "notes": [
+      {
+        "slide": "film",
+        "what": "the film \"film\" has no room under it for its 80px bar (pause, captions, sound), so the bar covers the film's bottom edge; leave 80px below it"
+      },
+      {
+        "slide": "film",
+        "what": "the film \"film\" has no caption file (captions/film.vtt); a narrated film needs one"
+      }
+    ]
   }
 }

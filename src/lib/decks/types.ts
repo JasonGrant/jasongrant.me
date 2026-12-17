@@ -44,6 +44,9 @@ export interface ManifestSlide {
   id: string;
   title: string;
   films: string[];
+  /** Film name → its caption file in `media` (added 2026-12-16; absent before, and for films
+   *  without captions). */
+  captions?: Record<string, string>;
 }
 
 export interface Manifest {
@@ -70,12 +73,12 @@ export const EMPTY_REGISTRY: Registry = {
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SLIDE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const VERSION_RE = /^(?:\d{8}T\d{6}Z|fixture)$/;
-export const MEDIA_FILE_RE = /^[a-f0-9]{12}\.(?:webp|png|jpe?g|gif|svg|mp4)$/;
+export const MEDIA_FILE_RE = /^[a-f0-9]{12}\.(?:webp|png|jpe?g|gif|svg|mp4|vtt)$/;
 
 /**
  * Films and GIFs load ahead of the passphrase (Jason, 2026-12-16): served for a live deck without
  * an unlock, cached at Vercel's edge and in the browser, so UK readers don't wait on Washington.
- * Pictures still need the unlock.
+ * Pictures and caption files (.vtt) still need the unlock (FR-014l).
  */
 export const OPEN_MEDIA_RE = /\.(?:mp4|gif)$/;
 
@@ -158,15 +161,24 @@ export function assertManifest(v: unknown, company: string, role: string): Manif
   if (v.company !== company || v.role !== role || typeof v.version !== "string") return null;
   if (!Array.isArray(v.slides) || v.slides.length === 0 || !Array.isArray(v.media)) return null;
   const ids = new Set<string>();
+  for (const m of v.media) {
+    if (!isRecord(m) || typeof m.file !== "string" || !MEDIA_FILE_RE.test(m.file)) return null;
+  }
+  const files = new Set((v.media as Array<{ file: string }>).map((m) => m.file));
   for (const s of v.slides) {
     if (!isRecord(s) || !isSlideId(s.id) || !isString(s.title, 300) || !Array.isArray(s.films)) {
       return null;
     }
     if (ids.has(s.id)) return null;
     ids.add(s.id);
-  }
-  for (const m of v.media) {
-    if (!isRecord(m) || typeof m.file !== "string" || !MEDIA_FILE_RE.test(m.file)) return null;
+    // Captions name one of the slide's films and a caption file the deck carries.
+    if (s.captions !== undefined) {
+      if (!isRecord(s.captions)) return null;
+      for (const [film, file] of Object.entries(s.captions)) {
+        if (!s.films.includes(film) || typeof file !== "string") return null;
+        if (!file.endsWith(".vtt") || !files.has(file)) return null;
+      }
+    }
   }
   return v as unknown as Manifest;
 }

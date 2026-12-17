@@ -11,7 +11,8 @@ interface NetworkInformationLike {
   effectiveType?: string;
 }
 
-function frugal(): boolean {
+/** The visitor asks to save data, or is on 2G: nothing loads ahead, and films wait for a click. */
+export function frugal(): boolean {
   const conn = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
   return Boolean(conn?.saveData) || /(^|-)2g$/.test(conn?.effectiveType ?? "");
 }

@@ -11,8 +11,22 @@ import { signTries, signUnlock, verifyTries, verifyUnlock } from "../src/lib/dec
 import { isOwner, timeBand, viaFromCookies } from "../src/lib/decks/eventValues.ts";
 import { tagSiteLinks } from "../src/lib/decks/links.ts";
 import { hashPassphrase, normalize, verifyPassphrase } from "../src/lib/decks/passphrase.ts";
-import { assertManifest, assertRegistry, isReservedCompany } from "../src/lib/decks/types.ts";
-import { dropCaps, moovAfterMdat, rewriteStyle, typedCaps } from "./lib/deck-convert.mjs";
+import {
+  MEDIA_FILE_RE,
+  OPEN_MEDIA_RE,
+  assertManifest,
+  assertRegistry,
+  isReservedCompany,
+} from "../src/lib/decks/types.ts";
+import {
+  ConvertError,
+  barCoversFilm,
+  cleanCaptions,
+  dropCaps,
+  moovAfterMdat,
+  rewriteStyle,
+  typedCaps,
+} from "./lib/deck-convert.mjs";
 
 process.env.DECK_COOKIE_SECRET ??= "check-decks-placeholder-not-a-secret-0";
 
@@ -319,11 +333,122 @@ if (registry) {
   check(!moovAfterMdat(film), "films: the fixture's film starts at once");
 }
 
+// 10. Caption files (FR-014f–FR-014l, research R15; added 2026-12-16).
+{
+  const refuses = (text, what) => {
+    try {
+      cleanCaptions(text, "check");
+      check(false, `captions: ${what}`);
+    } catch (e) {
+      check(e instanceof ConvertError, `captions: ${what} (wrong error: ${e?.message})`);
+    }
+  };
+  refuses("1\n00:00:00.000 --> 00:00:01.000\nHello", "a file without WEBVTT is refused");
+  refuses("WEBVTT\n\n00:00:01 --> 00:00:02\nHello", "a cue without milliseconds is refused");
+  refuses("WEBVTT\n\n00:00:02.000 --> 00:00:01.000\nHello", "a cue ending before it starts");
+  refuses("WEBVTT\n\nNOTE only a note", "a file with no cues is refused");
+
+  const clean = cleanCaptions(
+    "\uFEFFWEBVTT\r\n\r\nNOTE private\r\nnotes\r\n\r\nSTYLE\r\n::cue { color: red }\r\n\r\n1\r\n00:00:00.500 --> 00:00:02.000\r\nIn February 2025, a team\r\n",
+    "check",
+  );
+  check(clean.removed.notes === 1 && clean.removed.styles === 1, "captions: NOTE and STYLE go");
+  check(!/NOTE|STYLE|private/.test(clean.text), "captions: nothing of a note or style is kept");
+  check(clean.text.startsWith("WEBVTT\n\n1\n00:00:00.500"), "captions: cleaned text is WebVTT");
+  check(clean.problems.length === 0 && clean.cues === 1, "captions: a good cue has no problems");
+
+  const bad = cleanCaptions(
+    [
+      "WEBVTT",
+      "",
+      "00:00:00.000 --> 00:00:02.000",
+      "One line",
+      "two lines",
+      "three lines",
+      "",
+      "00:02.000 --> 00:04.000 line:80%",
+      "This line is much longer than forty-two characters",
+      "",
+      "00:04.000 --> 00:06.000",
+      "In February twenty twenty-five",
+      "",
+      "00:06.000 --> 00:08.000",
+      "<v Jason>PREPARED FOR ACME</v>",
+    ].join("\n"),
+    "check",
+  ).problems.join(" | ");
+  check(/more than 2 lines/.test(bad), "captions: a cue of three lines is reported (SC7)");
+  check(/over 42 characters/.test(bad), "captions: a line over 42 characters is reported (SC7)");
+  check(/spelled out/.test(bad), "captions: a number spelled out is reported (SC6)");
+  check(/PREPARED FOR ACME/.test(bad), "captions: typed capitals are reported");
+  check(
+    !/over 42/.test(cleanCaptions("WEBVTT\n\n00:00.000 --> 00:01.000\n<i>Fine</i>", "c").problems),
+    "captions: markup doesn't count towards a line's length",
+  );
+
+  // The bar under a film (Jason, 2026-12-16): reported when the slide has no room for it.
+  check(!barCoversFilm("top:228px; height:513px"), "bar: room under a theme-slide film");
+  check(barCoversFilm("top:0; left:0; height:1080px"), "bar: no room under a full-bleed film");
+  check(!barCoversFilm("left:0"), "bar: a film placed some other way isn't reported");
+
+  check(MEDIA_FILE_RE.test("68a99031121d.vtt"), "captions: .vtt is a media file");
+  check(!OPEN_MEDIA_RE.test("68a99031121d.vtt"), "captions: caption files need the unlock");
+
+  // The fixture's story film carries its captions, and the full-bleed film carries none.
+  const dir = path.join(root, "example/design-lead/fixture");
+  const manifest = JSON.parse(readFileSync(path.join(dir, "manifest.json"), "utf8"));
+  const story = manifest.slides.find((s) => s.id === "story");
+  const vtt = story?.captions?.story;
+  check(Boolean(vtt) && manifest.media.some((m) => m.file === vtt), "captions: story's file");
+  check(
+    manifest.media.find((m) => m.file === vtt)?.contentType === "text/vtt; charset=utf-8",
+    "captions: recorded as text/vtt",
+  );
+  const storyHtml = readFileSync(path.join(dir, "slides/story.html"), "utf8");
+  check(
+    storyHtml.includes(`data-film-captions="/deck/example/design-lead/media/${vtt}"`),
+    "captions: the story film points at its file",
+  );
+  const filmHtml = readFileSync(path.join(dir, "slides/film.html"), "utf8");
+  check(!filmHtml.includes("data-film-captions"), "captions: a film without captions has none");
+  const text = readFileSync(path.join(root, "example/design-lead/media", vtt ?? "x"), "utf8");
+  check(text.startsWith("WEBVTT") && !/NOTE/.test(text), "captions: the fixture's file is clean");
+
+  // The manifest refuses captions for a film the slide doesn't have, or a file it doesn't carry.
+  const tweak = (captions) =>
+    assertManifest(
+      {
+        ...manifest,
+        slides: manifest.slides.map((s) => (s.id === "story" ? { ...s, captions } : s)),
+      },
+      "example",
+      "design-lead",
+    );
+  check(tweak({ story: vtt }) !== null, "captions: the manifest accepts its own captions");
+  check(tweak({ other: vtt }) === null, "captions: a film that isn't on the slide is refused");
+  check(tweak({ story: "000000000000.vtt" }) === null, "captions: a file not in media");
+  check(tweak({ story: manifest.media[0].file }) === null, "captions: only .vtt files");
+}
+
+// 11. Lists in slides keep their markers, as in the artifact (2026-12-16): the site's reset.css
+// takes them off every list, so slide-base.css must put them back, at the lowest weight.
+{
+  const base = readFileSync("src/components/company-deck/slide-base.css", "utf8");
+  check(
+    /:where\(section ul\)\s*\{\s*list-style:\s*disc/.test(base),
+    "lists: slide bullets are restored",
+  );
+  check(
+    /:where\(section ol\)\s*\{\s*list-style:\s*decimal/.test(base),
+    "lists: slide numbers are restored",
+  );
+}
+
 if (failures.length) {
   console.error(`check-decks: ${failures.length} failure(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);
   process.exit(1);
 }
 console.log(
-  "check-decks: passphrases, cookies, the fixture, routing, links and event values are in order",
+  "check-decks: passphrases, cookies, the fixture, routing, links, event values, captions and list markers are in order",
 );

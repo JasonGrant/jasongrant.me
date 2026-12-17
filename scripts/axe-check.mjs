@@ -191,10 +191,25 @@ if (locales.includes("en")) {
     await Promise.all([page.waitForURL(/design-lead\/cover/), page.click("button[type=submit]")]);
     await scan(page, at("/deck/example/design-lead/cover (first slide; on a phone, the stack)"));
     if (size === "desktop") {
+      // Films start by themselves, muted, with captions in the bar under them (FR-014); then
+      // with sound, captions off and the captions button showing (FR-014b, FR-014c). Playwright's Chromium can't decode
+      // H.264, so here a film's load error is ignored: otherwise the player would give way to
+      // the still before it could be scanned. (A real failure is checked by hand: verification.md.)
+      await page.addInitScript(() => {
+        const add = HTMLMediaElement.prototype.addEventListener;
+        HTMLMediaElement.prototype.addEventListener = function (type, ...rest) {
+          if (type !== "error") add.call(this, type, ...rest);
+        };
+      });
+      await page.goto(`${ASK}/deck/example/design-lead/story`, { waitUntil: "networkidle" });
+      await page.waitForSelector(".deck-film-player video");
+      await scan(page, at("/deck/example/design-lead/story (film playing muted, captions on)"));
+      await page.click('[data-film-ctl="sound"]');
+      await page.waitForSelector('[data-film-ctl="captions"]:not([hidden])');
+      await scan(page, at("/deck/example/design-lead/story (sound on)"));
       await page.goto(`${ASK}/deck/example/design-lead/film`, { waitUntil: "networkidle" });
-      await page.click("button.deck-film");
-      await page.waitForTimeout(500);
-      await scan(page, at("/deck/example/design-lead/film (film playing)"));
+      await page.waitForSelector(".deck-film-player video");
+      await scan(page, at("/deck/example/design-lead/film (a film without captions)"));
       await page.goto(`${ASK}/deck/example/design-lead/links`, { waitUntil: "networkidle" });
       await scan(page, at("/deck/example/design-lead/links (last slide)"));
     }

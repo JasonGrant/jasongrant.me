@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./CompanyDeckShell.module.css";
 import { DeckBar } from "./DeckBar";
 import { useDeckEvents } from "./deckEvents";
-import { attachFilms, pauseFilmsOutside } from "./films";
+import { type Films, createFilms } from "./films";
 import { preloadMedia } from "./mediaPreload";
 
 export interface ShellSlide {
@@ -112,8 +112,32 @@ export function CompanyDeckShell({
   const slideIds = useMemo(() => slides.map((s) => s.id), [slides]);
   const events = useDeckEvents({ rootRef, company, role, index: reading, slideIds });
 
+  // The deck's films (FR-014–FR-014l): one controller for the deck's life, told which slides are
+  // showing. It holds the deck's one sound setting, so that lasts from slide to slide.
+  const filmsRef = useRef<Films | null>(null);
+  const eventsRef = useRef(events);
+  eventsRef.current = events;
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const films = createFilms(root, {
+      onFirstPlay: (name, film) => eventsRef.current.filmPlayed(name, film),
+      onSoundOn: (name, film) => eventsRef.current.soundOn(name, film),
+    });
+    filmsRef.current = films;
+    return () => {
+      films.destroy();
+      filmsRef.current = null;
+    };
+  }, []);
+  // On the stage the current slide's film plays and every other stops (stacked: see below).
+  useEffect(() => {
+    if (!stack) filmsRef.current?.show(index >= 0 ? [index] : []);
+  }, [stack, index]);
+
   // In the stack every slide is in the document and the accessibility tree; each counts as seen
-  // once at least half of it is in view (contracts/events.md).
+  // once at least half of it is in view (contracts/events.md), and the topmost film so in view
+  // plays.
   useEffect(() => {
     const root = rootRef.current;
     if (!stack || !root) return;
@@ -130,6 +154,7 @@ export function CompanyDeckShell({
           }
         }
         if (inView.size > 0) setStackIndex(Math.min(...inView));
+        filmsRef.current?.show([...inView].sort((a, b) => a - b));
       },
       { threshold: 0.5 },
     );
@@ -176,18 +201,6 @@ export function CompanyDeckShell({
     }
     return preloadMedia(urls);
   }, []);
-
-  // Films play only when clicked (FR-014), and stop when their slide is left.
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    return attachFilms(root, events.filmPlayed);
-  }, [events.filmPlayed]);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: runs on every slide change on purpose; the DOM it reads is updated by that change
-  useEffect(() => {
-    const root = rootRef.current;
-    if (root) pauseFilmsOutside(root);
-  }, [index]);
 
   return (
     <div className={`company-deck ${styles.root}`} ref={rootRef}>
