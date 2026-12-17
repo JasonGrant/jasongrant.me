@@ -54,8 +54,8 @@ No other redirect is added.
 |---|---|
 | Company page | Experience › Hi Marley |
 | Study | Experience › Hi Marley › title |
-| Hypoth product | Experience › Hypoth › Olllo |
-| Hypoth study | Experience › Hypoth › Olllo › title |
+| Hypoth product | Experience › Hypoth › olllo |
+| Hypoth study | Experience › Hypoth › olllo › title |
 
 Each step but the last is a link. Experience links to `/experience`; a company step links to its
 company page.

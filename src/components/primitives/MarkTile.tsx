@@ -157,7 +157,7 @@ export function MarkTile({ mark, title }: { mark: MarkRef; title?: string }) {
       return (
         <span
           className={classNames(styles.tile, styles.logo, styles.olllo)}
-          title={title ?? "Olllo"}
+          title={title ?? "olllo"}
         >
           <OllloIcon />
         </span>

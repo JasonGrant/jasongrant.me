@@ -1,7 +1,7 @@
 import type * as En from "../en/chrome";
 
 // Client-safe: strings only, because this slice is passed to client components.
-// Product names (GitHub, LinkedIn, Substack, Hypoth, Wren, Olllo) stay as they are.
+// Product names (GitHub, LinkedIn, Substack, Hypoth, Wren, olllo) stay as they are.
 export const chrome = {
   homeLink: "jasongrant.me — home",
   portraitAlt: "Jason Grant",

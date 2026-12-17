@@ -49,7 +49,7 @@ Post-build checks:
 
 A scratch Playwright run of `@axe-core/playwright` with the repo's tags (WCAG 2.0 and 2.1, A and
 AA):
-- Pages: `/`, `/experience`, `/work/hi-marley`, `/work/klaviyo`, two briefs and an Olllo study.
+- Pages: `/`, `/experience`, `/work/hi-marley`, `/work/klaviyo`, two briefs and an olllo study.
 - All 7 languages and all 3 themes (dark, light, contrast).
 - With the bar closed, at the default depth and at Everything.
 

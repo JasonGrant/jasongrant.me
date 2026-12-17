@@ -25,7 +25,7 @@ Approved for removal on 2026-12-17. Each one's result opens the study named.
 |---|---|---|
 | Hi Marley | "Rebuilt settings with deep links, search…" | Fidelity by Intent |
 | Hi Marley | "Moved design from static mockups to a coded prototype…" | Fidelity by Intent |
-| Hypoth | "Decided to stop Olllo in March 2026…" | The Honest Post-Mortem |
+| Hypoth | "Decided to stop olllo in March 2026…" | The Honest Post-Mortem |
 | Klaviyo | "Founding product manager, designer and architect of the Ascent design system…" | The Ascent Design System |
 | Klaviyo | "Led design strategy for internationalization…" | Internationalization at Klaviyo |
 | Klaviyo | "As PM and designer of the free-to-paid experiments…" | Free-to-Paid Experiments |

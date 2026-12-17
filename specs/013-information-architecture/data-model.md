@@ -84,7 +84,7 @@ the study's state and the company's.
 |---|---|---|---|---|
 | Hi Marley | Fidelity by Intent | From Sprawl to One Shared Voice Card | | |
 | Klaviyo | Internationalization at Klaviyo | Free-to-Paid Experiments | The Ascent Design System | Design Quality at Scale, People Systems |
-| Hypoth | Olllo | Wren | | |
+| Hypoth | olllo | Wren | | |
 
 For Home, in order:
 

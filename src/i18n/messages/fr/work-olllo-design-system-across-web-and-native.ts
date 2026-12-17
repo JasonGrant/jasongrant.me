@@ -68,7 +68,7 @@ export const designSystemAcrossWebAndNative = {
   "p-20":
     "J’ai ajouté des garde-fous. Des conventions de composants dans CLAUDE.md. Des exemples dans le fichier de spec le plus proche. Une note dans la constitution. Des contraintes au niveau des types là où je pouvais les faire descendre. La variation a continué.",
   "figure-4": {
-    alt: "Deux en-têtes de page d’Olllo dont les boutons n’ont pas la même taille.",
+    alt: "Deux en-têtes de page d’olllo dont les boutons n’ont pas la même taille.",
     description:
       "Capture côte à côte de deux en-têtes de page de l’app olllo : Réalisations avec size=default (36 px) à gauche, Objectifs avec size=sm (28 px) à droite, tous deux rendus à partir du même pattern canonique.",
     caption:

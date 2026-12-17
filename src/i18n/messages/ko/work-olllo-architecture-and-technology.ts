@@ -6,7 +6,7 @@ export const architectureAndTechnology = {
   "p-1":
     "olllo 모노레포를 차례로 둘러봅니다. 무엇을 만들었고, 무엇이 시간을 견뎠고, 4개월이 지난 지금 무엇을 다시 생각하는지 이야기합니다.",
   "figure-1": {
-    alt: "Olllo 모노레포의 지도: 네 계열로 묶인 공유 패키지 위에 앱 9개가 있습니다.",
+    alt: "olllo 모노레포의 지도: 네 계열로 묶인 공유 패키지 위에 앱 9개가 있습니다.",
     description:
       "한눈에 보는 olllo 모노레포입니다. 배포되는 앱 9개(app, api, web, mobile, email, workflows, docs, storybook, studio)가 공유 패키지 20개 위에 있고, 패키지는 네 계열로 묶여 있습니다. 기반(typescript-config, next-config, database, design-system), 제품 도메인(ai, chatbot, email, payments, notifications), 공통 기능(auth, feature-flags, internationalization, rate-limit, security, storage, webhooks, observability), 운영(analytics, seo, workflow-utils)입니다.",
   },

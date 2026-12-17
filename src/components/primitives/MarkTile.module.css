@@ -57,7 +57,7 @@
   /* let the SVG's own fill paint the chip */
 }
 
-/* Olllo + Wren — line marks rendered in --ink on transparent chip. */
+/* olllo + Wren — line marks rendered in --ink on transparent chip. */
 .olllo,
 .wren {
   color: var(--ink);

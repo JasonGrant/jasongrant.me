@@ -72,7 +72,7 @@ export const home = {
   now: [
     "leading design @ <hi-marley>Hi Marley</hi-marley>",
     "writing <substack>Designing Forward</substack> on Substack",
-    "closed <hypoth>Hypoth</hypoth>; the <olllo>Olllo</olllo> case studies now live here",
+    "closed <hypoth>Hypoth</hypoth>; the <olllo>olllo</olllo> case studies now live here",
     "getting a new application shell ready for every carrier in January 2027",
   ],
   updated: (f: Formatter) => `Updated ${f.monthYear(2026, 12)}`,
@@ -153,7 +153,7 @@ export const writing = {
     "scrappy-is-no-longer-faster-its-just":
       "AI took away the excuse for cutting corners. It doesn’t supply the discipline.",
     "i-shipped-a-real-problem-and-nobody":
-      "What Olllo’s beta taught me: people can describe a problem clearly and still not show up to solve it.",
+      "What olllo’s beta taught me: people can describe a problem clearly and still not show up to solve it.",
     "your-org-chart-decides-your-speed":
       "Structure beats willpower. How team topology sets the ceiling on how fast design can ship.",
     "execution-collapsed-direction-didnt":

@@ -99,7 +99,7 @@ with the static folder beside the dynamic segment. R1 stands; the fallback isn't
   - the dates.
 - It ends with "All N <company> case studies" when a company has more than three.
 - Ties and unranked studies fall back to newest first.
-- For Hypoth, the cards are its two products, Wren and Olllo, which replace the "Current
+- For Hypoth, the cards are its two products, Wren and olllo, which replace the "Current
   experiments" line. The link reads "All 6 Hypoth case studies" and goes to `/work/hypoth`.
 - The card is the same one the company page uses: `StudyCard`, extracted from today's
   `WorkIndex` item.

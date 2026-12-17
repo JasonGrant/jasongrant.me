@@ -1,6 +1,6 @@
 // Client-safe: strings only, because this slice is passed to client components.
 // Site chrome: top bar, left rail, footer, command palette, 404, translation note.
-// Product names (GitHub, LinkedIn, Substack, Hypoth, Wren, Olllo) stay as they are in
+// Product names (GitHub, LinkedIn, Substack, Hypoth, Wren, olllo) stay as they are in
 // every language. Rich strings use <tag>…</tag> markers that components map to elements.
 export const chrome = {
   homeLink: "jasongrant.me — home",

@@ -1,6 +1,6 @@
 import type { ImageRef, VideoRef } from "@/content/work/types";
 
-// The Olllo page's structure. Its words are in the catalog under workSection.olllo.
+// The olllo page's structure. Its words are in the catalog under workSection.olllo.
 
 const SCREENS = "/work/hypoth/olllo/screens";
 const SLIDES = "/work/hypoth/olllo/slides";

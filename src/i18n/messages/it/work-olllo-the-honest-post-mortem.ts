@@ -1,6 +1,6 @@
 import type * as En from "../en/work-olllo-the-honest-post-mortem";
 
-// The Italian text of the Olllo post-mortem. A machine translation of the English file of the
+// The Italian text of the olllo post-mortem. A machine translation of the English file of the
 // same name, labelled as such on the site.
 export const theHonestPostMortem = {
   "i-shipped-a-real-problem-and-nobody-showed-up":

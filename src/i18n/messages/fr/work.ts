@@ -1,6 +1,6 @@
 import type * as En from "../en/work";
 
-// The Work section in French: index, studio page, Olllo and Wren pages, entry titles and
+// The Work section in French: index, studio page, olllo and Wren pages, entry titles and
 // results. Machine translation of en/work.ts.
 export const workSection = {
   entries: {
@@ -20,7 +20,7 @@ export const workSection = {
         "Mon studio de produits d’IA. J’en ai mené deux jusqu’à la bêta, je les ai fermés tous les deux et j’ai publié ce que le premier m’a appris.",
     },
     olllo: {
-      title: "Olllo",
+      title: "olllo",
       result:
         "Une réflexion de carrière hebdomadaire. Trente personnes ont rejoint la liste d’attente, trois s’en servaient encore au bout d’un mois, et personne n’a payé.",
     },
@@ -147,7 +147,7 @@ export const workSection = {
     experiments: {
       olllo: {
         code: "H-01",
-        name: "Olllo",
+        name: "olllo",
         question:
           "Une réflexion hebdomadaire peut-elle faire plus pour une carrière qu’un entretien annuel ?",
         status: "Fermé",
@@ -210,9 +210,9 @@ export const workSection = {
       "Une réflexion hebdomadaire peut-elle faire plus pour une carrière qu’un entretien annuel ?",
     intro: [
       "Pas sous la forme d’un produit auquel les gens revenaient. Trente personnes ont rejoint la liste d’attente. Sur les vingt à qui l’on demandait une carte bancaire, deux ont créé un compte et aucune n’a terminé la configuration. Sur les dix invitées sans paiement, neuf ont créé un compte, cinq ont terminé la configuration et trois s’en servaient encore un mois plus tard. Personne n’a payé.",
-      "J’ai décidé d’arrêter en mars 2026, j’ai fermé Olllo aux utilisateurs en mai et j’ai publié six études de cas sur ce que cette construction m’a appris.",
+      "J’ai décidé d’arrêter en mars 2026, j’ai fermé olllo aux utilisateurs en mai et j’ai publié six études de cas sur ce que cette construction m’a appris.",
     ],
-    didHeading: "Ce que faisait Olllo",
+    didHeading: "Ce que faisait olllo",
     did: [
       {
         title: "Saisir le travail à chaud.",
@@ -228,22 +228,22 @@ export const workSection = {
       },
       {
         title: "Rester privé par défaut.",
-        body: "Rien ne sortait d’Olllo, sauf si la personne choisissait de l’envoyer.",
+        body: "Rien ne sortait d’olllo, sauf si la personne choisissait de l’envoyer.",
       },
     ],
-    videoHeading: "Olllo à l’usage",
-    videoTitle: "Une visite guidée d’Olllo",
+    videoHeading: "olllo à l’usage",
+    videoTitle: "Une visite guidée d’olllo",
     studiesHeading: "Six études de cas",
     studiesIntro:
       "Six regards sur la même construction. Chaque étude se lit seule. Peu de temps ? Lisez d’abord Le post-mortem sans fard.",
     screensHeading: "Dans l’app",
     screens: {
       "weekly-reflection":
-        "Une réflexion hebdomadaire terminée dans Olllo, avec les réussites liées à un objectif, les autres réussites et les difficultés.",
+        "Une réflexion hebdomadaire terminée dans olllo, avec les réussites liées à un objectif, les autres réussites et les difficultés.",
       "star-accomplishment":
-        "Olllo transforme un court échange sur un bug de connexion corrigé en un récit situation, tâche, action et résultat.",
+        "olllo transforme un court échange sur un bug de connexion corrigé en un récit situation, tâche, action et résultat.",
       "career-goals":
-        "Olllo rédige un objectif de carrière à six mois, avec des signes de progrès et des critères de réussite.",
+        "olllo rédige un objectif de carrière à six mois, avec des signes de progrès et des critères de réussite.",
     },
     slidesHeading: "La campagne",
     slidesIntro:
@@ -255,21 +255,21 @@ export const workSection = {
       "42-percent":
         "Les personnes qui notent leurs objectifs par écrit déclarent un taux de réussite supérieur de 42 %.",
       "your-work":
-        "Votre travail. Votre histoire. Vos données. Olllo est conçu pour les salariés, pas pour leurs managers.",
-      "quarter-ends": "Vous perdez vos moyens à l’heure de l’entretien ? Olllo est fait pour vous.",
+        "Votre travail. Votre histoire. Vos données. olllo est conçu pour les salariés, pas pour leurs managers.",
+      "quarter-ends": "Vous perdez vos moyens à l’heure de l’entretien ? olllo est fait pour vous.",
       "pop-quiz": "L’entretien annuel ne devrait pas ressembler à une interro surprise.",
       "tip-reflect-weekly":
         "Conseil : faites le point chaque semaine, pas chaque année. Prenez cinq minutes tous les vendredis pour réfléchir.",
       "good-manager": "Un bon manager vous aide à suivre vos progrès. Un excellent système aussi.",
       "employee-first-1": "Vos données. Votre histoire.",
       "employee-first-2":
-        "Olllo pense d’abord au salarié : votre progression vous suit tout au long de votre carrière.",
-      "founder-1": "Pourquoi je construis Olllo, avec une photo de Jason Grant.",
+        "olllo pense d’abord au salarié : votre progression vous suit tout au long de votre carrière.",
+      "founder-1": "Pourquoi je construis olllo, avec une photo de Jason Grant.",
       "founder-2":
         "Je voyais sans cesse les réussites de mes collègues s’éparpiller entre les outils, les semaines se confondre et la saison des entretiens virer à la panique.",
       "founder-3":
         "Je voulais créer quelque chose qui ressemble à un manager qui vous soutient, sous la forme d’une habitude hebdomadaire.",
-      "olllo-map-1": "Olllo est une carte toute simple.",
+      "olllo-map-1": "olllo est une carte toute simple.",
       "olllo-map-2": "Origine : d’où vous êtes parti.",
       "olllo-map-3":
         "Écouter, apprendre, s’élever : comment vous progressez, semaine après semaine.",
@@ -278,10 +278,10 @@ export const workSection = {
         "Parce que le progrès, ce n’est pas un grand moment, ce sont les semaines entre deux.",
       "visible-goals-1": "Rendez vos objectifs visibles.",
       "visible-goals-2":
-        "Avec Olllo, vous saisissez l’objectif en quelques secondes, notez les progrès au fur et à mesure et faites le point chaque semaine.",
+        "Avec olllo, vous saisissez l’objectif en quelques secondes, notez les progrès au fur et à mesure et faites le point chaque semaine.",
       "visible-goals-3":
         "Parce que les objectifs n’échouent pas par manque d’ambition. Ils échouent quand ils sont invisibles.",
-      fades: "Olllo vous aide à garder la trace de votre impact, avant qu’il ne s’efface.",
+      fades: "olllo vous aide à garder la trace de votre impact, avant qu’il ne s’efface.",
     },
   },
 

@@ -64,7 +64,7 @@ export const home = {
   now: [
     "liderando el diseño en <hi-marley>Hi Marley</hi-marley>",
     "escribiendo <substack>Designing Forward</substack> en Substack",
-    "cerré <hypoth>Hypoth</hypoth>; los casos de estudio de <olllo>Olllo</olllo> ahora están aquí",
+    "cerré <hypoth>Hypoth</hypoth>; los casos de estudio de <olllo>olllo</olllo> ahora están aquí",
     "preparando un nuevo app shell para todas las aseguradoras en enero de 2027",
   ],
   updated: (f: Formatter) => `Actualizado ${f.monthYear(2026, 12)}`,
@@ -139,7 +139,7 @@ export const writing = {
     "scrappy-is-no-longer-faster-its-just":
       "La IA quitó la excusa para hacer las cosas a medias. No aporta la disciplina.",
     "i-shipped-a-real-problem-and-nobody":
-      "Lo que me enseñó la beta de Olllo: la gente puede describir un problema con claridad y aun así no aparecer para resolverlo.",
+      "Lo que me enseñó la beta de olllo: la gente puede describir un problema con claridad y aun así no aparecer para resolverlo.",
     "your-org-chart-decides-your-speed":
       "La estructura vence a la fuerza de voluntad. Cómo la topología del equipo marca el techo de la velocidad con la que puede entregar el diseño.",
     "execution-collapsed-direction-didnt":

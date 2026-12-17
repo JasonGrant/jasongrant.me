@@ -68,7 +68,7 @@ export const home = {
   now: [
     "<hi-marley>Hi Marley</hi-marley>에서 디자인을 이끌고 있습니다",
     "Substack에 <substack>Designing Forward</substack>를 쓰고 있습니다",
-    "<hypoth>Hypoth</hypoth>를 종료했습니다. <olllo>Olllo</olllo> 사례 연구는 이제 이곳에 있습니다",
+    "<hypoth>Hypoth</hypoth>를 종료했습니다. <olllo>olllo</olllo> 사례 연구는 이제 이곳에 있습니다",
     "2027년 1월 모든 보험사에 적용할 새 앱 셸을 준비하고 있습니다",
   ],
   updated: (f: Formatter) => `${f.monthYear(2026, 12)} 업데이트`,
@@ -146,7 +146,7 @@ export const writing = {
     "scrappy-is-no-longer-faster-its-just":
       "AI는 대충 하는 데 대한 핑계를 없앴습니다. 규율까지 채워 주지는 않습니다.",
     "i-shipped-a-real-problem-and-nobody":
-      "Olllo 베타에서 배운 것: 사람들은 문제를 분명하게 설명하고도 그것을 풀러 나타나지 않을 수 있습니다.",
+      "olllo 베타에서 배운 것: 사람들은 문제를 분명하게 설명하고도 그것을 풀러 나타나지 않을 수 있습니다.",
     "your-org-chart-decides-your-speed":
       "구조가 의지를 이깁니다. 팀 토폴로지가 디자인의 배포 속도 상한을 어떻게 정하는지 다룹니다.",
     "execution-collapsed-direction-didnt":

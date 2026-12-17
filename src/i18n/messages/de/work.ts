@@ -19,9 +19,9 @@ export const workSection = {
         "Mein Studio für KI-Produkte. Zwei habe ich bis zur Beta gebracht, beide eingestellt und veröffentlicht, was das erste mich gelehrt hat.",
     },
     olllo: {
-      title: "Olllo",
+      title: "olllo",
       result:
-        "Eine wöchentliche Karriere-Reflexion. Dreißig Menschen trugen sich in die Warteliste ein, drei nutzten Olllo nach einem Monat noch, und niemand zahlte.",
+        "Eine wöchentliche Karriere-Reflexion. Dreißig Menschen trugen sich in die Warteliste ein, drei nutzten olllo nach einem Monat noch, und niemand zahlte.",
     },
     wren: {
       title: "Wren",
@@ -146,7 +146,7 @@ export const workSection = {
     experiments: {
       olllo: {
         code: "H-01",
-        name: "Olllo",
+        name: "olllo",
         question:
           "Kann eine wöchentliche Reflexion mehr für eine Karriere tun als ein Jahresgespräch?",
         status: "Eingestellt",
@@ -208,9 +208,9 @@ export const workSection = {
     headline: "Kann eine wöchentliche Reflexion mehr für eine Karriere tun als ein Jahresgespräch?",
     intro: [
       "Nicht als Produkt, zu dem die Leute zurückkamen. Dreißig Menschen trugen sich in die Warteliste ein. Von zwanzig, die nach einer Karte gefragt wurden, legten zwei ein Konto an, und niemand schloss die Einrichtung ab. Von zehn, die ohne Zahlung eingeladen wurden, legten neun ein Konto an, fünf schlossen die Einrichtung ab, und drei nutzten es einen Monat später noch. Niemand zahlte.",
-      "Im März 2026 beschloss ich aufzuhören, im Mai schloss ich Olllo für die Nutzer, und ich veröffentlichte sechs Fallstudien darüber, was das Projekt mich gelehrt hat.",
+      "Im März 2026 beschloss ich aufzuhören, im Mai schloss ich olllo für die Nutzer, und ich veröffentlichte sechs Fallstudien darüber, was das Projekt mich gelehrt hat.",
     ],
-    didHeading: "Was Olllo tat",
+    didHeading: "Was olllo tat",
     did: [
       {
         title: "Es hielt Arbeit fest, solange sie frisch war.",
@@ -226,22 +226,22 @@ export const workSection = {
       },
       {
         title: "Es blieb standardmäßig privat.",
-        body: "Nichts verließ Olllo, es sei denn, die Person entschied sich, es zu senden.",
+        body: "Nichts verließ olllo, es sei denn, die Person entschied sich, es zu senden.",
       },
     ],
-    videoHeading: "Olllo im Einsatz",
-    videoTitle: "Ein Rundgang durch Olllo",
+    videoHeading: "olllo im Einsatz",
+    videoTitle: "Ein Rundgang durch olllo",
     studiesHeading: "Sechs Fallstudien",
     studiesIntro:
       "Sechs Blicke auf dasselbe Projekt. Jeder steht für sich. Wenig Zeit? Lesen Sie zuerst „Das ehrliche Post-Mortem“.",
     screensHeading: "In der App",
     screens: {
       "weekly-reflection":
-        "Eine abgeschlossene wöchentliche Reflexion in Olllo, mit Erfolgen, die zu einem Ziel passen, weiteren Erfolgen und Herausforderungen.",
+        "Eine abgeschlossene wöchentliche Reflexion in olllo, mit Erfolgen, die zu einem Ziel passen, weiteren Erfolgen und Herausforderungen.",
       "star-accomplishment":
-        "Olllo macht aus einem kurzen Chat über einen behobenen Login-Bug eine Geschichte aus Situation, Aufgabe, Handlung und Ergebnis.",
+        "olllo macht aus einem kurzen Chat über einen behobenen Login-Bug eine Geschichte aus Situation, Aufgabe, Handlung und Ergebnis.",
       "career-goals":
-        "Olllo entwirft ein Karriereziel für sechs Monate, mit Anzeichen für Fortschritt und Erfolgskriterien.",
+        "olllo entwirft ein Karriereziel für sechs Monate, mit Anzeichen für Fortschritt und Erfolgskriterien.",
     },
     slidesHeading: "Die Kampagne",
     slidesIntro:
@@ -253,8 +253,8 @@ export const workSection = {
       "42-percent":
         "Wer seine Ziele aufschreibt, berichtet von einer um 42 % höheren Zielerreichung.",
       "your-work":
-        "Ihre Arbeit. Ihre Geschichte. Ihre Daten. Olllo ist für Mitarbeitende gemacht, nicht für ihre Vorgesetzten.",
-      "quarter-ends": "Blackout, wenn die Beurteilung ansteht? Olllo ist für Sie.",
+        "Ihre Arbeit. Ihre Geschichte. Ihre Daten. olllo ist für Mitarbeitende gemacht, nicht für ihre Vorgesetzten.",
+      "quarter-ends": "Blackout, wenn die Beurteilung ansteht? olllo ist für Sie.",
       "pop-quiz": "Die Beurteilung sollte sich nicht wie ein unangekündigter Test anfühlen.",
       "tip-reflect-weekly":
         "Tipp: Reflektieren Sie wöchentlich, nicht jährlich. Nehmen Sie sich jeden Freitag fünf Minuten dafür.",
@@ -262,23 +262,23 @@ export const workSection = {
         "Gute Vorgesetzte helfen Ihnen, Fortschritte im Blick zu behalten. Ein gutes System auch.",
       "employee-first-1": "Ihre Daten. Ihre Geschichte.",
       "employee-first-2":
-        "Bei Olllo stehen die Mitarbeitenden an erster Stelle. So begleitet Ihre Entwicklung Sie durch Ihre ganze Karriere.",
-      "founder-1": "Warum ich Olllo baue, mit einem Foto von Jason Grant.",
+        "Bei olllo stehen die Mitarbeitenden an erster Stelle. So begleitet Ihre Entwicklung Sie durch Ihre ganze Karriere.",
+      "founder-1": "Warum ich olllo baue, mit einem Foto von Jason Grant.",
       "founder-2":
         "Immer wieder sah ich, wie sich die Erfolge von Kollegen über Tools verstreuten, Wochen ineinander verschwammen und die Beurteilungszeit in Hektik ausartete.",
       "founder-3":
         "Ich wollte etwas schaffen, das sich anfühlt wie eine Führungskraft, die einem den Rücken stärkt, als wöchentliche Gewohnheit.",
-      "olllo-map-1": "Olllo ist eine einfache Karte.",
+      "olllo-map-1": "olllo ist eine einfache Karte.",
       "olllo-map-2": "Ursprung: wo Sie angefangen haben.",
       "olllo-map-3": "Zuhören, lernen, aufsteigen: wie Sie wachsen, Woche für Woche.",
       "olllo-map-4": "Ergebnis: wohin Sie unterwegs sind.",
       "olllo-map-5": "Denn Fortschritt ist nicht ein großer Moment, sondern die Wochen dazwischen.",
       "visible-goals-1": "Machen Sie Ihre Ziele sichtbar.",
       "visible-goals-2":
-        "Mit Olllo halten Sie das Ziel in Sekunden fest, notieren Fortschritte, wenn sie passieren, und ziehen jede Woche Bilanz.",
+        "Mit olllo halten Sie das Ziel in Sekunden fest, notieren Fortschritte, wenn sie passieren, und ziehen jede Woche Bilanz.",
       "visible-goals-3":
         "Denn Ziele scheitern nicht an fehlendem Ehrgeiz. Sie scheitern, wenn sie unsichtbar sind.",
-      fades: "Olllo hilft Ihnen festzuhalten, was Sie bewirken, bevor es verblasst.",
+      fades: "olllo hilft Ihnen festzuhalten, was Sie bewirken, bevor es verblasst.",
     },
   },
 
