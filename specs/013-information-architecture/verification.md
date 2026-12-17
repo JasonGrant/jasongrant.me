@@ -87,3 +87,19 @@ This ran in a throwaway worktree, since removed and never committed:
 |---|---|---|
 | `/work/klaviyo` with 25 studies | 97 · 100 · 100 · 100 | 100 · 100 · 100 · 100 |
 | `/experience` | 97 · 100 · 100 · 100 | 100 · 100 · 100 · 100 |
+
+## Keyboard (T047, gate 6, the keyboard half)
+
+A scripted Tab pass in Playwright on `/`, `/experience` and `/work/hi-marley`:
+
+- Focus moves in reading order: rail, header (Experience, Writing), then content.
+- Home: Hero's company links go to Experience, then the three featured cards, then "All experience
+  and case studies", then writing.
+- Experience: each company name, its cards, then "All N" where it applies. Vertex links out,
+  because it has no company page yet.
+- Company page: the trail, the role line back to Experience, then each card.
+
+Every focused element showed a focus ring.
+
+Still to do, by Jason: the VoiceOver pass, and reading Home and then Experience for repeats
+(T048).
