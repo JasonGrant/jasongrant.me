@@ -74,9 +74,10 @@ export const home = {
   ],
   updated: (f: Formatter) => `Mis à jour en ${f.monthYear(2026, 12)}`,
   workHeading: "Travaux choisis",
+  /** After Home's featured studies, to Experience (feature 013). */
+  allExperience: "Tout le parcours et les études de cas",
   writingHeading: "Écrits choisis",
   allWriting: "Tous les écrits sur Substack",
-  currentExperiments: "Expériences",
 } satisfies typeof En.home;
 
 export const work = {
@@ -92,8 +93,6 @@ export const work = {
           `J’ai repensé l’app shell pour qu’une seule plateforme puisse accueillir des agents IA, des workflows et des partenaires. La navigation passe de ${f.percent(0.1)} de la page à ${f.percent(0.025, 1)} une fois repliée. Le déploiement auprès de tous les assureurs est prévu en janvier 2027, avec un interrupteur qui permet à chaque assureur de revenir en arrière.`,
         "J’ai conçu la façon dont les gestionnaires travaillent avec des agents IA, dans une première série de designs : lancer un agent depuis le fil du dossier, l’arrêter avec un bouton Interrompre, et signaler les dossiers qui demandent une personne.",
         "J’ai piloté le retrait de deux bibliothèques de composants héritées au profit d’un seul design system, et j’ai écrit une bonne partie du code. La migration de la boîte de réception a réduit d’un quart ce que l’application télécharge au démarrage.",
-        "J’ai refondu les réglages avec des liens profonds, de la recherche et des composants de page réutilisables, et j’en ai construit une part importante moi-même. Ils ont atteint tous les clients en novembre 2025. Un an plus tard, d’autres ingénieurs avaient construit les deux tiers de leurs pages sur le même framework.",
-        "J’ai fait passer le design de maquettes statiques à un prototype codé : explorer dans Figma, décider dans le prototype, finaliser les modèles éprouvés en code de production.",
         "J’ai construit le prototype de vision du forum clients de 2025, réutilisé dans plus de 12 présentations commerciales et qui a contribué à trois nouveaux clients.",
         "Je porte l’un des OKR produit de l’entreprise : la qualité avec laquelle les superviseurs de sinistres peuvent faire leur travail dans le produit.",
         "J’ai fait passer l’équipe de design de deux personnes à trois, avec une filière de design technologists à cinq niveaux.",
@@ -107,7 +106,6 @@ export const work = {
       results: [
         "Chaque produit a d’abord été spécifié, puis construit avec l’IA et vérifié par rapport à la spécification.",
         "Les scripts de Wren venaient d’un pipeline d’agents IA, et un banc d’essai que j’ai construit les notait sur le ton, la fidélité et les formules toutes faites.",
-        "J’ai décidé d’arrêter Olllo en mars 2026, je l’ai fermé en mai et j’ai publié pourquoi : les gens décrivaient clairement le problème et ne venaient pas faire le travail.",
         "J’ai fermé Wren en décembre 2026 parce que les comptes n’y étaient pas, arrêté ses services et supprimé ses données.",
         "J’en ai construit un troisième, une app Mac autour du terminal, jusqu’au prototype, et je me suis arrêté quand Claude Code l’a rendu superflu.",
       ],
@@ -120,16 +118,6 @@ export const work = {
       read: (f: Formatter) =>
         `J’ai recruté ${f.number(16)} designers et ${f.number(2)} managers dans Design Systems, Content Design et Internationalisation, pendant que l’organisation passait de ${f.number(12)} à ${f.number(80)} personnes. J’ai tranché en dernier ressort sur plus de ${f.number(160)} revues de design au second semestre ${f.number(2024, { useGrouping: false })}.`,
       results: [
-        (f: Formatter) =>
-          `Product manager fondateur, designer et architecte du design system Ascent : environ ${f.number(1000)} tokens, plus de ${f.number(50)} nouveaux composants, et ${f.percent(0.81)} d’environ ${f.number(2700)} composants de formulaire hérités remplacés.`,
-        (f: Formatter) =>
-          `J’ai piloté la stratégie de design de l’internationalisation, comme l’un des trois porteurs. Le français a été livré au ${f.quarter(2, 2024)}, et la France est devenue le pays à la croissance la plus rapide en nouvelles affaires, en hausse de plus de ${f.percent(0.65)} sur un trimestre. Cinq autres langues ont suivi en ${f.monthYear(2024, 10, "long")}.`,
-        (f: Formatter) =>
-          `Comme PM et designer des expériences du gratuit au payant, j’ai relevé de ${f.percent(0.14)} la conversion à ${f.number(7)} jours des nouveaux comptes avec une variante, et j’en ai retiré une autre après deux semaines, quand l’activation a baissé.`,
-        (f: Formatter) =>
-          `Le score d’engagement de mon organisation est passé de ${f.percent(0.83)} en ${f.number(2023, { useGrouping: false })} à ${f.percent(0.92)} à l’automne ${f.number(2024, { useGrouping: false })}, soit ${f.number(22)} points au-dessus de la moyenne de l’entreprise. Cinq ou six personnes ont répondu à chaque question.`,
-        (f: Formatter) =>
-          `J’ai réécrit la grille de carrière, ${f.number(22)} compétences sur cinq niveaux, et les repères de promotion que l’équipe de direction du design utilisait pour calibrer.`,
         "J’ai construit moi-même le site de documentation d’Ascent : une première version en une semaine, le site complet en deux.",
       ],
     },
@@ -147,16 +135,6 @@ export const work = {
     },
   },
   present: "aujourd’hui",
-  experiments: {
-    wren: {
-      stage: "fermé",
-      description: "Transformait les articles enregistrés en épisodes narrés.",
-    },
-    olllo: {
-      stage: "fermé",
-      description: "Une réflexion de carrière hebdomadaire. Le post-mortem est public.",
-    },
-  },
 } satisfies typeof En.work;
 
 export const writing = {
@@ -207,7 +185,6 @@ export const writing = {
 export const experience = {
   title: "Parcours",
   lede: "Du leadership en design engineering, de poste d’opérateur en rôle de fondateur. Les résultats sont chiffrés quand c’est possible.",
-  currentExperiments: "Expériences :",
   forRecruiters: "Pour les recruteurs",
   resume: "↓ CV (PDF)",
 } satisfies typeof En.experience;

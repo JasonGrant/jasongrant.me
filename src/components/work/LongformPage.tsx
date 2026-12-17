@@ -8,6 +8,7 @@ import { entryText } from "@/lib/work";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import styles from "./LongformPage.module.css";
+import { MoreFrom } from "./MoreFrom";
 import { RecreationLabel } from "./RecreationLabel";
 import { ScreensNote } from "./ScreensNote";
 import { StudyTop } from "./StudyTop";
@@ -113,6 +114,7 @@ export function LongformPage({
       ) : null}
       <ScreensNote entry={entry} locale={locale} />
       <div className={styles.body}>{study.blocks.map((b) => renderBlock(b, text[b.id], ctx))}</div>
+      <MoreFrom entry={entry} locale={locale} />
     </article>
   );
 }

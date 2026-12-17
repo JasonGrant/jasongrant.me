@@ -147,6 +147,9 @@ jobs:
 
       - run: node scripts/check-work-registry.mjs
 
+      # Feature 013: no paragraph on two of Home, Experience and the company pages.
+      - run: node scripts/check-duplication.mjs
+
       # Company decks (feature 012): passphrase normalization, cookie signing and the fictional
       # fixture's registry and manifests; and no real deck or store token in the repository.
       - run: node --experimental-strip-types scripts/check-decks.mjs

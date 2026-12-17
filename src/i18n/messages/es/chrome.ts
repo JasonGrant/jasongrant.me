@@ -5,7 +5,7 @@ export const chrome = {
   portraitAlt: "Jason Grant",
   openPalette: "Abrir la paleta de comandos",
   paletteTrigger: "⌘K — abrir la paleta de comandos",
-  nav: { label: "Navegación principal", work: "Trabajo", deck: "Presentación" },
+  nav: { label: "Navegación principal", deck: "Presentación" },
   sectionNav: "Navegación de la sección",
   /** Before the address in the footer. */
   writeToMe: "Si construyes en la intersección del diseño y el código, escríbeme:",
@@ -40,6 +40,7 @@ export const chrome = {
     credit: "Construido con Claude Code · ver código",
     groups: {
       Navigate: "Navegar",
+      Work: "Casos de estudio",
       External: "Externo",
       Meta: "Meta",
       Theme: "Tema",

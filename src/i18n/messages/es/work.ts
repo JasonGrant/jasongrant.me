@@ -3,9 +3,15 @@ import type * as En from "../en/work";
 // The Spanish text of the Work section. A machine translation of the English.
 export const workSection = {
   entries: {
-    work: {
-      title: "Trabajo",
-      result: "Casos de estudio, y el estudio donde construí dos productos de IA.",
+    "hi-marley": {
+      title: "Hi Marley",
+      result:
+        "Reconstruir por etapas una plataforma de gestión de siniestros: explorar en Figma, decidir en un prototipo programado y terminar en código de producción los patrones ya probados.",
+    },
+    klaviyo: {
+      title: "Klaviyo",
+      result:
+        "Cuatro años liderando el diseño mientras la organización pasaba de 12 a 80 personas: los sistemas, las revisiones y las prácticas de equipo que sostuvieron la calidad, y los experimentos y los idiomas que impulsaron el negocio.",
     },
     hypoth: {
       title: "Hypoth",
@@ -114,14 +120,6 @@ export const workSection = {
     hypoth: "Estudio",
   },
 
-  index: {
-    title: "Trabajo",
-    lede: "Cada caso empieza por lo que pasó. Profundiza donde te sirva.",
-    more: "Las pantallas de los productos del estudio son reales.",
-    products: "Productos",
-    studies: "Casos de estudio",
-  },
-
   labels: {
     breadcrumb: "Ruta de navegación",
     figureDescription: "Descripción de la figura",
@@ -134,6 +132,8 @@ export const workSection = {
     startHere: "Empieza aquí",
     period: "{from} a {to}",
     screensNote: "Las imágenes de esta página contienen texto en inglés.",
+    allStudies: "Los {count} casos de estudio de {company}",
+    moreFrom: "Más casos de {company}",
   },
 
   studio: {

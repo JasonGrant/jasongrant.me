@@ -22,7 +22,11 @@ are cited from the plan, data model and contracts.
 - `[company]` and `[company]/[slug]` read the registry, so a new company or brief needs no new
   folder (FR-019).
 
-**To verify first (T-spike)**
+**Verified 2026-12-17 (T001)**: in a production build of the English tree, `/work/hi-marley` and
+`/work/klaviyo` rendered `[company]`, and `/work/hi-marley/app-shell` rendered the full study,
+with the static folder beside the dynamic segment. R1 stands; the fallback isn't needed.
+
+**What was checked (T-spike)**
 - `/work/hi-marley` must still resolve to `[company]` once the static folder
   `work/hi-marley/app-shell/` exists beside it.
 - Next.js matches against whole page routes, so it should. Confirm it in a build in all three
@@ -163,7 +167,7 @@ how 011 and 012 enforce structure, and this follows them.
 ## R9. Themes
 
 **Decision**
-- `src/content/work/themes.ts` holds a fixed list of eleven theme ids, each with an English
+- `THEMES` in `src/content/work/index.ts` holds a fixed list of eleven theme ids, each with an English
   label for authors.
 - The registry assertion requires one to three known themes on every `brief`, `full` and
   `longform` entry. Nothing renders them (FR-020).

@@ -9,17 +9,23 @@ import { builtEntryByPath, isBuilt } from "@/lib/work";
 import { workMetadata, workSearchMetadata } from "@/lib/workMetadata";
 import type { Metadata } from "next";
 
-/** Every built short study. The two full ones have routes of their own. */
-export function briefSlugs(): { slug: string }[] {
+/** Every built short study, as /work/<company>/<slug>. The two full ones have routes of their
+ *  own (research R1). */
+export function briefSlugs(): { company: string; slug: string }[] {
   return workEntries
     .filter((e) => isBuilt(e) && e.kind === "brief")
-    .map((e) => ({ slug: e.path.slice("/work/".length) }));
+    .map((e) => {
+      const [, , company, slug] = e.path.split("/");
+      return { company, slug };
+    });
 }
 
-/** Head tags for a study in one language. An unlisted study is noindex in every one. */
-export function studyMetadata(slug: string, locale: LocaleCode): Metadata {
-  const entry = builtEntryByPath(`/work/${slug}`);
+/** Head tags for a study in one language, by its English path. An unlisted study is noindex in
+ *  every one. */
+export function studyMetadata(path: string, locale: LocaleCode): Metadata {
+  const entry = builtEntryByPath(path);
   if (entry?.kind === "brief") return workMetadata(entry.path, locale);
+  const slug = path.split("/").pop() ?? "";
   const study = getStudy(slug);
   if (!study || !entry) return {};
   const texts: Record<string, StudyText | undefined> = getMessages(locale).studies;
@@ -35,7 +41,7 @@ export function studyMetadata(slug: string, locale: LocaleCode): Metadata {
     openGraph: {
       title,
       description,
-      url: absoluteUrl(locale, `/work/${study.slug}`),
+      url: absoluteUrl(locale, entry.path),
       siteName: site.title,
       images: [{ url: ogImage, width: 1200, height: 630 }],
       locale: getLocale(locale).ogLocale,

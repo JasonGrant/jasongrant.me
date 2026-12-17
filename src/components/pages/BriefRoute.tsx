@@ -7,14 +7,20 @@ import { builtEntryByPath } from "@/lib/work";
 import { WorkJsonLd } from "@/lib/workJsonLd";
 import { notFound } from "next/navigation";
 
-function briefBySlug(slug: string) {
-  const entry = builtEntryByPath(`/work/${slug}`);
+export interface BriefParams {
+  company: string;
+  slug: string;
+}
+
+function briefBySlug({ company, slug }: BriefParams) {
+  const entry = builtEntryByPath(`/work/${company}/${slug}`);
   return entry?.kind === "brief" ? entry : undefined;
 }
 
-/** A short study in one language. An unknown slug, or one the registry holds back, is a 404. */
-export function BriefRoute({ slug, locale }: { slug: string; locale: LocaleCode }) {
-  const entry = briefBySlug(slug);
+/** A short study in one language. An unknown address, or one the registry holds back, is a 404.
+ *  An old flat address (/work/<slug>) never reaches here: it is not a company (FR-008). */
+export function BriefRoute({ locale, ...params }: BriefParams & { locale: LocaleCode }) {
+  const entry = briefBySlug(params);
   if (!entry) notFound();
   return (
     <>
@@ -26,11 +32,11 @@ export function BriefRoute({ slug, locale }: { slug: string; locale: LocaleCode 
 
 /** The chrome around a short study. A 404 gets it too, without a section rail. */
 export function BriefChrome({
-  slug,
   locale,
   children,
-}: { slug: string; locale: LocaleCode; children: React.ReactNode }) {
-  const entry = briefBySlug(slug);
+  ...params
+}: BriefParams & { locale: LocaleCode; children: React.ReactNode }) {
+  const entry = briefBySlug(params);
   return entry ? (
     <WorkChrome entry={entry} locale={locale}>
       {children}

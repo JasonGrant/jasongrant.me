@@ -1,13 +1,20 @@
-// The Work section: the index, the studio page, the Olllo and Wren pages, and one title and
+// The Work section: the company pages, the studio page, the Olllo and Wren pages, and one title and
 // one-sentence result per entry (specs/011-work-section). Long-form studies have a file each.
 // Strings only, no imports, so scripts and the edge runtime can read it directly.
 
 export const workSection = {
   /** Title and one-sentence result for every built entry, by registry id. */
   entries: {
-    work: {
-      title: "Work",
-      result: "Case studies, and the studio where I built two AI products.",
+    // Company pages: the title is the company, the result is the page's lede (feature 013).
+    "hi-marley": {
+      title: "Hi Marley",
+      result:
+        "Rebuilding an insurance claims platform in stages: explore in Figma, decide in a coded prototype, finish proven patterns in production code.",
+    },
+    klaviyo: {
+      title: "Klaviyo",
+      result:
+        "Four years leading design as the org grew from 12 people to 80: the systems, reviews and people practices that held quality, and the experiments and languages that moved the business.",
     },
     hypoth: {
       title: "Hypoth",
@@ -115,15 +122,6 @@ export const workSection = {
     hypoth: "Studio",
   },
 
-  index: {
-    title: "Work",
-    lede: "Each one opens with what happened. Go deeper where it’s useful.",
-    /** Added to the lede at the deepest stop. */
-    more: "Screens of the studio’s products are real.",
-    products: "Products",
-    studies: "Case studies",
-  },
-
   labels: {
     breadcrumb: "Breadcrumb",
     figureDescription: "Figure description",
@@ -136,6 +134,9 @@ export const workSection = {
     startHere: "Start here",
     period: "{from} to {to}",
     screensNote: "The images on this page contain English text.",
+    /** After a role's top studies on Experience, and on a study's last section. */
+    allStudies: "All {count} {company} case studies",
+    moreFrom: "More from {company}",
   },
 
   studio: {

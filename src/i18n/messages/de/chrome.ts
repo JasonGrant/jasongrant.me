@@ -7,7 +7,7 @@ export const chrome = {
   portraitAlt: "Jason Grant",
   openPalette: "Befehlspalette öffnen",
   paletteTrigger: "⌘K — Befehlspalette öffnen",
-  nav: { label: "Hauptnavigation", work: "Arbeiten", deck: "Präsentation" },
+  nav: { label: "Hauptnavigation", deck: "Präsentation" },
   sectionNav: "Abschnittsnavigation",
   /** Before the address in the footer. */
   writeToMe: "Wenn Sie an der Schnittstelle von Design und Code bauen, schreiben Sie mir:",
@@ -38,6 +38,7 @@ export const chrome = {
     credit: "Mit Claude Code gebaut · Quellcode ansehen",
     groups: {
       Navigate: "Navigation",
+      Work: "Fallstudien",
       External: "Extern",
       Meta: "Meta",
       Theme: "Design",

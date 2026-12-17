@@ -5,7 +5,11 @@
 //
 // - A draft is not built in any language.
 // - An unlisted page is noindex, out of the sitemap, and linked from no page that is indexable.
-// - A released page is indexable, in the sitemap, and linked from /work, in every language.
+// - A released page is indexable, in the sitemap, and linked from its parent page (a company
+//   page, the studio or a product), in every language. A released company page or the studio is
+//   linked from /experience (feature 013).
+// - Nothing links to /work itself, which redirects to Experience, or to a /work address nothing
+//   answers.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { loadTs } from "./lib/load-ts.mjs";
@@ -61,9 +65,12 @@ for (const e of workEntries) {
     const released = e.state === "released";
     if (isNoindex(html) === released) failures.push(`${path}: robots do not match "${e.state}"`);
     if (inSitemap(path) !== released) failures.push(`${path}: sitemap does not match "${e.state}"`);
-    if (released && e.kind !== "index") {
-      const index = pages.get(`${l}/work`);
-      if (!index || !linksOf(index).includes(path)) failures.push(`${path}: not linked from /work`);
+    if (released) {
+      const parent = workEntries.find((p) => p.id === e.parent);
+      const from = parent ? parent.path : "/experience";
+      const page = pages.get(`${l}${from}`);
+      if (!page || !linksOf(page).includes(path))
+        failures.push(`${path}: not linked from ${l}${from}`);
     }
   }
 }
@@ -73,6 +80,10 @@ for (const e of workEntries) {
 let links = 0;
 for (const [route, html] of pages) {
   for (const href of linksOf(html)) {
+    if (strip(href) === "/work") {
+      failures.push(`${route}: links to /work, which only redirects`);
+      continue;
+    }
     const entry = byPath.get(strip(href));
     if (!entry) {
       // A figure's full-size file, or an address nothing answers.

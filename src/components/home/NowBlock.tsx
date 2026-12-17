@@ -3,6 +3,7 @@ import { SiteLink } from "@/components/primitives/SiteLink";
 import { site } from "@/content/site";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
+import { localizedPath } from "@/i18n/paths";
 import { rich } from "@/i18n/rich";
 import { releasedHref } from "@/lib/work";
 import styles from "./NowBlock.module.css";
@@ -26,7 +27,10 @@ export function NowBlock({
     return href ? <SiteLink href={href}>{c}</SiteLink> : c;
   };
   const map = {
-    "hi-marley": (c: React.ReactNode) => <a href="#hi-marley">{c}</a>,
+    // Home has no company sections any more: the role lives on Experience (feature 013).
+    "hi-marley": (c: React.ReactNode) => (
+      <SiteLink href={localizedPath(f.code, "/experience#hi-marley")}>{c}</SiteLink>
+    ),
     wren: page("wren"),
     olllo: page("olllo"),
     hypoth: page("hypoth"),

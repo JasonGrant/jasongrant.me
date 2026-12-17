@@ -5,9 +5,15 @@ import type * as En from "../en/work";
 export const workSection = {
   /** Title and one-sentence result for every built entry, by registry id. */
   entries: {
-    work: {
-      title: "작업",
-      result: "사례 연구들, 그리고 두 개의 AI 제품을 만든 스튜디오입니다.",
+    "hi-marley": {
+      title: "Hi Marley",
+      result:
+        "보험 청구 플랫폼을 단계적으로 다시 구축합니다. Figma에서 탐색하고, 코드로 만든 프로토타입에서 결정하며, 검증된 패턴은 프로덕션 코드로 완성합니다.",
+    },
+    klaviyo: {
+      title: "Klaviyo",
+      result:
+        "디자인 조직이 12명에서 80명으로 성장하는 4년 동안 디자인을 이끌었습니다. 품질을 지킨 시스템과 리뷰, 인사 제도, 그리고 사업을 키운 실험과 다국어 지원을 다룹니다.",
     },
     hypoth: {
       title: "Hypoth",
@@ -115,15 +121,6 @@ export const workSection = {
     hypoth: "스튜디오",
   },
 
-  index: {
-    title: "작업",
-    lede: "모두 무슨 일이 있었는지부터 시작합니다. 필요한 곳에서 더 깊이 들어가 보세요.",
-    /** Added to the lede at the deepest stop. */
-    more: "스튜디오 제품의 화면은 실제 화면입니다.",
-    products: "제품",
-    studies: "사례 연구",
-  },
-
   labels: {
     breadcrumb: "이동 경로",
     figureDescription: "그림 설명",
@@ -136,6 +133,8 @@ export const workSection = {
     startHere: "여기부터 읽기",
     period: "{from}부터 {to}까지",
     screensNote: "이 페이지의 이미지에는 영어 텍스트가 들어 있습니다.",
+    allStudies: "{company} 사례 연구 {count}개 모두 보기",
+    moreFrom: "{company}의 다른 사례",
   },
 
   studio: {

@@ -5,9 +5,15 @@ import type * as En from "../en/work";
 
 export const workSection = {
   entries: {
-    work: {
-      title: "Lavori",
-      result: "Casi di studio, e lo studio in cui ho costruito due prodotti di IA.",
+    "hi-marley": {
+      title: "Hi Marley",
+      result:
+        "Ricostruire per fasi una piattaforma per la gestione dei sinistri: esplorare in Figma, decidere in un prototipo in codice, completare nel codice di produzione i pattern collaudati.",
+    },
+    klaviyo: {
+      title: "Klaviyo",
+      result:
+        "Quattro anni alla guida del design mentre l’organizzazione passava da 12 a 80 persone: i sistemi, le revisioni e le pratiche per le persone che hanno tenuto alta la qualità, e gli esperimenti e le lingue che hanno fatto crescere il business.",
     },
     hypoth: {
       title: "Hypoth",
@@ -117,14 +123,6 @@ export const workSection = {
     hypoth: "Studio",
   },
 
-  index: {
-    title: "Lavori",
-    lede: "Ognuno si apre con ciò che è successo. Si può approfondire dove serve.",
-    more: "Le schermate dei prodotti dello studio sono reali.",
-    products: "Prodotti",
-    studies: "Casi di studio",
-  },
-
   labels: {
     breadcrumb: "Percorso di navigazione",
     figureDescription: "Descrizione della figura",
@@ -137,6 +135,8 @@ export const workSection = {
     startHere: "Inizia da qui",
     period: "{from} – {to}",
     screensNote: "Le immagini in questa pagina contengono testo in inglese.",
+    allStudies: "Tutti i {count} casi di studio di {company}",
+    moreFrom: "Altri casi di {company}",
   },
 
   studio: {

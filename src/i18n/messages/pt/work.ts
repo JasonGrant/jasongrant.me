@@ -4,9 +4,15 @@ import type * as En from "../en/work";
 
 export const workSection = {
   entries: {
-    work: {
-      title: "Trabalhos",
-      result: "Estudos de caso, e o estúdio onde construí dois produtos de IA.",
+    "hi-marley": {
+      title: "Hi Marley",
+      result:
+        "Reconstruir em etapas uma plataforma de sinistros de seguros: explorar no Figma, decidir em um protótipo codificado e finalizar em código de produção os padrões comprovados.",
+    },
+    klaviyo: {
+      title: "Klaviyo",
+      result:
+        "Quatro anos liderando o design enquanto a organização crescia de 12 para 80 pessoas: os sistemas, as revisões e as práticas de pessoas que mantiveram a qualidade, e os experimentos e idiomas que impulsionaram o negócio.",
     },
     hypoth: {
       title: "Hypoth",
@@ -115,14 +121,6 @@ export const workSection = {
     hypoth: "Estúdio",
   },
 
-  index: {
-    title: "Trabalhos",
-    lede: "Cada um abre com o que aconteceu. Vá mais fundo onde for útil.",
-    more: "As telas dos produtos do estúdio são reais.",
-    products: "Produtos",
-    studies: "Estudos de caso",
-  },
-
   labels: {
     breadcrumb: "Trilha de navegação",
     figureDescription: "Descrição da figura",
@@ -135,6 +133,8 @@ export const workSection = {
     startHere: "Comece aqui",
     period: "{from} a {to}",
     screensNote: "As imagens desta página contêm texto em inglês.",
+    allStudies: "Os {count} estudos de caso da {company}",
+    moreFrom: "Mais da {company}",
   },
 
   studio: {

@@ -22,7 +22,7 @@ lists only what changes.
 | `parent` | string | `brief`, `full` | **Now required**: the company entry's id. |
 | `rank` | positive integer, optional | `brief`, `full`, `product`, `longform` | Order within the company: 1 is first. Unique among siblings. Unranked entries come after ranked ones, newest first. |
 | `featured` | 1, 2 or 3, optional | `brief`, `full`, `longform` | Order on Home. Each value is used at most once across the registry. Only released entries show. |
-| `themes` | 1–3 `ThemeId` | `brief`, `full`, `longform` | **Required.** Every id must be in `themes.ts`. Not rendered (FR-020). |
+| `themes` | 1–3 `ThemeId` | `brief`, `full`, `longform` | **Required.** Every id must be in `THEMES` (in the registry file). Not rendered (FR-020). |
 
 `group` stays, so Experience and the palette can still ask "which company" in one step. For an
 employer study it MUST equal `parent`.
@@ -36,7 +36,7 @@ employer study it MUST equal `parent`.
 | `vertex` | `/work/vertex` | draft | none yet |
 | `hypoth` (studio, existing) | `/work/hypoth` | released | `olllo`, `wren` (products) |
 
-## ThemeId (new, `src/content/work/themes.ts`)
+## ThemeId (new, `THEMES` in `src/content/work/index.ts`)
 
 There are eleven ids, matching the eleven deck themes. Each has an English label for authors
 only:

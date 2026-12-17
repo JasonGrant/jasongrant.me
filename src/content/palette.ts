@@ -3,6 +3,7 @@ import type { Messages } from "@/i18n/messages/en";
 import { localizedPath } from "@/i18n/paths";
 import type { ClientWorkEntry } from "@/lib/work";
 import type { CommandPaletteItem } from "@/types/content";
+import { roleEntries } from "./roles";
 import { site } from "./site";
 
 // "Ask Jason" opens the chat widget. The literal comparison lets a production build
@@ -25,17 +26,19 @@ export function buildPaletteItems(
     hint: p.hints.page,
     action: { kind: "navigate", href: localizedPath(locale, path) },
   });
-  // Pages under /work, when released. Studies are reached through the index, not from here.
-  const workPages = work
-    .filter((e) => e.inPalette)
-    .map(
-      (e): CommandPaletteItem => ({
-        group: "Navigate",
-        label: e.id === "work" ? chrome.nav.work : e.title,
-        hint: p.hints.page,
-        action: { kind: "navigate", href: e.href },
-      }),
-    );
+  // Pages under /work, when released (feature 013, FR-021): each company page in Experience's
+  // order, followed by its products and studies, which name their company as their hint.
+  const workPages = roleEntries.flatMap((role): CommandPaletteItem[] => {
+    const company = work.find((e) => e.id === role.id && e.inPalette);
+    if (!company) return [];
+    const members = work.filter((e) => e.inPalette && e.companyId === role.id && e.id !== role.id);
+    return [company, ...members].map((e) => ({
+      group: "Work",
+      label: e.title,
+      hint: e === company ? p.hints.page : company.title,
+      action: { kind: "navigate", href: e.href },
+    }));
+  });
   const ext = (label: string, href: string): CommandPaletteItem => ({
     group: "External",
     label,
@@ -62,11 +65,10 @@ export function buildPaletteItems(
     // Navigate: page-level only. In-page anchor jumps were removed because labels like
     // "Selected work" and "Experience" are too easy to confuse and miss-click.
     nav(p.items.home, "/"),
-    ...workPages.slice(0, 1),
     nav(p.items.experience, "/experience"),
     nav(p.items.writing, "/writing"),
     nav(p.items.colophon, "/colophon"),
-    ...workPages.slice(1),
+    ...workPages,
     ext(p.items.github, site.socials.github),
     ext(p.items.linkedin, site.socials.linkedin),
     ext(p.items.substack, site.socials.substack),

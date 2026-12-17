@@ -1,4 +1,5 @@
 import { ChromeShell } from "@/components/shell/ChromeShell";
+import { MoreFrom } from "@/components/work/MoreFrom";
 import { ScreensNote } from "@/components/work/ScreensNote";
 import { StudyPage } from "@/components/work/StudyPage";
 import { Trail } from "@/components/work/Trail";
@@ -18,6 +19,12 @@ import { notFound } from "next/navigation";
 
 export type FullStudySlug = "internationalization" | "app-shell";
 
+/** Where each full study lives, under its company (feature 013). */
+export const FULL_STUDY_PATHS: Record<FullStudySlug, string> = {
+  internationalization: "/work/klaviyo/internationalization",
+  "app-shell": "/work/hi-marley/app-shell",
+};
+
 function localizedStudy(slug: FullStudySlug, locale: LocaleCode) {
   const base = getStudy(slug);
   if (!base) return null;
@@ -28,7 +35,7 @@ function localizedStudy(slug: FullStudySlug, locale: LocaleCode) {
 
 /** A full study in one language, with the chrome and the section rail built from its headings. */
 export function FullStudyRoute({ slug, locale }: { slug: FullStudySlug; locale: LocaleCode }) {
-  const entry = builtEntryByPath(`/work/${slug}`);
+  const entry = builtEntryByPath(FULL_STUDY_PATHS[slug]);
   const study = localizedStudy(slug, locale);
   if (!study || !entry) notFound();
   const m = getMessages(locale);
@@ -51,6 +58,7 @@ export function FullStudyRoute({ slug, locale }: { slug: FullStudySlug; locale: 
           released: isReleased(entry),
         }}
       />
+      <MoreFrom entry={entry} locale={locale} />
     </ChromeShell>
   );
 }

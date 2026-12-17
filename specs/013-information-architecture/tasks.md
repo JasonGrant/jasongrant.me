@@ -23,17 +23,17 @@ isolated `distDir` to verify.
 
 ## Phase 1: Setup
 
-- [ ] T001 Spike (research R1, blocking): on a scratch branch, add an empty
+- [X] T001 Spike (research R1, blocking): on a scratch branch, add an empty
   `src/app/(en)/work/[company]/page.tsx` that renders the param, and move
   `src/app/(en)/work/app-shell/` to `src/app/(en)/work/hi-marley/app-shell/`. Build with an
   isolated `distDir`, then confirm that `/work/hi-marley` renders `[company]` and that
   `/work/hi-marley/app-shell` renders the full study. Repeat for the `[locale]` and `ko` trees.
   Record the result in `specs/013-information-architecture/research.md` R1. If it fails, switch to
   R1's fallback before T009.
-- [ ] T002 [P] Record a baseline: run Lighthouse (both profiles) on `/`, `/experience` and
+- [X] T002 [P] Record a baseline: run Lighthouse (both profiles) on `/`, `/experience` and
   `/work/klaviyo/…`'s current equivalents (`/work`, `/work/ascent-design-system`), and save the
   scores in `specs/013-information-architecture/verification.md`, so later runs can be compared.
-- [ ] T003 [P] Draft the copy still waiting for approval in
+- [X] T003 [P] (Drafted 2026-12-17 in the packet; waiting for Jason's approval.) Draft the copy still waiting for approval in
   `~/Repos/cortex/docs/site-013-approval-packet.md`, items C1–C3:
   - the Hi Marley and Klaviyo company page ledes, one or two sentences each about what the
     studies add up to, built only from facts already public on the site;
@@ -48,15 +48,15 @@ isolated `distDir` to verify.
 
 **Purpose**: the registry and the study routes move together. Until both are done, studies 404.
 
-- [ ] T004 Update `src/content/work/types.ts`:
+- [X] T004 Update `src/content/work/types.ts`:
   - `WorkKind`: remove `index`, add `company`;
   - `WorkEntry`: add `rank?: number`, `featured?: 1 | 2 | 3` and `themes?: readonly ThemeId[]`;
   - import `ThemeId` from `./themes`.
-- [ ] T005 [P] Create `src/content/work/themes.ts`: export `THEMES` as a readonly array of the
+- [X] T005 [P] Create `THEMES` in `src/content/work/index.ts`: export `THEMES` as a readonly array of the
   eleven ids in data-model.md, each with an English `label` for authors, and
   `type ThemeId = (typeof THEMES)[number]["id"]`. Add a comment saying the labels are never
   rendered.
-- [ ] T006 Update `src/content/work/index.ts` (data-model.md):
+- [X] T006 Update `src/content/work/index.ts` (data-model.md):
   - remove the `work` index entry;
   - add company entries `hi-marley` (released), `klaviyo` (released) and `vertex` (draft), each
     `kind: "company"`, path `/work/<id>`, `group: <id>`;
@@ -66,10 +66,10 @@ isolated `distDir` to verify.
     `design-quality-at-scale`, `free-to-paid-experiments`, `people-systems`,
     `fidelity-by-intent`, `accessibility-audit` and `call-voicemail-cards`;
   - leave `spike` and everything under `/work/hypoth` unchanged.
-- [ ] T007 Update `assertRegistry` in `src/content/work/index.ts` with data-model.md assertions
+- [X] T007 Update `assertRegistry` in `src/content/work/index.ts` with data-model.md assertions
   1, 2, 3 and 5. Relax "built, but its parent is a draft" when the parent's kind is `company`.
   Remove the `"hypoth"` reserved-slug check, which assertion 5 now covers.
-- [ ] T008 Update `src/lib/work.ts`:
+- [X] T008 Update `src/lib/work.ts`:
   - add `companyStudies`, `topStudies`, `featuredStudies` and `moreFrom` per data-model.md. For
     now, sort by `rank` when present, then newest first;
   - remove `releasedByGroup` and `GROUP_ORDER`;
@@ -77,30 +77,30 @@ isolated `distDir` to verify.
   - make `releasedStudies(group)` read company children instead of groups. It's removed in T024
     once nothing uses it;
   - in `clientWork`, set `inPalette` for `company`, `studio` and `product` entries.
-- [ ] T009 Update `src/lib/studyMetadata.ts`:
+- [X] T009 Update `src/lib/studyMetadata.ts`:
   - `briefSlugs()` returns `{ company, slug }` from each built brief's path;
   - `studyMetadata(company, slug, locale)` looks the entry up by `/work/${company}/${slug}`, and
     builds the full study's Open Graph `url` from `entry.path`.
-- [ ] T010 Update `src/components/pages/BriefRoute.tsx`: `BriefRoute` and `BriefChrome` take
+- [X] T010 Update `src/components/pages/BriefRoute.tsx`: `BriefRoute` and `BriefChrome` take
   `company` and `slug`, and look the brief up by `/work/${company}/${slug}`.
-- [ ] T011 Update `src/components/pages/FullStudyRoute.tsx`: look the entry up by a path map
+- [X] T011 Update `src/components/pages/FullStudyRoute.tsx`: look the entry up by a path map
   (`internationalization` → `/work/klaviyo/internationalization`, `app-shell` →
   `/work/hi-marley/app-shell`), not by `/work/${slug}`.
-- [ ] T012 [P] English tree: delete `src/app/(en)/work/[slug]/`. Create
+- [X] T012 [P] English tree: delete `src/app/(en)/work/[slug]/`. Create
   `src/app/(en)/work/[company]/[slug]/page.tsx` and `layout.tsx` from the old files, with params
   `{ company, slug }`. Move `src/app/(en)/work/app-shell/` to
   `src/app/(en)/work/hi-marley/app-shell/` and `src/app/(en)/work/internationalization/` to
   `src/app/(en)/work/klaviyo/internationalization/`.
-- [ ] T013 [P] Locale tree: the same as T012 in `src/app/[locale]/work/`. `generateStaticParams`
+- [X] T013 [P] Locale tree: the same as T012 in `src/app/[locale]/work/`. `generateStaticParams`
   is the locales without `ko`, times `briefSlugs()`.
-- [ ] T014 [P] Korean tree: the same as T012 in `src/app/ko/work/`.
-- [ ] T015 [P] Update internal links to studies:
+- [X] T014 [P] Korean tree: the same as T012 in `src/app/ko/work/`.
+- [X] T015 [P] Update internal links to studies:
   - `src/content/deck/close.ts`: `/work/internationalization` → `/work/klaviyo/internationalization`,
     and `/work/app-shell` → `/work/hi-marley/app-shell`;
   - `src/components/ask/scenarios.ts`: the internationalization URL;
   - any `links` map in `src/content/work/*.ts` and `src/content/studies/**` that points at a flat
     study address. Leave image paths under `public/work/` alone.
-- [ ] T016 Update `scripts/check-work-registry.mjs` so it understands the new tree:
+- [X] T016 Update `scripts/check-work-registry.mjs` so it understands the new tree:
   - replace "released page linked from /work" with "released study linked from its company page
     or studio/product page";
   - add "a released company page is linked from `/experience`";
@@ -122,34 +122,34 @@ studies as cards. No Work index.
 **Independent test**: the header has Experience and Writing only, in every locale. `/work` and
 `/fr/work` land on Experience. No paragraph of 20 words or more is on both Home and Experience.
 
-- [ ] T017 [P] [US1] Create `src/components/work/StudyCard.tsx` and `StudyCard.module.css`,
+- [X] T017 [P] [US1] Create `src/components/work/StudyCard.tsx` and `StudyCard.module.css`,
   extracted from the item markup and styles in `src/components/work/WorkIndex.tsx` and
   `WorkIndex.module.css`:
   - props are `entry`, `locale`, and `compact?: boolean`;
   - it shows the title (the only link), the `result` and the dates (contracts/page-content.md);
   - compact mode drops the dates and adds the company name;
   - the root element carries `data-card`.
-- [ ] T018 [US1] Update `src/components/chrome/NavLinks.tsx`: the links are Experience and
+- [X] T018 [US1] Update `src/components/chrome/NavLinks.tsx`: the links are Experience and
   Writing only. Remove the `work` lookup.
-- [ ] T019 [US1] Update `src/content/palette.ts`: drop the `chrome.nav.work` label branch.
+- [X] T019 [US1] Update `src/content/palette.ts`: drop the `chrome.nav.work` label branch.
   Remove `nav.work` from `src/i18n/messages/en/chrome.ts` and from the six other locales'
   `chrome.ts`.
-- [ ] T020 [US1] Add `redirects()` to `next.config.mjs`: `/work` → `/experience` and
+- [X] T020 [US1] Add `redirects()` to `next.config.mjs`: `/work` → `/experience` and
   `/:locale(fr|de|es|pt|it|ko)/work` → `/:locale/experience`, both `permanent: true`
   (contracts/routes.md).
-- [ ] T021 [P] [US1] Delete `src/app/(en)/work/(index)/`, `src/app/[locale]/work/(index)/` and
+- [X] T021 [P] [US1] Delete `src/app/(en)/work/(index)/`, `src/app/[locale]/work/(index)/` and
   `src/app/ko/work/(index)/`. Remove `WorkIndexPage` and `WorkIndexChrome` from
   `src/components/pages/WorkPages.tsx`.
-- [ ] T022 [US1] Update `src/components/work/Trail.tsx`: always start with an Experience step
+- [X] T022 [US1] Update `src/components/work/Trail.tsx`: always start with an Experience step
   linking to `localizedPath(locale, "/experience")`, labelled from
   `chrome.palette.items.experience`, then the built parents from `parentsOf`.
-- [ ] T023 [US1] Create `src/components/home/FeaturedWork.tsx` and `FeaturedWork.module.css`:
+- [X] T023 [US1] Create `src/components/home/FeaturedWork.tsx` and `FeaturedWork.module.css`:
   - a section with `id="work"` and the heading `m.home.workHeading`;
   - up to three compact `StudyCard`s from `featuredStudies()`;
   - a closing link to `/experience`, using the approved label "All experience and case studies"
     (C3).
   Replace `WorkShelf` with it in `src/components/pages/HomePage.tsx`.
-- [ ] T024 [US1] Update `src/components/experience/ExperienceEntry.tsx`:
+- [X] T024 [US1] Update `src/components/experience/ExperienceEntry.tsx`:
   - replace `RoleStudies` with the new `src/components/experience/RoleTopStudies.tsx`, which
     shows up to three `StudyCard`s from `topStudies(entry.id)`. For Hypoth, the cards are its
     products;
@@ -157,23 +157,23 @@ studies as cards. No Work index.
     all seven locales;
   - delete `src/components/home/WorkShelf.tsx`, `RoleEntry.tsx`, `RoleStudies.tsx` and their
     `.module.css` files, and `releasedStudies` in `src/lib/work.ts`, once nothing imports them.
-- [ ] T025 [US1] Update `src/components/home/Hero.tsx`: the `marley`, `klaviyo` and `vertex`
+- [X] T025 [US1] Update `src/components/home/Hero.tsx`: the `marley`, `klaviyo` and `vertex`
   link renderers point at `localizedPath(locale, "/experience#<company>")`, not `#<company>`.
-- [ ] T026 [US1] Remove the approved Experience bullets (quickstart.md §2) from the `results`
+- [X] T026 [US1] Remove the approved Experience bullets (quickstart.md §2) from the `results`
   arrays in `src/i18n/messages/en/pages.ts`, and fix the comment above `work` (the home page no
   longer reads `results`). Remove the same entries from the six other locales' `pages.ts`, by
   position, and check each removal against the English text it translated.
-- [ ] T027 [US1] Delete `src/components/work/WorkIndex.tsx` and `WorkIndex.module.css`, and the
+- [X] T027 [US1] Delete `src/components/work/WorkIndex.tsx` and `WorkIndex.module.css`, and the
   `workSection.index` strings that only the index used, in all seven locales. Keep any string
   `StudyCard` or the company page still reads.
-- [ ] T028 [P] [US1] Create `scripts/check-duplication.mjs` (contracts/gates.md):
+- [X] T028 [P] [US1] Create `scripts/check-duplication.mjs` (contracts/gates.md):
   - read the built HTML of `/`, `/experience` and every built company page, in each of the seven
     locales;
   - collect the text of every `<p>` and `<li>` outside elements with `data-card`;
   - normalize whitespace;
   - fail with the page pair and the sentence when one of 20 words or more appears on two pages.
   Add it to the CI workflow beside `check-work-registry.mjs` in `.github/workflows/quality.yml`.
-- [ ] T029 [US1] Build and run `check-work-registry.mjs`, `check-duplication.mjs` and
+- [X] T029 [US1] Build and run `check-work-registry.mjs`, `check-duplication.mjs` and
   `check-translations.mjs`. Fix what they report.
 
 **Checkpoint**: US1 is complete and usable on its own. Studies are reachable from Home and
@@ -189,7 +189,7 @@ trail reads Experience › company › study.
 **Independent test**: each company page lists exactly its company's released studies, in all
 seven locales. `/work/vertex` is 404. Unlisted `app-shell` appears on no company page.
 
-- [ ] T030 [US2] Create `src/components/work/CompanyPage.tsx`:
+- [X] T030 [US2] Create `src/components/work/CompanyPage.tsx`:
   - the trail;
   - the H1 company name;
   - a role line (title and dates from `m.work.entries[id]`) linking to `/experience#<id>`;
@@ -197,20 +197,20 @@ seven locales. `/work/vertex` is 404. Unlisted `app-shell` appears on no company
   - every study from `companyStudies(id)` as a `StudyCard`.
   Add `CompanyPagePage` and `CompanyChrome` to `src/components/pages/WorkPages.tsx`, using
   `WorkChrome`, with `notFound()` for an unknown or unbuilt company.
-- [ ] T031 [P] [US2] English tree: `src/app/(en)/work/[company]/page.tsx` and `layout.tsx`.
+- [X] T031 [P] [US2] English tree: `src/app/(en)/work/[company]/page.tsx` and `layout.tsx`.
   `generateStaticParams` returns built company entries. Metadata comes from
   `workMetadata(entry.path, "en")`.
-- [ ] T032 [P] [US2] Locale tree: `src/app/[locale]/work/[company]/page.tsx` and `layout.tsx`, as
+- [X] T032 [P] [US2] Locale tree: `src/app/[locale]/work/[company]/page.tsx` and `layout.tsx`, as
   T031 for the locales without `ko`.
-- [ ] T033 [P] [US2] Korean tree: `src/app/ko/work/[company]/page.tsx` and `layout.tsx`, as T031.
-- [ ] T034 [US2] Add the company entries' text to `src/i18n/messages/en/work.ts` under
+- [X] T033 [P] [US2] Korean tree: `src/app/ko/work/[company]/page.tsx` and `layout.tsx`, as T031.
+- [X] T034 [US2] Add the company entries' text to `src/i18n/messages/en/work.ts` under
   `workSection.entries`: `hi-marley` and `klaviyo`, each with `title` (the company name) and
   `result` (the approved lede). Confirm `src/lib/workMetadata.ts` gives company pages a title,
   description, canonical and alternates from them.
-- [ ] T035 [US2] Update `src/components/home/OrgName.tsx` (used by `ExperienceEntry`): when a
+- [X] T035 [US2] Update `src/components/home/OrgName.tsx` (used by `ExperienceEntry`): when a
   role has a released company page or studio, the company name links to it; otherwise it links
   out, as now.
-- [ ] T036 [US2] Build and run `check-work-registry.mjs`. Every released study must be linked
+- [X] T036 [US2] Build and run `check-work-registry.mjs`. Every released study must be linked
   from its company page, and every company page from `/experience`. `node scripts/gate-urls.mjs
   --list` must show both company pages at 95 and no `/work` line.
 
@@ -227,21 +227,21 @@ with "More from <company>".
 with more than three released studies shows "All N" with the right N. The 20-study one-off
 holds the budget.
 
-- [ ] T037 [US3] Set the approved ranks and `featured` values in `src/content/work/index.ts`
+- [X] T037 [US3] Set the approved ranks and `featured` values in `src/content/work/index.ts`
   (data-model.md, last section). `featured`: 1 `internationalization`, 2
   `free-to-paid-experiments`, 3 `fidelity-by-intent`.
-- [ ] T038 [US3] In `src/components/experience/RoleTopStudies.tsx`, add the "All N <company>
+- [X] T038 [US3] In `src/components/experience/RoleTopStudies.tsx`, add the "All N <company>
   case studies" link after the cards when `topStudies` reports more than three. It goes to the
   company page, or `/work/hypoth` for Hypoth, where N counts the long-form studies. Add the
   approved label (C3) to `src/i18n/messages/en/work.ts` with a count placeholder.
-- [ ] T039 [P] [US3] Create `src/components/work/MoreFrom.tsx`:
+- [X] T039 [P] [US3] Create `src/components/work/MoreFrom.tsx`:
   - the heading "More from <company>";
   - up to three `StudyCard`s from `moreFrom(entry)`;
   - a link to the company page.
   Render it at the end of `LongformPage` for briefs (`src/components/work/LongformPage.tsx`) and
   at the end of `StudyPage` for full studies (`src/components/work/StudyPage.tsx`). Add the
   approved label (C3) to `src/i18n/messages/en/work.ts`.
-- [ ] T040 [US3] Remove any `next` block in a brief's content module under `src/content/work/`
+- [X] T040 [US3] (Nothing to remove: no content module uses a `next` block.) Remove any `next` block in a brief's content module under `src/content/work/`
   that points at a study of the same company, now that `MoreFrom` covers it.
 - [ ] T041 [US3] The 20-study one-off (contracts/gates.md), on a throwaway local branch:
   1. Add 20 fictional `brief` entries under `klaviyo` that reuse `ascent-design-system`'s
@@ -259,9 +259,9 @@ holds the budget.
 **Independent test**: an unknown theme fails the build. Every brief, full and long-form entry
 has themes.
 
-- [ ] T042 [US4] Add data-model.md assertion 4 to `assertRegistry` in
+- [X] T042 [US4] Add data-model.md assertion 4 to `assertRegistry` in
   `src/content/work/index.ts`.
-- [ ] T043 [US4] Tag every `brief`, `full` and `longform` entry in `src/content/work/index.ts`
+- [X] T043 [US4] Tag every `brief`, `full` and `longform` entry in `src/content/work/index.ts`
   with one to three themes, matching how Jason's theme doc uses the project. Check by hand that
   no visitor-facing page renders a theme.
 
@@ -269,9 +269,11 @@ has themes.
 
 ## Phase 7: Polish and cross-cutting
 
-- [ ] T044 Run `scripts/translate.mjs` for the six locales on the changed English files
+- [X] T044 (No `ANTHROPIC_API_KEY` in the session, so the few new strings were translated by hand in the
+  catalogs' register; `check-translations.mjs` passes. Re-run `translate.mjs` if Jason wants model output.)
+  Run `scripts/translate.mjs` for the six locales on the changed English files
   (`chrome.ts`, `pages.ts`, `work.ts`), review the output, then run `check-translations.mjs`.
-- [ ] T045 [P] Update `specs/011-work-section/contracts/routes.md` and `work-content.md` with a
+- [X] T045 [P] Update `specs/011-work-section/contracts/routes.md` and `work-content.md` with a
   note at the top pointing to 013's contracts for `/work`, so the two don't contradict each
   other.
 - [ ] T046 Gates 3–5 and 7 (contracts/gates.md):

@@ -126,7 +126,7 @@ next.config.mjs                          # + redirects(): /work → /experience 
 src/content/work/
 ├── index.ts                             # company entries; parent/rank/featured/themes; new assertions; no index entry
 ├── types.ts                             # WorkKind: −index, +company; new fields; ThemeId
-└── themes.ts                            # NEW: the eleven theme ids
+(THEMES: the eleven theme ids, in index.ts: the checks load it without runtime imports)
 
 src/lib/
 ├── work.ts                              # companyStudies, topStudies, featuredStudies, moreFrom; −releasedByGroup; parentsOf without index

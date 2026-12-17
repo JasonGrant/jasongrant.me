@@ -69,9 +69,10 @@ export const home = {
   ],
   updated: (f: Formatter) => `Actualizado ${f.monthYear(2026, 12)}`,
   workHeading: "Trabajo destacado",
+  /** After Home's featured studies, to Experience (feature 013). */
+  allExperience: "Toda la experiencia y los casos de estudio",
   writingHeading: "Escritura destacada",
   allWriting: "Toda la escritura en Substack",
-  currentExperiments: "Experimentos",
 } satisfies typeof En.home;
 
 export const work = {
@@ -87,8 +88,6 @@ export const work = {
           `Rediseñé el shell de aplicación para que una sola plataforma pueda asumir agentes de IA, flujos de trabajo y socios. La navegación pasa del ${f.percent(0.1)} de la página al ${f.percent(0.025, 1)} cuando está plegada. Se despliega a todas las aseguradoras en enero de 2027, con un interruptor que cada aseguradora puede volver a desactivar.`,
         "Diseñé cómo trabajan los ajustadores con agentes de IA, en una primera ronda de diseños: iniciar un agente desde el hilo del caso, un botón Interrumpir que lo detiene y avisos para los casos que necesitan a una persona.",
         "Dirigí el retiro de dos bibliotecas de componentes heredadas en favor de un solo sistema de diseño, y escribí buena parte del código. Migrar la bandeja de entrada redujo en una cuarta parte lo que la aplicación descarga al arrancar.",
-        "Rehíce los ajustes con enlaces profundos, búsqueda y componentes de página reutilizables, y construí yo mismo una parte importante. Llegaron a todos los clientes en noviembre de 2025. Un año después, otros ingenieros habían construido dos tercios de sus páginas sobre el mismo framework.",
-        "Pasé el diseño de maquetas estáticas a un prototipo en código: explorar en Figma, decidir en el prototipo y terminar los patrones probados en código de producción.",
         "Construí el prototipo de visión para el foro de clientes de 2025, reutilizado en más de 12 presentaciones de ventas y que contribuyó a tres clientes nuevos.",
         "Soy responsable de uno de los OKR de producto de la empresa: qué tan bien pueden hacer su trabajo en el producto los supervisores de siniestros.",
         "Hice crecer el equipo de diseño de dos personas a tres, con una escala de cinco niveles para design technologists.",
@@ -102,7 +101,6 @@ export const work = {
       results: [
         "Cada producto se especificó primero, luego se construyó con IA y se comprobó contra la especificación.",
         "Los guiones de Wren salían de una cadena de agentes de IA, y un banco de pruebas que construí los puntuaba por tono, fidelidad y frases hechas.",
-        "Decidí parar Olllo en marzo de 2026, lo cerré ese mayo y publiqué por qué: la gente describía el problema con claridad y no aparecía para hacer el trabajo.",
         "Cerré Wren en diciembre de 2026 porque los números no cuadraban, apagué sus servicios y borré sus datos.",
         "Construí un tercero, una app de Mac sobre la terminal, hasta el prototipo, y paré cuando Claude Code lo volvió redundante.",
       ],
@@ -115,16 +113,6 @@ export const work = {
       read: (f: Formatter) =>
         `Contraté a ${f.number(16)} diseñadores y ${f.number(2)} managers para Design Systems, Content Design e Internacionalización mientras la organización crecía de ${f.number(12)} a ${f.number(80)} personas. Tomé la decisión final en más de ${f.number(160)} revisiones de diseño en la segunda mitad de ${f.number(2024, { useGrouping: false })}.`,
       results: [
-        (f: Formatter) =>
-          `PM fundador, diseñador y arquitecto del sistema de diseño Ascent: unos ${f.number(1000)} tokens, más de ${f.number(50)} componentes nuevos y el ${f.percent(0.81)} de unos ${f.number(2700)} componentes de formulario heredados sustituido.`,
-        (f: Formatter) =>
-          `Lideré la estrategia de diseño de la internacionalización como uno de tres responsables. El francés salió en el ${f.quarter(2, 2024)}, y Francia se convirtió en el país de mayor crecimiento en nuevos negocios, con un alza de más del ${f.percent(0.65)} en un trimestre. Cinco idiomas más siguieron en ${f.monthYear(2024, 10, "long")}.`,
-        (f: Formatter) =>
-          `Como PM y diseñador de los experimentos de gratuito a de pago, subí un ${f.percent(0.14)} la conversión a ${f.number(7)} días de las cuentas nuevas con una variante, y retiré otra a las dos semanas cuando cayó la activación.`,
-        (f: Formatter) =>
-          `La puntuación de compromiso de mi organización subió del ${f.percent(0.83)} en ${f.number(2023, { useGrouping: false })} al ${f.percent(0.92)} en el otoño de ${f.number(2024, { useGrouping: false })}, ${f.number(22)} puntos por encima del promedio de la empresa. Cinco o seis personas respondieron cada pregunta.`,
-        (f: Formatter) =>
-          `Reescribí la escalera de carrera, con ${f.number(22)} habilidades en cinco niveles, y la guía de promoción que el equipo directivo de diseño usaba para calibrar.`,
         "Construí yo mismo el sitio de documentación de Ascent: una primera versión en una semana y el sitio completo en dos.",
       ],
     },
@@ -142,16 +130,6 @@ export const work = {
     },
   },
   present: "actualidad",
-  experiments: {
-    wren: {
-      stage: "cerrado",
-      description: "Convertía los artículos guardados en episodios narrados.",
-    },
-    olllo: {
-      stage: "cerrado",
-      description: "Una reflexión profesional semanal. El post mortem es público.",
-    },
-  },
 } satisfies typeof En.work;
 
 export const writing = {
@@ -202,7 +180,6 @@ export const writing = {
 export const experience = {
   title: "Experiencia",
   lede: "Liderazgo en ingeniería de diseño a lo largo de una carrera como operador y fundador. Los resultados están cuantificados cuando se puede.",
-  currentExperiments: "Experimentos:",
   forRecruiters: "Para reclutadores",
   resume: "↓ Currículum (PDF)",
 } satisfies typeof En.experience;

@@ -1,5 +1,10 @@
 # Contract: routes, metadata and search
 
+> **Superseded in part by feature 013 (2026-12-17).** The `/work` index is gone: `/work` redirects to
+> Experience, employer studies live at `/work/<company>/<slug>` under company pages, and Experience
+> carries each role's top studies. For anything about `/work` itself, company pages or study
+> addresses, see [013's contracts](../../013-information-architecture/contracts/).
+
 ## Addresses
 
 English is at the root. Each address also exists under `/fr`, `/de`, `/es`, `/pt`, `/it` and

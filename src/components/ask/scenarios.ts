@@ -45,7 +45,7 @@ const DESIGN_SYSTEMS: Source = {
 const I18N: Source = {
   entry_id: "internationalization",
   title: "Internationalization at Klaviyo",
-  url: "https://jasongrant.me/work/internationalization",
+  url: "https://jasongrant.me/work/klaviyo/internationalization",
 };
 
 const OPTIONS: OptionEntry[] = [

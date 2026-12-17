@@ -102,33 +102,6 @@
   font-weight: 500;
 }
 
-.experimentsLine {
-  margin-top: 6px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--rule);
-  font-family: var(--font-body);
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.experimentsLine a {
-  color: var(--ink);
-  border-bottom: 1px solid var(--rule-strong);
-  padding-bottom: 1px;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-.experimentsLine a:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-.experimentTag {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--ink-mute);
-}
-
 @media (max-width: 720px) {
   .entry {
     grid-template-columns: 1fr;

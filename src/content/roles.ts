@@ -17,22 +17,6 @@ export const roleEntries: RoleEntry[] = [
     orgWork: "hypoth",
     mark: { kind: "logo", key: "hypoth" },
     dates: { from: 2025, to: 2026 },
-    experiments: [
-      {
-        id: "wren",
-        index: "H-02",
-        name: "Wren",
-        mark: { kind: "logo", key: "wren" },
-        closed: true,
-      },
-      {
-        id: "olllo",
-        index: "H-01",
-        name: "Olllo",
-        mark: { kind: "logo", key: "olllo" },
-        closed: true,
-      },
-    ],
   },
   {
     id: "klaviyo",
