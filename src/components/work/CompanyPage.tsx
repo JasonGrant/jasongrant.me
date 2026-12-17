@@ -13,9 +13,9 @@ import { StudyCard, StudyCards } from "./StudyCard";
 import { Trail } from "./Trail";
 
 /**
- * A company's page: every released study, ranked ones first (feature 013, FR-016). The role
- * itself is told on Experience, so this page names it in one line and links there
- * (contracts/page-content.md).
+ * A company's page: every released study, ranked ones first (feature 013, FR-016). The role and
+ * the company's intro are told on Experience, so this page names the role in one line and links
+ * there; the intro is only its search description (contracts/page-content.md).
  */
 export function CompanyPage({ entry, locale }: { entry: WorkEntry; locale: LocaleCode }) {
   const m = getMessages(locale);
@@ -35,7 +35,6 @@ export function CompanyPage({ entry, locale }: { entry: WorkEntry; locale: Local
           </SiteLink>
         </p>
       ) : null}
-      {text ? <p className={styles.lede}>{text.result}</p> : null}
       <StudyCards>
         {studies.map((s) => (
           <StudyCard key={s.id} entry={s} locale={locale} level="h2" />

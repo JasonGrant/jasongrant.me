@@ -111,6 +111,7 @@ Each study records the themes it is evidence for (design systems, AI people can 
 ### Session 2026-12-17
 
 - Q: Experience and Work still overlap, and Work shouldn't be in the primary navigation. How should they combine? → A: Experience is the spine. Each role shows its scope, then its top three studies and "All N case studies". The `/work` index page goes away and `/work` sends visitors to Experience; company pages and studies keep their `/work/<company>/…` addresses. This replaces the 2026-12-16 answer that kept Experience free of study lists.
+- Q: The approved company intros only appear on the company pages; should Experience use them? → A: Yes. On Experience each role with a company page opens with its intro at Skim, and the existing scope text joins at Read and below. The intro moves off the company page's body to avoid a repeat. Study titles show at Skim too, with their results from Read (FR-004).
 
 ## Requirements *(mandatory)*
 
@@ -127,11 +128,11 @@ Each study records the themes it is evidence for (design systems, AI people can 
   | Role, title, dates, team and scope at each company | Experience | Company page: company name, title and dates on one line, linking back to the role on Experience |
   | Outcomes no case study covers | Experience | Nothing |
   | A case study's result, situation and story | The study's page | Cards: title, the one-sentence result, dates |
-  | What a company's studies add up to (one or two sentences about the work, not the role) | The company page | Nothing |
+  | A company's intro: one sentence on what the work there adds up to | Experience, where it opens the role at Skim | Company page: its search description only, not its body |
   | Writing | Writing | Home: selected titles with dates |
 
 - **FR-003**: Home MUST show, in order: the positioning, the Now block, featured case studies (FR-014), selected writing, and a link to Experience. It MUST NOT show company scope paragraphs or per-company study lists.
-- **FR-004**: Experience MUST show each role, newest first, with: company (linking to its company page when one exists), title, dates, a one-line descriptor (sector and stage), the scope paragraph, outcome bullets only for results that no released case study states, the company's top studies as cards (FR-015) and the "All N" link when FR-015 applies. The resume download stays.
+- **FR-004**: Experience MUST show each role, newest first, with: company (linking to its company page when one exists), title, dates, a one-line descriptor (sector and stage), the company's intro at Skim when it has a released company page, the scope paragraph (joining at Read after an intro), outcome bullets only for results that no released case study states, the company's top studies as cards (FR-015) and the "All N" link when FR-015 applies. The resume download stays.
 - **FR-005**: Where an Experience outcome bullet states a result a released study already opens with, that bullet MUST be removed; the study's card carries that result.
 - **FR-006**: The Work index page MUST be removed. `/work`, in every locale, MUST send visitors permanently to Experience in the same locale.
 

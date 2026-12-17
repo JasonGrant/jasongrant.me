@@ -22,11 +22,14 @@ export function StudyCard({
   locale,
   compact = false,
   level = "h3",
+  detailDepth,
 }: {
   entry: WorkEntry;
   locale: LocaleCode;
   compact?: boolean;
   level?: "h2" | "h3" | "h4";
+  /** The depth at which the result and dates join; the title always shows. */
+  detailDepth?: 2 | 3;
 }) {
   const text = entryText(entry.id, locale);
   if (!text) return null;
@@ -39,10 +42,12 @@ export function StudyCard({
       <Tag className={styles.name}>
         <SiteLink href={localizedPath(locale, entry.path)}>{text.title}</SiteLink>
       </Tag>
-      <p className={styles.result}>{text.result}</p>
+      <p className={styles.result} data-depth={detailDepth}>
+        {text.result}
+      </p>
       {company ? <p className={styles.meta}>{entryTitle(company.id, locale)}</p> : null}
       {!compact && entry.period ? (
-        <p className={styles.meta}>
+        <p className={styles.meta} data-depth={detailDepth}>
           {fill(labels.period, {
             from: f.monthYear(entry.period.from.year, entry.period.from.month, "long"),
             to: f.monthYear(entry.period.to.year, entry.period.to.month, "long"),

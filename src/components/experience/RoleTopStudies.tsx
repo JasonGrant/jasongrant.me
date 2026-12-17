@@ -24,10 +24,11 @@ export function RoleTopStudies({ company, locale }: { company: string; locale: L
   const name = entryTitle(company, locale);
   const showAll = page.kind === "studio" || total > TOP;
   return (
-    <div className={styles.top} data-depth="2">
+    // Titles show at Skim, so a skimmed role still names its proof; results join at Read.
+    <div className={styles.top}>
       <StudyCards>
         {studies.map((s) => (
-          <StudyCard key={s.id} entry={s} locale={locale} level="h2" />
+          <StudyCard key={s.id} entry={s} locale={locale} level="h2" detailDepth={2} />
         ))}
       </StudyCards>
       {showAll ? (

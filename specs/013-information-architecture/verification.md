@@ -103,3 +103,17 @@ Every focused element showed a focus ring.
 
 Still to do, by Jason: the VoiceOver pass, and reading Home and then Experience for repeats
 (T048).
+
+## Company intros lead Experience (Jason, 2026-12-17)
+
+What changed:
+- On Experience, Hi Marley and Klaviyo open with their company intro at Skim. The role's own
+  sentences join at Read.
+- Study titles show at every depth, with results from Read. Before this, Skim showed no studies.
+- The intro is gone from the company page's body. It stays as the page's search description.
+
+Checks:
+- `check-duplication.mjs`: no repeats, across 127 paragraphs.
+- Registry and translation checks pass.
+- axe on `/experience` and both company pages, at Skim, Read and Everything, in 7 languages and
+  3 themes: 189 scans, 0 violations.

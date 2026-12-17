@@ -28,10 +28,15 @@ A lede, then one section per role, newest first, `id="<company>"`. Each section 
 
 1. A meta line: the mark, the company, the title, the dates and the stage. The company links to
    its company page when one is released; otherwise it links out to the company's site, as now.
-2. The scope paragraph, which stays as `skim` and `read`.
+2. The summary paragraph. For a role with a released company page (Hi Marley, Klaviyo), the
+   company's intro shows at Skim, and the role's `skim` and `read` sentences join together at
+   Read. Other roles (Hypoth, Vertex) keep `skim` at Skim and `read` at Read. The intro is the
+   company entry's `result` in `workSection.entries`, so it exists once in the catalog (Jason,
+   2026-12-17).
 3. The results bullets: only those no released study states (FR-005; the list is in
    `quickstart.md` §2).
-4. `RoleTopStudies`: up to three `StudyCard`s, followed by "All N <company> case studies" when N
+4. `RoleTopStudies`: up to three `StudyCard`s, titles at every depth and result and dates from
+   Read, followed by "All N <company> case studies" when N
    is greater than 3. For Hypoth, the cards are its products, the link goes to `/work/hypoth`, and
    N counts its long-form studies. The "Current experiments" line is removed.
 5. The resume block (unchanged), last on the page.
@@ -41,12 +46,12 @@ A lede, then one section per role, newest first, `id="<company>"`. Each section 
 1. The trail: Experience › Company.
 2. The H1: the company name.
 3. A one-line role summary: the title and dates, linking to `/experience#<company>`.
-4. A lede: one or two sentences about what the studies add up to. This is new copy, approved
-   per research R10.
-5. Every released study as a `StudyCard`: ranked ones first, then newest first. No pagination,
+4. Every released study as a `StudyCard`: ranked ones first, then newest first. No pagination,
    and it must hold up with 20 studies or more.
 
-The company page must not show the scope paragraph or the results bullets.
+The company page must not show the scope paragraph, the results bullets or the company's intro,
+which opens the role on Experience. The intro is the page's search description (`<meta
+name="description">`) only.
 
 ## Study page (`/work/<company>/<slug>`)
 

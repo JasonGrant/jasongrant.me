@@ -4,6 +4,7 @@ import { MarkTile } from "@/components/primitives/MarkTile";
 import type { Formatter } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages/en";
 import { type Msg, msg } from "@/i18n/t";
+import { entryById, entryText, isReleased } from "@/lib/work";
 import type { RoleEntry } from "@/types/content";
 import classNames from "classnames";
 import { Deepening } from "../primitives/Deepening";
@@ -21,6 +22,15 @@ export function ExperienceEntry({
 }: { entry: RoleEntry; m: Messages; f: Formatter; first?: boolean }) {
   const text = m.work.entries[entry.id as keyof Messages["work"]["entries"]];
   const results = text.results as Msg[];
+  // A company with a released page leads with its intro at Skim; the role's own summary joins at
+  // Read (Jason, 2026-12-17). The intro is the company entry's one-sentence result, so it lives
+  // once in the catalog and the company page uses it only for its search description.
+  const page = entryById(entry.id);
+  const intro =
+    page?.kind === "company" && isReleased(page) ? entryText(page.id, f.code)?.result : undefined;
+  const summary = intro
+    ? [intro, `${msg(text.skim, f)} ${msg(text.read, f)}`]
+    : [msg(text.skim, f), msg(text.read, f)];
   return (
     <article
       className={classNames(styles.entry, { [styles.first]: first })}
@@ -43,7 +53,7 @@ export function ExperienceEntry({
       </div>
       <div className={styles.body}>
         <p className={styles.summary}>
-          <Deepening parts={[msg(text.skim, f), msg(text.read, f)]} />
+          <Deepening parts={summary} />
         </p>
         <ul className={styles.bullets} data-depth="2">
           {results.map((bullet, i) => {
