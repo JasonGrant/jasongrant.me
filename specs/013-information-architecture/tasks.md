@@ -33,7 +33,7 @@ isolated `distDir` to verify.
 - [X] T002 [P] Record a baseline: run Lighthouse (both profiles) on `/`, `/experience` and
   `/work/klaviyo/…`'s current equivalents (`/work`, `/work/ascent-design-system`), and save the
   scores in `specs/013-information-architecture/verification.md`, so later runs can be compared.
-- [X] T003 [P] (Drafted 2026-12-17 in the packet; waiting for Jason's approval.) Draft the copy still waiting for approval in
+- [X] T003 [P] (Drafted and approved by Jason, 2026-12-17.) Draft the copy still waiting for approval in
   `~/Repos/cortex/docs/site-013-approval-packet.md`, items C1–C3:
   - the Hi Marley and Klaviyo company page ledes, one or two sentences each about what the
     studies add up to, built only from facts already public on the site;

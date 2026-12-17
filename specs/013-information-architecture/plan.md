@@ -37,8 +37,8 @@ splits into four parts.
 
 **Approved by Jason on 2026-12-17.** Principle V named the Work index as a listed page, so this
 needed a constitution amendment. 3.0.0 is now applied. He also approved the ranks, the three
-featured studies and the Experience bullets to remove. The company ledes and new labels are
-still to be written and approved.
+featured studies and the Experience bullets to remove. The company ledes and new labels were
+drafted and approved the same day.
 
 ## Technical Context
 

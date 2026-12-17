@@ -5,8 +5,8 @@ How to build, check and release this feature, and how to add a case study once i
 ## 1. Before any code: Jason's approvals
 
 Recorded in the private packet `~/Repos/cortex/docs/site-013-approval-packet.md` (research R10).
-Items 1, 2 and the bullet removals in 3 were approved on 2026-12-17. The company ledes and new
-labels are still to be written there and approved before release.
+All three items were approved on 2026-12-17: the amendment, ranks and bullet removals first, then
+the company ledes and labels once drafted.
 
 1. **The constitution amendment**, 2.4.0 → 3.0.0 ([constitution-amendment.md](./constitution-amendment.md)).
    Approved and applied 2026-12-17.
