@@ -22,14 +22,13 @@ Templates requiring updates:
   - ⚠ scripts/check-work-registry.mjs and gate-urls.mjs follow in feature 013's tasks (no /work
     index; company pages).
 
-Deferred / TODO: None for 3.0.0. The 2.4.0 report below still reads pending approval; it is
-  Jason's to confirm (spec 012 task T081).
+Deferred / TODO: None.
 ==================
 PRIOR REPORT (v2.4.0)
 ==================
 Version change: 2.3.0 → 2.4.0
-Status: PENDING JASON'S APPROVAL (drafted 2026-12-16 with spec 012's sound-and-captions
-  amendment). Not to be merged before he approves it.
+Status: approved by Jason on 2026-12-17, after it had merged with 012 (#21); drafted
+  2026-12-16 with spec 012's sound-and-captions amendment.
 Rationale: MINOR. Company-deck films may start by themselves, muted with captions, when their
   slide opens (or, stacked on a phone, comes into view). Jason approved muted-by-default films
   with one deck-wide sound setting (SC1–SC8 in his theme-slide planning doc, 2026-12-16), which
@@ -46,7 +45,7 @@ Templates requiring updates:
   - specs/012-company-decks/spec.md (FR-014–FR-014l), research.md (R10, R15), tasks.md (T073+).
   - CLAUDE.md cites the constitution version.
 
-Deferred / TODO: Jason's approval (spec 012 task T080).
+Deferred / TODO: None (approved 2026-12-17).
 ==================
 PRIOR REPORT (v2.3.0)
 ==================

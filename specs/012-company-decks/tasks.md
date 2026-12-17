@@ -593,6 +593,8 @@ tracks.
   *proposed* choices (the setting isn't kept across visits; films wait for a click under reduced
   motion and Save-Data; the captions choice is deck-wide; captions on an upright phone are drawn
   at the slide's scale).
+  - Constitution v2.4.0: approved by Jason on 2026-12-17 (recorded on branch
+    `013-information-architecture`). The four proposed choices are still open.
 - [ ] T082 [US8] Jason's manual passes, recorded in `verification.md`: Safari on a Mac and an
   iPhone (*Sound on* unmutes without a restart; the next film plays with sound, or plays muted
   with the setting shown off; low-power mode leaves the still and play button); VoiceOver on the
