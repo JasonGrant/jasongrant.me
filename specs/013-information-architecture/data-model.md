@@ -78,7 +78,7 @@ A company page has no transitions of its own. Its state follows its children and
 assertion 2. Releasing a company's first study therefore means changing two words in one diff:
 the study's state and the company's.
 
-## Ranks and featured studies at ship (proposed, for Jason to confirm)
+## Ranks and featured studies at ship (approved by Jason, 2026-12-17)
 
 | Company | Rank 1 | Rank 2 | Rank 3 | Others |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ the study's state and the company's.
 | Klaviyo | Internationalization at Klaviyo | Free-to-Paid Experiments | The Ascent Design System | Design Quality at Scale, People Systems |
 | Hypoth | Olllo | Wren | | |
 
-Proposed for Home, in order:
+For Home, in order:
 
 1. Internationalization at Klaviyo (France up more than 65%)
 2. Free-to-Paid Experiments (3.95% to 4.50%)

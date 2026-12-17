@@ -1,7 +1,8 @@
-# Proposed constitution amendment: 2.3.0 → 3.0.0
+# Constitution amendment: 2.4.0 → 3.0.0
 
-**Status**: waiting for Jason's approval. It is applied with `/speckit-constitution` before the
-013 PR merges, never before approval (research R11).
+**Status**: approved by Jason on 2026-12-17 and applied to `.specify/memory/constitution.md`
+the same day (research R11). It was drafted against 2.3.0; `main` was already at 2.4.0 (the 012
+sound-and-captions amendment), which this text doesn't touch.
 
 **Why MAJOR**:
 - It removes one of the listed pages that Principle V names, the Work index, and redefines what
@@ -78,7 +79,7 @@ Proposed:
 
 ### 6. Sync impact report (top of file)
 
-- Version change: 2.3.0 → 3.0.0.
+- Version change: 2.4.0 → 3.0.0.
 - Modified principle: V. Content Discipline (three listed pages; `/work` leads to Experience;
   company pages).
 - Templates: no change.

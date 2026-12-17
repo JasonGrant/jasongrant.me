@@ -197,8 +197,8 @@ pattern is 011's.
 - The Workflow & Quality Gates example `/work/[slug]` becomes `/work/<company>/<slug>`.
 - Proposed version: **3.0.0 (MAJOR)**, because it removes a listed page. That mirrors 2.0.0,
   which was MAJOR for admitting one.
-- The text is in [constitution-amendment.md](./constitution-amendment.md). It is applied with
-  `/speckit-constitution` only after Jason approves it, and before the PR merges.
+- The text is in [constitution-amendment.md](./constitution-amendment.md). Jason approved it on
+  2026-12-17 and it was applied the same day, on top of 2.4.0.
 
 **Alternatives considered**: MINOR (2.4.0), on the reading that no principle is removed.
 Rejected because the page list is the load-bearing part of Principle V, and its rationale says so.

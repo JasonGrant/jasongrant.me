@@ -4,7 +4,7 @@ shell commands, and other important information, read the current plan:
 
 - Active feature plan: `specs/013-information-architecture/plan.md`
 - Spec: `specs/013-information-architecture/spec.md`
-- Constitution (gates): `.specify/memory/constitution.md` (v2.3.0; 3.0.0 proposed in `specs/013-information-architecture/constitution-amendment.md`, awaiting Jason's approval)
+- Constitution (gates): `.specify/memory/constitution.md` (v3.0.0, amended for 013 on 2026-12-17)
 - Research: `specs/013-information-architecture/research.md`
 - Data model: `specs/013-information-architecture/data-model.md`
 - Contracts: `specs/013-information-architecture/contracts/`

@@ -35,9 +35,10 @@ splits into four parts.
 - `check-work-registry.mjs` is updated.
 - A new `check-duplication.mjs` enforces "no paragraph on two pages".
 
-**Gated on Jason.** Principle V names the Work index as a listed page, so this needs a
-constitution amendment (proposed 3.0.0). It is applied only once he approves it, along with the
-ranks, the featured studies and a short list of copy changes.
+**Approved by Jason on 2026-12-17.** Principle V named the Work index as a listed page, so this
+needed a constitution amendment. 3.0.0 is now applied. He also approved the ranks, the three
+featured studies and the Experience bullets to remove. The company ledes and new labels are
+still to be written and approved.
 
 ## Technical Context
 
@@ -89,7 +90,7 @@ dependency.
 | II. Performance Budget | Pass | The changes are static pages and fewer sections on Home. The full studies keep their own routes, so they keep the style split that was the reason for them (research R1). Company pages join the 95 band. |
 | III. Verification Without Functional Tests | Pass | Enforcement lives in build assertions and post-build scripts (research R8). There are no test files. |
 | IV. Design-Engineer Craft | Pass | Cards and company pages reuse the Work section's existing styles. The spec rules out a visual redesign. |
-| V. Content Discipline | **Amendment required** | Principle V lists four pages, including the Work index. This feature removes the index and redirects `/work`. The proposed 3.0.0 text is in [constitution-amendment.md](./constitution-amendment.md). It is applied only after Jason approves it, and the PR doesn't merge before that. Everything else in V holds: unlisted and draft rules, recreations, no colleague or customer identities, and no code-activity counts in new copy. |
+| V. Content Discipline | Pass (3.0.0) | Principle V listed four pages, including the Work index. Amended to 3.0.0 on 2026-12-17 with Jason's approval ([constitution-amendment.md](./constitution-amendment.md)): three listed pages, `/work` leads to Experience, company pages. Everything else in V holds: unlisted and draft rules, recreations, no colleague or customer identities, and no code-activity counts in new copy. |
 | Workflow & Quality Gates | Pass | Gate lists still come from the registry. Company pages are shipped pages for every gate. `/work` is a redirect, not a page. |
 | Stack & Delivery | Pass | One `redirects()` entry in `next.config.mjs`. No new dependency. |
 
@@ -107,7 +108,7 @@ specs/013-information-architecture/
 ├── plan.md                      # this file
 ├── research.md                  # R1–R11
 ├── data-model.md                # registry changes, assertions, proposed ranks
-├── constitution-amendment.md    # proposed 3.0.0 text, awaiting approval
+├── constitution-amendment.md    # 3.0.0 text, approved and applied 2026-12-17
 ├── quickstart.md                # approvals, bullets to remove, checks, adding a study
 ├── contracts/
 │   ├── routes.md                # addresses, folders, the one redirect, the trail
@@ -169,7 +170,7 @@ scripts/
 ├── check-work-registry.mjs              # company-page and Experience links; no link to /work
 └── check-duplication.mjs                # NEW (SC-001)
 
-.specify/memory/constitution.md          # 3.0.0, after approval only
+.specify/memory/constitution.md          # 3.0.0, applied 2026-12-17
 ```
 
 **Structure Decision**: the existing single Next.js app.
@@ -181,9 +182,9 @@ scripts/
 
 1. **Spike (blocking).** Confirm that `work/[company]` still serves `/work/hi-marley` beside the
    static `work/hi-marley/app-shell/` folder, in all three trees (research R1).
-2. **Approvals (blocking release, not code).**
-   - The packet in Cortex: amendment, ranks and featured studies, copy.
-   - Code can proceed in parallel; nothing merges without the approvals.
+2. **Approvals.** Amendment, ranks, featured studies and bullet removals: approved 2026-12-17.
+   Still open: the company ledes and new labels, written in the Cortex packet and approved
+   before release.
 3. **Registry and routes (P1, Story 2).**
    - Types, themes, company entries, the moved paths and assertions.
    - Route folders in three trees, the `/work` redirect and the metadata.
@@ -198,13 +199,12 @@ scripts/
    - Registry and duplication scripts in CI.
    - Gates 3–7 on changed pages.
    - The 20-study one-off.
-9. **Amendment and release.** Apply 3.0.0 with `/speckit-constitution`, update CLAUDE.md, open the
-   PR. After merge: the Ask Jason export rebuild and any company-deck republish
+9. **Release.** 3.0.0 is already applied. Open the PR. After merge: the Ask Jason export rebuild and any company-deck republish
    ([quickstart.md](./quickstart.md) §4).
 
 ## Complexity Tracking
 
 | Item | Why it's needed | Simpler alternative rejected because |
 |---|---|---|
-| Constitution amendment (Principle V, 3.0.0) | The feature removes a listed page that V names | Keeping a `/work` index out of the nav would leave the duplication Jason asked to remove, and V would still call it a listed page |
+| Constitution amendment (Principle V, 3.0.0, approved and applied) | The feature removes a listed page that V names | Keeping a `/work` index out of the nav would leave the duplication Jason asked to remove, and V would still call it a listed page |
 | Two static full-study folders beside a dynamic `[company]` | Keeps the full studies' styles off every brief (011's measured reason) | One dynamic route for all studies re-adds a round trip to every brief |
