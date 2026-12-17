@@ -27,7 +27,7 @@ export function FeaturedWork({ m, f }: { m: Messages; f: Formatter }) {
       {studies.length > 0 ? (
         <StudyCards>
           {studies.map((s) => (
-            <StudyCard key={s.id} entry={s} locale={f.code} compact />
+            <StudyCard key={s.id} entry={s} locale={f.code} compact level="h2" />
           ))}
         </StudyCards>
       ) : null}

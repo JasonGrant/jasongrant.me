@@ -243,7 +243,7 @@ holds the budget.
   approved label (C3) to `src/i18n/messages/en/work.ts`.
 - [X] T040 [US3] (Nothing to remove: no content module uses a `next` block.) Remove any `next` block in a brief's content module under `src/content/work/`
   that points at a study of the same company, now that `MoreFrom` covers it.
-- [ ] T041 [US3] The 20-study one-off (contracts/gates.md), on a throwaway local branch:
+- [X] T041 [US3] The 20-study one-off (contracts/gates.md), on a throwaway local branch:
   1. Add 20 fictional `brief` entries under `klaviyo` that reuse `ascent-design-system`'s
      content.
   2. Build, then run Lighthouse on `/work/klaviyo` and `/experience`.
@@ -276,7 +276,7 @@ has themes.
 - [X] T045 [P] Update `specs/011-work-section/contracts/routes.md` and `work-content.md` with a
   note at the top pointing to 013's contracts for `/work`, so the two don't contradict each
   other.
-- [ ] T046 Gates 3–5 and 7 (contracts/gates.md):
+- [X] T046 Gates 3–5 and 7 (contracts/gates.md):
   - axe, in all locales and both color modes, on `/`, `/experience`, both company pages, one
     brief and both full studies;
   - Lighthouse, both profiles, English, on the same pages;

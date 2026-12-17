@@ -27,7 +27,7 @@ export function RoleTopStudies({ company, locale }: { company: string; locale: L
     <div className={styles.top} data-depth="2">
       <StudyCards>
         {studies.map((s) => (
-          <StudyCard key={s.id} entry={s} locale={locale} />
+          <StudyCard key={s.id} entry={s} locale={locale} level="h2" />
         ))}
       </StudyCards>
       {showAll ? (

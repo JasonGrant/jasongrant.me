@@ -14,7 +14,8 @@ import styles from "./StudyCard.module.css";
  * same card on Experience, a company page and the end of a study (feature 013,
  * contracts/page-content.md). `compact`, on Home, drops the dates and names the company.
  * `data-card` keeps a card's result out of the duplication check: it points at the study, it
- * doesn't own the words.
+ * doesn't own the words. `level` keeps the heading order: h2 where nothing above is a heading
+ * (Home, Experience, a company page), h3 under a section heading (More from).
  */
 export function StudyCard({
   entry,
