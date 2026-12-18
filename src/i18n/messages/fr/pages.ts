@@ -107,7 +107,6 @@ export const work = {
         "Chaque produit a d’abord été spécifié, puis construit avec l’IA et vérifié par rapport à la spécification.",
         "Les scripts de Wren venaient d’un pipeline d’agents IA, et un banc d’essai que j’ai construit les notait sur le ton, la fidélité et les formules toutes faites.",
         "J’ai fermé Wren en décembre 2026 parce que les comptes n’y étaient pas, arrêté ses services et supprimé ses données.",
-        "J’en ai construit un troisième, une app Mac autour du terminal, jusqu’au prototype, et je me suis arrêté quand Claude Code l’a rendu superflu.",
       ],
     },
     klaviyo: {

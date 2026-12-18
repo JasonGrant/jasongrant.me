@@ -109,7 +109,6 @@ export const work = {
         "Jedes Produkt wurde zuerst spezifiziert, dann mit KI gebaut und gegen die Spezifikation geprüft.",
         "Die Skripte von Wren stammten aus einer Pipeline von KI-Agenten, und ein von mir gebauter Benchmark bewertete sie nach Ton, Quellentreue und Floskeln.",
         "Wren im Dezember 2026 eingestellt, weil die Rechnung nicht aufging, die Dienste abgeschaltet und die Daten gelöscht.",
-        "Ein drittes Produkt, eine Mac-App rund um das Terminal, bis zum Prototyp gebaut und aufgehört, als Claude Code es überflüssig machte.",
       ],
     },
     klaviyo: {

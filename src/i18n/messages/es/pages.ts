@@ -102,7 +102,6 @@ export const work = {
         "Cada producto se especificó primero, luego se construyó con IA y se comprobó contra la especificación.",
         "Los guiones de Wren salían de una cadena de agentes de IA, y un banco de pruebas que construí los puntuaba por tono, fidelidad y frases hechas.",
         "Cerré Wren en diciembre de 2026 porque los números no cuadraban, apagué sus servicios y borré sus datos.",
-        "Construí un tercero, una app de Mac sobre la terminal, hasta el prototipo, y paré cuando Claude Code lo volvió redundante.",
       ],
     },
     klaviyo: {

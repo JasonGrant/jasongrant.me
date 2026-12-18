@@ -117,3 +117,16 @@ Checks:
 - Registry and translation checks pass.
 - axe on `/experience` and both company pages, at Skim, Read and Everything, in 7 languages and
   3 themes: 189 scans, 0 violations.
+
+## Wayshell product page (Jason, 2026-12-17)
+
+Copy approved in the Cortex packet (C4) and released at `/work/hypoth/wayshell`. It is linked from
+the studio page, and it is the third Hypoth card on Experience. The Experience bullet it covers
+("Built a third, a Mac app about the terminal…") is removed in all seven languages (FR-005).
+
+- Registry: 19 released, 2 unlisted, 2 draft. 207 pages and 1,991 links agree.
+- `check-duplication.mjs`: no repeats. Translations match.
+- axe on `/work/hypoth/wayshell`, `/work/hypoth` and `/experience`, at Skim, Read and
+  Everything, in 7 languages and 3 themes: 189 scans, 0 violations.
+- Lighthouse, mobile and desktop: `/work/hypoth/wayshell` 97/100, `/experience` 97/100,
+  `/work/hypoth` 96/100. Accessibility, best practices and SEO are 100 on all of them.

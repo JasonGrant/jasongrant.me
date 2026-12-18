@@ -102,12 +102,12 @@ export const work = [
     themes: ["design-systems", "from-zero"],
     backs: ["theme"],
   },
-  // A draft until Jason approves its copy (constitution, Work section), then released.
+  // Copy approved by Jason on 2026-12-17 (Cortex site-013 packet, C4).
   {
     id: "wayshell",
     path: "/work/hypoth/wayshell",
     kind: "product",
-    state: "draft",
+    state: "released",
     group: "hypoth",
     parent: "hypoth",
     period: { from: { year: 2026, month: 6 }, to: { year: 2026, month: 7 } },

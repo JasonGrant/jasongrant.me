@@ -114,7 +114,6 @@ export const work = {
         "Every product was specified first, then built with AI and checked against the spec.",
         "Wren’s scripts came from a pipeline of AI agents, and a benchmark I built scored them on tone, faithfulness and stock phrases.",
         "Closed Wren in December 2026 because the numbers didn’t work, shut down its services and deleted its data.",
-        "Built a third, a Mac app about the terminal, to a prototype and stopped when Claude Code made it redundant.",
       ],
     },
     klaviyo: {

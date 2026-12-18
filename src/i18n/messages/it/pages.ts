@@ -105,7 +105,6 @@ export const work = {
         "Ogni prodotto è stato prima specificato, poi costruito con l’IA e verificato rispetto alla specifica.",
         "I copioni di Wren venivano da una catena di agenti IA, e un benchmark che ho costruito li valutava per tono, fedeltà e frasi fatte.",
         "Ho chiuso Wren a dicembre 2026 perché i conti non tornavano, spento i servizi e cancellato i dati.",
-        "Ne ho costruito un terzo, un’app per Mac sul terminale, fino al prototipo, e mi sono fermato quando Claude Code l’ha reso superfluo.",
       ],
     },
     klaviyo: {
