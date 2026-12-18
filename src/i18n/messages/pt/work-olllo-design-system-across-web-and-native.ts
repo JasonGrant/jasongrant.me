@@ -67,7 +67,7 @@ export const designSystemAcrossWebAndNative = {
   "p-20":
     "Acrescentei freios e contrapesos. Convenções de componentes no CLAUDE.md. Exemplos no arquivo de especificação mais próximo. Uma nota na constituição. Restrições no nível dos tipos onde eu conseguia descer até lá. A variação continuou acontecendo.",
   "figure-4": {
-    alt: "Dois cabeçalhos de página do Olllo com botões de tamanhos diferentes.",
+    alt: "Dois cabeçalhos de página do olllo com botões de tamanhos diferentes.",
     description:
       "Captura lado a lado de dois cabeçalhos de página do app olllo: Conquistas com size=default (36px) à esquerda, Metas com size=sm (28px) à direita, os dois renderizados a partir do mesmo padrão canônico.",
     caption:

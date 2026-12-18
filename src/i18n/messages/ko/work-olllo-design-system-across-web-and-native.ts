@@ -65,7 +65,7 @@ export const designSystemAcrossWebAndNative = {
   "p-20":
     "견제 장치를 더했습니다. CLAUDE.md의 컴포넌트 관례. 가장 가까운 명세 파일의 예시. 헌법의 메모. 내려보낼 수 있는 곳에는 타입 수준의 제약. 변형은 계속 생겼습니다.",
   "figure-4": {
-    alt: "버튼 크기가 서로 다른 Olllo의 페이지 헤더 두 개.",
+    alt: "버튼 크기가 서로 다른 olllo의 페이지 헤더 두 개.",
     description:
       "olllo 앱의 페이지 헤더 두 개를 나란히 캡처했습니다. 왼쪽은 size=default(36px)인 성취, 오른쪽은 size=sm(28px)인 목표이며, 둘 다 같은 표준 패턴에서 렌더링되었습니다.",
     caption:

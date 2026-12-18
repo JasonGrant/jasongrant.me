@@ -1,4 +1,5 @@
 import { ollloScreens, ollloSlides, ollloVideo } from "@/content/work/hypoth/olllo";
+import { wayshellScreens } from "@/content/work/hypoth/wayshell";
 import { wrenScreens } from "@/content/work/hypoth/wren";
 import type { WorkEntry } from "@/content/work/types";
 import { fill } from "@/i18n/fill";
@@ -126,12 +127,29 @@ function WrenBody({ locale }: Props) {
   );
 }
 
+function WayshellBody({ locale }: Props) {
+  const { wayshell: t } = getMessages(locale).workSection;
+  return (
+    <>
+      <Section id="what-it-did" heading={t.didHeading} depth={2}>
+        <Items items={t.did} />
+      </Section>
+      <Section id="the-app" heading={t.screensHeading} depth={2}>
+        <Gallery items={wayshellScreens} alts={t.screens} wide />
+      </Section>
+    </>
+  );
+}
+
+const BODIES = { olllo: OllloBody, wren: WrenBody, wayshell: WayshellBody } as const;
+
 /** A closed product's record, result first (contracts/work-content.md). */
 export function ProductPage({ entry, locale }: Props) {
-  const { olllo, wren, labels } = getMessages(locale).workSection;
-  if (entry.id !== "olllo" && entry.id !== "wren") notFound();
-  const t = entry.id === "olllo" ? olllo : wren;
-  const Body = entry.id === "olllo" ? OllloBody : WrenBody;
+  const texts = getMessages(locale).workSection;
+  const { labels } = texts;
+  if (entry.id !== "olllo" && entry.id !== "wren" && entry.id !== "wayshell") notFound();
+  const t = texts[entry.id];
+  const Body = BODIES[entry.id];
   const f = createFormatter(locale);
   return (
     <article className={classNames(styles.page, petronaUpright.variable)}>

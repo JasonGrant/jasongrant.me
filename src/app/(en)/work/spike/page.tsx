@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 // Bespoke replica-kit reference (noindex): the crafted card + the accessible
 // Nord/Graphite-style Dropdown, standalone and fully interactive. The real
-// study at /work/internationalization uses the same system, player-driven.
+// study at /work/klaviyo/internationalization uses the same system, player-driven.
 export default function SpikePage() {
   return (
     <div className={styles.wrap}>

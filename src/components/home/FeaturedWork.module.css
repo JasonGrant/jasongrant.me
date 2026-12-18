@@ -1,0 +1,22 @@
+.work {
+  margin-bottom: 96px;
+  font-size: 15.5px; /* Home's list text size (WritingShelf.module.css) */
+}
+
+/* The same link style as Home's "All writing" (WritingShelf.module.css .archive). */
+.more {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent-soft);
+  padding-bottom: 1px;
+  transition: border-color 0.15s;
+}
+
+.more:hover {
+  border-bottom-color: var(--accent);
+}

@@ -52,6 +52,13 @@ export function workMetadata(path: string, locale: LocaleCode): Metadata {
   };
 }
 
+/** Static params for /work/[company]: every company page that is built. */
+export function companyParams(): { company: string }[] {
+  return workEntries
+    .filter((e) => isBuilt(e) && e.kind === "company")
+    .map((e) => ({ company: e.path.split("/")[2] }));
+}
+
 export const treeMetadata = (path: string[] | undefined, locale: LocaleCode): Metadata =>
   workMetadata(["/work/hypoth", ...(path ?? [])].join("/"), locale);
 

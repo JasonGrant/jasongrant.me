@@ -72,19 +72,20 @@ export const home = {
   now: [
     "leading design @ <hi-marley>Hi Marley</hi-marley>",
     "writing <substack>Designing Forward</substack> on Substack",
-    "closed <hypoth>Hypoth</hypoth>; the <olllo>Olllo</olllo> case studies now live here",
+    "closed <hypoth>Hypoth</hypoth>; the <olllo>olllo</olllo> case studies now live here",
     "getting a new application shell ready for every carrier in January 2027",
   ],
   updated: (f: Formatter) => `Updated ${f.monthYear(2026, 12)}`,
   workHeading: "Selected work",
+  /** After Home's featured studies, to Experience (feature 013). */
+  allExperience: "All experience and case studies",
   writingHeading: "Selected writing",
   allWriting: "All writing on Substack",
-  currentExperiments: "Experiments",
 };
 
 // Work entries by id. `skim` and `read` are the description at those depths on both pages.
-// `results` come strongest first: the home page adds the first three at Everything; the
-// Experience page shows two at Read and the rest at Everything. Facts are checked against
+// `results` come strongest first: Experience shows two at Read and the rest at Everything. A
+// result that a released case study opens with is not repeated here (feature 013, FR-005). Facts are checked against
 // Cortex and Jason's resume of December 2026.
 export const work = {
   entries: {
@@ -99,8 +100,6 @@ export const work = {
           `Redesigned the application shell so one platform can take on AI agents, workflows and partners. Navigation goes from ${f.percent(0.1)} of the page to ${f.percent(0.025, 1)} when collapsed. It rolls out to all carriers in January 2027, with a switch each carrier can turn back.`,
         "Designed how adjusters work with AI agents, in first-pass designs: starting an agent from the claim’s thread, an Interrupt button that stops it, and alerts for the cases that need a person.",
         "Led the retirement of two legacy component libraries onto one design system, and wrote much of the code. Moving the inbox over cut the app’s startup download by a quarter.",
-        "Rebuilt settings with deep links, search and reusable page components, and built a significant amount of it myself. It reached every customer in November 2025. A year later, other engineers had built two-thirds of its pages on the same framework.",
-        "Moved design from static mockups to a coded prototype: explore in Figma, decide in the prototype, finish proven patterns in production code.",
         "Built the vision prototype for the 2025 customer forum, reused in 12+ sales presentations and contributing to three new customers.",
         "Own one of the company’s product OKRs, on how well supervisors can do their work in the product.",
         "Grew the design team from two people to three, with a five-level design technologist ladder.",
@@ -114,9 +113,7 @@ export const work = {
       results: [
         "Every product was specified first, then built with AI and checked against the spec.",
         "Wren’s scripts came from a pipeline of AI agents, and a benchmark I built scored them on tone, faithfulness and stock phrases.",
-        "Decided to stop Olllo in March 2026, closed it that May, and published why: people described the problem clearly and didn’t show up to do the work.",
         "Closed Wren in December 2026 because the numbers didn’t work, shut down its services and deleted its data.",
-        "Built a third, a Mac app about the terminal, to a prototype and stopped when Claude Code made it redundant.",
       ],
     },
     klaviyo: {
@@ -127,16 +124,6 @@ export const work = {
       read: (f: Formatter) =>
         `Hired ${f.number(16)} designers and ${f.number(2)} managers into Design Systems, Content Design and Internationalization while the org grew from ${f.number(12)} to ${f.number(80)}. I made the final call on more than ${f.number(160)} design reviews in the second half of ${f.number(2024, { useGrouping: false })}.`,
       results: [
-        (f: Formatter) =>
-          `Founding product manager, designer and architect of the Ascent design system: about ${f.number(1000)} tokens, ${f.number(50)}+ new components, and ${f.percent(0.81)} of about ${f.number(2700)} legacy form components replaced.`,
-        (f: Formatter) =>
-          `Led design strategy for internationalization as one of three owners. French shipped in ${f.quarter(2, 2024)}, and France became the fastest-growing country for new business, up more than ${f.percent(0.65)} in a quarter. Five more languages followed in ${f.monthYear(2024, 10, "long")}.`,
-        (f: Formatter) =>
-          `As PM and designer of the free-to-paid experiments, lifted ${f.number(7)}-day conversion for new accounts by ${f.percent(0.14)} with one variant, and pulled another after two weeks when activation fell.`,
-        (f: Formatter) =>
-          `My org’s engagement score rose from ${f.percent(0.83)} in ${f.number(2023, { useGrouping: false })} to ${f.percent(0.92)} in fall ${f.number(2024, { useGrouping: false })}, ${f.number(22)} points above the company average. Five or six people answered each question.`,
-        (f: Formatter) =>
-          `Rewrote the career ladder, ${f.number(22)} skills across five levels, and the promotion guidance the design leadership team used to calibrate.`,
         "Built the Ascent documentation site myself: a first version in one week, the full site in two.",
       ],
     },
@@ -154,16 +141,6 @@ export const work = {
     },
   },
   present: "present",
-  experiments: {
-    wren: {
-      stage: "closed",
-      description: "Turned the articles you saved into narrated episodes.",
-    },
-    olllo: {
-      stage: "closed",
-      description: "A weekly career reflection. The post-mortem is public.",
-    },
-  },
 };
 
 export const writing = {
@@ -175,7 +152,7 @@ export const writing = {
     "scrappy-is-no-longer-faster-its-just":
       "AI took away the excuse for cutting corners. It doesn’t supply the discipline.",
     "i-shipped-a-real-problem-and-nobody":
-      "What Olllo’s beta taught me: people can describe a problem clearly and still not show up to solve it.",
+      "What olllo’s beta taught me: people can describe a problem clearly and still not show up to solve it.",
     "your-org-chart-decides-your-speed":
       "Structure beats willpower. How team topology sets the ceiling on how fast design can ship.",
     "execution-collapsed-direction-didnt":
@@ -216,7 +193,6 @@ export const writing = {
 export const experience = {
   title: "Experience",
   lede: "Design engineering leadership across an operator-and-founder career. Outcomes are quantified where they can be.",
-  currentExperiments: "Experiments:",
   forRecruiters: "For recruiters",
   resume: "↓ Resume (PDF)",
 };

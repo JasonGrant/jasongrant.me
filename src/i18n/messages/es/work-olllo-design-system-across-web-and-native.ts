@@ -66,7 +66,7 @@ export const designSystemAcrossWebAndNative = {
   "p-20":
     "Añadí contrapesos. Convenciones de componentes en CLAUDE.md. Ejemplos en el archivo de especificación más cercano. Una nota en la constitución. Restricciones a nivel de tipos donde pude bajarlas. La variación siguió ocurriendo.",
   "figure-4": {
-    alt: "Dos encabezados de página de Olllo con botones de distinto tamaño.",
+    alt: "Dos encabezados de página de olllo con botones de distinto tamaño.",
     description:
       "Captura lado a lado de dos encabezados de página de la app de olllo: Logros con size=default (36 px) a la izquierda, Metas con size=sm (28 px) a la derecha, ambos renderizados a partir del mismo patrón canónico.",
     caption:

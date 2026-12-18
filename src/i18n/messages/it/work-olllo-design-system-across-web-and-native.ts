@@ -67,7 +67,7 @@ export const designSystemAcrossWebAndNative = {
   "p-20":
     "Ho aggiunto verifiche e contrappesi. Le convenzioni sui componenti in CLAUDE.md. Esempi nel file di specifica più vicino. Una nota nella costituzione. Vincoli a livello di tipi, dove riuscivo a spingerli. Le variazioni continuavano.",
   "figure-4": {
-    alt: "Due intestazioni di pagina di Olllo con pulsanti di dimensioni diverse.",
+    alt: "Due intestazioni di pagina di olllo con pulsanti di dimensioni diverse.",
     description:
       "Due intestazioni di pagina dell’app olllo affiancate: Traguardi con size=default (36px) a sinistra, Obiettivi con size=sm (28px) a destra, entrambe generate dallo stesso pattern canonico.",
     caption:

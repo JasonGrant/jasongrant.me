@@ -6,7 +6,7 @@ export const architectureAndTechnology = {
   "p-1":
     "Un parcours du monorepo d’olllo : ce qui a été construit, ce qui a tenu, et ce que je reverrais avec quatre mois de recul.",
   "figure-1": {
-    alt: "Carte du monorepo d’Olllo : neuf apps posées sur des packages partagés, en quatre familles.",
+    alt: "Carte du monorepo d’olllo : neuf apps posées sur des packages partagés, en quatre familles.",
     description:
       "Le monorepo d’olllo d’un coup d’œil : neuf surfaces déployées (app, api, web, mobile, email, workflows, docs, storybook, studio) posées sur vingt packages partagés regroupés en quatre familles : fondations (typescript-config, next-config, database, design-system), domaines produit (ai, chatbot, email, payments, notifications), transverses (auth, feature-flags, internationalization, rate-limit, security, storage, webhooks, observability) et opérationnels (analytics, seo, workflow-utils).",
   },

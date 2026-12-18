@@ -68,14 +68,15 @@ export const home = {
   now: [
     "<hi-marley>Hi Marley</hi-marley>에서 디자인을 이끌고 있습니다",
     "Substack에 <substack>Designing Forward</substack>를 쓰고 있습니다",
-    "<hypoth>Hypoth</hypoth>를 종료했습니다. <olllo>Olllo</olllo> 사례 연구는 이제 이곳에 있습니다",
+    "<hypoth>Hypoth</hypoth>를 종료했습니다. <olllo>olllo</olllo> 사례 연구는 이제 이곳에 있습니다",
     "2027년 1월 모든 보험사에 적용할 새 앱 셸을 준비하고 있습니다",
   ],
   updated: (f: Formatter) => `${f.monthYear(2026, 12)} 업데이트`,
   workHeading: "주요 작업",
+  /** After Home's featured studies, to Experience (feature 013). */
+  allExperience: "전체 경력과 사례 연구",
   writingHeading: "선별한 글",
   allWriting: "Substack의 모든 글",
-  currentExperiments: "실험",
 } satisfies typeof En.home;
 
 // Work entries by id. `skim` and `read` are the description at those depths on both pages.
@@ -93,8 +94,6 @@ export const work = {
           `하나의 플랫폼이 AI 에이전트, 워크플로, 파트너를 받아들일 수 있도록 애플리케이션 셸을 다시 디자인했습니다. 접었을 때 내비게이션은 페이지의 ${f.percent(0.1)}에서 ${f.percent(0.025, 1)}로 줄어듭니다. 2027년 1월 모든 보험사에 적용되며, 보험사마다 이전 방식으로 되돌릴 수 있는 스위치가 있습니다.`,
         "손해사정 담당자가 AI 에이전트와 일하는 방식을 초기 디자인으로 설계했습니다. 청구 스레드에서 에이전트를 시작하고, 중단 버튼으로 멈추고, 사람이 필요한 건은 알림으로 받습니다.",
         "두 개의 레거시 컴포넌트 라이브러리를 하나의 디자인 시스템으로 정리하는 일을 이끌었고, 코드도 상당 부분 직접 썼습니다. 받은편지함을 옮기자 앱이 시작할 때 내려받는 용량이 4분의 1 줄었습니다.",
-        "딥 링크, 검색, 재사용 가능한 페이지 컴포넌트로 설정을 다시 만들었고, 상당 부분을 직접 구현했습니다. 2025년 11월에 모든 고객에게 제공되었습니다. 1년 뒤에는 다른 엔지니어들이 같은 프레임워크 위에서 설정 페이지의 3분의 2를 만들었습니다.",
-        "디자인을 정적 목업에서 코드 프로토타입으로 옮겼습니다. Figma에서 탐색하고, 프로토타입에서 결정하고, 검증된 패턴은 프로덕션 코드로 마무리합니다.",
         "2025년 고객 포럼을 위한 비전 프로토타입을 만들었습니다. 12회 이상의 영업 발표에 다시 쓰였고 신규 고객 세 곳을 확보하는 데 기여했습니다.",
         "회사의 제품 OKR 중 하나를 맡고 있습니다. 청구 관리자가 제품 안에서 업무를 얼마나 잘 처리할 수 있는지에 관한 것입니다.",
         "디자인 팀을 두 명에서 세 명으로 늘리고, 다섯 단계의 디자인 테크놀로지스트 성장 단계를 만들었습니다.",
@@ -108,9 +107,7 @@ export const work = {
       results: [
         "모든 제품은 먼저 명세를 쓰고, AI로 만든 뒤, 명세와 대조해 확인했습니다.",
         "Wren의 대본은 여러 AI 에이전트로 이루어진 파이프라인에서 나왔고, 제가 만든 벤치마크로 어조, 원문 충실도, 상투적 표현을 평가했습니다.",
-        "2026년 3월에 Olllo를 멈추기로 결정해 그해 5월에 종료했고, 그 이유를 공개했습니다. 사람들은 문제를 또렷이 설명했지만 실제로 하러 오지는 않았습니다.",
         "2026년 12월에 숫자가 맞지 않아 Wren을 종료하고 서비스를 중단했으며 데이터를 삭제했습니다.",
-        "세 번째 제품인 터미널에 관한 Mac 앱은 프로토타입까지 만들었고, Claude Code로 충분해졌을 때 멈췄습니다.",
       ],
     },
     klaviyo: {
@@ -121,16 +118,6 @@ export const work = {
       read: (f: Formatter) =>
         `조직이 ${f.number(12)}명에서 ${f.number(80)}명으로 커지는 동안 디자인 시스템, 콘텐츠 디자인, 국제화 팀에 디자이너 ${f.number(16)}명과 매니저 ${f.number(2)}명을 채용했습니다. ${f.number(2024, { useGrouping: false })}년 하반기에는 ${f.number(160)}건이 넘는 디자인 리뷰에서 최종 결정을 내렸습니다.`,
       results: [
-        (f: Formatter) =>
-          `Ascent 디자인 시스템의 창립 프로덕트 매니저, 디자이너, 아키텍트였습니다. 토큰 약 ${f.number(1000)}개, 신규 컴포넌트 ${f.number(50)}개 이상을 만들었고, 레거시 폼 컴포넌트 약 ${f.number(2700)}개 중 ${f.percent(0.81)}를 교체했습니다.`,
-        (f: Formatter) =>
-          `세 명의 오너 중 한 명으로 국제화 디자인 전략을 이끌었습니다. 프랑스어가 ${f.quarter(2, 2024)}에 출시되었고, 프랑스는 한 분기 만에 ${f.percent(0.65)} 넘게 성장하며 신규 비즈니스가 가장 빠르게 성장한 국가가 되었습니다. ${f.monthYear(2024, 10, "long")}에 다섯 개 언어가 뒤를 이었습니다.`,
-        (f: Formatter) =>
-          `무료에서 유료로의 전환 실험에서 PM이자 디자이너로서, 한 변형으로 신규 계정의 ${f.number(7)}일 전환율을 ${f.percent(0.14)} 높였고, 활성화가 떨어진 다른 변형은 2주 뒤에 중단했습니다.`,
-        (f: Formatter) =>
-          `제 조직의 몰입도 점수는 ${f.number(2023, { useGrouping: false })}년 ${f.percent(0.83)}에서 ${f.number(2024, { useGrouping: false })}년 가을 ${f.percent(0.92)}로 올라 회사 평균보다 ${f.number(22)}점 높았습니다. 각 문항에는 대여섯 명이 답했습니다.`,
-        (f: Formatter) =>
-          `커리어 래더를 다시 썼습니다. 5개 레벨에 걸친 ${f.number(22)}개 역량과, 디자인 리더십 팀이 평가를 조율하는 데 쓴 승진 가이드였습니다.`,
         "Ascent 문서 사이트를 직접 만들었습니다. 첫 버전은 일주일, 전체 사이트는 이 주 만에 완성했습니다.",
       ],
     },
@@ -148,16 +135,6 @@ export const work = {
     },
   },
   present: "현재",
-  experiments: {
-    wren: {
-      stage: "종료",
-      description: "저장한 글을 낭독 에피소드로 바꿔 주었습니다.",
-    },
-    olllo: {
-      stage: "종료",
-      description: "매주 쓰는 커리어 회고입니다. 포스트모템은 공개되어 있습니다.",
-    },
-  },
 } satisfies typeof En.work;
 
 export const writing = {
@@ -168,7 +145,7 @@ export const writing = {
     "scrappy-is-no-longer-faster-its-just":
       "AI는 대충 하는 데 대한 핑계를 없앴습니다. 규율까지 채워 주지는 않습니다.",
     "i-shipped-a-real-problem-and-nobody":
-      "Olllo 베타에서 배운 것: 사람들은 문제를 분명하게 설명하고도 그것을 풀러 나타나지 않을 수 있습니다.",
+      "olllo 베타에서 배운 것: 사람들은 문제를 분명하게 설명하고도 그것을 풀러 나타나지 않을 수 있습니다.",
     "your-org-chart-decides-your-speed":
       "구조가 의지를 이깁니다. 팀 토폴로지가 디자인의 배포 속도 상한을 어떻게 정하는지 다룹니다.",
     "execution-collapsed-direction-didnt":
@@ -209,7 +186,6 @@ export const writing = {
 export const experience = {
   title: "경력",
   lede: "운영자와 설립자를 오간 커리어 전반의 디자인 엔지니어링 리더십입니다. 성과는 가능한 한 수치로 적었습니다.",
-  currentExperiments: "실험:",
   forRecruiters: "채용 담당자께",
   resume: "↓ 이력서 (PDF)",
 } satisfies typeof En.experience;

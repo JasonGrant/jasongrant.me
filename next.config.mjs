@@ -77,6 +77,17 @@ const nextConfig = {
     },
   ],
   images: { formats: ["image/avif", "image/webp"] },
+  // /work is not a page: it leads to Experience, where each role carries its studies (feature
+  // 013, contracts/routes.md). The only redirect the feature adds; old flat study addresses
+  // (/work/<slug>) are left to 404 by Jason's decision.
+  redirects: async () => [
+    { source: "/work", destination: "/experience", permanent: true },
+    {
+      source: "/:locale(fr|de|es|pt|it|ko)/work",
+      destination: "/:locale/experience",
+      permanent: true,
+    },
+  ],
   env,
 };
 

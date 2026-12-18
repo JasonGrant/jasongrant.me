@@ -2,7 +2,8 @@ import { site } from "@/content/site";
 import type { WorkEntry } from "@/content/work/types";
 import { type LocaleCode, getLocale } from "@/i18n/locales";
 import { absoluteUrl } from "@/i18n/paths";
-import { entryText, entryTitle, parentsOf } from "@/lib/work";
+import { getMessages } from "@/i18n/t";
+import { entryText, entryTitle, isBuilt, parentsOf } from "@/lib/work";
 
 const PERSON_ID = `${site.baseURL}/#person`;
 const WEBSITE_ID = `${site.baseURL}/#website`;
@@ -11,11 +12,18 @@ function breadcrumb(entry: WorkEntry, locale: LocaleCode) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [...parentsOf(entry), entry].map((e, i) => ({
+    // Experience first, then the built parents: the same steps as the visible trail.
+    itemListElement: [
+      { name: getMessages(locale).chrome.palette.items.experience, path: "/experience" },
+      ...[...parentsOf(entry).filter(isBuilt), entry].map((e) => ({
+        name: entryTitle(e.id, locale),
+        path: e.path,
+      })),
+    ].map(({ name, path }, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: entryTitle(e.id, locale),
-      item: absoluteUrl(locale, e.path),
+      name,
+      item: absoluteUrl(locale, path),
     })),
   };
 }

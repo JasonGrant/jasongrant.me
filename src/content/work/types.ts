@@ -3,12 +3,14 @@
 // catalog, keyed by entry id and block id.
 
 import type { DemoId } from "@/content/studies/types";
+import type { ThemeId } from "./index";
 
 /** A demonstration a study can place: those of the full studies, and those built for briefs. */
 export type WorkDemoId = DemoId | "free-to-paid-variants" | "prototype-flag" | "voice-card";
 
 export type WorkKind =
-  | "index"
+  /** An employer's page at /work/<company>, listing its released studies (feature 013). */
+  | "company"
   | "studio"
   | "product"
   | "longform"
@@ -38,7 +40,7 @@ export interface WorkEntry {
   state: WorkState;
   /** Groups the index. Absent for the index itself and for reference pages. */
   group?: WorkGroup;
-  /** Drives the trail. Absent for entries directly under /work. */
+  /** Drives the trail. Every employer study's parent is its company (feature 013). */
   parent?: string;
   period?: { from: YearMonth; to: YearMonth };
   /** Original publication date, YYYY-MM-DD (moved studies). */
@@ -48,6 +50,12 @@ export interface WorkEntry {
   backs?: readonly string[];
   /** The page shows images with English text in them, so other languages carry a note. */
   imagesInEnglish?: boolean;
+  /** Order within its company: 1 comes first. Unranked entries follow, newest first. */
+  rank?: number;
+  /** Order on Home. At most three entries carry one. */
+  featured?: 1 | 2 | 3;
+  /** What the study is evidence for. One to three; never rendered (feature 013, FR-020). */
+  themes?: readonly ThemeId[];
 }
 
 export type Block =

@@ -3,13 +3,12 @@ import type { WorkEntry } from "@/content/work/types";
 import type { LocaleCode } from "@/i18n/locales";
 import { getMessages } from "@/i18n/t";
 import { getLongform, longformSections } from "@/lib/longform";
-import { releasedByGroup } from "@/lib/work";
 
 function sectionsOf(entry: WorkEntry, locale: LocaleCode): { id: string; label: string }[] {
   const t = getMessages(locale).workSection;
   switch (entry.kind) {
-    case "index":
-      return releasedByGroup().map(({ group }) => ({ id: group, label: t.groups[group] }));
+    case "company":
+      return [];
     case "studio":
       return [
         { id: "experiments", label: t.studio.experimentsHeading },
@@ -17,6 +16,12 @@ function sectionsOf(entry: WorkEntry, locale: LocaleCode): { id: string; label: 
         { id: "how-it-worked", label: t.studio.modelHeading },
       ];
     case "product":
+      if (entry.id === "wayshell") {
+        return [
+          { id: "what-it-did", label: t.wayshell.didHeading },
+          { id: "the-app", label: t.wayshell.screensHeading },
+        ];
+      }
       if (entry.id === "wren") {
         return [
           { id: "how-it-worked", label: t.wren.didHeading },

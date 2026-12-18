@@ -1,13 +1,20 @@
-// The Work section: the index, the studio page, the Olllo and Wren pages, and one title and
+// The Work section: the company pages, the studio page, the olllo and Wren pages, and one title and
 // one-sentence result per entry (specs/011-work-section). Long-form studies have a file each.
 // Strings only, no imports, so scripts and the edge runtime can read it directly.
 
 export const workSection = {
   /** Title and one-sentence result for every built entry, by registry id. */
   entries: {
-    work: {
-      title: "Work",
-      result: "Case studies, and the studio where I built two AI products.",
+    // Company pages: the title is the company, the result is the page's lede (feature 013).
+    "hi-marley": {
+      title: "Hi Marley",
+      result:
+        "Rebuilding an insurance claims platform in stages: explore in Figma, decide in a coded prototype, finish proven patterns in production code.",
+    },
+    klaviyo: {
+      title: "Klaviyo",
+      result:
+        "Four years leading design as the org grew from 12 people to 80: the systems, reviews and people practices that held quality, and the experiments and languages that moved the business.",
     },
     hypoth: {
       title: "Hypoth",
@@ -15,13 +22,18 @@ export const workSection = {
         "My studio for AI products. I took two to beta, closed both, and published what the first one taught.",
     },
     olllo: {
-      title: "Olllo",
+      title: "olllo",
       result:
         "A weekly career reflection. Thirty people joined the waitlist, three were still using it after a month, and nobody paid.",
     },
     wren: {
       title: "Wren",
       result: "Saved articles, turned into a narrated episode, weekly or on demand.",
+    },
+    wayshell: {
+      title: "Wayshell",
+      result:
+        "A native Mac app that made Claude Code legible for product managers and designers. I built it to a working prototype and didn’t release it.",
     },
     "olllo/the-honest-post-mortem": {
       title: "The Honest Post-Mortem",
@@ -115,15 +127,6 @@ export const workSection = {
     hypoth: "Studio",
   },
 
-  index: {
-    title: "Work",
-    lede: "Each one opens with what happened. Go deeper where it’s useful.",
-    /** Added to the lede at the deepest stop. */
-    more: "Screens of the studio’s products are real.",
-    products: "Products",
-    studies: "Case studies",
-  },
-
   labels: {
     breadcrumb: "Breadcrumb",
     figureDescription: "Figure description",
@@ -136,6 +139,9 @@ export const workSection = {
     startHere: "Start here",
     period: "{from} to {to}",
     screensNote: "The images on this page contain English text.",
+    /** After a role's top studies on Experience, and on a study's last section. */
+    allStudies: "All {count} {company} case studies",
+    moreFrom: "More from {company}",
   },
 
   studio: {
@@ -148,7 +154,7 @@ export const workSection = {
     experiments: {
       olllo: {
         code: "H-01",
-        name: "Olllo",
+        name: "olllo",
         question: "Can a weekly reflection do more for a career than a yearly review?",
         status: "Closed",
         note: "",
@@ -209,9 +215,9 @@ export const workSection = {
     headline: "Can a weekly reflection do more for a career than a yearly review?",
     intro: [
       "Not as a product people came back to. Thirty people joined the waitlist. Of twenty who were asked for a card, two created an account and none finished setup. Of ten invited with no payment, nine created an account, five finished setup and three were still using it a month later. Nobody paid.",
-      "I decided to stop in March 2026, closed Olllo to users that May, and published six case studies on what the build taught.",
+      "I decided to stop in March 2026, closed olllo to users that May, and published six case studies on what the build taught.",
     ],
-    didHeading: "What Olllo did",
+    didHeading: "What olllo did",
     did: [
       {
         title: "Captured work while it was fresh.",
@@ -227,22 +233,22 @@ export const workSection = {
       },
       {
         title: "Stayed private by default.",
-        body: "Nothing left Olllo unless the person chose to send it.",
+        body: "Nothing left olllo unless the person chose to send it.",
       },
     ],
-    videoHeading: "Olllo in use",
-    videoTitle: "A walkthrough of Olllo",
+    videoHeading: "olllo in use",
+    videoTitle: "A walkthrough of olllo",
     studiesHeading: "Six case studies",
     studiesIntro:
       "Six views of the same build. Each one stands alone. Short on time? Read The Honest Post-Mortem first.",
     screensHeading: "Inside the app",
     screens: {
       "weekly-reflection":
-        "A finished weekly reflection in Olllo, with wins that match a goal, other wins and challenges.",
+        "A finished weekly reflection in olllo, with wins that match a goal, other wins and challenges.",
       "star-accomplishment":
-        "Olllo turning a short chat about a fixed login bug into a situation, task, action and result story.",
+        "olllo turning a short chat about a fixed login bug into a situation, task, action and result story.",
       "career-goals":
-        "Olllo drafting a six-month career goal with signals of progress and success criteria.",
+        "olllo drafting a six-month career goal with signals of progress and success criteria.",
     },
     slidesHeading: "The campaign",
     slidesIntro:
@@ -252,31 +258,64 @@ export const workSection = {
       "big-growth": "Big growth comes from small moments.",
       "42-percent": "42% higher goal achievement is reported by people who write down their goals.",
       "your-work":
-        "Your work. Your story. Your data. Olllo is designed for employees, not their managers.",
-      "quarter-ends": "Freeze at review time? Olllo is for you.",
+        "Your work. Your story. Your data. olllo is designed for employees, not their managers.",
+      "quarter-ends": "Freeze at review time? olllo is for you.",
       "pop-quiz": "Review time shouldn’t feel like a pop quiz.",
       "tip-reflect-weekly":
         "Tip: reflect weekly, not yearly. Take five minutes every Friday to reflect.",
       "good-manager": "A good manager helps you track progress. A great system does too.",
       "employee-first-1": "Your data. Your story.",
       "employee-first-2":
-        "Olllo is employee-first, so your growth travels with you throughout your career.",
-      "founder-1": "Why I’m building Olllo, with a photo of Jason Grant.",
+        "olllo is employee-first, so your growth travels with you throughout your career.",
+      "founder-1": "Why I’m building olllo, with a photo of Jason Grant.",
       "founder-2":
         "I kept seeing colleagues’ wins get scattered across tools, weeks blur together, and review season turn into a scramble.",
       "founder-3":
         "I wanted to create something that feels like a supportive manager, in a weekly habit.",
-      "olllo-map-1": "Olllo is a simple map.",
+      "olllo-map-1": "olllo is a simple map.",
       "olllo-map-2": "Origin: where you started.",
       "olllo-map-3": "Listen, learn, lift: how you grow, week by week.",
       "olllo-map-4": "Outcome: where you’re going.",
       "olllo-map-5": "Because progress isn’t one big moment, it’s the weeks in between.",
       "visible-goals-1": "Make your goals visible.",
       "visible-goals-2":
-        "With Olllo, you can capture the goal in seconds, log progress as it happens, and check in weekly.",
+        "With olllo, you can capture the goal in seconds, log progress as it happens, and check in weekly.",
       "visible-goals-3":
         "Because goals don’t fail from lack of ambition. They fail when they’re invisible.",
-      fades: "Olllo helps you capture your impact, before it fades.",
+      fades: "olllo helps you capture your impact, before it fades.",
+    },
+  },
+
+  wayshell: {
+    headline: "Can the scariest app on your Mac become the most useful one?",
+    intro: [
+      "I never found out. I built Wayshell to a working prototype in June 2026, and its validation plan was never run.",
+      "It was a native Mac app that made Claude Code legible for product managers and designers: a real terminal underneath, with a product they could read on top. It ran Claude Code itself, on their own Claude account.",
+      "While I was building it, Claude Code was becoming the one surface for changes, usage and the terminal that Wayshell set out to be. The idea stopped being distinct, so I stopped.",
+    ],
+    didHeading: "What it did",
+    did: [
+      {
+        title: "Set up in minutes.",
+        body: "A signed Mac app to download. You connected your own Claude account and reached a first useful result in a sample project, with nothing else to install.",
+      },
+      {
+        title: "Kept you oriented and safe.",
+        body: "It always showed which folder and branch you were in, caught a destructive command before it ran, gave you an escape that always worked, and kept your work safe when something failed.",
+      },
+      {
+        title: "Explained itself.",
+        body: "A help panel listed commands in plain words. Errors said what went wrong and what to do next. You could write to Claude like a person and come back to earlier conversations.",
+      },
+      {
+        title: "Showed what Claude was doing.",
+        body: "What it was working on right now, a safe way to stop it, a before-and-after of every file it changed, whether a pending action was safe, and how much of your usage was left.",
+      },
+    ],
+    screensHeading: "The app",
+    screens: {
+      workspace:
+        "Wayshell open on its own repository: the file tree, a before-and-after of CLAUDE.md since the conversation started, and the Help panel describing commands like ls and cd in plain words.",
     },
   },
 

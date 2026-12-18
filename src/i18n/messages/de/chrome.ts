@@ -1,13 +1,13 @@
 import type * as En from "../en/chrome";
 
 // Client-safe: strings only, because this slice is passed to client components.
-// Product names (GitHub, LinkedIn, Substack, Hypoth, Wren, Olllo) stay as they are.
+// Product names (GitHub, LinkedIn, Substack, Hypoth, Wren, olllo) stay as they are.
 export const chrome = {
   homeLink: "jasongrant.me — Startseite",
   portraitAlt: "Jason Grant",
   openPalette: "Befehlspalette öffnen",
   paletteTrigger: "⌘K — Befehlspalette öffnen",
-  nav: { label: "Hauptnavigation", work: "Arbeiten", deck: "Präsentation" },
+  nav: { label: "Hauptnavigation", deck: "Präsentation" },
   sectionNav: "Abschnittsnavigation",
   /** Before the address in the footer. */
   writeToMe: "Wenn Sie an der Schnittstelle von Design und Code bauen, schreiben Sie mir:",
@@ -38,6 +38,7 @@ export const chrome = {
     credit: "Mit Claude Code gebaut · Quellcode ansehen",
     groups: {
       Navigate: "Navigation",
+      Work: "Fallstudien",
       External: "Extern",
       Meta: "Meta",
       Theme: "Design",

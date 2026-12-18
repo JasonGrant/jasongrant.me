@@ -3,6 +3,7 @@ import { SiteLink } from "@/components/primitives/SiteLink";
 import type { Formatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
 import type { Messages } from "@/i18n/messages/en";
+import { localizedPath } from "@/i18n/paths";
 import { rich } from "@/i18n/rich";
 import { petrona as petronaUpright } from "@/lib/petronaUpright";
 import { releasedHref } from "@/lib/work";
@@ -15,10 +16,16 @@ const HEADLINE = {
   dot: (c: React.ReactNode) => <span className={styles.emPunct}>{c}</span>,
 };
 
+// The companies link to their roles on Experience: Home no longer has a section per company
+// (feature 013).
+const role = (locale: LocaleCode, id: string) => (c: React.ReactNode) => (
+  <SiteLink href={localizedPath(locale, `/experience#${id}`)}>{c}</SiteLink>
+);
+
 const context = (locale: LocaleCode) => ({
-  marley: (c: React.ReactNode) => <a href="#hi-marley">{c}</a>,
-  klaviyo: (c: React.ReactNode) => <a href="#klaviyo">{c}</a>,
-  vertex: (c: React.ReactNode) => <a href="#vertex">{c}</a>,
+  marley: role(locale, "hi-marley"),
+  klaviyo: role(locale, "klaviyo"),
+  vertex: role(locale, "vertex"),
   hypoth: (c: React.ReactNode) => {
     const href = releasedHref("hypoth", locale);
     return href ? <SiteLink href={href}>{c}</SiteLink> : c;

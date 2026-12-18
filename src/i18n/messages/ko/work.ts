@@ -5,9 +5,15 @@ import type * as En from "../en/work";
 export const workSection = {
   /** Title and one-sentence result for every built entry, by registry id. */
   entries: {
-    work: {
-      title: "작업",
-      result: "사례 연구들, 그리고 두 개의 AI 제품을 만든 스튜디오입니다.",
+    "hi-marley": {
+      title: "Hi Marley",
+      result:
+        "보험 청구 플랫폼을 단계적으로 다시 구축합니다. Figma에서 탐색하고, 코드로 만든 프로토타입에서 결정하며, 검증된 패턴은 프로덕션 코드로 완성합니다.",
+    },
+    klaviyo: {
+      title: "Klaviyo",
+      result:
+        "디자인 조직이 12명에서 80명으로 성장하는 4년 동안 디자인을 이끌었습니다. 품질을 지킨 시스템과 리뷰, 인사 제도, 그리고 사업을 키운 실험과 다국어 지원을 다룹니다.",
     },
     hypoth: {
       title: "Hypoth",
@@ -15,13 +21,18 @@ export const workSection = {
         "AI 제품을 만들던 제 스튜디오입니다. 두 개를 베타까지 이끌었고, 둘 다 종료했으며, 첫 번째 제품에서 배운 것을 공개했습니다.",
     },
     olllo: {
-      title: "Olllo",
+      title: "olllo",
       result:
         "매주 쓰는 커리어 회고입니다. 30명이 대기자 명단에 등록했고, 한 달 뒤에도 쓰던 사람은 3명이었으며, 돈을 낸 사람은 없었습니다.",
     },
     wren: {
       title: "Wren",
       result: "저장한 글을 매주 또는 원할 때 낭독 에피소드로 바꿔 주었습니다.",
+    },
+    wayshell: {
+      title: "Wayshell",
+      result:
+        "제품 관리자와 디자이너가 Claude Code를 이해할 수 있게 만든 네이티브 Mac 앱입니다. 작동하는 프로토타입까지 만들었고 출시하지 않았습니다.",
     },
     "olllo/the-honest-post-mortem": {
       title: "솔직한 포스트모템",
@@ -115,15 +126,6 @@ export const workSection = {
     hypoth: "스튜디오",
   },
 
-  index: {
-    title: "작업",
-    lede: "모두 무슨 일이 있었는지부터 시작합니다. 필요한 곳에서 더 깊이 들어가 보세요.",
-    /** Added to the lede at the deepest stop. */
-    more: "스튜디오 제품의 화면은 실제 화면입니다.",
-    products: "제품",
-    studies: "사례 연구",
-  },
-
   labels: {
     breadcrumb: "이동 경로",
     figureDescription: "그림 설명",
@@ -136,6 +138,8 @@ export const workSection = {
     startHere: "여기부터 읽기",
     period: "{from}부터 {to}까지",
     screensNote: "이 페이지의 이미지에는 영어 텍스트가 들어 있습니다.",
+    allStudies: "{company} 사례 연구 {count}개 모두 보기",
+    moreFrom: "{company}의 다른 사례",
   },
 
   studio: {
@@ -148,7 +152,7 @@ export const workSection = {
     experiments: {
       olllo: {
         code: "H-01",
-        name: "Olllo",
+        name: "olllo",
         question: "매주 하는 회고가 1년에 한 번 하는 평가보다 커리어에 더 도움이 될 수 있을까요?",
         status: "종료",
         note: "",
@@ -208,9 +212,9 @@ export const workSection = {
     headline: "매주 하는 회고가 1년에 한 번 하는 평가보다 커리어에 더 도움이 될 수 있을까요?",
     intro: [
       "사람들이 다시 찾는 제품으로서는 아니었습니다. 30명이 대기자 명단에 등록했습니다. 카드 등록을 요청받은 20명 중 2명이 계정을 만들었고, 설정을 마친 사람은 없었습니다. 결제 없이 초대받은 10명 중에서는 9명이 계정을 만들고, 5명이 설정을 마치고, 3명이 한 달 뒤에도 쓰고 있었습니다. 돈을 낸 사람은 없었습니다.",
-      "2026년 3월에 멈추기로 결정해 그해 5월 사용자에게 Olllo를 닫았고, 만들면서 배운 것에 대한 사례 연구 여섯 편을 공개했습니다.",
+      "2026년 3월에 멈추기로 결정해 그해 5월 사용자에게 olllo를 닫았고, 만들면서 배운 것에 대한 사례 연구 여섯 편을 공개했습니다.",
     ],
-    didHeading: "Olllo가 한 일",
+    didHeading: "olllo가 한 일",
     did: [
       {
         title: "기억이 생생할 때 일을 기록했습니다.",
@@ -226,22 +230,22 @@ export const workSection = {
       },
       {
         title: "기본값은 비공개였습니다.",
-        body: "본인이 보내기로 선택하지 않는 한 아무것도 Olllo 밖으로 나가지 않았습니다.",
+        body: "본인이 보내기로 선택하지 않는 한 아무것도 olllo 밖으로 나가지 않았습니다.",
       },
     ],
-    videoHeading: "사용 중인 Olllo",
-    videoTitle: "Olllo 둘러보기",
+    videoHeading: "사용 중인 olllo",
+    videoTitle: "olllo 둘러보기",
     studiesHeading: "사례 연구 여섯 편",
     studiesIntro:
       "같은 제품을 여섯 가지 시선으로 봅니다. 각 편은 따로 읽어도 됩니다. 시간이 없다면 ‘솔직한 포스트모템’을 먼저 읽어 보세요.",
     screensHeading: "앱 안에서",
     screens: {
       "weekly-reflection":
-        "Olllo에서 완성된 주간 회고로, 목표와 맞는 잘한 일, 그 밖의 잘한 일, 어려웠던 점이 담겨 있습니다.",
+        "olllo에서 완성된 주간 회고로, 목표와 맞는 잘한 일, 그 밖의 잘한 일, 어려웠던 점이 담겨 있습니다.",
       "star-accomplishment":
-        "Olllo가 로그인 버그를 고친 일에 대한 짧은 채팅을 상황, 과제, 행동, 결과의 이야기로 바꾸는 화면입니다.",
+        "olllo가 로그인 버그를 고친 일에 대한 짧은 채팅을 상황, 과제, 행동, 결과의 이야기로 바꾸는 화면입니다.",
       "career-goals":
-        "Olllo가 진척 신호와 성공 기준을 갖춘 6개월 커리어 목표 초안을 쓰는 화면입니다.",
+        "olllo가 진척 신호와 성공 기준을 갖춘 6개월 커리어 목표 초안을 쓰는 화면입니다.",
     },
     slidesHeading: "캠페인",
     slidesIntro:
@@ -252,30 +256,63 @@ export const workSection = {
       "big-growth": "큰 성장은 작은 순간에서 옵니다.",
       "42-percent": "목표를 적어 두는 사람들은 목표 달성률이 42% 더 높다고 보고합니다.",
       "your-work":
-        "당신의 일. 당신의 이야기. 당신의 데이터. Olllo는 관리자가 아니라 직원을 위해 디자인했습니다.",
-      "quarter-ends": "평가 시즌만 되면 머릿속이 하얘지나요? Olllo는 당신을 위한 것입니다.",
+        "당신의 일. 당신의 이야기. 당신의 데이터. olllo는 관리자가 아니라 직원을 위해 디자인했습니다.",
+      "quarter-ends": "평가 시즌만 되면 머릿속이 하얘지나요? olllo는 당신을 위한 것입니다.",
       "pop-quiz": "평가 시즌이 쪽지 시험처럼 느껴져서는 안 됩니다.",
       "tip-reflect-weekly": "팁: 1년에 한 번이 아니라 매주 회고하세요. 금요일마다 5분이면 됩니다.",
       "good-manager":
         "좋은 매니저는 진척을 놓치지 않게 도와줍니다. 훌륭한 시스템도 마찬가지입니다.",
       "employee-first-1": "당신의 데이터. 당신의 이야기.",
       "employee-first-2":
-        "Olllo는 직원이 먼저입니다. 그래서 당신의 성장은 커리어 내내 당신과 함께합니다.",
-      "founder-1": "Olllo를 만드는 이유. Jason Grant의 사진이 함께 있습니다.",
+        "olllo는 직원이 먼저입니다. 그래서 당신의 성장은 커리어 내내 당신과 함께합니다.",
+      "founder-1": "olllo를 만드는 이유. Jason Grant의 사진이 함께 있습니다.",
       "founder-2":
         "동료들이 잘한 일은 여러 도구에 흩어지고, 몇 주가 뒤섞여 흐릿해지고, 평가 시즌은 허둥지둥이 되는 모습을 계속 보았습니다.",
       "founder-3": "든든한 매니저처럼 느껴지는 것을 매주의 습관으로 만들고 싶었습니다.",
-      "olllo-map-1": "Olllo는 단순한 지도입니다.",
+      "olllo-map-1": "olllo는 단순한 지도입니다.",
       "olllo-map-2": "출발점: 시작한 곳.",
       "olllo-map-3": "듣고, 배우고, 끌어올리기: 한 주 한 주 성장하는 방식.",
       "olllo-map-4": "도착점: 가고 있는 곳.",
       "olllo-map-5": "성장은 한 번의 큰 순간이 아니라 그 사이의 매주이기 때문입니다.",
       "visible-goals-1": "목표를 눈에 보이게 하세요.",
       "visible-goals-2":
-        "Olllo를 쓰면 몇 초 만에 목표를 적고, 진척이 생길 때마다 기록하고, 매주 확인할 수 있습니다.",
+        "olllo를 쓰면 몇 초 만에 목표를 적고, 진척이 생길 때마다 기록하고, 매주 확인할 수 있습니다.",
       "visible-goals-3":
         "목표는 야망이 부족해서 실패하지 않습니다. 눈에 보이지 않을 때 실패합니다.",
-      fades: "Olllo는 당신이 만든 성과를 잊히기 전에 기록하도록 돕습니다.",
+      fades: "olllo는 당신이 만든 성과를 잊히기 전에 기록하도록 돕습니다.",
+    },
+  },
+
+  wayshell: {
+    headline: "Mac에서 가장 겁나는 앱이 가장 쓸모 있는 앱이 될 수 있을까요?",
+    intro: [
+      "끝내 알아내지 못했습니다. 2026년 6월에 Wayshell을 작동하는 프로토타입까지 만들었지만, 검증 계획은 한 번도 실행하지 않았습니다.",
+      "제품 관리자와 디자이너가 Claude Code를 이해할 수 있게 만든 네이티브 Mac 앱이었습니다. 아래에는 진짜 터미널이, 위에는 읽을 수 있는 제품이 있었습니다. 사용자의 Claude 계정으로 Claude Code 자체를 실행했습니다.",
+      "Wayshell을 만드는 동안, 변경 사항과 사용량과 터미널을 한 화면에서 다룬다는 Wayshell의 목표를 Claude Code가 이루어 가고 있었습니다. 더는 차별화된 아이디어가 아니어서 멈췄습니다.",
+    ],
+    didHeading: "한 일",
+    did: [
+      {
+        title: "몇 분 만에 설정.",
+        body: "서명된 Mac 앱을 내려받습니다. 자신의 Claude 계정을 연결하면 따로 설치할 것 없이 예제 프로젝트에서 첫 번째 쓸모 있는 결과를 얻었습니다.",
+      },
+      {
+        title: "늘 위치를 알고 안전하게.",
+        body: "지금 어느 폴더와 브랜치에 있는지 늘 보여 주고, 파괴적인 명령은 실행 전에 막고, 언제나 통하는 빠져나갈 길을 주고, 무언가 실패해도 작업을 지켰습니다.",
+      },
+      {
+        title: "스스로 설명했습니다.",
+        body: "도움말 패널이 명령을 쉬운 말로 설명했습니다. 오류는 무엇이 잘못됐고 다음에 무엇을 할지 알려 주었습니다. 사람에게 하듯 Claude에게 쓰고, 이전 대화로 돌아갈 수 있었습니다.",
+      },
+      {
+        title: "Claude가 하는 일을 보여 주었습니다.",
+        body: "지금 무엇을 작업 중인지, 안전하게 멈추는 방법, 바꾼 파일마다 이전과 이후, 대기 중인 작업이 안전한지, 사용량이 얼마나 남았는지를 보여 주었습니다.",
+      },
+    ],
+    screensHeading: "앱",
+    screens: {
+      workspace:
+        "자신의 저장소를 연 Wayshell: 파일 트리, 대화 시작 이후 CLAUDE.md의 이전과 이후, 그리고 ls와 cd 같은 명령을 쉬운 말로 설명하는 도움말 패널.",
     },
   },
 

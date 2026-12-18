@@ -1,9 +1,34 @@
 <!--
 SYNC IMPACT REPORT
 ==================
+Version change: 2.4.0 → 3.0.0
+Rationale: MAJOR. Removes a listed page: the Work index (feature 013, information architecture).
+  Experience becomes the one page for each role and its top case studies; /work sends visitors
+  to Experience and holds company pages (/work/<company>), their case studies
+  (/work/<company>/<slug>) and founder work (/work/hypoth/…). 2.0.0 was MAJOR for admitting the
+  index, so removing it is the same size of change. Approved by Jason, 2026-12-17.
+
+Modified principles:
+  - V. Content Discipline: three listed pages; /work is not a page; the Experience bullet gains
+    top studies and the one-owning-page rule; the Work section rules gain company pages; the
+    rationale names Home's three featured studies and one story told once.
+Modified sections:
+  - Workflow & Quality Gates: the unlisted-route example is /work/<company>/<slug>.
+Added sections: None. Removed sections: None.
+Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md, spec-template.md, tasks-template.md: no principle-
+    specific content; no change.
+  - ✅ CLAUDE.md cites the constitution version.
+  - ⚠ scripts/check-work-registry.mjs and gate-urls.mjs follow in feature 013's tasks (no /work
+    index; company pages).
+
+Deferred / TODO: None.
+==================
+PRIOR REPORT (v2.4.0)
+==================
 Version change: 2.3.0 → 2.4.0
-Status: PENDING JASON'S APPROVAL (drafted 2026-12-16 with spec 012's sound-and-captions
-  amendment). Not to be merged before he approves it.
+Status: approved by Jason on 2026-12-17, after it had merged with 012 (#21); drafted
+  2026-12-16 with spec 012's sound-and-captions amendment.
 Rationale: MINOR. Company-deck films may start by themselves, muted with captions, when their
   slide opens (or, stacked on a phone, comes into view). Jason approved muted-by-default films
   with one deck-wide sound setting (SC1–SC8 in his theme-slide planning doc, 2026-12-16), which
@@ -20,7 +45,7 @@ Templates requiring updates:
   - specs/012-company-decks/spec.md (FR-014–FR-014l), research.md (R10, R15), tasks.md (T073+).
   - CLAUDE.md cites the constitution version.
 
-Deferred / TODO: Jason's approval (spec 012 task T080).
+Deferred / TODO: None (approved 2026-12-17).
 ==================
 PRIOR REPORT (v2.3.0)
 ==================
@@ -928,11 +953,12 @@ louder is a violation, not an interpretation.
 
 ### V. Content Discipline
 
-Content structure: four listed pages, Home (`/`), Work (`/work`), Experience
-(`/experience`) and Writing (`/writing`), plus an optional `/colophon`. No
-`/about`, no `/contact`. `/work` is a public section: an index, and under it
-case studies and the record of founder work, all governed by the Work section
-rules below. The unlisted presentation deck under `/deck/[secret]` is
+Content structure: three listed pages, Home (`/`), Experience (`/experience`) and Writing
+(`/writing`), plus an optional `/colophon`. No `/about`, no `/contact`. Experience is the one
+page that walks through each role and its proof. `/work` is not a page: it sends visitors to
+Experience, and under it live one page per company (`/work/<company>`), that company's case
+studies (`/work/<company>/<slug>`) and the record of founder work (`/work/hypoth/…`), all
+governed by the Work section rules below. The unlisted presentation deck under `/deck/[secret]` is
 permitted solely under its named exception. Company decks under
 `/deck/<company>` are permitted solely under their named exception. Localized variants of permitted
 routes, under `/{locale}/…` for the locales listed in `src/i18n/locales.ts`,
@@ -953,13 +979,17 @@ Required:
   be refreshed monthly. Stale dates are a content bug.
 - Writing entries link out to Substack. Mirroring posts into MDX requires
   an explicit reason (SEO, offline reading, reader experience).
-- A downloadable resume PDF remains the long-form artifact for recruiters;
-  the Experience page is the public-facing chronological proof.
+- A downloadable resume PDF remains the long-form artifact for recruiters; the Experience page
+  is the public-facing chronological proof, and shows each role's top case studies with a link
+  to all of them. Each kind of information has one owning page; others link to it rather than
+  repeat it.
 - In new copy, counts of commits, pull requests or lines of code MUST NOT be presented as
   evidence of a result. A study with no measured outcome says so.
 
-**Work section (`/work`)**: pages under `/work` MAY nest up to three levels. Each entry is in
-one of three states:
+**Work section (`/work`)**: pages under `/work` MAY nest up to three levels. A company page is
+released while its company has at least one released study, and is not built otherwise. An
+unlisted study MAY sit under a company page that is not built. Each entry is in one of three
+states:
 
 - *Draft*: not built. Its address returns 404. Anything whose copy the content owner has not
   approved stays here.
@@ -1055,8 +1085,10 @@ state ships no widget code, no entry point and no third-party script.
 
 Rationale: The information architecture and content rules are load-bearing for the
 positioning. An `/about` or a `/contact` dilutes the spike and signals a generic personal
-site. The Work section is admitted because proof one click from home is the positioning:
-every entry opens with its result, and nothing unapproved is reachable.
+site. The Work section is admitted because proof one click from home is the positioning: Home
+features three studies directly, every entry opens with its result, and nothing unapproved is
+reachable. Experience and the Work section are one story told once, role by role, so no page
+repeats another.
 
 ## Stack & Delivery Constraints
 
@@ -1118,7 +1150,7 @@ gates before merge to `main`:
 8. The change does not introduce any banned visual pattern (Principle IV)
    or violate content rules (Principle V).
 
-Unlisted routes (e.g., `/work/[slug]` case studies) are shipped pages for
+Unlisted routes (e.g., `/work/<company>/<slug>` case studies) are shipped pages for
 the purposes of every gate above — soft-unlisting reduces discoverability,
 never the quality bar. One measured consequence is acknowledged: the
 deliberate noindex directive fails Lighthouse's crawlability audit inside
@@ -1199,4 +1231,4 @@ the audit.
 context, refer to `CLAUDE.md` and the active rebuild plan referenced from
 it. Those documents MUST defer to this constitution where they overlap.
 
-**Version**: 2.4.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-16
+**Version**: 3.0.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-12-17

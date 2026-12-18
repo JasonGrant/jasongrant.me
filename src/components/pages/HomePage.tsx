@@ -1,7 +1,7 @@
 import { HomeJsonLd } from "@/components/chrome/HomeJsonLd";
+import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { Hero } from "@/components/home/Hero";
 import { NowBlock } from "@/components/home/NowBlock";
-import { WorkShelf } from "@/components/home/WorkShelf";
 import { WritingShelf } from "@/components/home/WritingShelf";
 import { createFormatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
@@ -15,7 +15,7 @@ export function HomePage({ locale }: { locale: LocaleCode }) {
       <HomeJsonLd locale={locale} />
       <Hero m={m.home} f={f} />
       <NowBlock m={m.home} chrome={m.chrome} f={f} />
-      <WorkShelf m={m} f={f} />
+      <FeaturedWork m={m} f={f} />
       <WritingShelf m={m} f={f} />
     </>
   );

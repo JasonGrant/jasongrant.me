@@ -7,7 +7,7 @@ export const architectureAndTechnology = {
   "p-1":
     "Ein Gang durch das Monorepo von olllo: was gebaut wurde, was sich bewährt hat und was ich mit vier Monaten Abstand überdenken würde.",
   "figure-1": {
-    alt: "Karte des Olllo-Monorepos: neun Apps auf gemeinsamen Paketen in vier Familien.",
+    alt: "Karte des olllo-Monorepos: neun Apps auf gemeinsamen Paketen in vier Familien.",
     description:
       "Das Monorepo von olllo auf einen Blick: neun deployte Oberflächen (app, api, web, mobile, email, workflows, docs, storybook, studio) auf zwanzig gemeinsamen Paketen in vier Familien: Fundament (typescript-config, next-config, database, design-system), Produktbereiche (ai, chatbot, email, payments, notifications), Querschnitt (auth, feature-flags, internationalization, rate-limit, security, storage, webhooks, observability) und Betrieb (analytics, seo, workflow-utils).",
   },

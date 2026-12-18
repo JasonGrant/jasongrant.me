@@ -64,7 +64,7 @@ export const designSystemAcrossWebAndNative = {
   "p-20":
     "I added checks and balances. Component conventions in CLAUDE.md. Examples in the closest spec file. A note in the constitution. Type-level constraints where I could push them down. The variation kept happening.",
   "figure-4": {
-    alt: "Two page headers from Olllo whose buttons are different sizes.",
+    alt: "Two page headers from olllo whose buttons are different sizes.",
     description:
       "Side-by-side capture of two page headers from the olllo app: Accomplishments with size=default (36px) on the left, Goals with size=sm (28px) on the right, both rendered from the same canonical pattern.",
     caption:

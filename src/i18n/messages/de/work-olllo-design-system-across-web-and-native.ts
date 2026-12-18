@@ -67,7 +67,7 @@ export const designSystemAcrossWebAndNative = {
   "p-20":
     "Ich baute Sicherungen ein. Konventionen für Komponenten in CLAUDE.md. Beispiele in der nächstgelegenen Spec-Datei. Eine Notiz in der Verfassung. Einschränkungen auf Typebene, wo ich sie unterbringen konnte. Die Abweichungen kamen weiter.",
   "figure-4": {
-    alt: "Zwei Seitenköpfe aus Olllo, deren Buttons verschieden groß sind.",
+    alt: "Zwei Seitenköpfe aus olllo, deren Buttons verschieden groß sind.",
     description:
       "Zwei Seitenköpfe aus der olllo-App nebeneinander: links Erfolge mit size=default (36px), rechts Ziele mit size=sm (28px), beide aus demselben maßgeblichen Muster gerendert.",
     caption:

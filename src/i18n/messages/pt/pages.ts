@@ -69,14 +69,15 @@ export const home = {
   now: [
     "liderando o design na <hi-marley>Hi Marley</hi-marley>",
     "escrevendo <substack>Designing Forward</substack> no Substack",
-    "encerrei a <hypoth>Hypoth</hypoth>; os estudos de caso do <olllo>Olllo</olllo> agora estão aqui",
+    "encerrei a <hypoth>Hypoth</hypoth>; os estudos de caso do <olllo>olllo</olllo> agora estão aqui",
     "preparando um novo app shell para todas as seguradoras em janeiro de 2027",
   ],
   updated: (f: Formatter) => `Atualizado em ${f.monthYear(2026, 12)}`,
   workHeading: "Trabalhos selecionados",
+  /** After Home's featured studies, to Experience (feature 013). */
+  allExperience: "Toda a experiência e os estudos de caso",
   writingHeading: "Textos selecionados",
   allWriting: "Todos os textos no Substack",
-  currentExperiments: "Experimentos",
 } satisfies typeof En.home;
 
 export const work = {
@@ -92,8 +93,6 @@ export const work = {
           `Redesenhei o shell da aplicação para que uma só plataforma possa receber agentes de IA, fluxos de trabalho e parceiros. A navegação passa de ${f.percent(0.1)} da página para ${f.percent(0.025, 1)} quando recolhida. O lançamento para todas as seguradoras é em janeiro de 2027, com uma chave que cada seguradora pode desligar para voltar ao shell anterior.`,
         "Desenhei como os reguladores de sinistros trabalham com agentes de IA, em uma primeira rodada de designs: iniciar um agente na conversa do sinistro, um botão Interromper que o para e alertas para os casos que precisam de uma pessoa.",
         "Liderei a desativação de duas bibliotecas de componentes legadas em favor de um único sistema de design, e escrevi boa parte do código. Migrar a caixa de entrada reduziu em um quarto o que a aplicação baixa ao iniciar.",
-        "Refiz as configurações com links diretos, busca e componentes de página reutilizáveis, e construí eu mesmo uma parte significativa. Elas chegaram a todos os clientes em novembro de 2025. Um ano depois, outros engenheiros tinham construído dois terços das páginas delas sobre o mesmo framework.",
-        "Levei o design de mockups estáticos para um protótipo em código: explorar no Figma, decidir no protótipo, finalizar em código de produção os padrões já comprovados.",
         "Construí o protótipo de visão para o fórum de clientes de 2025, reutilizado em mais de 12 apresentações de vendas e que contribuiu para três novos clientes.",
         "Sou responsável por um dos OKRs de produto da empresa: o quanto os supervisores de sinistros conseguem fazer bem o seu trabalho no produto.",
         "Ampliei a equipe de design de duas pessoas para três, com uma trilha de cinco níveis para design technologists.",
@@ -107,9 +106,7 @@ export const work = {
       results: [
         "Cada produto foi especificado primeiro, depois construído com IA e conferido com a especificação.",
         "Os roteiros do Wren vinham de uma sequência de agentes de IA, e um benchmark que construí os avaliava por tom, fidelidade e frases prontas.",
-        "Decidi parar o Olllo em março de 2026, encerrei-o em maio e publiquei o porquê: as pessoas descreviam o problema com clareza e não apareciam para fazer o trabalho.",
         "Encerrei o Wren em dezembro de 2026 porque a conta não fechava, desliguei os serviços e apaguei os dados.",
-        "Construí um terceiro, um app de Mac sobre o terminal, até o protótipo, e parei quando o Claude Code o tornou redundante.",
       ],
     },
     klaviyo: {
@@ -120,16 +117,6 @@ export const work = {
       read: (f: Formatter) =>
         `Contratei ${f.number(16)} designers e ${f.number(2)} gerentes para Design Systems, Content Design e Internacionalização enquanto a organização crescia de ${f.number(12)} para ${f.number(80)} pessoas. Dei a palavra final em mais de ${f.number(160)} revisões de design no segundo semestre de ${f.number(2024, { useGrouping: false })}.`,
       results: [
-        (f: Formatter) =>
-          `PM fundador, designer e arquiteto do sistema de design Ascent: cerca de ${f.number(1000)} tokens, mais de ${f.number(50)} componentes novos e ${f.percent(0.81)} de cerca de ${f.number(2700)} componentes de formulário legados substituídos.`,
-        (f: Formatter) =>
-          `Liderei a estratégia de design da internacionalização como um de três responsáveis. O francês foi lançado no ${f.quarter(2, 2024)}, e a França se tornou o país de maior crescimento em novos negócios, com alta de mais de ${f.percent(0.65)} em um trimestre. Outros cinco idiomas vieram em ${f.monthYear(2024, 10, "long")}.`,
-        (f: Formatter) =>
-          `Como PM e designer dos experimentos do plano gratuito para o pago, aumentei em ${f.percent(0.14)} a conversão em ${f.number(7)} dias de contas novas com uma variante, e retirei outra após duas semanas, quando a ativação caiu.`,
-        (f: Formatter) =>
-          `O índice de engajamento da minha organização subiu de ${f.percent(0.83)} em ${f.number(2023, { useGrouping: false })} para ${f.percent(0.92)} no outono de ${f.number(2024, { useGrouping: false })} (hemisfério norte), ${f.number(22)} pontos acima da média da empresa. Cinco ou seis pessoas responderam a cada pergunta.`,
-        (f: Formatter) =>
-          `Reescrevi a escada de carreira, ${f.number(22)} habilidades em cinco níveis, e as orientações de promoção que a liderança de design usava para calibrar.`,
         "Construí eu mesmo o site de documentação do Ascent: uma primeira versão em uma semana, o site completo em duas.",
       ],
     },
@@ -147,16 +134,6 @@ export const work = {
     },
   },
   present: "presente",
-  experiments: {
-    wren: {
-      stage: "encerrado",
-      description: "Transformava os artigos salvos em episódios narrados.",
-    },
-    olllo: {
-      stage: "encerrado",
-      description: "Uma reflexão semanal sobre carreira. O post-mortem é público.",
-    },
-  },
 } satisfies typeof En.work;
 
 export const writing = {
@@ -167,7 +144,7 @@ export const writing = {
     "scrappy-is-no-longer-faster-its-just":
       "A IA tirou a desculpa para cortar caminho. Ela não traz a disciplina.",
     "i-shipped-a-real-problem-and-nobody":
-      "O que o beta de Olllo me ensinou: as pessoas podem descrever um problema com clareza e mesmo assim não aparecer para resolvê-lo.",
+      "O que o beta de olllo me ensinou: as pessoas podem descrever um problema com clareza e mesmo assim não aparecer para resolvê-lo.",
     "your-org-chart-decides-your-speed":
       "Estrutura vence força de vontade. Como a topologia das equipes define o teto da velocidade com que o design entrega.",
     "execution-collapsed-direction-didnt":
@@ -208,7 +185,6 @@ export const writing = {
 export const experience = {
   title: "Experiência",
   lede: "Liderança de design engineering em uma carreira como operador e fundador. Os resultados são quantificados sempre que possível.",
-  currentExperiments: "Experimentos:",
   forRecruiters: "Para recrutadores",
   resume: "↓ Currículo (PDF)",
 } satisfies typeof En.experience;

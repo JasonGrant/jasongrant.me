@@ -1,13 +1,13 @@
 import type * as En from "../en/chrome";
 
 // Client-safe: strings only, because this slice is passed to client components.
-// Product names (GitHub, LinkedIn, Substack, Hypoth, Wren, Olllo) stay as they are.
+// Product names (GitHub, LinkedIn, Substack, Hypoth, Wren, olllo) stay as they are.
 export const chrome = {
   homeLink: "jasongrant.me — 홈",
   portraitAlt: "Jason Grant",
   openPalette: "명령 팔레트 열기",
   paletteTrigger: "⌘K — 명령 팔레트 열기",
-  nav: { label: "주요 메뉴", work: "작업", deck: "발표 자료" },
+  nav: { label: "주요 메뉴", deck: "발표 자료" },
   sectionNav: "섹션 내비게이션",
   /** Before the address in the footer. */
   writeToMe: "디자인과 코드가 만나는 지점에서 무언가를 만들고 계신다면 연락 주세요:",
@@ -38,6 +38,7 @@ export const chrome = {
     credit: "Claude Code로 제작 · 소스 보기",
     groups: {
       Navigate: "이동",
+      Work: "사례 연구",
       External: "외부",
       Meta: "정보",
       Theme: "테마",

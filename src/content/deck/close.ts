@@ -12,8 +12,8 @@ export const closeSection: DeckSection = {
       headline: "What questions can I answer?",
       sub: "Read full case studies",
       links: [
-        { label: "Internationalization at Klaviyo", href: "/work/internationalization" },
-        { label: "App Shell Evolution at Hi Marley", href: "/work/app-shell" },
+        { label: "Internationalization at Klaviyo", href: "/work/klaviyo/internationalization" },
+        { label: "App Shell Evolution at Hi Marley", href: "/work/hi-marley/app-shell" },
       ],
       staticDescription:
         "Closing slide: what questions can I answer? Read full case studies. Links to the full internationalization and app shell case studies follow.",

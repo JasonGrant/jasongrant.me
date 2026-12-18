@@ -114,7 +114,7 @@ export async function GET(request: Request) {
   if (entry) {
     const entries: Record<string, { title: string }> = workSection.entries;
     const title = entries[entry.id]?.title;
-    const sub = entry.published ? "Case study · Hypoth" : "Case studies · Hypoth · Olllo";
+    const sub = entry.published ? "Case study · Hypoth" : "Case studies · Hypoth · olllo";
     if (title) return card(title, sub, "jasongrant.me");
   }
 

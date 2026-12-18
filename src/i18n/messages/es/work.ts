@@ -3,9 +3,15 @@ import type * as En from "../en/work";
 // The Spanish text of the Work section. A machine translation of the English.
 export const workSection = {
   entries: {
-    work: {
-      title: "Trabajo",
-      result: "Casos de estudio, y el estudio donde construí dos productos de IA.",
+    "hi-marley": {
+      title: "Hi Marley",
+      result:
+        "Reconstruir por etapas una plataforma de gestión de siniestros: explorar en Figma, decidir en un prototipo programado y terminar en código de producción los patrones ya probados.",
+    },
+    klaviyo: {
+      title: "Klaviyo",
+      result:
+        "Cuatro años liderando el diseño mientras la organización pasaba de 12 a 80 personas: los sistemas, las revisiones y las prácticas de equipo que sostuvieron la calidad, y los experimentos y los idiomas que impulsaron el negocio.",
     },
     hypoth: {
       title: "Hypoth",
@@ -13,13 +19,18 @@ export const workSection = {
         "Mi estudio de productos de IA. Llevé dos a beta, cerré ambos y publiqué lo que me enseñó el primero.",
     },
     olllo: {
-      title: "Olllo",
+      title: "olllo",
       result:
         "Una reflexión profesional semanal. Treinta personas se unieron a la lista de espera, tres seguían usándolo un mes después y nadie pagó.",
     },
     wren: {
       title: "Wren",
       result: "Artículos guardados, convertidos en un episodio narrado, cada semana o a demanda.",
+    },
+    wayshell: {
+      title: "Wayshell",
+      result:
+        "Una app nativa para Mac que hacía Claude Code comprensible para product managers y diseñadores. La construí hasta un prototipo funcional y no la publiqué.",
     },
     "olllo/the-honest-post-mortem": {
       title: "El post mortem honesto",
@@ -114,14 +125,6 @@ export const workSection = {
     hypoth: "Estudio",
   },
 
-  index: {
-    title: "Trabajo",
-    lede: "Cada caso empieza por lo que pasó. Profundiza donde te sirva.",
-    more: "Las pantallas de los productos del estudio son reales.",
-    products: "Productos",
-    studies: "Casos de estudio",
-  },
-
   labels: {
     breadcrumb: "Ruta de navegación",
     figureDescription: "Descripción de la figura",
@@ -134,6 +137,8 @@ export const workSection = {
     startHere: "Empieza aquí",
     period: "{from} a {to}",
     screensNote: "Las imágenes de esta página contienen texto en inglés.",
+    allStudies: "Los {count} casos de estudio de {company}",
+    moreFrom: "Más casos de {company}",
   },
 
   studio: {
@@ -146,7 +151,7 @@ export const workSection = {
     experiments: {
       olllo: {
         code: "H-01",
-        name: "Olllo",
+        name: "olllo",
         question:
           "¿Puede una reflexión semanal hacer más por una carrera que una evaluación anual?",
         status: "Cerrado",
@@ -208,9 +213,9 @@ export const workSection = {
     headline: "¿Puede una reflexión semanal hacer más por una carrera que una evaluación anual?",
     intro: [
       "No como un producto al que la gente volviera. Treinta personas se unieron a la lista de espera. De las veinte a las que se les pidió una tarjeta, dos crearon una cuenta y ninguna terminó la configuración. De las diez invitadas sin pago, nueve crearon una cuenta, cinco terminaron la configuración y tres seguían usándolo un mes después. Nadie pagó.",
-      "Decidí parar en marzo de 2026, cerré Olllo a los usuarios ese mayo y publiqué seis casos de estudio sobre lo que me enseñó construirlo.",
+      "Decidí parar en marzo de 2026, cerré olllo a los usuarios ese mayo y publiqué seis casos de estudio sobre lo que me enseñó construirlo.",
     ],
-    didHeading: "Qué hacía Olllo",
+    didHeading: "Qué hacía olllo",
     did: [
       {
         title: "Registraba el trabajo cuando aún estaba fresco.",
@@ -226,22 +231,22 @@ export const workSection = {
       },
       {
         title: "Era privado por defecto.",
-        body: "Nada salía de Olllo a menos que la persona decidiera enviarlo.",
+        body: "Nada salía de olllo a menos que la persona decidiera enviarlo.",
       },
     ],
-    videoHeading: "Olllo en uso",
-    videoTitle: "Un recorrido por Olllo",
+    videoHeading: "olllo en uso",
+    videoTitle: "Un recorrido por olllo",
     studiesHeading: "Seis casos de estudio",
     studiesIntro:
       "Seis miradas a la misma construcción. Cada una se entiende por separado. ¿Tienes poco tiempo? Lee primero El post mortem honesto.",
     screensHeading: "Dentro de la app",
     screens: {
       "weekly-reflection":
-        "Una reflexión semanal terminada en Olllo, con logros que corresponden a una meta, otros logros y desafíos.",
+        "Una reflexión semanal terminada en olllo, con logros que corresponden a una meta, otros logros y desafíos.",
       "star-accomplishment":
-        "Olllo convierte una charla breve sobre un error de inicio de sesión ya corregido en una historia de situación, tarea, acción y resultado.",
+        "olllo convierte una charla breve sobre un error de inicio de sesión ya corregido en una historia de situación, tarea, acción y resultado.",
       "career-goals":
-        "Olllo redacta una meta profesional a seis meses, con señales de progreso y criterios de éxito.",
+        "olllo redacta una meta profesional a seis meses, con señales de progreso y criterios de éxito.",
     },
     slidesHeading: "La campaña",
     slidesIntro:
@@ -253,8 +258,8 @@ export const workSection = {
       "42-percent":
         "Las personas que ponen sus metas por escrito reportan un 42% más de metas cumplidas.",
       "your-work":
-        "Tu trabajo. Tu historia. Tus datos. Olllo está diseñado para los empleados, no para sus jefes.",
-      "quarter-ends": "¿Te quedas en blanco cuando llega la evaluación? Olllo es para ti.",
+        "Tu trabajo. Tu historia. Tus datos. olllo está diseñado para los empleados, no para sus jefes.",
+      "quarter-ends": "¿Te quedas en blanco cuando llega la evaluación? olllo es para ti.",
       "pop-quiz": "La evaluación no debería sentirse como un examen sorpresa.",
       "tip-reflect-weekly":
         "Consejo: reflexiona cada semana, no cada año. Dedica cinco minutos cada viernes a reflexionar.",
@@ -262,23 +267,56 @@ export const workSection = {
         "Un buen jefe te ayuda a seguir tu progreso. Un gran sistema también lo hace.",
       "employee-first-1": "Tus datos. Tu historia.",
       "employee-first-2":
-        "Olllo pone primero al empleado, así que tu crecimiento viaja contigo durante toda tu carrera.",
-      "founder-1": "Por qué estoy construyendo Olllo, con una foto de Jason Grant.",
+        "olllo pone primero al empleado, así que tu crecimiento viaja contigo durante toda tu carrera.",
+      "founder-1": "Por qué estoy construyendo olllo, con una foto de Jason Grant.",
       "founder-2":
         "Seguía viendo cómo los logros de mis colegas se dispersaban entre herramientas, las semanas se confundían y la temporada de evaluaciones se volvía una carrera contrarreloj.",
       "founder-3":
         "Quería crear algo que se sintiera como un jefe que te apoya, en forma de hábito semanal.",
-      "olllo-map-1": "Olllo es un mapa sencillo.",
+      "olllo-map-1": "olllo es un mapa sencillo.",
       "olllo-map-2": "Origen: dónde empezaste.",
       "olllo-map-3": "Escuchar, aprender, impulsar: cómo creces, semana a semana.",
       "olllo-map-4": "Resultado: hacia dónde vas.",
       "olllo-map-5": "Porque el progreso no es un gran momento, son las semanas que hay en medio.",
       "visible-goals-1": "Haz visibles tus metas.",
       "visible-goals-2":
-        "Con Olllo puedes registrar la meta en segundos, anotar el progreso a medida que ocurre y revisarlo cada semana.",
+        "Con olllo puedes registrar la meta en segundos, anotar el progreso a medida que ocurre y revisarlo cada semana.",
       "visible-goals-3":
         "Porque las metas no fracasan por falta de ambición. Fracasan cuando son invisibles.",
-      fades: "Olllo te ayuda a registrar tu impacto, antes de que se desvanezca.",
+      fades: "olllo te ayuda a registrar tu impacto, antes de que se desvanezca.",
+    },
+  },
+
+  wayshell: {
+    headline: "¿Puede la app que más asusta de tu Mac convertirse en la más útil?",
+    intro: [
+      "Nunca lo supe. Construí Wayshell hasta un prototipo funcional en junio de 2026, y su plan de validación nunca se llevó a cabo.",
+      "Era una app nativa para Mac que hacía Claude Code comprensible para product managers y diseñadores: una terminal de verdad por debajo y, por encima, un producto que se podía leer. Ejecutaba el propio Claude Code, con tu propia cuenta de Claude.",
+      "Mientras la construía, Claude Code se estaba convirtiendo en la superficie única para los cambios, el uso y la terminal que Wayshell aspiraba a ser. La idea dejó de ser distinta, así que paré.",
+    ],
+    didHeading: "Qué hacía",
+    did: [
+      {
+        title: "Lista en minutos.",
+        body: "Una app de Mac firmada para descargar. Conectabas tu propia cuenta de Claude y llegabas a un primer resultado útil en un proyecto de ejemplo, sin nada más que instalar.",
+      },
+      {
+        title: "Siempre orientado y seguro.",
+        body: "Siempre mostraba en qué carpeta y rama estabas, detenía un comando destructivo antes de que se ejecutara, ofrecía una salida que siempre funcionaba y mantenía tu trabajo a salvo cuando algo fallaba.",
+      },
+      {
+        title: "Se explicaba sola.",
+        body: "Un panel de ayuda describía los comandos con palabras sencillas. Los errores decían qué había pasado y qué hacer después. Podías escribirle a Claude como a una persona y volver a conversaciones anteriores.",
+      },
+      {
+        title: "Mostraba lo que hacía Claude.",
+        body: "En qué estaba trabajando en ese momento, una forma segura de detenerlo, un antes y después de cada archivo que cambiaba, si una acción pendiente era segura y cuánto uso te quedaba.",
+      },
+    ],
+    screensHeading: "La app",
+    screens: {
+      workspace:
+        "Wayshell abierto en su propio repositorio: el árbol de archivos, un antes y después de CLAUDE.md desde el inicio de la conversación y el panel de ayuda que describe comandos como ls y cd con palabras sencillas.",
     },
   },
 

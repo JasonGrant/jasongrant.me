@@ -3,9 +3,15 @@ import type * as En from "../en/work";
 // The German text of the Work section. A machine translation of ../en/work.ts.
 export const workSection = {
   entries: {
-    work: {
-      title: "Arbeiten",
-      result: "Fallstudien und das Studio, in dem ich zwei KI-Produkte gebaut habe.",
+    "hi-marley": {
+      title: "Hi Marley",
+      result:
+        "Eine Plattform für die Schadenbearbeitung schrittweise neu aufbauen: in Figma erkunden, im programmierten Prototyp entscheiden, bewährte Muster im Produktionscode fertigstellen.",
+    },
+    klaviyo: {
+      title: "Klaviyo",
+      result:
+        "Vier Jahre Designleitung, während die Organisation von 12 auf 80 Personen wuchs: die Systeme, Reviews und Personalpraktiken, die die Qualität hielten, und die Experimente und Sprachen, die das Geschäft voranbrachten.",
     },
     hypoth: {
       title: "Hypoth",
@@ -13,13 +19,18 @@ export const workSection = {
         "Mein Studio für KI-Produkte. Zwei habe ich bis zur Beta gebracht, beide eingestellt und veröffentlicht, was das erste mich gelehrt hat.",
     },
     olllo: {
-      title: "Olllo",
+      title: "olllo",
       result:
-        "Eine wöchentliche Karriere-Reflexion. Dreißig Menschen trugen sich in die Warteliste ein, drei nutzten Olllo nach einem Monat noch, und niemand zahlte.",
+        "Eine wöchentliche Karriere-Reflexion. Dreißig Menschen trugen sich in die Warteliste ein, drei nutzten olllo nach einem Monat noch, und niemand zahlte.",
     },
     wren: {
       title: "Wren",
       result: "Gespeicherte Artikel als vertonte Folge, wöchentlich oder auf Abruf.",
+    },
+    wayshell: {
+      title: "Wayshell",
+      result:
+        "Eine native Mac-App, die Claude Code für Produktmanager und Designer verständlich machte. Ich habe sie bis zu einem funktionierenden Prototyp gebaut und nicht veröffentlicht.",
     },
     "olllo/the-honest-post-mortem": {
       title: "Das ehrliche Post-Mortem",
@@ -114,14 +125,6 @@ export const workSection = {
     hypoth: "Studio",
   },
 
-  index: {
-    title: "Arbeiten",
-    lede: "Jede Arbeit beginnt mit dem, was passiert ist. Gehen Sie tiefer, wo es Ihnen nützt.",
-    more: "Die Bildschirme der Studio-Produkte sind echt.",
-    products: "Produkte",
-    studies: "Fallstudien",
-  },
-
   labels: {
     breadcrumb: "Seitenpfad",
     figureDescription: "Bildbeschreibung",
@@ -134,6 +137,8 @@ export const workSection = {
     startHere: "Hier anfangen",
     period: "{from} bis {to}",
     screensNote: "Die Bilder auf dieser Seite enthalten englischen Text.",
+    allStudies: "Alle {count} Fallstudien bei {company}",
+    moreFrom: "Weitere Fallstudien bei {company}",
   },
 
   studio: {
@@ -146,7 +151,7 @@ export const workSection = {
     experiments: {
       olllo: {
         code: "H-01",
-        name: "Olllo",
+        name: "olllo",
         question:
           "Kann eine wöchentliche Reflexion mehr für eine Karriere tun als ein Jahresgespräch?",
         status: "Eingestellt",
@@ -208,9 +213,9 @@ export const workSection = {
     headline: "Kann eine wöchentliche Reflexion mehr für eine Karriere tun als ein Jahresgespräch?",
     intro: [
       "Nicht als Produkt, zu dem die Leute zurückkamen. Dreißig Menschen trugen sich in die Warteliste ein. Von zwanzig, die nach einer Karte gefragt wurden, legten zwei ein Konto an, und niemand schloss die Einrichtung ab. Von zehn, die ohne Zahlung eingeladen wurden, legten neun ein Konto an, fünf schlossen die Einrichtung ab, und drei nutzten es einen Monat später noch. Niemand zahlte.",
-      "Im März 2026 beschloss ich aufzuhören, im Mai schloss ich Olllo für die Nutzer, und ich veröffentlichte sechs Fallstudien darüber, was das Projekt mich gelehrt hat.",
+      "Im März 2026 beschloss ich aufzuhören, im Mai schloss ich olllo für die Nutzer, und ich veröffentlichte sechs Fallstudien darüber, was das Projekt mich gelehrt hat.",
     ],
-    didHeading: "Was Olllo tat",
+    didHeading: "Was olllo tat",
     did: [
       {
         title: "Es hielt Arbeit fest, solange sie frisch war.",
@@ -226,22 +231,22 @@ export const workSection = {
       },
       {
         title: "Es blieb standardmäßig privat.",
-        body: "Nichts verließ Olllo, es sei denn, die Person entschied sich, es zu senden.",
+        body: "Nichts verließ olllo, es sei denn, die Person entschied sich, es zu senden.",
       },
     ],
-    videoHeading: "Olllo im Einsatz",
-    videoTitle: "Ein Rundgang durch Olllo",
+    videoHeading: "olllo im Einsatz",
+    videoTitle: "Ein Rundgang durch olllo",
     studiesHeading: "Sechs Fallstudien",
     studiesIntro:
       "Sechs Blicke auf dasselbe Projekt. Jeder steht für sich. Wenig Zeit? Lesen Sie zuerst „Das ehrliche Post-Mortem“.",
     screensHeading: "In der App",
     screens: {
       "weekly-reflection":
-        "Eine abgeschlossene wöchentliche Reflexion in Olllo, mit Erfolgen, die zu einem Ziel passen, weiteren Erfolgen und Herausforderungen.",
+        "Eine abgeschlossene wöchentliche Reflexion in olllo, mit Erfolgen, die zu einem Ziel passen, weiteren Erfolgen und Herausforderungen.",
       "star-accomplishment":
-        "Olllo macht aus einem kurzen Chat über einen behobenen Login-Bug eine Geschichte aus Situation, Aufgabe, Handlung und Ergebnis.",
+        "olllo macht aus einem kurzen Chat über einen behobenen Login-Bug eine Geschichte aus Situation, Aufgabe, Handlung und Ergebnis.",
       "career-goals":
-        "Olllo entwirft ein Karriereziel für sechs Monate, mit Anzeichen für Fortschritt und Erfolgskriterien.",
+        "olllo entwirft ein Karriereziel für sechs Monate, mit Anzeichen für Fortschritt und Erfolgskriterien.",
     },
     slidesHeading: "Die Kampagne",
     slidesIntro:
@@ -253,8 +258,8 @@ export const workSection = {
       "42-percent":
         "Wer seine Ziele aufschreibt, berichtet von einer um 42 % höheren Zielerreichung.",
       "your-work":
-        "Ihre Arbeit. Ihre Geschichte. Ihre Daten. Olllo ist für Mitarbeitende gemacht, nicht für ihre Vorgesetzten.",
-      "quarter-ends": "Blackout, wenn die Beurteilung ansteht? Olllo ist für Sie.",
+        "Ihre Arbeit. Ihre Geschichte. Ihre Daten. olllo ist für Mitarbeitende gemacht, nicht für ihre Vorgesetzten.",
+      "quarter-ends": "Blackout, wenn die Beurteilung ansteht? olllo ist für Sie.",
       "pop-quiz": "Die Beurteilung sollte sich nicht wie ein unangekündigter Test anfühlen.",
       "tip-reflect-weekly":
         "Tipp: Reflektieren Sie wöchentlich, nicht jährlich. Nehmen Sie sich jeden Freitag fünf Minuten dafür.",
@@ -262,23 +267,56 @@ export const workSection = {
         "Gute Vorgesetzte helfen Ihnen, Fortschritte im Blick zu behalten. Ein gutes System auch.",
       "employee-first-1": "Ihre Daten. Ihre Geschichte.",
       "employee-first-2":
-        "Bei Olllo stehen die Mitarbeitenden an erster Stelle. So begleitet Ihre Entwicklung Sie durch Ihre ganze Karriere.",
-      "founder-1": "Warum ich Olllo baue, mit einem Foto von Jason Grant.",
+        "Bei olllo stehen die Mitarbeitenden an erster Stelle. So begleitet Ihre Entwicklung Sie durch Ihre ganze Karriere.",
+      "founder-1": "Warum ich olllo baue, mit einem Foto von Jason Grant.",
       "founder-2":
         "Immer wieder sah ich, wie sich die Erfolge von Kollegen über Tools verstreuten, Wochen ineinander verschwammen und die Beurteilungszeit in Hektik ausartete.",
       "founder-3":
         "Ich wollte etwas schaffen, das sich anfühlt wie eine Führungskraft, die einem den Rücken stärkt, als wöchentliche Gewohnheit.",
-      "olllo-map-1": "Olllo ist eine einfache Karte.",
+      "olllo-map-1": "olllo ist eine einfache Karte.",
       "olllo-map-2": "Ursprung: wo Sie angefangen haben.",
       "olllo-map-3": "Zuhören, lernen, aufsteigen: wie Sie wachsen, Woche für Woche.",
       "olllo-map-4": "Ergebnis: wohin Sie unterwegs sind.",
       "olllo-map-5": "Denn Fortschritt ist nicht ein großer Moment, sondern die Wochen dazwischen.",
       "visible-goals-1": "Machen Sie Ihre Ziele sichtbar.",
       "visible-goals-2":
-        "Mit Olllo halten Sie das Ziel in Sekunden fest, notieren Fortschritte, wenn sie passieren, und ziehen jede Woche Bilanz.",
+        "Mit olllo halten Sie das Ziel in Sekunden fest, notieren Fortschritte, wenn sie passieren, und ziehen jede Woche Bilanz.",
       "visible-goals-3":
         "Denn Ziele scheitern nicht an fehlendem Ehrgeiz. Sie scheitern, wenn sie unsichtbar sind.",
-      fades: "Olllo hilft Ihnen festzuhalten, was Sie bewirken, bevor es verblasst.",
+      fades: "olllo hilft Ihnen festzuhalten, was Sie bewirken, bevor es verblasst.",
+    },
+  },
+
+  wayshell: {
+    headline: "Kann die furchteinflößendste App auf Ihrem Mac die nützlichste werden?",
+    intro: [
+      "Ich habe es nie herausgefunden. Ich habe Wayshell im Juni 2026 bis zu einem funktionierenden Prototyp gebaut, und sein Validierungsplan wurde nie durchgeführt.",
+      "Es war eine native Mac-App, die Claude Code für Produktmanager und Designer verständlich machte: darunter ein echtes Terminal, darüber ein Produkt, das man lesen konnte. Sie führte Claude Code selbst aus, mit dem eigenen Claude-Konto.",
+      "Während ich daran baute, wurde Claude Code zu der einen Oberfläche für Änderungen, Nutzung und Terminal, die Wayshell sein wollte. Die Idee war nicht mehr eigenständig, also hörte ich auf.",
+    ],
+    didHeading: "Was es tat",
+    did: [
+      {
+        title: "In Minuten eingerichtet.",
+        body: "Eine signierte Mac-App zum Herunterladen. Sie verbanden Ihr eigenes Claude-Konto und erreichten in einem Beispielprojekt ein erstes nützliches Ergebnis, ohne etwas anderes zu installieren.",
+      },
+      {
+        title: "Immer orientiert, immer sicher.",
+        body: "Es zeigte immer, in welchem Ordner und Branch Sie waren, fing einen zerstörerischen Befehl ab, bevor er lief, bot einen Ausweg, der immer funktionierte, und hielt Ihre Arbeit sicher, wenn etwas schiefging.",
+      },
+      {
+        title: "Es erklärte sich selbst.",
+        body: "Ein Hilfebereich beschrieb Befehle in einfachen Worten. Fehler sagten, was schiefgelaufen war und was als Nächstes zu tun war. Sie konnten Claude wie einem Menschen schreiben und zu früheren Unterhaltungen zurückkehren.",
+      },
+      {
+        title: "Es zeigte, was Claude tat.",
+        body: "Woran es gerade arbeitete, eine sichere Art, es anzuhalten, ein Vorher-Nachher jeder geänderten Datei, ob eine ausstehende Aktion sicher war, und wie viel Ihres Kontingents übrig war.",
+      },
+    ],
+    screensHeading: "Die App",
+    screens: {
+      workspace:
+        "Wayshell, geöffnet im eigenen Repository: der Dateibaum, ein Vorher-Nachher von CLAUDE.md seit Beginn der Unterhaltung und der Hilfebereich, der Befehle wie ls und cd in einfachen Worten beschreibt.",
     },
   },
 

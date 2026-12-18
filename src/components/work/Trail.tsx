@@ -6,13 +6,19 @@ import { getMessages } from "@/i18n/t";
 import { entryTitle, isBuilt, parentsOf } from "@/lib/work";
 import styles from "./Trail.module.css";
 
-/** Links to a page's parents, above its title (FR-005). */
+/** Links to a page's parents, above its title. It starts at Experience, the page /work leads to
+ *  (feature 013, FR-013), then the built parents: Experience › Hi Marley › the study. */
 export function Trail({ entry, locale }: { entry: WorkEntry; locale: LocaleCode }) {
+  const m = getMessages(locale);
   const parents = parentsOf(entry).filter(isBuilt);
-  if (parents.length === 0) return null;
   return (
-    <nav className={styles.trail} aria-label={getMessages(locale).workSection.labels.breadcrumb}>
+    <nav className={styles.trail} aria-label={m.workSection.labels.breadcrumb}>
       <ol>
+        <li>
+          <SiteLink href={localizedPath(locale, "/experience")}>
+            {m.chrome.palette.items.experience}
+          </SiteLink>
+        </li>
         {parents.map((p) => (
           <li key={p.id}>
             <SiteLink href={localizedPath(locale, p.path)}>{entryTitle(p.id, locale)}</SiteLink>

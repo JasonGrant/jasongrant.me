@@ -1,0 +1,57 @@
+/* Extracted from the Work index's entries (feature 011), which this card replaces (feature 013).
+   The card takes its text size from where it sits: 15px in an Experience role, the page's body
+   size on a company page or at the end of a study. */
+
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--sp-4) 0;
+}
+
+.cards > .card + .card {
+  border-top: 1px solid var(--rule);
+}
+
+.cards > .card:first-child {
+  padding-top: var(--sp-4);
+}
+
+.name {
+  margin: 0 0 var(--sp-2);
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.name a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.name a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.result {
+  margin: 0;
+  font-size: inherit;
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.meta {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  color: var(--ink-mute);
+}
