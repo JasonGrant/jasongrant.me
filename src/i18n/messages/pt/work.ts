@@ -28,6 +28,11 @@ export const workSection = {
       title: "Wren",
       result: "Artigos salvos, transformados em um episódio narrado, toda semana ou sob demanda.",
     },
+    wayshell: {
+      title: "Wayshell",
+      result:
+        "Um app nativo para Mac que tornava o Claude Code compreensível para product managers e designers. Construí até um protótipo funcional e não lancei.",
+    },
     "olllo/the-honest-post-mortem": {
       title: "O post-mortem honesto",
       result:
@@ -279,6 +284,39 @@ export const workSection = {
       "visible-goals-3":
         "Porque metas não fracassam por falta de ambição. Fracassam quando são invisíveis.",
       fades: "O olllo ajuda você a registrar seu impacto, antes que ele se apague.",
+    },
+  },
+
+  wayshell: {
+    headline: "O app mais assustador do seu Mac pode virar o mais útil?",
+    intro: [
+      "Nunca descobri. Construí o Wayshell até um protótipo funcional em junho de 2026, e o plano de validação nunca foi executado.",
+      "Era um app nativo para Mac que tornava o Claude Code compreensível para product managers e designers: um terminal de verdade por baixo e, por cima, um produto que dava para ler. Ele rodava o próprio Claude Code, com a sua própria conta do Claude.",
+      "Enquanto eu o construía, o Claude Code ia se tornando o lugar único para alterações, uso e terminal que o Wayshell pretendia ser. A ideia deixou de se distinguir, então parei.",
+    ],
+    didHeading: "O que ele fazia",
+    did: [
+      {
+        title: "Pronto em minutos.",
+        body: "Um app de Mac assinado para baixar. Você conectava a sua própria conta do Claude e chegava a um primeiro resultado útil num projeto de exemplo, sem mais nada para instalar.",
+      },
+      {
+        title: "Sempre orientado e seguro.",
+        body: "Ele sempre mostrava em que pasta e branch você estava, barrava um comando destrutivo antes de rodar, oferecia uma saída que sempre funcionava e mantinha o seu trabalho seguro quando algo falhava.",
+      },
+      {
+        title: "Ele se explicava.",
+        body: "Um painel de ajuda descrevia os comandos em palavras simples. Os erros diziam o que deu errado e o que fazer em seguida. Você podia escrever para o Claude como para uma pessoa e voltar a conversas anteriores.",
+      },
+      {
+        title: "Mostrava o que o Claude fazia.",
+        body: "No que ele estava trabalhando agora, um jeito seguro de pará-lo, um antes e depois de cada arquivo alterado, se uma ação pendente era segura e quanto do seu uso restava.",
+      },
+    ],
+    screensHeading: "O app",
+    screens: {
+      workspace:
+        "O Wayshell aberto no próprio repositório: a árvore de arquivos, um antes e depois do CLAUDE.md desde o início da conversa e o painel de ajuda que descreve comandos como ls e cd em palavras simples.",
     },
   },
 

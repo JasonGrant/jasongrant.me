@@ -5,10 +5,17 @@ import { createFormatter } from "@/i18n/format";
 import type { LocaleCode } from "@/i18n/locales";
 import { getMessages } from "@/i18n/t";
 import { petrona as petronaUpright } from "@/lib/petronaUpright";
+import { builtEntryByPath, isReleased } from "@/lib/work";
 import classNames from "classnames";
 import styles from "./LongformPage.module.css";
 import { Trail } from "./Trail";
 import { workLink } from "./richText";
+
+// An experiment links to its page only once released: nothing links to an unlisted page.
+const released = (path: string) => {
+  const e = builtEntryByPath(path);
+  return e ? isReleased(e) : false;
+};
 
 /** The studio's record: the thesis, the experiments, the principles and how it worked. */
 export function StudioPage({ entry, locale }: { entry: WorkEntry; locale: LocaleCode }) {
@@ -36,7 +43,9 @@ export function StudioPage({ entry, locale }: { entry: WorkEntry; locale: Locale
             const e = t.experiments[x.id];
             return (
               <li key={x.id}>
-                <h3>{x.path ? workLink(x.path, { locale }, e.name) : e.name}</h3>
+                <h3>
+                  {x.path && released(x.path) ? workLink(x.path, { locale }, e.name) : e.name}
+                </h3>
                 <p>{e.question}</p>
                 <p className={styles.meta}>
                   {e.code} · {period(x.period)} · {e.status}

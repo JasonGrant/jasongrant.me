@@ -16,6 +16,12 @@ function sectionsOf(entry: WorkEntry, locale: LocaleCode): { id: string; label: 
         { id: "how-it-worked", label: t.studio.modelHeading },
       ];
     case "product":
+      if (entry.id === "wayshell") {
+        return [
+          { id: "what-it-did", label: t.wayshell.didHeading },
+          { id: "the-app", label: t.wayshell.screensHeading },
+        ];
+      }
       if (entry.id === "wren") {
         return [
           { id: "how-it-worked", label: t.wren.didHeading },

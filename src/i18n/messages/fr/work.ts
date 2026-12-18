@@ -29,6 +29,11 @@ export const workSection = {
       result:
         "Des articles enregistrés, transformés en un épisode narré, chaque semaine ou à la demande.",
     },
+    wayshell: {
+      title: "Wayshell",
+      result:
+        "Une app Mac native qui rendait Claude Code lisible pour les product managers et les designers. Je l’ai construite jusqu’à un prototype fonctionnel, sans la publier.",
+    },
     "olllo/the-honest-post-mortem": {
       title: "Le post-mortem sans fard",
       result:
@@ -282,6 +287,39 @@ export const workSection = {
       "visible-goals-3":
         "Parce que les objectifs n’échouent pas par manque d’ambition. Ils échouent quand ils sont invisibles.",
       fades: "olllo vous aide à garder la trace de votre impact, avant qu’il ne s’efface.",
+    },
+  },
+
+  wayshell: {
+    headline: "L’app la plus intimidante de votre Mac peut-elle devenir la plus utile ?",
+    intro: [
+      "Je ne l’ai jamais su. J’ai construit Wayshell jusqu’à un prototype fonctionnel en juin 2026, et son plan de validation n’a jamais été mené.",
+      "C’était une app Mac native qui rendait Claude Code lisible pour les product managers et les designers : un vrai terminal en dessous, un produit qu’on pouvait lire au-dessus. Elle faisait tourner Claude Code lui-même, avec leur propre compte Claude.",
+      "Pendant que je le construisais, Claude Code devenait la surface unique pour les modifications, l’usage et le terminal que Wayshell voulait être. L’idée n’avait plus rien de distinctif, alors je me suis arrêté.",
+    ],
+    didHeading: "Ce qu’elle faisait",
+    did: [
+      {
+        title: "En place en quelques minutes.",
+        body: "Une app Mac signée à télécharger. Vous connectiez votre propre compte Claude et obteniez un premier résultat utile dans un projet d’exemple, sans rien d’autre à installer.",
+      },
+      {
+        title: "Toujours orienté, toujours en sécurité.",
+        body: "Elle montrait toujours le dossier et la branche où vous étiez, interceptait une commande destructrice avant son exécution, offrait une sortie qui marchait toujours et protégeait votre travail quand quelque chose échouait.",
+      },
+      {
+        title: "Elle s’expliquait.",
+        body: "Un panneau d’aide décrivait les commandes en mots simples. Les erreurs disaient ce qui s’était passé et quoi faire ensuite. Vous pouviez écrire à Claude comme à une personne et reprendre d’anciennes conversations.",
+      },
+      {
+        title: "Elle montrait ce que faisait Claude.",
+        body: "Ce sur quoi il travaillait à l’instant, une façon sûre de l’arrêter, un avant-après de chaque fichier modifié, si une action en attente était sans risque, et ce qu’il restait de votre usage.",
+      },
+    ],
+    screensHeading: "L’app",
+    screens: {
+      workspace:
+        "Wayshell ouvert sur son propre dépôt : l’arborescence des fichiers, un avant-après de CLAUDE.md depuis le début de la conversation, et le panneau d’aide qui décrit des commandes comme ls et cd en mots simples.",
     },
   },
 

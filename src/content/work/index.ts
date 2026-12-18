@@ -102,6 +102,18 @@ export const work = [
     themes: ["design-systems", "from-zero"],
     backs: ["theme"],
   },
+  // A draft until Jason approves its copy (constitution, Work section), then released.
+  {
+    id: "wayshell",
+    path: "/work/hypoth/wayshell",
+    kind: "product",
+    state: "draft",
+    group: "hypoth",
+    parent: "hypoth",
+    period: { from: { year: 2026, month: 6 }, to: { year: 2026, month: 7 } },
+    imagesInEnglish: true,
+    rank: 3,
+  },
   // Wren's testers know it closed (FR-020).
   {
     id: "wren",

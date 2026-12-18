@@ -12,7 +12,7 @@ export const STUDIO_PERIOD: Period = {
 export const STUDIO_EXPERIMENTS: readonly {
   id: "olllo" | "wren" | "wayshell";
   period: Period;
-  /** The product's page. A page that is not built yet shows as plain text. */
+  /** The product's page. A page that is not released yet shows as plain text. */
   path?: string;
 }[] = [
   {
@@ -25,5 +25,9 @@ export const STUDIO_EXPERIMENTS: readonly {
     period: { from: { year: 2026, month: 4 }, to: { year: 2026, month: 12 } },
     path: "/work/hypoth/wren",
   },
-  { id: "wayshell", period: { from: { year: 2026, month: 6 }, to: { year: 2026, month: 7 } } },
+  {
+    id: "wayshell",
+    period: { from: { year: 2026, month: 6 }, to: { year: 2026, month: 7 } },
+    path: "/work/hypoth/wayshell",
+  },
 ];

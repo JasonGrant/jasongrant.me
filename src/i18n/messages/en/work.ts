@@ -30,6 +30,11 @@ export const workSection = {
       title: "Wren",
       result: "Saved articles, turned into a narrated episode, weekly or on demand.",
     },
+    wayshell: {
+      title: "Wayshell",
+      result:
+        "A native Mac app that made Claude Code legible for product managers and designers. I built it to a working prototype and didn’t release it.",
+    },
     "olllo/the-honest-post-mortem": {
       title: "The Honest Post-Mortem",
       result:
@@ -278,6 +283,39 @@ export const workSection = {
       "visible-goals-3":
         "Because goals don’t fail from lack of ambition. They fail when they’re invisible.",
       fades: "olllo helps you capture your impact, before it fades.",
+    },
+  },
+
+  wayshell: {
+    headline: "Can the scariest app on your Mac become the most useful one?",
+    intro: [
+      "I never found out. I built Wayshell to a working prototype in June 2026, and its validation plan was never run.",
+      "It was a native Mac app that made Claude Code legible for product managers and designers: a real terminal underneath, with a product they could read on top. It ran Claude Code itself, on their own Claude account.",
+      "While I was building it, Claude Code was becoming the one surface for changes, usage and the terminal that Wayshell set out to be. The idea stopped being distinct, so I stopped.",
+    ],
+    didHeading: "What it did",
+    did: [
+      {
+        title: "Set up in minutes.",
+        body: "A signed Mac app to download. You connected your own Claude account and reached a first useful result in a sample project, with nothing else to install.",
+      },
+      {
+        title: "Kept you oriented and safe.",
+        body: "It always showed which folder and branch you were in, caught a destructive command before it ran, gave you an escape that always worked, and kept your work safe when something failed.",
+      },
+      {
+        title: "Explained itself.",
+        body: "A help panel listed commands in plain words. Errors said what went wrong and what to do next. You could write to Claude like a person and come back to earlier conversations.",
+      },
+      {
+        title: "Showed what Claude was doing.",
+        body: "What it was working on right now, a safe way to stop it, a before-and-after of every file it changed, whether a pending action was safe, and how much of your usage was left.",
+      },
+    ],
+    screensHeading: "The app",
+    screens: {
+      workspace:
+        "Wayshell open on its own repository: the file tree, a before-and-after of CLAUDE.md since the conversation started, and the Help panel describing commands like ls and cd in plain words.",
     },
   },
 

@@ -27,6 +27,11 @@ export const workSection = {
       title: "Wren",
       result: "Gespeicherte Artikel als vertonte Folge, wöchentlich oder auf Abruf.",
     },
+    wayshell: {
+      title: "Wayshell",
+      result:
+        "Eine native Mac-App, die Claude Code für Produktmanager und Designer verständlich machte. Ich habe sie bis zu einem funktionierenden Prototyp gebaut und nicht veröffentlicht.",
+    },
     "olllo/the-honest-post-mortem": {
       title: "Das ehrliche Post-Mortem",
       result:
@@ -279,6 +284,39 @@ export const workSection = {
       "visible-goals-3":
         "Denn Ziele scheitern nicht an fehlendem Ehrgeiz. Sie scheitern, wenn sie unsichtbar sind.",
       fades: "olllo hilft Ihnen festzuhalten, was Sie bewirken, bevor es verblasst.",
+    },
+  },
+
+  wayshell: {
+    headline: "Kann die furchteinflößendste App auf Ihrem Mac die nützlichste werden?",
+    intro: [
+      "Ich habe es nie herausgefunden. Ich habe Wayshell im Juni 2026 bis zu einem funktionierenden Prototyp gebaut, und sein Validierungsplan wurde nie durchgeführt.",
+      "Es war eine native Mac-App, die Claude Code für Produktmanager und Designer verständlich machte: darunter ein echtes Terminal, darüber ein Produkt, das man lesen konnte. Sie führte Claude Code selbst aus, mit dem eigenen Claude-Konto.",
+      "Während ich daran baute, wurde Claude Code zu der einen Oberfläche für Änderungen, Nutzung und Terminal, die Wayshell sein wollte. Die Idee war nicht mehr eigenständig, also hörte ich auf.",
+    ],
+    didHeading: "Was es tat",
+    did: [
+      {
+        title: "In Minuten eingerichtet.",
+        body: "Eine signierte Mac-App zum Herunterladen. Sie verbanden Ihr eigenes Claude-Konto und erreichten in einem Beispielprojekt ein erstes nützliches Ergebnis, ohne etwas anderes zu installieren.",
+      },
+      {
+        title: "Immer orientiert, immer sicher.",
+        body: "Es zeigte immer, in welchem Ordner und Branch Sie waren, fing einen zerstörerischen Befehl ab, bevor er lief, bot einen Ausweg, der immer funktionierte, und hielt Ihre Arbeit sicher, wenn etwas schiefging.",
+      },
+      {
+        title: "Es erklärte sich selbst.",
+        body: "Ein Hilfebereich beschrieb Befehle in einfachen Worten. Fehler sagten, was schiefgelaufen war und was als Nächstes zu tun war. Sie konnten Claude wie einem Menschen schreiben und zu früheren Unterhaltungen zurückkehren.",
+      },
+      {
+        title: "Es zeigte, was Claude tat.",
+        body: "Woran es gerade arbeitete, eine sichere Art, es anzuhalten, ein Vorher-Nachher jeder geänderten Datei, ob eine ausstehende Aktion sicher war, und wie viel Ihres Kontingents übrig war.",
+      },
+    ],
+    screensHeading: "Die App",
+    screens: {
+      workspace:
+        "Wayshell, geöffnet im eigenen Repository: der Dateibaum, ein Vorher-Nachher von CLAUDE.md seit Beginn der Unterhaltung und der Hilfebereich, der Befehle wie ls und cd in einfachen Worten beschreibt.",
     },
   },
 
