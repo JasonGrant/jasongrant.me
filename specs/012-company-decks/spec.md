@@ -551,7 +551,9 @@ back. Reload and confirm the deck is muted again.
 
 - **FR-019**: Every link from a deck to a jasongrant.me page MUST be tagged with the deck as its
   source and the company as its campaign. Links to other sites MUST NOT be tagged.
-- **FR-020**: The closing slide's links and the bar's link MUST open in the same tab.
+- **FR-020** (changed by Jason, 2026-12-21): Links inside slides, the closing slide's
+  included, MUST open in a new tab, so the reader keeps their place in the deck. The bar's link
+  MUST open in the same tab.
 
 **Keeping decks private**
 
