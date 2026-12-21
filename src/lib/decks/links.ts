@@ -5,8 +5,8 @@
 // `<a href="…">` with a double-quoted https or site-relative address and no other attributes
 // (scripts/lib/deck-convert.mjs). A link to a page of jasongrant.me becomes site-relative, so it
 // stays on the deployment it was opened from, gains the deck as its source and the company as its
-// campaign, and opens in the same tab. A link to any other site is left untagged and opens in a
-// new tab.
+// campaign, and opens in a new tab, so the reader keeps their place in the deck (Jason,
+// 2026-12-21). A link to any other site is left untagged and opens in a new tab too.
 
 const SITE_HOSTS = new Set(["jasongrant.me", "www.jasongrant.me"]);
 const LINK = /<a\b([^>]*)>/gi;
@@ -48,7 +48,9 @@ export function tagSiteLinks(html: string, company: string): string {
     // The publisher allows no target, rel or data- attribute on a link, so none is there to clash.
     const rest = attrs.replace(HREF, "");
     const site = siteHref(raw, company);
-    if (site !== null) return `<a href="${escapeAttr(site)}" data-deck-exit=""${rest}>`;
+    if (site !== null) {
+      return `<a href="${escapeAttr(site)}" data-deck-exit="" target="_blank" rel="noopener"${rest}>`;
+    }
     if (/^https:\/\//i.test(raw)) {
       return `<a href="${escapeAttr(raw)}" target="_blank" rel="noopener noreferrer"${rest}>`;
     }

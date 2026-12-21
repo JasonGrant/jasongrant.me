@@ -235,18 +235,19 @@ if (registry) {
   );
 }
 
-// 7. Links out of a slide (US4, FR-019–FR-020): to the site, tagged and in the same tab; to
+// 7. Links out of a slide (US4, FR-019–FR-020): to the site, tagged and in a new tab; to
 // anywhere else, untagged and in a new tab.
 {
   const tag = (href, extra = "") => tagSiteLinks(`<a href="${href}"${extra}>x</a>`, "example");
   const TAGS = "utm_source=deck&amp;utm_campaign=example";
   check(
-    tag("https://jasongrant.me") === `<a href="/?${TAGS}" data-deck-exit="">x</a>`,
-    "links: the home page is tagged, site-relative and same-tab",
+    tag("https://jasongrant.me") ===
+      `<a href="/?${TAGS}" data-deck-exit="" target="_blank" rel="noopener">x</a>`,
+    "links: the home page is tagged, site-relative and opens a new tab",
   );
   check(
     tag("https://jasongrant.me/work?x=1&amp;y=2#top") ===
-      `<a href="/work?x=1&amp;y=2&amp;${TAGS}#top" data-deck-exit="">x</a>`,
+      `<a href="/work?x=1&amp;y=2&amp;${TAGS}#top" data-deck-exit="" target="_blank" rel="noopener">x</a>`,
     "links: an existing query and fragment are kept",
   );
   check(
@@ -265,7 +266,7 @@ if (registry) {
   check(tag("#notes") === `<a href="#notes">x</a>`, "links: in-page anchors are left alone");
   check(
     tag("https://jasongrant.me", ' class="cta" style="color:red"').endsWith(
-      ' data-deck-exit="" class="cta" style="color:red">x</a>',
+      ' data-deck-exit="" target="_blank" rel="noopener" class="cta" style="color:red">x</a>',
     ),
     "links: the link's own attributes are kept",
   );
@@ -280,7 +281,7 @@ if (registry) {
     const site = /href="\//.test(a);
     check(
       site
-        ? a.includes(TAGS) && !a.includes("target=")
+        ? a.includes(TAGS) && a.includes('target="_blank"')
         : a.includes('target="_blank"') && !a.includes("utm_"),
       `links: fixture ${a}`,
     );

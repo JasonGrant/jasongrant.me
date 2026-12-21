@@ -136,8 +136,8 @@ Form fields:
   - Home, End: first and last
 - **Links inside slides** to `jasongrant.me` (or `www.`) or to site-relative paths become
   site-relative, gain `utm_source=deck` and `utm_campaign=<company>` (replacing any earlier
-  `utm_campaign`), keep their own query and fragment, carry `data-deck-exit`, and open in the same
-  tab (FR-019, FR-020). Site-relative keeps a preview's links on the preview. Links to other
+  `utm_campaign`), keep their own query and fragment, carry `data-deck-exit`, and open in a new
+  tab with `rel="noopener"` (FR-019, FR-020; same tab until 2026-12-21). Site-relative keeps a preview's links on the preview. Links to other
   sites are unchanged and open in a new tab with `rel="noopener noreferrer"`. In-page `#` links
   are left alone. Done at serve time by `src/lib/decks/links.ts`, so republishing isn't needed.
 - **The door's and the retired notice's** links home carry the same tags. The neutral door names
