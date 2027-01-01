@@ -21,18 +21,16 @@ export const freeToPaidExperiments = {
   "what-the-lift-cost": "What the lift cost",
   "p-8":
     "The card sent more accounts to checkout, and checkout completion fell 14% in relative terms. Because of its effect on activation, Product Analytics recommended against releasing it as it stood. We narrowed the release to free accounts with 250 or more profiles, and it went out on August 21.",
-  "p-9":
-    "The lift also has edges. It is 7-day conversion for new accounts. In a later reading, the 28-day difference across new and existing accounts together was 0.21 percentage points, which was not statistically significant.",
   "what-i-decided": "What I decided",
-  "p-10":
+  "p-9":
     "<strong>Two small tests over one large one.</strong> A single test with three arms would have answered more at once. Two tests, each against no change, shipped sooner.",
-  "p-11":
+  "p-10":
     "<strong>End a losing test early.</strong> An experiment runs on real customers. Once the harm was clear, a tidier chart wasn’t worth it.",
   "what-happened-next": "What happened next",
-  "p-12":
+  "p-11":
     "The data showed something we hadn’t planned for. People were clicking the list of paid features on the card, though nothing in it was a link. Our next test was going to add a window that described those features in more detail.",
-  "p-13": "I wrote PRDs for three follow-up experiments. As of October 2024 none had started.",
+  "p-12": "I wrote PRDs for three follow-up experiments. As of October 2024 none had started.",
   "what-i-would-do-next-time": "What I would do next time",
-  "p-14":
+  "p-13":
     "Decide before launch which number stops a test, and at what level. The pulled test taught me more than the winning one. The hard part is reading an experiment honestly the first time, including the numbers that argue against your own design.",
 };

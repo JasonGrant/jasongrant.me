@@ -22,19 +22,17 @@ export const freeToPaidExperiments = {
   "what-the-lift-cost": "Was der Anstieg kostete",
   "p-8":
     "Die Karte schickte mehr Konten in den Checkout, und die Abschlussquote im Checkout fiel relativ um 14 %. Wegen des Effekts auf die Aktivierung riet Product Analytics davon ab, die Karte unverändert zu veröffentlichen. Wir beschränkten den Release auf kostenlose Konten mit 250 oder mehr Profilen, und er ging am 21. August live.",
-  "p-9":
-    "Der Anstieg hat auch Grenzen. Er betrifft die 7-Tage-Conversion neuer Konten. In einer späteren Auswertung betrug der Unterschied nach 28 Tagen über neue und bestehende Konten zusammen 0,21 Prozentpunkte und war statistisch nicht signifikant.",
   "what-i-decided": "Was ich entschieden habe",
-  "p-10":
+  "p-9":
     "<strong>Zwei kleine Tests statt eines großen.</strong> Ein einziger Test mit drei Gruppen hätte mehr auf einmal beantwortet. Zwei Tests, jeder gegen eine Kontrollgruppe ohne Änderung, waren schneller live.",
-  "p-11":
+  "p-10":
     "<strong>Einen Test, der verliert, früh beenden.</strong> Ein Experiment läuft mit echten Kunden. Sobald der Schaden klar war, war ein saubereres Diagramm das nicht wert.",
   "what-happened-next": "Wie es weiterging",
-  "p-12":
+  "p-11":
     "Die Daten zeigten etwas, das wir nicht eingeplant hatten. Die Leute klickten auf die Liste der kostenpflichtigen Features auf der Karte, obwohl nichts darin ein Link war. Unser nächster Test sollte ein Fenster ergänzen, das diese Features genauer beschreibt.",
-  "p-13":
+  "p-12":
     "Ich schrieb PRDs für drei Folgeexperimente. Stand Oktober 2024 hatte keines davon begonnen.",
   "what-i-would-do-next-time": "Fürs nächste Mal",
-  "p-14":
+  "p-13":
     "Vor dem Start festlegen, welche Zahl einen Test stoppt und ab welchem Wert. Der gestoppte Test hat mich mehr gelehrt als der erfolgreiche. Schwer ist es, ein Experiment gleich beim ersten Mal ehrlich zu lesen, auch die Zahlen, die gegen den eigenen Entwurf sprechen.",
 } satisfies typeof En.freeToPaidExperiments;

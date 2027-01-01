@@ -33,8 +33,6 @@ For new accounts, conversion within 7 days of signup went from 3.95% to 4.50%, a
 
 The card sent more accounts to checkout, and checkout completion fell 14% in relative terms. Because of its effect on activation, Product Analytics recommended against releasing it as it stood. We narrowed the release to free accounts with 250 or more profiles, and it went out on August 21.
 
-The lift also has edges. It is 7-day conversion for new accounts. In a later reading, the 28-day difference across new and existing accounts together was 0.21 percentage points, which was not statistically significant.
-
 ## What I decided
 
 **Two small tests over one large one.** A single test with three arms would have answered more at once. Two tests, each against no change, shipped sooner.
