@@ -64,21 +64,17 @@ export const freeToPaidExperiments: Longform = {
       id: "p-8",
     },
     {
-      kind: "paragraph",
-      id: "p-9",
-    },
-    {
       kind: "heading",
       id: "what-i-decided",
       level: 2,
     },
     {
       kind: "paragraph",
-      id: "p-10",
+      id: "p-9",
     },
     {
       kind: "paragraph",
-      id: "p-11",
+      id: "p-10",
     },
     {
       kind: "heading",
@@ -87,11 +83,11 @@ export const freeToPaidExperiments: Longform = {
     },
     {
       kind: "paragraph",
-      id: "p-12",
+      id: "p-11",
     },
     {
       kind: "paragraph",
-      id: "p-13",
+      id: "p-12",
     },
     {
       kind: "heading",
@@ -100,7 +96,7 @@ export const freeToPaidExperiments: Longform = {
     },
     {
       kind: "paragraph",
-      id: "p-14",
+      id: "p-13",
     },
   ],
   links: {},

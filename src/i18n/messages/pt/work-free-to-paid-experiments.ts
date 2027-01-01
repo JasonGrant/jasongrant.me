@@ -23,19 +23,17 @@ export const freeToPaidExperiments = {
   "what-the-lift-cost": "O que o ganho custou",
   "p-8":
     "O card levou mais contas ao checkout, e a taxa de conclusão do checkout caiu 14% em termos relativos. Por causa do efeito dele na ativação, a equipe de Product Analytics recomendou não lançá-lo como estava. Restringimos o lançamento às contas gratuitas com 250 perfis ou mais, e ele saiu em 21 de agosto.",
-  "p-9":
-    "O ganho também tem limites. Ele vale para a conversão em 7 dias de contas novas. Em uma leitura posterior, a diferença em 28 dias, somando contas novas e existentes, foi de 0,21 ponto percentual, sem significância estatística.",
   "what-i-decided": "O que decidi",
-  "p-10":
+  "p-9":
     "<strong>Dois testes pequenos em vez de um grande.</strong> Um único teste com três grupos teria respondido mais coisas de uma vez. Dois testes, cada um comparado com um grupo sem nenhuma mudança, foram ao ar mais cedo.",
-  "p-11":
+  "p-10":
     "<strong>Encerrar cedo um teste que está perdendo.</strong> Um experimento roda com clientes reais. Quando o dano ficou claro, um gráfico mais arrumado não valia a pena.",
   "what-happened-next": "O que veio depois",
-  "p-12":
+  "p-11":
     "Os dados mostraram algo que não tínhamos previsto. As pessoas clicavam na lista de recursos pagos do card, embora nada nela fosse um link. Nosso próximo teste ia acrescentar uma janela que descrevia esses recursos com mais detalhes.",
-  "p-13":
+  "p-12":
     "Escrevi PRDs para três experimentos de continuação. Até outubro de 2024, nenhum tinha começado.",
   "what-i-would-do-next-time": "O que eu faria da próxima vez",
-  "p-14":
+  "p-13":
     "Decidir antes do lançamento qual número interrompe um teste, e em que nível. O teste que tirei do ar me ensinou mais do que o que venceu. O difícil é ler um experimento com honestidade já da primeira vez, inclusive os números que depõem contra o seu próprio design.",
 } satisfies typeof En.freeToPaidExperiments;

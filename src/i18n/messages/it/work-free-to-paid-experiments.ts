@@ -23,18 +23,16 @@ export const freeToPaidExperiments = {
   "what-the-lift-cost": "Il costo dell’incremento",
   "p-8":
     "La scheda portava più account al checkout, e il completamento del checkout è calato del 14% in termini relativi. Per via del suo effetto sull’attivazione, Product Analytics ha sconsigliato di rilasciarla così com’era. Abbiamo ristretto il rilascio agli account gratuiti con 250 o più profili, ed è uscita il 21 agosto.",
-  "p-9":
-    "L’incremento ha anche dei limiti. Riguarda la conversione a 7 giorni dei nuovi account. In una lettura successiva, la differenza a 28 giorni su account nuovi ed esistenti insieme era di 0,21 punti percentuali, e non era statisticamente significativa.",
   "what-i-decided": "Cosa ho deciso",
-  "p-10":
+  "p-9":
     "<strong>Due test piccoli invece di uno grande.</strong> Un solo test con tre gruppi avrebbe risposto a più domande in una volta. Due test, ciascuno confrontato con un gruppo senza modifiche, sono usciti prima.",
-  "p-11":
+  "p-10":
     "<strong>Chiudere in anticipo un test che perde.</strong> Un esperimento gira su clienti reali. Una volta chiaro il danno, non valeva la pena continuare per avere un grafico più ordinato.",
   "what-happened-next": "Cosa è successo dopo",
-  "p-12":
+  "p-11":
     "I dati hanno mostrato qualcosa che non avevamo previsto. Le persone cliccavano sull’elenco delle funzioni a pagamento nella scheda, anche se lì niente era un link. Il nostro test successivo avrebbe dovuto aggiungere una finestra con una descrizione più dettagliata di quelle funzioni.",
-  "p-13": "Ho scritto i PRD per tre esperimenti successivi. A ottobre 2024 nessuno era partito.",
+  "p-12": "Ho scritto i PRD per tre esperimenti successivi. A ottobre 2024 nessuno era partito.",
   "what-i-would-do-next-time": "Cosa farei la prossima volta",
-  "p-14":
+  "p-13":
     "Decidere prima del lancio quale numero ferma un test, e a quale livello. Il test ritirato mi ha insegnato più di quello vincente. La parte difficile è leggere un esperimento con onestà già la prima volta, compresi i numeri che danno torto al proprio design.",
 } satisfies typeof En.freeToPaidExperiments;

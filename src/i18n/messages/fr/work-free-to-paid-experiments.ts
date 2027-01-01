@@ -22,19 +22,17 @@ export const freeToPaidExperiments = {
   "what-the-lift-cost": "Ce que la hausse a coûté",
   "p-8":
     "La carte a envoyé plus de comptes vers le paiement, et le taux de finalisation du paiement a baissé de 14 % en valeur relative. En raison de son effet sur l’activation, Product Analytics a recommandé de ne pas la déployer en l’état. Nous avons restreint le déploiement aux comptes gratuits de 250 profils ou plus, et elle est sortie le 21 août.",
-  "p-9":
-    "La hausse a aussi ses limites. Il s’agit de la conversion à 7 jours des nouveaux comptes. Dans une lecture ultérieure, l’écart à 28 jours, nouveaux comptes et comptes existants réunis, était de 0,21 point de pourcentage, ce qui n’était pas statistiquement significatif.",
   "what-i-decided": "Ce que j’ai décidé",
-  "p-10":
+  "p-9":
     "<strong>Deux petits tests plutôt qu’un grand.</strong> Un seul test à trois bras aurait répondu à plus de questions d’un coup. Deux tests, chacun comparé à une version sans changement, sont sortis plus tôt.",
-  "p-11":
+  "p-10":
     "<strong>Arrêter tôt un test perdant.</strong> Une expérience se fait sur de vrais clients. Une fois l’effet néfaste devenu clair, un graphique plus net n’en valait pas la peine.",
   "what-happened-next": "La suite",
-  "p-12":
+  "p-11":
     "Les données ont montré quelque chose que nous n’avions pas prévu. Les gens cliquaient sur la liste des fonctionnalités payantes de la carte, alors qu’elle ne contenait aucun lien. Notre test suivant devait ajouter une fenêtre qui décrirait ces fonctionnalités plus en détail.",
-  "p-13":
+  "p-12":
     "J’ai écrit les PRD de trois expériences de suivi. En octobre 2024, aucune n’avait commencé.",
   "what-i-would-do-next-time": "Ce que je ferais la prochaine fois",
-  "p-14":
+  "p-13":
     "Décider avant le lancement quel chiffre arrête un test, et à quel niveau. Le test retiré m’a plus appris que le test gagnant. Le plus difficile est de lire une expérience honnêtement du premier coup, y compris les chiffres qui plaident contre votre propre design.",
 } satisfies typeof En.freeToPaidExperiments;

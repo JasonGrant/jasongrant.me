@@ -22,19 +22,17 @@ export const freeToPaidExperiments = {
   "what-the-lift-cost": "Lo que costó el aumento",
   "p-8":
     "La tarjeta llevó más cuentas al checkout, y la proporción que lo completaba cayó un 14% en términos relativos. Por su efecto en la activación, Product Analytics recomendó no lanzarla tal como estaba. Limitamos el lanzamiento a las cuentas gratuitas con 250 perfiles o más, y salió el 21 de agosto.",
-  "p-9":
-    "El aumento también tiene límites. Es la conversión a 7 días de las cuentas nuevas. En una lectura posterior, con las cuentas nuevas y las existentes juntas, la diferencia a 28 días fue de 0,21 puntos porcentuales, que no era estadísticamente significativa.",
   "what-i-decided": "Lo que decidí",
-  "p-10":
+  "p-9":
     "<strong>Dos pruebas pequeñas en lugar de una grande.</strong> Una sola prueba con tres grupos habría respondido más preguntas a la vez. Dos pruebas, cada una comparada con no cambiar nada, salieron antes.",
-  "p-11":
+  "p-10":
     "<strong>Terminar pronto una prueba que va perdiendo.</strong> Un experimento se hace con clientes reales. Una vez claro el daño, un gráfico más pulcro no valía la pena.",
   "what-happened-next": "Qué pasó después",
-  "p-12":
+  "p-11":
     "Los datos mostraron algo que no habíamos previsto. La gente hacía clic en la lista de funciones de pago de la tarjeta, aunque nada en ella era un enlace. Nuestra siguiente prueba iba a añadir una ventana que describiera esas funciones con más detalle.",
-  "p-13":
+  "p-12":
     "Escribí los PRD de tres experimentos de seguimiento. A octubre de 2024, ninguno había empezado.",
   "what-i-would-do-next-time": "Lo que haría la próxima vez",
-  "p-14":
+  "p-13":
     "Decidir antes del lanzamiento qué número detiene una prueba, y en qué nivel. La prueba que retiré me enseñó más que la ganadora. Lo difícil es leer un experimento con honestidad la primera vez, incluidos los números que contradicen tu propio diseño.",
 } satisfies typeof En.freeToPaidExperiments;
